@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 变更
+
+- **开发依赖**：`@types/node` 升到 26.6.11、`vitest` 升到 5.1.2；`react`、`react-dom`、`@types/react` 固定在 18.x，与宿主随包提供的 React 18 运行期保持一致。`dependabot.yml` 对这三者的 semver-major 更新加入 ignore。
+
+### Changed
+
+- **Dev dependencies**: `@types/node` moves to 26.6.11 and `vitest` to 5.1.2; `react`, `react-dom` and `@types/react` stay on 18.x to match the React 18 runtime the host supplies. `dependabot.yml` ignores semver-major updates for all three.
+
 ## [2.1.0] - 2026-11-25
 
 ### 变更
