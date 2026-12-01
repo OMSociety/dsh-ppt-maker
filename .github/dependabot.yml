@@ -17,8 +17,13 @@ updates:
       - dependency-name: '@office-kit/*'
       - dependency-name: 'fontkit'
       - dependency-name: 'subset-font'
-      # 客户端 bundle require 的是宿主 React 18 种子模块，@types/react 19 的
-      # 类型假定 React 19 运行时——major 必须人工评估（同 dsh-fishpai 的口径）。
+      # 客户端 bundle 以宿主 React 18 为运行期种子模块，React 家族（react /
+      # react-dom / @types/react）版本跟随宿主、不独立升级；major 一律人工评估
+      # （同 dsh-fishpai 的口径）。三者同进同退，漏一个就会连带拖动其余两个。
+      - dependency-name: 'react'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react-dom'
+        update-types: ['version-update:semver-major']
       - dependency-name: '@types/react'
         update-types: ['version-update:semver-major']
       - dependency-name: 'typescript'
