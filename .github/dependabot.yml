@@ -12,6 +12,13 @@ updates:
     groups:
       dev-tooling:
         patterns: ['*']
+        # React 家族移出分组：分组按 patterns 命中即整组标记 handled、不看 update-types，
+        # 留在组里会让下面的 semver-major ignore 失效（react/react-dom 被一起顶到 19）。
+        # 踢出组后它们走单独更新路径，由 ignore 精确拦截 major。
+        exclude-patterns:
+          - 'react'
+          - 'react-dom'
+          - '@types/react'
     ignore:
       - dependency-name: '@deepseek-ai/*'
       - dependency-name: '@office-kit/*'
