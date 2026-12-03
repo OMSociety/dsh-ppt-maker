@@ -244,28 +244,16 @@ describe('客户端 bundle 形态', () => {
     expect(typeof exports.apply).toBe('function')
   })
 
-  it('产物必须提交：lib/client.js 是构建产物，改动后须跑 npm run build（本测试就在守它）', async () => {
-    // 这条用 esbuild 再跑一次构建，比对落盘产物——不一致即提醒提交产物。
-    // 逐字构造结果会带 banner，所以先剥成可比较的干净交集：
-    // 产物 xhr 形状（首尾两行 + id 行稳定）+ 内部必须经过 renderBundle 缩进。
+  it('重建产物与 lib/client.js 一致，且输入只来自 client/ 源码', async () => {
     const { bundleClient, renderBundle } = (await import(BUILD_CLIENT_URL)) as {
-      bundleClient: () => Promise<{ outputFiles: Array<{ text: string }> }>
+      bundleClient: (options: { metafile: true }) => Promise<{ outputFiles: Array<{ text: string }>; metafile: { inputs: Record<string, unknown> } }>
       renderBundle: (code: string) => string
     }
-    const result = await bundleClient()
+    const result = await bundleClient({ metafile: true })
     const expected = renderBundle(result.outputFiles[0].text)
     const actual = fs.readFileSync(BUNDLE, 'utf8')
     expect(actual, 'lib/client.js 与 client/ 源码不同步——跑 npm run build 并提交产物').toBe(expected)
-  }, 30000)
 
-  it('产物只由本仓库 client/ 的源码打包而成（metafile 挡住 esbuild 静默内联）', async () => {
-    // `external` 只挡得住命中的包：不在列表里的第三方包会被 esbuild 直接**内联**进产物，
-    // require 表一条不加、体积只多几百字节，上面所有守卫照样全绿。
-    // 所以用 esbuild 自己的 metafile 核对输入清单：任何 node_modules 或仓库外路径都当场变红。
-    const { bundleClient } = (await import(BUILD_CLIENT_URL)) as {
-      bundleClient: (overrides?: Record<string, unknown>) => Promise<{ metafile: { inputs: Record<string, unknown> } }>
-    }
-    const result = await bundleClient({ metafile: true })
     const inputs = Object.keys(result.metafile.inputs)
     expect(inputs.length, '测试自身写错了：metafile 里没有输入').toBeGreaterThan(0)
     const outside = inputs.filter((input) => {

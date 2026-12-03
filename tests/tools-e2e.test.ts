@@ -103,8 +103,6 @@ describe('宿主入口', () => {
     // llm / attachments 一旦进 inject：Cordis 对注入但缺席的服务把 apply() 静默
     // 挂起——实测症状为技能注册成功而全部 ppt_* 工具消失（P0 事故，见 CHANGELOG）。
     expect(inject).toEqual(['tools', 'sessions', 'skills', 'webServer', 'connection'])
-    expect(inject).not.toContain('llm')
-    expect(inject).not.toContain('attachments')
     expect(pluginName).toBe('dsh-ppt-maker')
   })
 
