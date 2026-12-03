@@ -97,14 +97,14 @@ describe('lib/index.js 随包宿主 bundle 的接线行为', () => {
     await vi.waitFor(() => expect(routeHandler).toBeTypeOf('function'))
 
     const exec = { agent: { session: { id: 's-bundle' } } }
-    const created = await tools.get('ppt_create')!.execute({ dir: 'deck', title: 'bundle' }, exec)
+    const created = await tools.get('ppt_create')!.execute({ dir: 'deck', title: 'bundle', open: false }, exec)
     expect(created.ok).toBe(true)
     const edited = await tools.get('ppt_edit')!.execute({ dir: 'deck', baseRevision: 0, ops: [{ op: 'add_page' }] }, exec)
     expect(edited).toMatchObject({ ok: true, revision: 1 })
     // ppt_open 经宿主桥把工程登记进面板会话
     const opened = await tools.get('ppt_open')!.execute({ dir: 'deck' }, exec)
     expect(opened.ok).toBe(true)
-    expect(opened.requested, 'ppt_open 应经宿主桥发出打开请求').toBe(true)
+    expect(opened).toMatchObject({ panelOpened: false, panelState: 'pending' })
 
     const state = await request(routeHandler!, 'GET', '/ppt-maker/api/state?sessionId=s-bundle')
     expect(state.status).toBe(200)

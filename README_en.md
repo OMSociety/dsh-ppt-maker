@@ -45,7 +45,7 @@ Stop the running DSH, install with `dsh plugin --profile <profile> add "dsh-ppt-
 
 1. Ask in chat for a deck about a topic, or hand the model an existing .pptx and describe the changes you want.
 2. Once the model creates or imports a project, the workbench opens in the right sidebar automatically.
-3. The model renders the real output of each page as it works to check itself; you can edit in the workbench at any time, and the model reads your changes on its next step.
+3. The workbench updates the editable page as the model works. Rendering or exporting brings the corresponding project into view. Switch between the rendered PNG (成品预览) and the editable page (编辑视图) to check the result or keep editing.
 4. When you are satisfied, ask the model to export, or click "导出 .pptx" (Export .pptx) in the workbench. A full-deck quality check runs first and lists any blocking issues.
 5. "打开" (Open) in the footer status bar opens the result in the system's associated app; you can also choose "显示文件位置" (Show file location).
 

@@ -3,6 +3,21 @@ import { describe, expect, it } from 'vitest'
 import { addBlankSlide, addSlideTextBox, createPresentation, emu, setShapeParagraphs, setSlideBackground, type Color } from '@office-kit/pptx'
 import { reviewDeck } from '../src/core/review/index.js'
 
+import { reviewSource } from '../src/core/review/source.js'
+
+it('源质检按具体 run、命名样式与裁剪后的宽高比检查', async () => {
+  const elements = [
+    { elementType: 'text', elementId: 'rich', content: { text: '<span style="font-family:Arial">A</span> 中' } },
+    { elementType: 'text', elementId: 'styled', content: { text: '中文', style: '$title' } },
+    { elementType: 'image', elementId: 'square', fit: 'fill', bounds: [0, 0, 100, 100], crop: { right: 0.5 } },
+    { elementType: 'image', elementId: 'stretch', fit: 'fill', bounds: [0, 0, 100, 100] }
+  ]
+  const issues = await reviewSource({ theme: { textStyles: { title: { fontFamily: 'Arial' } } } } as never,
+    [{ elements }] as never, { loadMedia: async () => new Uint8Array(), imageSize: () => ({ width: 200, height: 100 }) })
+  expect(issues.map(i => [i.page, i.elementId, i.severity])).toEqual([[1, 'rich', 'warning'], [1, 'stretch', 'warning']])
+  expect(issues[1].description).toContain('50.0%')
+})
+
 const PT = 12700
 
 function deckWith(background: Color, color: Color) {

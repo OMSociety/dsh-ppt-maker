@@ -7,6 +7,8 @@ import { chartModelOf } from '../client/render/chart-model'
 import { patternTileOf } from '../client/render/pattern-svg'
 // @ts-expect-error 根 tsconfig 不启用 JSX；组件由 tsconfig.client.json 完整校验。
 import { ChartView } from '../client/components/ChartView'
+// @ts-expect-error 根 tsconfig 不启用 JSX；组件由 tsconfig.client.json 完整校验。
+import { PptdView, croppedImageLayout } from '../client/components/PptdView'
 import { tableCellViewModel, tableModelOf } from '../client/render/table-model'
 
 const horizontalBars = {
@@ -395,5 +397,55 @@ describe('ChartView · 散点留白', () => {
     expect(Math.max(...xs)).toBeLessThanOrEqual(m.plot.left + m.plot.width - r + 1e-6)
     expect(Math.min(...ys)).toBeGreaterThanOrEqual(m.plot.top + r - 1e-6)
     expect(Math.max(...ys)).toBeLessThanOrEqual(m.plot.top + m.plot.height - r + 1e-6)
+  })
+})
+
+describe('PptdView · custom 图片裁形', () => {
+  it('先裁源图，再把裁后区域等比适配到目标框', () => {
+    const crop = { left: 0.25, right: 0.25 }
+    expect(croppedImageLayout(400, 100, 100, 100, crop, 'contain')).toEqual({
+      viewport: { left: 0, top: 25, width: 100, height: 50 }, image: { left: -50, top: -0, width: 200, height: 50 },
+    })
+    expect(croppedImageLayout(400, 100, 100, 100, crop, 'cover')?.viewport).toEqual({ left: -50, top: 0, width: 200, height: 100 })
+    expect(croppedImageLayout(400, 100, 100, 100, crop, 'fill')?.image).toEqual({ left: -50, top: -0, width: 200, height: 100 })
+  })
+
+  it('复用 viewBox/path，Stage 与 ThumbStrip 的 clipPath ID 各自唯一', () => {
+    const view = (elementId: string) => createElement(PptdView, {
+      size: [960, 540] as [number, number],
+      page: {
+        elements: [{
+          elementId,
+          elementType: 'image',
+          bounds: [20, 30, 320, 160],
+          src: `media/${elementId}.png`,
+          fit: 'fill',
+          rotation: 12,
+          flip: [true, false],
+          cropShape: {
+            shapeName: 'custom',
+            viewBox: [200, 100],
+            path: 'M0,0 L200,0 L200,100 L0,100 Z',
+          },
+        }],
+      },
+      resolveMedia: (src: string) => `/resolved/${src}`,
+    })
+    const markup = renderToStaticMarkup(createElement('div', null, view('stage'), view('thumb')))
+    const ids = Array.from(markup.matchAll(/<clipPath id="([^"]+)"/g), (match: RegExpMatchArray) => match[1])
+    expect(ids).toHaveLength(2)
+    expect(new Set(ids).size).toBe(2)
+    ids.forEach((id) => {
+      expect(id).toMatch(/^pptd-image-clip-/)
+      expect(markup).toContain(`clip-path:url(#${id})`)
+    })
+    expect(markup.match(/clipPathUnits="objectBoundingBox"/g)).toHaveLength(2)
+    expect(markup.match(/clip-rule="evenodd"/g)).toHaveLength(2)
+    expect(markup.match(/d="M0,0 L200,0 L200,100 L0,100 Z"/g)).toHaveLength(2)
+    expect(markup.match(/transform="scale\(0.005 0.01\)"/g)).toHaveLength(2)
+    expect(markup.match(/object-fit:fill/g)).toHaveLength(2)
+    expect(markup.match(/transform:rotate\(12deg\) scaleX\(-1\)/g)).toHaveLength(2)
+    expect(markup).toContain('src="/resolved/media/stage.png"')
+    expect(markup).toContain('src="/resolved/media/thumb.png"')
   })
 })

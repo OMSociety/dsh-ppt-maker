@@ -15,7 +15,7 @@ import { getSlides, loadPresentation, validatePresentation } from '@office-kit/p
 import { buildProjectDeck, convertPptxToPdf, saveProjectPptx, type PipelineResult } from '../export-pipeline.js'
 import { ProjectError, writeExportReport } from '../project/store.js'
 import type { FontEmbedSummary } from '../fonts/embed-pipeline.js'
-import { computeProjectFingerprint } from './fingerprint.js'
+import { renderProjectPreviews } from '../preview.js'
 
 export interface ReleaseOptions {
   /** 落盘路径（相对 cwd 或绝对路径，必须位于 cwd 内）；缺省只回字节不落盘。 */
@@ -38,6 +38,7 @@ export interface ReleaseResult {
   dir: string
   revision: number
   bytes: Uint8Array
+  preview: { performed: true; images: Awaited<ReturnType<typeof renderProjectPreviews>>['images']; missingFonts: string[] } | { performed: false; reason: string }
   /** out 落盘后的 cwd 相对路径（未落盘为 null）。 */
   out: string | null
   /** PDF 落盘结果（未请求为 null）。 */
@@ -61,17 +62,34 @@ async function postflight(bytes: Uint8Array): Promise<PostflightResult> {
 
 export async function releaseProject(cwd: string, dir: string, options: ReleaseOptions = {}): Promise<ReleaseResult> {
   const pipeline: PipelineResult = await buildProjectDeck(cwd, dir)
-  const fingerprint = await computeProjectFingerprint(cwd, dir)
+  const fingerprint = pipeline.fingerprint
 
   let check: ReleaseResult['check']
   if (options.skipCheck === true) {
     check = { skipped: true }
   } else {
-    const qa = pipeline.manifest.qaReport as { pass?: boolean; fingerprint?: string; pages?: number[] | null } | undefined
-    if (!qa || qa.pass !== true) {
-      throw new ProjectError('QaReportMissing', '导出前需要先跑 ppt_check 并通过规则质检（当前没有有效的质检落账）', {
+    const qa = pipeline.manifest.qaReport as { pass?: boolean; fingerprint?: string; pages?: number[] | null; issues?: Array<Record<string, unknown>> } | undefined
+    if (!qa) {
+      throw new ProjectError('QaReportMissing', '导出前需要先跑 ppt_check（当前没有质检落账）', {
         status: 409,
-        detail: { hint: 'ppt_check(dir) → 修完 blocker → ppt_export(dir, out)' }
+        detail: { hint: 'ppt_check(dir) → ppt_export(dir, out)' }
+      })
+    }
+    if (qa.fingerprint !== fingerprint) {
+      throw new ProjectError('StaleQaReport', '质检落账已过期：工程在上次 ppt_check 之后又有改动，请重新质检后再导出', {
+        status: 409,
+        detail: { qaFingerprint: qa.fingerprint ?? null, currentFingerprint: fingerprint }
+      })
+    }
+    if (qa.pass !== true) {
+      const blockers = (qa.issues ?? []).filter((issue) => issue.severity === 'blocker')
+      throw new ProjectError('QaCheckFailed', `质检未通过：${blockers.length} 个 blocker，请按明细修复后重新 ppt_check`, {
+        status: 409,
+        detail: {
+          blockers,
+          report: `${dir.replace(/\\/g, '/').replace(/\/$/, '')}/manifest.json#qaReport`,
+          hint: '修完 blocker → 重新 ppt_check(dir) → ppt_export(dir, out)'
+        }
       })
     }
     // 证据覆盖：只检过部分页的落账不能放行整份导出——未检页的质量是未知数。
@@ -87,12 +105,6 @@ export async function releaseProject(cwd: string, dir: string, options: ReleaseO
           { status: 409, detail: { total, checkedPages: qa.pages, uncovered } }
         )
       }
-    }
-    if (qa.fingerprint !== fingerprint) {
-      throw new ProjectError('StaleQaReport', '质检落账已过期：工程在上次 ppt_check 之后又有改动，请重新质检后再导出', {
-        status: 409,
-        detail: { qaFingerprint: qa.fingerprint ?? null, currentFingerprint: fingerprint }
-      })
     }
     check = { pass: true, fingerprint }
   }
@@ -154,10 +166,18 @@ export async function releaseProject(cwd: string, dir: string, options: ReleaseO
   }
   await writeExportReport(cwd, dir, report)
 
+  let preview: ReleaseResult['preview']
+  try {
+    const { images, missingFonts } = await renderProjectPreviews(cwd, pipeline, saved.rawBytes)
+    preview = { performed: true, images, missingFonts }
+  } catch (err) {
+    preview = { performed: false, reason: `预览生成失败：${err instanceof Error ? err.message : String(err)}` }
+  }
   return {
     dir: pipeline.dir,
     revision: pipeline.revision,
     bytes: saved.bytes,
+    preview,
     out: outRel,
     pdf,
     fontsUsed: pipeline.fontsUsed,

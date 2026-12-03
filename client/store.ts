@@ -42,6 +42,7 @@ export interface PptState {
   /** 当前会话里已知的工程列表（来自轮询 /state 的 projects）。 */
   projects: ProjectEntry[]
   /** 活动工程 key；null = 空面板（还没 openRequest，也没人点开过工程）。 */
+  openRequestId?: string
   activeKey: string | null
   /** 活动工程的 manifest（GET /project 拉起；占位面板显示品牌，真 Stage 用 deck）。 */
   manifest: unknown | null
@@ -255,6 +256,7 @@ export function createPptStore(sessionId: string) {
       status: projects.length || nextKey ? 'ready' : 'empty',
       error: null,
       projects,
+      openRequestId: st.openRequests?.find(r => r.key === nextKey && !(state.activeKey !== nextKey && (state.draft || state.conflict)))?.requestId,
       // canUndo/canRedo 由宿主 /state 的 manifest 轮廓给出（activeKey 工程才有意义）。
       canUndo: Boolean(st.manifest?.canUndo),
       canRedo: Boolean(st.manifest?.canRedo),
@@ -283,7 +285,7 @@ export function createPptStore(sessionId: string) {
         patch({ ...patchBase, externalChange: { revision: nextRevision } })
         return
       }
-      await switchProject(nextKey)
+      if (!await switchProject(nextKey)) return
       // switchProject 里已经 patch 了 activeKey / revision；这里补轮询数据即可
       patch(patchBase)
       return

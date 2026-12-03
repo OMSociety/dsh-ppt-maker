@@ -31,7 +31,7 @@ import { createPptStore, type PptStore } from '../client/store'
 const STATE_R1 = {
   ok: true as const,
   cwd: 'C:/ws',
-  projects: [{ key: 'k1', dir: 'a/deck.pptd' }],
+  projects: [{ key: 'k1', dir: 'a/deck.pptd', preview: null }],
   activeKey: 'k1',
   openRequests: [],
   manifest: { revision: 1, title: 'T', pageCount: 3 },

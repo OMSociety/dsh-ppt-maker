@@ -10,7 +10,8 @@
  *  - returns `{ ok, revision, appliedOps, warnings }`.
  */
 import { editProject, OP_NAMES, type OpRecord } from '../core/project/store.js'
-import { requireBaseRevision, renderSummary, resultSchema, resolveSessionCwd, sessionIdOf, toolError, type PluginToolCtx } from './shared.js'
+import { panelResultProperties, requireBaseRevision, renderSummary, resultSchema, resolveSessionCwd, sessionIdOf, toolError, type PluginToolCtx } from './shared.js'
+import { presentProject } from './present.js'
 
 export function registerEditTool(ctx: PluginToolCtx): (() => void) | undefined {
   const off = ctx.tools.register({
@@ -49,11 +50,12 @@ export function registerEditTool(ctx: PluginToolCtx): (() => void) | undefined {
         revision: { type: 'integer' },
         appliedOps: { type: 'array', items: { type: 'string' } },
         warnings: { type: 'array', items: { type: 'string' } },
-        merged: { type: 'boolean' }
+        merged: { type: 'boolean' },
+        ...panelResultProperties
       }),
       render: renderSummary((r) => {
         const applied = (r.appliedOps as string[] | undefined)?.length ?? 0
-        return `已应用 ${applied} 个 op，revision → ${String(r.revision)}${r.merged === true ? '（合并窗口内，修订号保持）' : ''}`
+        return `已应用 ${applied} 个 op，revision → ${String(r.revision)}${r.merged === true ? '（已合并为同一撤销步骤）' : ''}`
       })
     },
     execute: async (args, exec) => {
@@ -65,7 +67,8 @@ export function registerEditTool(ctx: PluginToolCtx): (() => void) | undefined {
           baseRevision: requireBaseRevision(args, 'ppt_edit '),
           sessionId: sessionIdOf(exec)
         })
-        return { ok: true, revision: result.revision, appliedOps: result.appliedOps, warnings: result.warnings, merged: result.merged }
+        const panel = await presentProject(ctx, exec, cwd, args.dir as string, { focus: false, wait: false })
+        return { ok: true, revision: result.revision, appliedOps: result.appliedOps, warnings: result.warnings, merged: result.merged, ...panel }
       } catch (err) {
         return toolError(err)
       }

@@ -121,24 +121,6 @@ export function apply(ctx: any): void {
     openOfficial()
   }
 
-  // tab-opened 只是通知宿主「这个 key 的面板被打开了」，失败不该挡住打开，
-  // 但全静默会让「面板打不开」无从排查，所以只记第一次。
-  let tabOpenedWarned = false
-  const openIfRequested = (sessionId: string, key: string) => {
-    try {
-      openPanel?.()
-    } catch (error) {
-      console.warn('[dsh-ppt-maker] 打开面板失败，下一次轮询会重试：', error)
-      return false
-    }
-    storeFor(sessionId)
-    void api.tabOpened(sessionId, key).catch((error) => {
-      if (tabOpenedWarned) return
-      tabOpenedWarned = true
-      console.warn('[dsh-ppt-maker] 通知宿主 tab-opened 失败（只报这一次）：', error)
-    })
-    return true
-  }
 
   // ── 官方右侧栏席位 ─────────────────────────────────────────
   // 注意 cordis 的 inject 回调是异步的：「注册完同步回头检查」必然落空，所以
@@ -220,39 +202,31 @@ export function apply(ctx: any): void {
   ctx.effect(() => {
     let stopped = false
     let warned = false
-    const seenSessions = new Set<string>()
+    let polling = false
+    let lastOpened: string | undefined
     const tick = async () => {
-      if (stopped || (typeof document !== 'undefined' && document.visibilityState === 'hidden')) return
+      if (polling || stopped || (typeof document !== 'undefined' && document.visibilityState === 'hidden')) return
       const sessionId = currentSessionId(ctx, readMounted)
       if (!sessionId) return
+      polling = true
       try {
         const st = await api.state(sessionId)
         warned = false
-        // openRequests（复数数组，宿主 pendingOpenRequests）一来就自动打开。tabOpened 是幂等的
-        // （宿主回包不依赖旧状态），即便面板已经开着、或 openTab 本地还没到，也让它每轮把
-        // 请求清掉——否则那条 openRequest 会一直挂着，别的会话切过来又弹一次。
-        const reqs = Array.isArray(st.openRequests) ? st.openRequests : []
-        for (const req of reqs) {
-          if (req && req.key) openIfRequested(sessionId, req.key)
+        if (stopped || currentSessionId(ctx, readMounted) !== sessionId || document.visibilityState === 'hidden') return
+        const req = st.openRequests?.find((r) => r.key === st.activeKey)
+        if (req && req.requestId !== lastOpened) {
+          openPanel()
+          lastOpened = req.requestId
         }
-        // 面板自己的 init() 已拉过 /state；第一轮 tick 不重复 push 一遍，但第二轮起
-        // 通通都进 store（skeleton 的 ProjectList / 空面板都靠 store.projects）。
-        // 例外：init() 还没成功（loading=仍在等宿主就绪，error=已失败）时首轮不许跳过——
-        // 这一轮成功的 /state 正是恢复信号，applyPoll 会把面板救回 ready/empty。
-        const firstPoll = !seenSessions.has(sessionId)
-        seenSessions.add(sessionId)
-        const store = stores.get(sessionId)
-        if (store) {
-          const status = store.getSnapshot().status
-          if (firstPoll && (status === 'ready' || status === 'empty')) return
-          await store.actions.applyPoll(st)
-        }
+        await stores.get(sessionId)?.actions.applyPoll(st)
       } catch (error) {
         // 宿主刚起来时路由可能还没注册：每个「未就绪期」只报一次，别每 3 秒刷屏
         if (!warned) {
           warned = true
           console.warn('[dsh-ppt-maker] 轮询失败（宿主路由可能尚未就绪）：', error)
         }
+      } finally {
+        polling = false
       }
     }
     const timer = setInterval(() => void tick(), POLL_MS)

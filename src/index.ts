@@ -28,6 +28,7 @@ import { pathToFileURL } from 'node:url'
 import { PACKAGE_ROOT } from './root.js'
 import { checkProject } from './core/export-pipeline.js'
 import { computeProjectFingerprint } from './core/release/fingerprint.js'
+import { readPreviewIndex, readPreviewImage } from './core/preview.js'
 import { releaseProject } from './core/release/release.js'
 import {
   ProjectError,
@@ -118,8 +119,10 @@ interface ApplyCtx {
  * ------------------------------------------------------------------ */
 
 interface HostStoreModule {
-  registerProject(sessionId: string, cwd: string, dir: string): { key: string; dir: string }
-  requestOpen(sessionId: string, key: string): void
+  registerProject(sessionId: string, cwd: string, dir: string, activate?: boolean): { key: string; dir: string }
+  requestOpen(sessionId: string, key: string): { requestId: string; requestedAt: number }
+  panelStatus(sessionId: string, key: string): { state: 'opened' | 'already-open' | 'pending' | 'unavailable'; requestId?: string | null }
+  waitForPanelOpen(sessionId: string, key: string, requestId: string, timeoutMs?: number): Promise<boolean>
 }
 
 interface HostRoutesModule {
@@ -137,6 +140,8 @@ interface HostRoutesModule {
       listProjectHistory: typeof listProjectHistory
       readHistorySnapshot: typeof readHistorySnapshot
       restoreProject: typeof restoreProject
+      readPreviewIndex: typeof readPreviewIndex
+      readPreviewImage: typeof readPreviewImage
       releaseProject: typeof releaseProject
       checkProject: typeof checkProject
       writeQaReport: typeof writeQaReport
@@ -162,11 +167,17 @@ function loadHostModules(): Promise<{ routes: HostRoutesModule; store: HostStore
 
 function buildPptMakerBridge(store: HostStoreModule): PptMakerHostBridge {
   return {
-    registerProject(sessionId, cwd, dir) {
-      return store.registerProject(sessionId, cwd, dir)
+    registerProject(sessionId, cwd, dir, activate) {
+      return store.registerProject(sessionId, cwd, dir, activate)
     },
     requestOpen(sessionId, key) {
-      store.requestOpen(sessionId, key)
+      return store.requestOpen(sessionId, key)
+    },
+    panelStatus(sessionId, key) {
+      return store.panelStatus(sessionId, key)
+    },
+    waitForPanelOpen(sessionId, key, requestId, timeoutMs) {
+      return store.waitForPanelOpen(sessionId, key, requestId, timeoutMs)
     }
   }
 }
@@ -208,6 +219,8 @@ function registerRoutes(ctx: ApplyCtx): () => void {
             listProjectHistory,
             readHistorySnapshot,
             restoreProject,
+            readPreviewIndex,
+            readPreviewImage,
             releaseProject,
             checkProject,
             writeQaReport,
@@ -311,7 +324,7 @@ export function apply(ctx: ApplyCtx): void {
             // finishes loading, which may be after the tools are revealed.
             // (An object spread would read the getter once and freeze undefined.)
             get pptMaker() {
-              return register === registerImportTool || register === registerOpenTool ? resolveBridge() : undefined
+              return resolveBridge()
             }
           })
           if (typeof off === 'function') suiteOffs.push(off)
@@ -340,7 +353,7 @@ export function apply(ctx: ApplyCtx): void {
   // Eagerly warm the module load so bridge is ready before the first tool call.
   void loadHostModules()
     .then(({ store }) => {
-      cachedBridge = buildPptMakerBridge(store)
+      if (ctx.webServer) cachedBridge = buildPptMakerBridge(store)
     })
     .catch((err: unknown) => {
       ctx.logger?.warn?.(`[dsh-ppt-maker] host store 装载失败: ${(err as Error).message}`)

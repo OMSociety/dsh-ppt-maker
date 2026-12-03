@@ -8,7 +8,8 @@
 import { createProject, DEFAULT_SIZE } from '../core/project/store.js'
 import { loadThemeYaml } from '../core/theme.js'
 import { PACKAGE_ROOT } from '../root.js'
-import { renderSummary, resultSchema, resolveSessionCwd, sessionIdOf, toolError, type PluginToolCtx } from './shared.js'
+import { panelResultProperties, renderSummary, resultSchema, resolveSessionCwd, sessionIdOf, toolError, type PluginToolCtx } from './shared.js'
+import { presentProject } from './present.js'
 
 export function registerCreateTool(ctx: PluginToolCtx): (() => void) | undefined {
   const off = ctx.tools.register({
@@ -31,12 +32,14 @@ export function registerCreateTool(ctx: PluginToolCtx): (() => void) | undefined
           description: `[宽, 高]（px），默认 [${DEFAULT_SIZE[0]}, ${DEFAULT_SIZE[1]}]（16:9）`
         },
         designSystem: { type: 'string', description: '设计系统族（ppt_themes 可查），记录进 manifest' },
-        theme: { type: 'string', description: '主题 id（design_system/<族>/<主题>），记录进 manifest' }
+        theme: { type: 'string', description: '主题 id（design_system/<族>/<主题>），记录进 manifest' },
+        open: { type: 'boolean', description: '创建后打开右侧栏工作台，默认 true' }
       }
     },
     output: {
       schema: resultSchema({
-        manifest: { type: 'object', additionalProperties: true, properties: { revision: { type: 'integer' } } }
+        manifest: { type: 'object', additionalProperties: true, properties: { revision: { type: 'integer' } } },
+        ...panelResultProperties
       }),
       render: renderSummary((r) => `已创建工程：${(r.manifest as { revision?: number })?.revision === 0 ? 'revision 0' : ''}（ppt_edit 开始编辑）`)
     },
@@ -59,7 +62,12 @@ export function registerCreateTool(ctx: PluginToolCtx): (() => void) | undefined
           ...(deckTheme ? { deckTheme } : {}),
           sessionId: sessionIdOf(exec)
         })
-        return { ok: true, manifest }
+        const panel = await presentProject(ctx, exec, cwd, args.dir as string, {
+          open: args.open !== false,
+          focus: args.open !== false,
+          wait: args.open !== false
+        })
+        return { ok: true, manifest, ...panel }
       } catch (err) {
         return toolError(err)
       }

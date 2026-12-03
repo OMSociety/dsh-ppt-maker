@@ -116,7 +116,10 @@ describe('ppt_import', () => {
       },
       requestOpen(sessionId, key) {
         bridgeCalls.push({ kind: 'requestOpen', sessionId, key })
-      }
+        return { requestId: 'req', requestedAt: 1 }
+      },
+      panelStatus: () => ({ state: 'unavailable' }),
+      waitForPanelOpen: async () => true
     }
 
     const { tools, lastRef } = toolsStub()
@@ -135,6 +138,21 @@ describe('ppt_import', () => {
     expect(bridgeCalls.some((c) => c.kind === 'requestOpen' && c.sessionId === SESSION_ID)).toBe(true)
   })
 
+  it('桥接确认失败时保留已导入工程，回传独立侧栏错误', async () => {
+    const { buildFixturePptx } = await import('./__fixtures__/pptx-fixtures.js')
+    await writeFile(path.join(cwd, 'fixture.pptx'), await buildFixturePptx())
+    const { tools, lastRef } = toolsStub()
+    registerImportTool({ tools, sessions: sessionsStub(cwd, SESSION_ID), pptMaker: {
+      registerProject: () => ({ key: 'k', dir: 'deck' }),
+      panelStatus: () => ({ state: 'unavailable' }),
+      requestOpen: () => ({ requestId: 'request', requestedAt: 1 }),
+      waitForPanelOpen: async () => { throw new Error('ack unavailable') }
+    } })
+    const result = await lastRef.current!.execute({ source: 'fixture.pptx', targetDir: 'deck' }, { agent: { session: { id: SESSION_ID } } })
+    expect(result).toMatchObject({ ok: true, projectDir: 'deck', pageCount: 1, panelOpened: false, panelState: 'unavailable', panelReason: expect.stringContaining('ack unavailable') })
+    expect(JSON.parse(await readFile(path.join(cwd, 'deck/manifest.json'), 'utf8')).revision).toBe(1)
+  })
+
   it('源文件不存在 → SourceNotFound 404', async () => {
     const { tools, lastRef } = toolsStub()
     registerImportTool({ tools: tools, sessions: sessionsStub(cwd, SESSION_ID) })
@@ -150,7 +168,7 @@ describe('ppt_import', () => {
 })
 
 describe('ppt_open', () => {
-  it('存在的工程：调 registerProject + requestOpen，回 requested=true', async () => {
+  it('存在的工程：调 registerProject + requestOpen，等待真实确认', async () => {
     await makeSeedProject()
     const bridgeCalls: Array<{ kind: string; sessionId: string; key?: string }> = []
     const bridge: PptMakerHostBridge = {
@@ -160,7 +178,10 @@ describe('ppt_open', () => {
       },
       requestOpen(sessionId, key) {
         bridgeCalls.push({ kind: 'requestOpen', sessionId, key })
-      }
+        return { requestId: 'req', requestedAt: 1 }
+      },
+      panelStatus: () => ({ state: 'unavailable' }),
+      waitForPanelOpen: async () => true
     }
     const { tools, lastRef } = toolsStub()
     registerOpenTool({ tools: tools, sessions: sessionsStub(cwd, SESSION_ID), pptMaker: bridge })
@@ -168,7 +189,7 @@ describe('ppt_open', () => {
     const result = (await tool!.execute({ dir: 'seed' }, { agent: { session: { id: SESSION_ID } } })) as Record<string, unknown>
     expect(result.ok).toBe(true)
     expect(result.dir).toBe('seed')
-    expect(result.requested).toBe(true)
+    expect(result).toMatchObject({ panelOpened: true, panelState: 'opened' })
     expect(bridgeCalls).toEqual([
       { kind: 'registerProject', sessionId: SESSION_ID, key: 'seed' },
       { kind: 'requestOpen', sessionId: SESSION_ID, key: 'seed-key' }
@@ -188,14 +209,14 @@ describe('ppt_open', () => {
     expect(result.error.status).toBe(404)
   })
 
-  it('宿主没接桥时也能返回 requested=false + dir（headless 调用方）', async () => {
+  it('宿主没接桥时也能返回 unavailable + dir（headless 调用方）', async () => {
     await makeSeedProject()
     const { tools, lastRef } = toolsStub()
     registerOpenTool({ tools: tools, sessions: sessionsStub(cwd, SESSION_ID) })
     const tool = lastRef.current
     const result = (await tool!.execute({ dir: 'seed' }, { agent: { session: { id: SESSION_ID } } })) as Record<string, unknown>
     expect(result.ok).toBe(true)
-    expect(result.requested).toBe(false)
+    expect(result).toMatchObject({ panelOpened: false, panelState: 'unavailable' })
     expect(result.dir).toBe('seed')
   })
 })

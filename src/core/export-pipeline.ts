@@ -8,7 +8,7 @@ import { mkdir, mkdtemp, readFile, realpath, stat, rm, writeFile } from 'node:fs
 import os from 'node:os'
 import path from 'node:path'
 import { createConverter, type Converter, type RenderImagesResult } from '@deepseek-ai/libreoffice-kit'
-import { loadProject, ProjectError, type Manifest } from './project/store.js'
+import { loadProject, ProjectError, resolveProjectDir, withProjectLock, type Manifest } from './project/store.js'
 import { createOfficeKitEngine } from './engine/officekit.js'
 import type { BuildContext, DeckBuildResult } from './engine/types.js'
 import { reviewDeck, type ReviewIssue } from './review/index.js'
@@ -18,8 +18,12 @@ import { getSlides, type PresentationData } from '@office-kit/pptx'
 import { embedFontsForPptx, modeOfExportConfig, type FontEmbedSummary } from './fonts/embed-pipeline.js'
 import type { Page, Presentation } from './pptd/schema.js'
 import { reviewFontLicenses } from './review/fontLicense.js'
+import { reviewSource } from './review/source.js'
+
+import { computeProjectFingerprint } from './release/fingerprint.js'
 
 export interface PipelineResult {
+  fingerprint: string
   dir: string
   revision: number
   built: DeckBuildResult
@@ -34,7 +38,12 @@ export interface PipelineResult {
 
 /** Build the native deck for a project. Shared by all three tools. */
 export async function buildProjectDeck(cwd: string, dir: string): Promise<PipelineResult> {
+  return withProjectLock(resolveProjectDir(cwd, dir), () => buildSnapshot(cwd, dir))
+}
+
+async function buildSnapshot(cwd: string, dir: string): Promise<PipelineResult> {
   const loaded = await loadProject(cwd, dir)
+  const fingerprint = await computeProjectFingerprint(cwd, dir)
   const blockers = loaded.issues.filter((i) => i.level === 'blocker')
   if (blockers.length > 0) {
     throw new ProjectError('SchemaBlockers', `工程存在 ${blockers.length} 个阻断级问题，先修复再导出/渲染`, {
@@ -59,6 +68,7 @@ export async function buildProjectDeck(cwd: string, dir: string): Promise<Pipeli
   }
   const built = await engine.buildDeck({ deck: loaded.deck, pages }, ctx)
   return {
+    fingerprint,
     dir: loaded.dir,
     revision: loaded.manifest.revision,
     built,
@@ -81,18 +91,18 @@ export async function saveRawProjectPptx(pipeline: PipelineResult): Promise<Uint
 }
 
 /** Save the built deck to pptx bytes ( fonts embedded按 deck.export.fontEmbed 模式 ) */
-export async function saveProjectPptx(pipeline: PipelineResult): Promise<{ bytes: Uint8Array; fontEmbed: FontEmbedSummary | null }> {
+export async function saveProjectPptx(pipeline: PipelineResult): Promise<{ bytes: Uint8Array; rawBytes: Uint8Array; fontEmbed: FontEmbedSummary | null }> {
   const engine = createOfficeKitEngine()
   const rawBytes = await engine.saveDeck(pipeline.built.native)
   const mode = modeOfExportConfig(pipeline.deck)
   if (mode === 'off') {
-    return { bytes: rawBytes, fontEmbed: null }
+    return { bytes: rawBytes, rawBytes, fontEmbed: null }
   }
   const { bytes, summary } = await embedFontsForPptx(rawBytes, pipeline.built, pipeline.deck, pipeline.pages, {
     projectDir: pipeline.dir,
     mode
   })
-  return { bytes, fontEmbed: summary }
+  return { bytes, rawBytes, fontEmbed: summary }
 }
 
 /** Image references resolve to regular files within the canonical project directory. */
@@ -193,6 +203,8 @@ export async function renderPptxImages(
  * ------------------------------------------------------------------ */
 
 export interface CheckResult {
+  fingerprint: string
+  revision: number
   pass: boolean
   issues: ReviewIssue[]
   missingFonts: string[]
@@ -217,6 +229,11 @@ export async function checkProject(cwd: string, dir: string, options: CheckOptio
   const review = reviewDeck(pres, {
     pages: options.pages,
     ...(measurer ? { measureText: measurer.measureText } : {})
+  })
+  const sourceIssues = await reviewSource(pipeline.deck, pipeline.pages, {
+    built: pipeline.built,
+    pages: options.pages,
+    loadMedia: (src) => loadMediaBytes(pipeline.dir, src)
   })
 
  // 字体许可预检（不动导出也可见）——收集 fsType 位与缺字体清单
@@ -273,7 +290,7 @@ export async function checkProject(cwd: string, dir: string, options: CheckOptio
     }
   }
 
-  const issues: ReviewIssue[] = [...fontLicenseIssues, ...review.issues]
+  const issues: ReviewIssue[] = [...sourceIssues, ...fontLicenseIssues, ...review.issues]
   for (const face of measurer?.approximated ?? []) {
     issues.push({
       page: 0,
@@ -297,6 +314,8 @@ export async function checkProject(cwd: string, dir: string, options: CheckOptio
   }
 
   return {
+    fingerprint: pipeline.fingerprint,
+    revision: pipeline.revision,
     pass: !issues.some((i) => i.severity === 'blocker'),
     issues,
     missingFonts,

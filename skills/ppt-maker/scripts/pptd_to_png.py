@@ -8,9 +8,10 @@ pptd_to_png.py — 纯本地 .pptd -> 页面预览图 渲染器（Pillow，无�
   python pptd_to_png.py <deck.pptd> [-o <outdir>] [--scale 2]
   输出: <outdir>/page_1.png ... /overview.jpg
 """
-import os, sys, re, argparse, html
+import os, sys, re, argparse, html, importlib, math, tempfile
+from pathlib import Path
 import yaml
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 # 系统字体目录（Windows 动态解析系统盘与用户目录；POSIX 走 fontconfig / Font Book 常用路径）
 _WIN_FONTS = os.path.join(os.environ.get("SystemRoot", os.environ.get("WINDIR", r"C:\Windows")), "Fonts")
@@ -50,6 +51,10 @@ CANON_TO_INSTALLED = {
     "Century Gothic": "Century Gothic", "Bahnschrift": "Bahnschrift",
     "Georgia": "Georgia", "Cambria": "Cambria", "Constantia": "Constantia",
 }
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pptd_render_common import (DEFAULT_LATIN_FONT, DEFAULT_EA_FONT, _font_family, _image_error,
+                                _vendor_module, _validate_crop_shape, _fill_ratio_warning)
 
 
 def _styles(path):
@@ -258,6 +263,84 @@ def _crop_fractions(crop):
         return None
     return l, t, r, b
 
+
+def _svg_path_data(commands):
+    parts = []
+    for command in commands:
+        args = " ".join(format(float(v), ".12g") for v in command.args)
+        parts.append(f"{command.cmd} {args}".rstrip())
+    return " ".join(parts)
+
+
+def _custom_crop_mask(geometry, size, page_no, element_id):
+    """Render a temporary transparent SVG mask; the formal source image is never rewritten."""
+    media = _vendor_module("svg_to_pptx.pptx_package.media")
+    renderer, status, hint = media.get_png_renderer_info()
+    hint = hint or "Install via: pip install cairosvg or pip install svglib reportlab"
+    if renderer is None:
+        raise _image_error(page_no, element_id,
+                           f"cropShape.custom requires an SVG→PNG renderer ({status}). {hint}")
+    (vbw, vbh), commands = geometry
+    width, height = size
+    data = html.escape(_svg_path_data(commands), quote=True)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+           f'viewBox="0 0 {vbw:g} {vbh:g}" preserveAspectRatio="none"><rect width="100%" height="100%" fill="black"/>'
+           f'<path d="{data}" fill="white" fill-rule="evenodd"/></svg>')
+    try:
+        with tempfile.TemporaryDirectory(prefix="pptd-crop-") as tmp:
+            svg_path = Path(tmp) / "mask.svg"
+            png_path = Path(tmp) / "mask.png"
+            with svg_path.open("w", encoding="utf-8") as handle:
+                handle.write(svg)
+            if not media.convert_svg_to_png(svg_path, png_path, width, height):
+                raise RuntimeError("renderer returned an unsuccessful result")
+            with Image.open(png_path) as rendered:
+                mask = rendered.convert("L")
+            if mask.size != size:
+                mask = mask.resize(size, Image.LANCZOS)
+            return mask
+    except Exception as exc:
+        raise _image_error(page_no, element_id,
+                           f"cropShape.custom SVG→PNG conversion failed: {exc}. {hint}") from exc
+
+
+def _preset_crop_mask(spec, size):
+    name = spec.get("shapeName", "rect")
+    if name not in _PREVIEW_SHAPES:
+        return None
+    width, height = size
+    mask = Image.new("L", size, 0)
+    draw = ImageDraw.Draw(mask)
+    box = (0, 0, max(0, width - 1), max(0, height - 1))
+    if name == "rect":
+        draw.rectangle(box, fill=255)
+    elif name in ("ellipse", "circle"):
+        draw.ellipse(box, fill=255)
+    elif name == "roundRect":
+        draw.rounded_rectangle(box, radius=int(min(size) * 0.1), fill=255)
+    else:
+        points = shape_pts(name, 0, 0, width, height, None, 1)
+        if points:
+            draw.polygon(points, fill=255)
+    return mask
+
+
+def _paste_fitted(C, fitted, position, crop_shape, crop_geometry, page_no, element_id):
+    if crop_shape is None:
+        C.paste(fitted, position)
+        return
+    if crop_geometry is not None:
+        mask = _custom_crop_mask(crop_geometry, fitted.size, page_no, element_id)
+    else:
+        mask = _preset_crop_mask(crop_shape, fitted.size)
+    if mask is None:
+        C.paste(fitted, position)
+        return
+    fitted = fitted.convert("RGBA")
+    fitted.putalpha(ImageChops.multiply(fitted.getchannel("A"), mask))
+    C.paste(fitted, position, fitted)
+
+
 # 预览轨支持的形状集（其余名字退矩形并计入 dropped）
 _PREVIEW_SHAPES = ("rect", "ellipse", "circle", "roundRect", "triangle", "diamond", "chevron")
 
@@ -413,11 +496,8 @@ def draw_text(draw, el, theme, scale, colors, ox, oy):
     font_size = (c.get("fontSize") or base.get("fontSize") or 18) * scale
     color = resolve_color(c.get("color") or base.get("color") or "$text", colors, "222222")
     bold = bool(c.get("bold", base.get("bold", False)))
-    fname = c.get("fontFamily") or base.get("fontFamily") or "Microsoft YaHei"
-    if isinstance(fname, dict):
-        latin = fname.get("latin", "Arial"); ea = fname.get("ea", latin)
-    else:
-        latin = ea = fname
+    fname = c.get("fontFamily") or base.get("fontFamily")
+    latin, ea = _font_family(fname)
     lh = c.get("lineHeight", base.get("lineHeight", 1)) or 1
     align = c.get("align") or ["left", "top"]
     lines = plain_paragraphs(c.get("text", ""))
@@ -507,17 +587,19 @@ def render_page(page, theme, colors, size, scale, page_no):
             _emit(img, x, y, bw, bh, angle,
                   lambda C, ox, oy: _draw_line_range(ImageDraw.Draw(C), el, colors, scale, ox, oy))
         elif et == "image":
+            crop_shape, crop_geometry = _validate_crop_shape(el.get("cropShape"), page_no, eid)
+            if (crop_shape is not None and crop_geometry is None and
+                    crop_shape.get("shapeName", "rect") not in _PREVIEW_SHAPES):
+                raise _image_error(page_no, eid, f'cropShape preset "{crop_shape.get("shapeName")}" not supported in preview')
             src = el.get("src")
             path = os.path.join(os.path.dirname(manifest), src) if src else None
             if path and os.path.isfile(path):
                 fit = el.get("fit")
-                mode = fit.get("mode") if isinstance(fit, dict) else None
+                mode = fit.get("mode") if isinstance(fit, dict) else fit
                 mode = mode or "cover"
                 if mode not in ("cover", "contain", "fill"):
                     _note(et, eid, f'unknown fit mode "{mode}" rendered as cover')
                     mode = "cover"
-                if el.get("cropShape"):
-                    _note(et, eid, "cropShape not supported in preview")
                 crop = el.get("crop")
                 fr = _crop_fractions(crop)
                 if fr is None:
@@ -525,9 +607,12 @@ def render_page(page, theme, colors, size, scale, page_no):
                         _note(et, eid, "crop outset not supported in preview; crop ignored")
                     fr = (0.0, 0.0, 0.0, 0.0)
 
-                def paint_im(C, ox, oy, path=path, mode=mode, fr=fr, bw=bw, bh=bh):
-                    im = Image.open(path).convert("RGB")
+                def paint_im(C, ox, oy, path=path, mode=mode, fr=fr, bw=bw, bh=bh,
+                             crop_shape=crop_shape, crop_geometry=crop_geometry):
+                    with Image.open(path) as source:
+                        im = source.convert("RGBA" if crop_shape is not None else "RGB")
                     iw0, ih0 = im.size
+                    _fill_ratio_warning(iw0, ih0, fr, bw, bh, mode, page_no, eid)
                     if any(fr):
                         im = im.crop((int(iw0 * fr[0]), int(ih0 * fr[1]),
                                       iw0 - int(iw0 * fr[2]), ih0 - int(ih0 * fr[3])))
@@ -535,17 +620,23 @@ def render_page(page, theme, colors, size, scale, page_no):
                     if mode == "contain":
                         k = min(bw / im.width, bh / im.height)
                         nw, nh = max(1, int(im.width * k)), max(1, int(im.height * k))
-                        C.paste(im.resize((nw, nh), Image.LANCZOS),
-                                (int(ox + (bw - nw) / 2), int(oy + (bh - nh) / 2)))
+                        fitted = im.resize((nw, nh), Image.LANCZOS)
+                        position = (int(ox + (bw - nw) / 2), int(oy + (bh - nh) / 2))
                     elif mode == "fill":
-                        C.paste(im.resize((tw, th), Image.LANCZOS), (int(ox), int(oy)))
+                        fitted = im.resize((tw, th), Image.LANCZOS)
+                        position = (int(ox), int(oy))
                     else:
-                        C.paste(ImageOps.fit(im, (tw, th), method=Image.LANCZOS), (int(ox), int(oy)))
+                        fitted = ImageOps.fit(im, (tw, th), method=Image.LANCZOS)
+                        position = (int(ox), int(oy))
+                    _paste_fitted(C, fitted, position, crop_shape, crop_geometry, page_no, eid)
 
-                try:
+                if crop_geometry is not None:
                     _emit(img, x, y, bw, bh, angle, paint_im)
-                except Exception:
-                    pass
+                else:
+                    try:
+                        _emit(img, x, y, bw, bh, angle, paint_im)
+                    except Exception:
+                        pass
             # 远程/缺失图跳过（SKILL.md 声明的降级）
         elif et == "icon":
             _note(et, eid, "icon elements are not rendered in preview")

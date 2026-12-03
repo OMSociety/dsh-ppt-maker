@@ -68,6 +68,7 @@
     "@xmldom/xmldom": "^0.9.8",
     "fflate": "^0.8.3",
     "fontkit": "2.0.4",
+    "image-size": "^2.3.0",
     "subset-font": "2.9.0",
     "yaml": "^2.8.1"
   },

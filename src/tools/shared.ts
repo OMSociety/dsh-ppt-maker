@@ -70,8 +70,25 @@ export function resultSchema(properties: Record<string, unknown> = {}): Record<s
   }
 }
 
+export type PanelState = 'opened' | 'already-open' | 'pending' | 'unavailable'
+
+export interface PptMakerHostBridge {
+  registerProject(sessionId: string, cwd: string, dir: string, activate?: boolean): { key: string; dir: string }
+  requestOpen(sessionId: string, key: string): { requestId: string; requestedAt: number }
+  panelStatus(sessionId: string, key: string): { state: PanelState; requestId?: string | null }
+  waitForPanelOpen(sessionId: string, key: string, requestId: string, timeoutMs?: number): Promise<boolean>
+}
+
+export const panelResultProperties: Record<string, unknown> = {
+  panelOpened: { type: 'boolean' },
+  panelState: { type: 'string', enum: ['opened', 'already-open', 'pending', 'unavailable'] },
+  panelReason: { type: 'string' },
+  panelKey: { type: 'string' }
+}
+
 export interface PluginToolCtx {
   tools: { register(def: ToolDef): unknown }
+  pptMaker?: PptMakerHostBridge
   sessions?: SessionsLike
  /** AI 质检通路：宿主 llm 服务，缺席时 ppt_check ai:true 显式降级。 */
   llm?: import('../core/review/ai.js').LlmLike
@@ -115,10 +132,17 @@ export function resolveSessionCwd(exec: unknown, sessions: SessionsLike | undefi
 export function renderSummary(line: (result: Record<string, unknown>) => string): (args: unknown, result: never) => unknown {
   return ((_args: unknown, result: Record<string, unknown>) => {
     if (result && result.ok === false) {
-      const error = result.error as { code?: string; message?: string } | undefined
-      return [{ type: 'text', text: `失败 [${error?.code ?? 'Error'}] ${error?.message ?? ''}`.trim() }]
+      const error = result.error as { code?: string; message?: string; detail?: unknown } | undefined
+      const detail = error?.detail === undefined ? '' : `\n${JSON.stringify(error.detail, null, 2)}`
+      return [{ type: 'text', text: `失败 [${error?.code ?? 'Error'}] ${error?.message ?? ''}${detail}`.trim() }]
     }
-    return [{ type: 'text', text: line(result) }]
+    const panelState = typeof result.panelState === 'string' ? result.panelState : ''
+    const panelReason = typeof result.panelReason === 'string' ? result.panelReason : ''
+    const panel = panelState
+      ? `\n侧栏：${panelState === 'opened' ? '已打开并确认' : panelState === 'already-open' ? '已在显示' : panelState === 'pending' ? '已请求，尚未确认' : '当前不可用'}${panelReason ? `（${panelReason}）` : ''}`
+      : ''
+    const warnings = [...new Set([result.warnings, result.buildWarnings].flatMap((v) => Array.isArray(v) ? v.map(String) : []))]
+    return [{ type: 'text', text: [line(result) + panel, ...warnings.map((w) => `警告：${w}`)].join('\n') }]
   }) as (args: unknown, result: never) => unknown
 }
 

@@ -2,7 +2,8 @@
  * 客户端与宿主的接口层：全部走 `/ppt-maker/api/*`（同源 fetch）。
  *
  * 对齐 task-2 的宿主路由（plugin/host/routes.mjs）实回包形状：
- *   GET  /state       → {projects[{key,dir}], activeKey, openRequests[], manifest?{…, canUndo, canRedo}, manifestError?, cwd}
+ *   GET  /state       → {projects[{key,dir,preview}], activeKey, openRequests[], manifest?{…, canUndo, canRedo}, manifestError?, cwd}
+ *   GET  /preview     → 成品 PNG（?sessionId=<会话>&key=<工程键>&page=<1 起页码>&v=<修订号>&fp=<指纹>）
  *   GET  /project     → {key, dir, revision, manifest, deck, pages[], issues, checksumMismatch}
  *   GET  /page        → {path, page, revision}
  *   GET  /media       → image bytes（?src=media/xx.png）
@@ -36,10 +37,24 @@ export class ConflictError extends Error {
   }
 }
 
+export interface ProjectPreview {
+  fingerprint: string
+  revision: number
+  generatedAt: string
+  images: Array<{ page: number; path: string }>
+}
+
 /** per-session store 登记的「key → 相对/工程目录」条目。 */
 export interface ProjectEntry {
   key: string
   dir: string
+  preview: ProjectPreview | null
+}
+
+export interface OpenRequest {
+  key: string
+  requestId: string
+  requestedAt: number
 }
 
 /** /state 回包里的 manifest 轮廓（宿主只挑这几栏快速返回）。 */
@@ -59,7 +74,7 @@ export interface StatePayload {
   cwd: string
   projects: ProjectEntry[]
   activeKey: string | null
-  openRequests: Array<{ key: string; at: number }>
+  openRequests: OpenRequest[]
   manifest: ManifestOutline | null
   /** 活动工程读取失败时的原因（工程文件损坏等）；manifest 此时为 null。 */
   manifestError?: string | null
@@ -224,8 +239,8 @@ async function failExport(res: Response): Promise<never> {
 export const api = {
   state: (sessionId: string) => call<{ ok: true } & StatePayload>(`/state?${q({ sessionId })}`),
 
-  tabOpened: (sessionId: string, key: string) =>
-    call<{ ok: true }>(`/tab-opened`, { method: 'POST', body: JSON.stringify({ sessionId, key }) }),
+  tabOpened: (sessionId: string, key: string, requestId?: string) =>
+    call<{ ok: true }>(`/tab-opened`, { method: 'POST', body: JSON.stringify({ sessionId, key, requestId }) }),
 
   setActive: (sessionId: string, key: string) =>
     call<{ ok: true }>(`/active`, { method: 'POST', body: JSON.stringify({ sessionId, key }) }),

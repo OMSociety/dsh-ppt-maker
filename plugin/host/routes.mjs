@@ -257,6 +257,8 @@ const REQUIRED_CORE = [
   'checkProject',
   'writeQaReport',
   'computeProjectFingerprint',
+  'readPreviewIndex',
+  'readPreviewImage',
   'ProjectError',
 ]
 
@@ -277,8 +279,9 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
   /** 面板质检：与 ppt_check 同一条规则链（不含 AI 视觉层），全页覆盖，fingerprint 绑定质检那一刻的工程内容。 */
   async function runPanelCheck(cwd, dir) {
     const result = await checkProject(cwd, dir, { withMissingFonts: true })
-    const fingerprint = await computeProjectFingerprint(cwd, dir)
+    const { fingerprint, revision } = result
     await writeQaReport(cwd, dir, {
+      revision,
       tool: 'panel-check',
       pass: result.pass,
       issueCount: result.issues.length,
@@ -352,7 +355,7 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
         // 「记住上次打开的工程」：/state 是重启后面板的首个触点，先惰性恢复磁盘状态
         // （store.mjs 真模块恒有；测试桩注入了精简版时静默跳过）。
         if (typeof ss.ensureSession === 'function') ss.ensureSession(sessionId)
-        const projects = ss.listSessionProjects(sessionId)
+        const projects = ss.listSessionProjects(sessionId).map((p) => ({ ...p, preview: null }))
         const activeKey = ss.activeKey(sessionId)
         let manifest = null
         let manifestError = null
@@ -374,6 +377,8 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
               const undoState = await projectUndoState(cwd, hit.dir)
               manifest.canUndo = undoState.canUndo
               manifest.canRedo = undoState.canRedo
+              const project = projects.find((p) => p.key === activeKey)
+              if (project) project.preview = await core.readPreviewIndex(cwd, hit.dir)
             } catch (error) {
               manifest = null
               manifestError = error && error.message ? error.message : String(error)
@@ -439,6 +444,22 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
         const snapshot = await readHistorySnapshot(cwd, dir, revision)
         if (!snapshot) return fail(res, 404, `快照 r${String(revision).padStart(4, '0')} 不存在`)
         return json(res, 200, { ok: true, ...snapshot })
+      }
+
+      if (route === 'GET /preview') {
+        const { sessionId, cwd } = sessionOf({}, url)
+        const { dir } = projectOf(ss, sessionId, cwd, url.searchParams.get('key'))
+        const page = Number(url.searchParams.get('page'))
+        const version = url.searchParams.get('v')
+        if (!Number.isSafeInteger(page) || page < 1 || !version || !/^\d+$/.test(version) || !Number.isSafeInteger(Number(version))) {
+          return fail(res, 400, '成品预览需要有效的页码与修订号')
+        }
+        const fingerprint = url.searchParams.get('fp')
+        if (!fingerprint || !/^[a-f0-9]{64}$/.test(fingerprint)) return fail(res, 400, '成品预览需要工程指纹')
+        const image = await core.readPreviewImage(cwd, dir, page, Number(version), fingerprint)
+        if (!image) return fail(res, 404, '该修订没有当前页成品预览')
+        res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' })
+        return res.end(image)
       }
 
       if (route === 'GET /media') {
@@ -644,8 +665,7 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
         const { sessionId, cwd } = sessionOf(body, url)
         const key = String(body.key || '')
         if (!ss.resolveProject(sessionId, cwd, key)) return fail(res, 404, `没有这个工程：${key}`)
-        ss.consumeOpenRequest(sessionId, key)
-        ss.setActive(sessionId, key)
+        if (!ss.acknowledgePanelOpen(sessionId, key, body.requestId)) return fail(res, 409, '面板确认与当前工程或打开请求不匹配')
         return json(res, 200, { ok: true })
       }
 

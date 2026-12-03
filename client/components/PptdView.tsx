@@ -211,7 +211,14 @@ function ElementView({
     case 'line':
       return <LineView el={el} style={style} theme={theme} />
     case 'image':
-      return <ImageView el={el} style={style} resolveMedia={resolveMedia} />
+      return (
+        <ImageView
+          el={el}
+          style={style}
+          resolveMedia={resolveMedia}
+          fit={el.fit === 'fill' || el.fit === 'contain' ? el.fit : 'cover'}
+        />
+      )
     case 'table':
       return (
         <div style={style} data-element-type={type}>
@@ -443,6 +450,20 @@ function strokeGradientOf(
   return { x1: w / 2 - dx, y1: h / 2 - dy, x2: w / 2 + dx, y2: h / 2 + dy, stops }
 }
 
+type SourceCrop = { left?: number; right?: number; top?: number; bottom?: number }
+
+export function croppedImageLayout(iw: number, ih: number, w: number, h: number, crop: SourceCrop, fit: 'cover' | 'contain' | 'fill') {
+  const { left = 0, right = 0, top = 0, bottom = 0 } = crop
+  const cw = iw * (1 - left - right), ch = ih * (1 - top - bottom)
+  if (!(cw > 0 && ch > 0 && w > 0 && h > 0)) return null
+  const scale = fit === 'contain' ? Math.min(w / cw, h / ch) : Math.max(w / cw, h / ch)
+  const sx = fit === 'fill' ? w / cw : scale, sy = fit === 'fill' ? h / ch : scale
+  return {
+    viewport: { left: (w - cw * sx) / 2, top: (h - ch * sy) / 2, width: cw * sx, height: ch * sy },
+    image: { left: -iw * left * sx, top: -ih * top * sy, width: iw * sx, height: ih * sy },
+  }
+}
+
 /**
  * 图片元素：media src 经 resolveMedia 映射成可访问 URL。
  * 加载失败（媒体文件被删、映射失效）落成占位框——否则画布上留一块纯空白，看着像丢内容。
@@ -456,12 +477,20 @@ function ImageView({
   el: PptdElement
   style: React.CSSProperties
   resolveMedia?: (src: string) => string
-  fit?: 'cover' | 'fill'
+  fit?: 'cover' | 'fill' | 'contain'
 }) {
   const raw = (el.src ?? (el.content?.src as string)) as string | undefined
   const src = canvasMediaUrl(raw, resolveMedia)
+  const cropShape = el.cropShape as PptdElement | undefined
+  const custom = cropShape?.shapeName === 'custom' ? customGeometryOf(cropShape) : null
+  const clipId = `pptd-image-clip-${React.useId().replace(/[^A-Za-z0-9_-]/g, '')}`
   // 记「哪一个 src 失败」而不是布尔值：换图后 src 一变，失败标记自动失效。
   const [failedSrc, setFailedSrc] = React.useState<string | null>(null)
+  const [size, setSize] = React.useState<{ src: string; w: number; h: number } | null>(null)
+  const crop = el.crop as SourceCrop | undefined
+  const layout = crop && size && size.src === src ? croppedImageLayout(size.w, size.h, Number(style.width), Number(style.height), crop, fit) : null
+  const shapeName = String(cropShape?.shapeName ?? 'rect')
+  const mask = custom ? `url(#${clipId})` : shapeName === 'ellipse' ? 'ellipse(50% 50% at 50% 50%)' : PRESET_POLYGONS[shapeName]
   const failed = Boolean(src) && failedSrc === src
   if (!src || failed) {
     return (
@@ -471,14 +500,24 @@ function ImageView({
     )
   }
   return (
-    <img
-      src={src}
-      alt=""
-      draggable={false}
-      style={{ ...style, objectFit: fit, display: 'block' }}
-      className="pptd-image"
-      onError={() => setFailedSrc(src ?? null)}
-    />
+    <>
+      {custom ? (
+        <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+          <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+            <path d={custom.d} clipRule="evenodd" transform={`scale(${1 / custom.w} ${1 / custom.h})`} />
+          </clipPath>
+        </svg>
+      ) : null}
+      <div style={{ ...style, overflow: 'hidden', clipPath: mask }}>
+        <div style={{ position: 'absolute', overflow: 'hidden', ...(layout?.viewport ?? { inset: 0 }) }}>
+          <img src={src} alt="" draggable={false} className="pptd-image"
+            style={{ position: 'absolute', display: 'block', maxWidth: 'none', visibility: crop && !layout ? 'hidden' : undefined,
+              ...(layout ? layout.image : { width: '100%', height: '100%', objectFit: fit }) }}
+            onLoad={e => setSize({ src, w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
+            onError={() => setFailedSrc(src)} />
+        </div>
+      </div>
+    </>
   )
 }
 

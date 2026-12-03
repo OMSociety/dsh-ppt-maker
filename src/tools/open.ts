@@ -15,21 +15,10 @@
 import path from 'node:path'
 import { access, readFile } from 'node:fs/promises'
 import { ProjectError, resolveProjectDir } from '../core/project/store.js'
-import { renderSummary, resultSchema, resolveSessionCwd, sessionIdOf, toolError, type PluginToolCtx } from './shared.js'
+import { renderSummary, resultSchema, resolveSessionCwd, toolError, panelResultProperties, type PluginToolCtx } from './shared.js'
+import { presentProject } from './present.js'
 
-/**
- * Backchannel injected by the host plugin. Mirrors plugin/host/store.mjs:
- *   - registerProject(sessionId, cwd, dir): idempotent, returns {key, dir};
- *   - requestOpen(sessionId, key): stamps an open request (TTL 60 s).
- */
-export interface PptMakerHostBridge {
-  registerProject(sessionId: string, cwd: string, dir: string): { key: string; dir: string }
-  requestOpen(sessionId: string, key: string): void
-}
-
-export interface PluginToolCtxWithOpen extends PluginToolCtx {
-  pptMaker?: PptMakerHostBridge
-}
+export type { PptMakerHostBridge } from './shared.js'
 
 async function ensureProjectDir(cwd: string, dir: string): Promise<string> {
   const abs = resolveProjectDir(cwd, dir)
@@ -47,7 +36,7 @@ async function ensureProjectDir(cwd: string, dir: string): Promise<string> {
   return abs
 }
 
-export function registerOpenTool(ctx: PluginToolCtxWithOpen): (() => void) | undefined {
+export function registerOpenTool(ctx: PluginToolCtx): (() => void) | undefined {
   const off = ctx.tools.register({
     name: 'ppt_open',
     description:
@@ -64,33 +53,18 @@ export function registerOpenTool(ctx: PluginToolCtxWithOpen): (() => void) | und
     output: {
       schema: resultSchema({
         dir: { type: 'string' },
-        requested: { type: 'boolean' }
+        ...panelResultProperties
       }),
-      render: renderSummary((r) =>
-        r.requested === true
-          ? `已请求面板打开 ${String(r.dir ?? '')}`
-          : `已解析工程目录 ${String(r.dir ?? '')}，但宿主未提供面板桥接，未发出打开请求`
-      )
+      render: renderSummary((r) => `面板定位到 ${String(r.dir ?? '')}`)
     },
     execute: async (args, exec) => {
       try {
         const cwd = resolveSessionCwd(exec, ctx.sessions)
-        const sessionId = sessionIdOf(exec)
-        if (!sessionId) {
-          throw new ProjectError('SessionMissing', '执行上下文缺少 agent.session.id', { status: 400 })
-        }
         const dir = String(args.dir ?? '')
         const abs = await ensureProjectDir(cwd, dir)
         const rel = path.relative(cwd, abs).replace(/\\/g, '/')
-        const bridge = ctx.pptMaker
-        if (bridge && typeof bridge.registerProject === 'function' && typeof bridge.requestOpen === 'function') {
-          const { key } = bridge.registerProject(sessionId, cwd, rel)
-          bridge.requestOpen(sessionId, key)
-          return { ok: true, dir: rel, requested: true }
-        }
-        // No host bridge (headless caller / tests): still answer with the
-        // resolved path so callers can surface it however they like.
-        return { ok: true, dir: rel, requested: false }
+        const panel = await presentProject(ctx, exec, cwd, rel, { focus: true, wait: true })
+        return { ok: true, dir: rel, ...panel }
       } catch (err) {
         return toolError(err)
       }

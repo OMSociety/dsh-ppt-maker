@@ -10,7 +10,7 @@ pptd_to_pptx.py — 本地 .pptd -> .pptx 转换器（纯本地版）
 
 支持的元素: text / shape(常见几何形) / line / image / table；icon 与 chart 记录到 dropped 并打 stderr，image 只插本地存在的文件，未知 shapeName 退化为矩形。
 """
-import os, sys, re, argparse, html
+import os, sys, re, argparse, html, importlib, math
 import yaml
 from PIL import Image as PILImage
 from pptx import Presentation
@@ -18,7 +18,11 @@ from pptx.util import Emu, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.oxml import parse_xml
 from pptx.oxml.ns import qn
+from pptx.oxml.xmlchemy import OxmlElement
+from lxml import etree
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 
 PX = 12700          # 1px = 1pt = 12700 EMU（规范：1px == 1pt）
 
@@ -43,6 +47,14 @@ CANON_TO_INSTALLED = {
     "Georgia": "Georgia", "Cambria": "Cambria", "Constantia": "Constantia",
 }
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pptd_render_common import (DEFAULT_LATIN_FONT, DEFAULT_EA_FONT, _font_family, _image_error,
+                                _vendor_module, _validate_crop_shape, _fill_ratio_warning)
+
+
+_PATH_SCALE = 1000
+
+
 def set_rpr_fonts(run, latin=None, ea=None):
     """同时设置 latin 与 East Asian 两种 typeface，避免中文落回默认字体。规范名先映射为实装名。"""
     latin = CANON_TO_INSTALLED.get(latin, latin) if latin else latin
@@ -60,6 +72,45 @@ def set_rpr_fonts(run, latin=None, ea=None):
             else:
                 rPr.append(ea_el)
         ea_el.set('typeface', ea)
+
+
+def _set_theme_typeface(parent, tag, value):
+    node = parent.find(qn(tag))
+    if node is None:
+        node = parent.makeelement(qn(tag), {})
+        latin = parent.find(qn("a:latin"))
+        if tag == "a:ea" and latin is not None:
+            latin.addnext(node)
+        else:
+            parent.insert(0, node)
+    node.set("typeface", value)
+
+
+def apply_theme_fonts(prs, theme):
+    """Keep theme major/minor Latin and East Asian slots explicit and non-empty."""
+    styles = theme.get("textStyles", {}) or {}
+    families = {
+        "a:majorFont": _font_family((styles.get("title") or {}).get("fontFamily")),
+        "a:minorFont": _font_family((styles.get("body") or {}).get("fontFamily")),
+    }
+    seen = set()
+    for master in prs.slide_masters:
+        theme_part = master.part.part_related_by(RT.THEME)
+        if theme_part.partname in seen:
+            continue
+        seen.add(theme_part.partname)
+        root = parse_xml(theme_part.blob)
+        theme_elements = root.find(qn("a:themeElements"))
+        scheme = theme_elements.find(qn("a:fontScheme")) if theme_elements is not None else None
+        if scheme is None:
+            continue
+        for tag, (latin, ea) in families.items():
+            group = scheme.find(qn(tag))
+            if group is not None:
+                _set_theme_typeface(group, "a:latin", latin)
+                _set_theme_typeface(group, "a:ea", ea)
+        theme_part._blob = etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True)
+
 
 # ---- 常见 shapeName -> MSO_SHAPE 属性名（惰性解析，缺省退回矩形） ----
 SHAPE_MAP = {
@@ -91,6 +142,7 @@ def find_shape(name):
         if got is not None:
             return got
     return MSO_SHAPE.RECTANGLE
+
 
 # ---- 静默降级清单：凡未按 spec 渲染的元素/字段都记一条，结束统一打印 ----
 DROPPED = []
@@ -148,6 +200,127 @@ def _set_src_rect(pic, l, t, r, b):
     src_rect = pic._element.blipFill.makeelement(
         qn("a:srcRect"), {k: str(v) for k, v in vals.items() if v})
     blip.addnext(src_rect)  # blipFill 子序：blip → srcRect → stretch
+
+
+def _oxml(tag, attributes=None):
+    node = OxmlElement(tag)
+    for key, value in (attributes or {}).items():
+        node.set(key, str(value))
+    return node
+
+
+def _path_point(parent, x, y):
+    point = _oxml("a:pt")
+    point.set("x", str(int(round(x * _PATH_SCALE))))
+    point.set("y", str(int(round(y * _PATH_SCALE))))
+    parent.append(point)
+
+
+def _set_custom_crop_geometry(pic, geometry):
+    """Replace only p:spPr's geometry node, preserving transforms/fill/effects."""
+    (vbw, vbh), commands = geometry
+    sp_pr = pic._element.spPr
+    preset = sp_pr.find(qn("a:prstGeom"))
+    if preset is not None:
+        sp_pr.remove(preset)
+    old = sp_pr.find(qn("a:custGeom"))
+    if old is not None:
+        sp_pr.remove(old)
+    custom = _oxml("a:custGeom")
+    for tag in ("a:avLst", "a:gdLst", "a:ahLst", "a:cxnLst"):
+        custom.append(_oxml(tag))
+    custom.append(_oxml("a:rect", {"l": "0", "t": "0", "r": "0", "b": "0"}))
+    path_list = _oxml("a:pathLst")
+    path = _oxml("a:path", {
+        "w": str(int(round(vbw * _PATH_SCALE))),
+        "h": str(int(round(vbh * _PATH_SCALE))),
+    })
+    for command in commands:
+        args = command.args
+        if command.cmd == "M":
+            node = _oxml("a:moveTo")
+            _path_point(node, args[0], args[1])
+        elif command.cmd == "L":
+            node = _oxml("a:lnTo")
+            _path_point(node, args[0], args[1])
+        elif command.cmd == "C":
+            node = _oxml("a:cubicBezTo")
+            for index in range(0, 6, 2):
+                _path_point(node, args[index], args[index + 1])
+        elif command.cmd == "Z":
+            node = _oxml("a:close")
+        else:
+            raise ValueError(f"normalized path emitted unsupported command {command.cmd!r}")
+        path.append(node)
+    path_list.append(path)
+    custom.append(path_list)
+    transform = sp_pr.find(qn("a:xfrm"))
+    if transform is not None:
+        transform.addnext(custom)
+    else:
+        sp_pr.insert(0, custom)
+
+
+def _apply_crop_shape(pic, spec, geometry, page_no, element_id):
+    if spec is None:
+        return
+    if geometry is not None:
+        _set_custom_crop_geometry(pic, geometry)
+        return
+    name = spec.get("shapeName", "rect")
+    if name == "rect":
+        return
+    shape_type = find_shape("ellipse" if name == "circle" else name)
+    if name != "circle" and name not in SHAPE_MAP:
+        raise _image_error(page_no, element_id, f"cropShape preset {name!r} has no local DrawingML mapping")
+    sp_pr = pic._element.spPr
+    old = sp_pr.find(qn("a:prstGeom"))
+    if old is not None:
+        sp_pr.remove(old)
+    preset = _oxml("a:prstGeom", {"prst": shape_type.xml_value})
+    av_list = _oxml("a:avLst")
+    adjustments = spec.get("adjustments") or []
+    if adjustments and not isinstance(adjustments, list):
+        raise _image_error(page_no, element_id, "cropShape adjustments must be an array")
+    for index, value in enumerate(adjustments, 1):
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            raise _image_error(page_no, element_id, "cropShape adjustments must contain finite numbers")
+        guide = _oxml("a:gd", {
+            "name": f"adj{index}", "fmla": f"val {int(round(value))}",
+        })
+        av_list.append(guide)
+    preset.append(av_list)
+    transform = sp_pr.find(qn("a:xfrm"))
+    if transform is not None:
+        transform.addnext(preset)
+    else:
+        sp_pr.insert(0, preset)
+
+
+def _apply_picture_effects(pic, shadow, theme_colors):
+    if not shadow:
+        return
+    sp_pr = pic._element.spPr
+    effects = sp_pr.find(qn("a:effectLst"))
+    if effects is None:
+        effects = _oxml("a:effectLst")
+        sp_pr.append(effects)
+    offset = shadow.get("offset") or [0, 0]
+    dx, dy = (float(offset[0]), float(offset[1])) if len(offset) == 2 else (0.0, 0.0)
+    outer = _oxml("a:outerShdw", {
+        "blurRad": str(int(round(float(shadow.get("blur", 0)) * PX))),
+        "dist": str(int(round(math.hypot(dx, dy) * PX))),
+        "dir": str(int(round(math.degrees(math.atan2(dy, dx)) * 60000)) % 21600000),
+        "rotWithShape": "0",
+    })
+    color = resolve_color(shadow.get("color"), theme_colors, "000000")
+    color_node = _oxml("a:srgbClr", {"val": color[:6]})
+    if len(color) == 8:
+        alpha = _oxml("a:alpha", {"val": str(int(round(int(color[6:], 16) / 255 * 100000)))})
+        color_node.append(alpha)
+    outer.append(color_node)
+    effects.append(outer)
+
 
 COLORS = {
     "red": "E30613", "yellow": "FFC300", "blue": "0066B3", "black": "111111",
@@ -346,11 +519,8 @@ def _fill_cell(tcell, cell, style, theme, theme_colors, table_id):
     size = _first(cell.get("fontSize"), tstyle.get("fontSize"), style.get("fontSize"), 14)
     bold = bool(_first(cell.get("bold"), tstyle.get("bold"), style.get("bold"), False))
     al = _first(cell.get("align"), style.get("align"))
-    ff = _first(cell.get("fontFamily"), tstyle.get("fontFamily"), style.get("fontFamily"), "Microsoft YaHei")
-    if isinstance(ff, dict):
-        latin_f = ff.get("latin", "Arial"); ea_f = ff.get("ea", latin_f)
-    else:
-        latin_f = ea_f = ff
+    ff = _first(cell.get("fontFamily"), tstyle.get("fontFamily"), style.get("fontFamily"))
+    latin_f, ea_f = _font_family(ff)
     for i, line in enumerate(lines):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         if isinstance(al, list) and al:
@@ -522,13 +692,8 @@ def add_text(cell_or_tf, content, theme):
     italic = content.get("italic", base.get("italic", False))
     lh = content.get("lineHeight", base.get("lineHeight", 1))
     align = content.get("align")
-    fname = content.get("fontFamily") or base.get("fontFamily") or "Microsoft YaHei"
-    if isinstance(fname, dict):
-        latin_font = fname.get("latin", "Arial")
-        ea_font = fname.get("ea", latin_font)
-    else:
-        latin_font = fname
-        ea_font = fname
+    fname = content.get("fontFamily") or base.get("fontFamily")
+    latin_font, ea_font = _font_family(fname)
     tf = cell_or_tf
     tf.word_wrap = True
     paras = parse_rich(content.get("text", ""), font_size, color, bold, latin_font)
@@ -567,6 +732,7 @@ def main():
     theme = m.get("theme", {}) or {}
     theme_colors = theme.get("colors", {}) or {}
     prs = Presentation()
+    apply_theme_fonts(prs, theme)
     prs.slide_width = to_emu(size[0])
     prs.slide_height = to_emu(size[1])
     blank = prs.slide_layouts[6]
@@ -606,9 +772,9 @@ def main():
             if el.get("opacity") not in (None, 1, 1.0):
                 _note(et, eid, "opacity not supported in local track")
             fl = el.get("flip")
-            if fl and any(fl):
+            if fl and any(fl) and et != "image":
                 _note(et, eid, "flip not supported in local track")
-            if el.get("rotation") and et != "shape":
+            if el.get("rotation") and et not in ("shape", "image"):
                 _note(et, eid, "rotation not supported for this element type in local track")
             if et == "shape":
                 sn = el.get("shapeName", "rect")
@@ -647,17 +813,16 @@ def main():
                 conn.line.color.rgb = rgb(bc2)
                 conn.line.width = Emu(int(round(float((el.get("border") or {}).get("width", 1)) * PX)))
             elif et == "image":
+                crop_shape, crop_geometry = _validate_crop_shape(el.get("cropShape"), _PAGE_NO, eid)
                 src = el.get("src")
                 path = os.path.join(base, src) if src else None
                 if path and os.path.isfile(path):
                     fit = el.get("fit")
-                    mode = fit.get("mode") if isinstance(fit, dict) else None
+                    mode = fit.get("mode") if isinstance(fit, dict) else fit
                     mode = mode or "cover"
                     if mode not in ("cover", "contain", "fill"):
                         _note(et, eid, f'unknown fit mode "{mode}" rendered as cover')
                         mode = "cover"
-                    if el.get("cropShape"):
-                        _note(et, eid, "cropShape not supported in local track")
                     crop = el.get("crop")
                     fr = _crop_fractions(crop)
                     if fr is None:
@@ -666,10 +831,21 @@ def main():
                         fr = (0.0, 0.0, 0.0, 0.0)
                     with PILImage.open(path) as im:
                         iw, ih = im.size
+                    _fill_ratio_warning(iw, ih, fr, w, h, mode, _PAGE_NO, eid)
                     (bl, bt, br, bb), dw, dh = _fit_rect(iw, ih, w, h, fr[0], fr[1], fr[2], fr[3], mode)
                     pic = slide.shapes.add_picture(path, to_emu(x + (w - dw) / 2.0), to_emu(y + (h - dh) / 2.0),
                                                    to_emu(dw), to_emu(dh))
                     _set_src_rect(pic, bl, bt, br, bb)
+                    _apply_crop_shape(pic, crop_shape, crop_geometry, _PAGE_NO, eid)
+                    if el.get("rotation"):
+                        pic.rotation = float(el["rotation"])
+                    if fl and any(fl):
+                        transform = pic._element.spPr.xfrm
+                        if fl[0]:
+                            transform.set("flipH", "1")
+                        if len(fl) > 1 and fl[1]:
+                            transform.set("flipV", "1")
+                    _apply_picture_effects(pic, el.get("shadow"), theme_colors)
                 else:
                     pass  # 远程/缺失图跳过（SKILL.md 声明的降级）
             elif et == "icon":

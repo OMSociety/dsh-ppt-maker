@@ -168,5 +168,64 @@ class FailureTests(unittest.TestCase):
         self.assertIn("dropped total:", err)
 
 
+class CustomCropTests(unittest.TestCase):
+    def test_custom_trapezoid_mask_preserves_source_file(self):
+        media = MODULE._vendor_module("svg_to_pptx.pptx_package.media")
+        if media.get_png_renderer_info()[0] is None:
+            self.skipTest("SVG→PNG renderer is not installed")
+        body = ("elements:\n- elementId: trap\n  elementType: image\n  bounds: [0, 0, 200, 200]\n"
+                "  src: media/two.png\n  fit: {mode: fill}\n"
+                "  cropShape: {shapeName: custom, viewBox: [200, 200], path: 'M 50 0 L 150 0 L 200 200 L 0 200 Z'}\n")
+        with tempfile.TemporaryDirectory() as name:
+            write_deck(name, body)
+            source = Path(name) / "media" / "two.png"
+            before = source.read_bytes()
+            path, _err = run_main(name)
+            image = pixels(path)
+            outside, middle, lower = (image.getpixel(point) for point in ((10, 10), (100, 10), (20, 180)))
+            self.assertEqual(source.read_bytes(), before)
+        assert_near(self, outside, WHITE)
+        self.assertNotEqual(middle, WHITE)
+        self.assertNotEqual(lower, WHITE)
+
+    def test_missing_renderer_fails_with_install_hint(self):
+        media = MODULE._vendor_module("svg_to_pptx.pptx_package.media")
+        body = ("elements:\n- elementId: mask\n  elementType: image\n  bounds: [0, 0, 100, 100]\n"
+                "  src: media/two.png\n"
+                "  cropShape: {shapeName: custom, viewBox: [100, 100], path: 'M 0 0 L 100 0 L 100 100 Z'}\n")
+        with tempfile.TemporaryDirectory() as name:
+            write_deck(name, body)
+            with patch.object(media, "get_png_renderer_info", return_value=(None, "missing", "pip install cairosvg")):
+                with self.assertRaisesRegex(ValueError, r"p1 image/mask") as caught:
+                    run_main(name)
+        self.assertIn("pip install cairosvg", str(caught.exception))
+
+    def test_invalid_custom_and_unknown_preset_fail_closed(self):
+        cases = (
+            "cropShape: {shapeName: custom, viewBox: [100, 100], path: 'M 0 0 Q nope'}",
+            "cropShape: {shapeName: custom, viewBox: [100], path: 'M 0 0 L 1 1'}",
+            "cropShape: {shapeName: bogusShape}",
+        )
+        for crop_shape in cases:
+            with self.subTest(crop_shape=crop_shape), tempfile.TemporaryDirectory() as name:
+                body = ("elements:\n- elementId: bad\n  elementType: image\n  bounds: [0, 0, 100, 100]\n"
+                        f"  src: media/two.png\n  {crop_shape}\n")
+                write_deck(name, body)
+                with self.assertRaisesRegex(ValueError, r"p1 image/bad"):
+                    run_main(name)
+
+    def test_fill_warning_contains_ratio_and_alternatives(self):
+        body = ("elements:\n- elementId: fill1\n  elementType: image\n  bounds: [0, 0, 200, 200]\n"
+                "  src: media/two.png\n  fit: {mode: fill}\n")
+        with tempfile.TemporaryDirectory() as name:
+            write_deck(name, body)
+            path, err = run_main(name)
+            self.assertTrue(path.exists())
+        self.assertIn("p1 image/fill1", err)
+        self.assertIn("50.00%", err)
+        self.assertIn("fit:cover", err)
+        self.assertIn("fit:contain", err)
+
+
 if __name__ == "__main__":
     unittest.main()

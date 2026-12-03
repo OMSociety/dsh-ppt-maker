@@ -907,6 +907,8 @@ interface Image extends ElementBase {
 
 **渲染次序**：`crop` → `fit` → `cropShape`。三者互相独立，可同时设置：先把原图按 `crop` 裁剪，再按 `fit` 适配到 `bounds`，最后按 `cropShape` 裁出形状。
 
+例如，`cropShape: {shapeName: "custom", viewBox: [380, 420], path: "M0 0 L380 0 L380 420 L120 420 Z"}` 用梯形轮廓裁图。配合 `fit: "cover"` 时照片等比铺满框；改斜边只需改 `path`。PPTX 中保留图片及独立的 DrawingML 几何轮廓。自定义路径或坐标系无效时按页码和元素 ID 报错。
+
 ### 6.5 Icon
 
 ```ts

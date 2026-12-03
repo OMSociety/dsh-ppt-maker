@@ -7,7 +7,7 @@
  *      ui-slots / ui-primitives / ui-dockkit），多一个没被 external 掉的依赖就运行时 MODULE_NOT_FOUND；
  *   3. 必须导出 name / inject / apply（Cordis 靠这三个挂载插件）；
  *   4. 在没有右侧栏服务时 apply 也不能抛，并且注册的东西可收回；
- *   5. openRequest 到达时自动 `sidebarRight.openTab('ppt')` 并回 `/tab-opened`；
+ *   5. openRequest 到达时自动 `sidebarRight.openTab('ppt')`，挂载可见后才回 `/tab-opened`；
  *   6. 产物只由本仓库 `client/` 下的源码打包而成（metafile 核对，防 esbuild 静默内联第三方包）。
  */
 import { describe, expect, it } from 'vitest'
@@ -316,10 +316,9 @@ describe('客户端 bundle 形态', () => {
           return {
             ok: true,
             cwd: 'C:/ws',
-            // /state 的 projects 是 per-session store 的登记项：只有 { key, dir }。
-            projects: [{ key: 'k1', dir: 'a' }],
+            projects: [{ key: 'k1', dir: 'a', preview: null }],
             activeKey: 'k1',
-            openRequests: [{ key: 'k1', at: 1 }],
+            openRequests: [{ key: 'k1', requestId: 'req-1', requestedAt: 1 }],
             canUndo: false,
             canRedo: false,
           }
@@ -351,8 +350,8 @@ describe('客户端 bundle 形态', () => {
     expect(harness.opened.length, '收到 openRequest 应自动打开面板').toBeGreaterThanOrEqual(1)
     expect(harness.opened.every((k) => k === 'ppt'), `打开的面板类型应始终是 ppt：${JSON.stringify(harness.opened)}`).toBe(true)
     const tabOpened = harness.fetchCalls.find((c) => String(c.url).includes('/tab-opened'))
-    expect(tabOpened, '应回调 /tab-opened 清掉打开请求').toBeTruthy()
-    expect(String((tabOpened?.init as { body?: string } | undefined)?.body || '')).toMatch(/"key":"k1"/)
+    expect(tabOpened, '槽位尚未真实挂载，不能确认').toBeUndefined()
+    expect(harness.opened).toHaveLength(1)
   })
 
   it('无挂载座位时：单会话退到唯一那个，多会话宁可空转也不猜', async () => {

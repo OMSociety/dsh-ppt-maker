@@ -2,7 +2,8 @@
  * ppt_redo — move the revision cursor forwards (`{ ok, revision, redoneOps }`).
  */
 import { redoProject } from '../core/project/store.js'
-import { requireBaseRevision, renderSummary, resultSchema, resolveSessionCwd, toolError, type PluginToolCtx } from './shared.js'
+import { presentProject } from './present.js'
+import { panelResultProperties, requireBaseRevision, renderSummary, resultSchema, resolveSessionCwd, toolError, type PluginToolCtx } from './shared.js'
 
 export function registerRedoTool(ctx: PluginToolCtx): (() => void) | undefined {
   const off = ctx.tools.register({
@@ -22,6 +23,7 @@ export function registerRedoTool(ctx: PluginToolCtx): (() => void) | undefined {
     },
     output: {
       schema: resultSchema({
+        ...panelResultProperties,
         revision: { type: 'integer' },
         redoneOps: { type: 'array', items: { type: 'string' } },
         warnings: { type: 'array', items: { type: 'string' } }
@@ -34,7 +36,7 @@ export function registerRedoTool(ctx: PluginToolCtx): (() => void) | undefined {
         const result = await redoProject(cwd, args.dir as string, (args.steps as number | undefined) ?? 1, {
           baseRevision: requireBaseRevision(args, '重做')
         })
-        return { ok: true, revision: result.revision, redoneOps: result.undoneOps, warnings: result.warnings }
+        return { ok: true, ...await presentProject(ctx, exec, cwd, args.dir as string, { focus: false }), revision: result.revision, redoneOps: result.undoneOps, warnings: result.warnings }
       } catch (err) {
         return toolError(err)
       }

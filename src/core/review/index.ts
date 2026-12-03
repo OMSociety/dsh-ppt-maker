@@ -40,7 +40,7 @@ import { auditTextLayout, type TextAuditIssue, type TextMeasurer } from '@office
 export interface ReviewIssue {
   page: number
   severity: 'blocker' | 'warning'
-  category: 'text-overflow' | 'out-of-canvas' | 'overlap' | 'contrast' | 'structure' | 'ai-visual'
+  category: 'text-overflow' | 'out-of-canvas' | 'overlap' | 'contrast' | 'structure' | 'font' | 'image' | 'ai-visual'
   elementId?: string
   description: string
   suggestion?: string

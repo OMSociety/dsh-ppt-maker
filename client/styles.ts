@@ -35,6 +35,11 @@ export const CSS = `
 .ppt-toolbar-project{display:inline-flex;align-items:baseline;gap:10px;min-width:0;flex:0 1 auto;overflow:hidden}
 .ppt-toolbar-project strong{font-weight:600;color:var(--dsw-alias-label-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto;min-width:0}
 .ppt-toolbar-meta{color:var(--dsw-alias-label-secondary);white-space:nowrap;flex:none}
+.ppt-view-modes{
+  display:inline-flex;gap:2px;padding:1px;flex:none;border-radius:6px;
+  background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);
+}
+.ppt-preview-stale{color:var(--dsw-alias-label-primary)}
 
 /* ── 主区（ThumbStrip | Stage | Inspector，左右栏可收缩）───────── */
 .ppt-workbench{display:flex;flex:1 1 auto;min-height:0;position:relative}
@@ -45,6 +50,7 @@ export const CSS = `
   padding:6px;display:flex;flex-direction:column;gap:6px;
 }
 .ppt-stage{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;padding:10px;min-height:0}
+.ppt-final-preview{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
 .ppt-inspector{
   width:180px;flex:none;overflow-y:auto;
   border-left:1px solid var(--dsw-alias-border-l2);

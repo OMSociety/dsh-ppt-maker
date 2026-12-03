@@ -3,8 +3,8 @@
  *
  * 面板还没有合适的「导入」入口——导入是模型调 ppt_import 的活，
  * 这里做的是**清空态** + 选择已有工程（切换走 store.actions.openProject）。
- * 每行卡片只有两栏：工程目录（标题）与 `key <key>`（副标；/state 的 ProjectEntry 只回
- * {key, dir}，没有页数与 revision 可展示），点击即切工程。
+ * 每行卡片只有两栏：工程目录（标题）与 `key <key>`（副标；卡片不读 preview），
+ * 点击即切工程。
  */
 import * as React from 'react'
 import type { PptStore } from '../store'

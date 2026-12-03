@@ -5,7 +5,8 @@
  * 读回来——这同时是映射规则的金标准往返校验。
  */
 import { describe, expect, it } from 'vitest'
-import { loadPresentation, getSlides, getSlideShapes, getShapeText, getShapeBounds, getSlideSize, getSlideTransition, getShapeXmlString, getPresentationFonts, getPresentationTheme } from '@office-kit/pptx'
+import { strFromU8, unzipSync } from 'fflate'
+import { moveSlide, type PresentationData, loadPresentation, getSlides, getSlideShapes, getShapeText, getShapeBounds, getSlideSize, getSlideTransition, getShapeXmlString, getPresentationFonts, getPresentationTheme } from '@office-kit/pptx'
 import { createOfficeKitEngine } from '../src/core/engine/officekit.js'
 import type { BuildContext } from '../src/core/engine/types.js'
 import { validateExportConfig, type Page, type Presentation } from '../src/core/pptd/parse.js'
@@ -250,4 +251,123 @@ describe('officekit 引擎', () => {
     const theme = getPresentationTheme(back)
     expect(theme?.accent1).toBe('#009682')
   })
+
+  it('未声明字体时 run 与主题都写拉丁/东亚兜底', async () => {
+    const bare = deck({ theme: undefined })
+    const engine = createOfficeKitEngine()
+    const built = await engine.buildDeck({ deck: bare, pages: [pageWithFont()] }, ctx())
+    const back = await loadPresentation(await engine.saveDeck(built.native))
+    const xml = getShapeXmlString(getSlideShapes(getSlides(back)[0])[0])
+    const runs = xml.match(/<a:rPr\b[^>]*>[\s\S]*?<\/a:rPr>/g) ?? []
+    expect(runs.length).toBeGreaterThan(0)
+    for (const run of runs) {
+      expect(run).toContain('<a:latin typeface="Calibri"')
+      expect(run).toContain('<a:ea typeface="Microsoft YaHei"')
+    }
+    expect(getPresentationFonts(back)).toMatchObject({
+      majorLatin: 'Calibri', majorEastAsian: 'Microsoft YaHei',
+      minorLatin: 'Calibri', minorEastAsian: 'Microsoft YaHei'
+    })
+  })
+
+  it.each([
+    [{ latin: 'Bahnschrift' }, 'Bahnschrift', 'Bahnschrift'],
+    [{ ea: 'Noto Sans SC' }, 'Calibri', 'Noto Sans SC'],
+    ['sans-serif', 'Calibri', 'Microsoft YaHei']
+  ])('字体缺槽或 generic 值 %j 也有完整槽位', async (fontFamily, latin, ea) => {
+    const engine = createOfficeKitEngine()
+    const built = await engine.buildDeck({ deck: deck({ theme: undefined }), pages: [pageWithFont(fontFamily)] }, ctx())
+    const back = await loadPresentation(await engine.saveDeck(built.native))
+    const xml = getShapeXmlString(getSlideShapes(getSlides(back)[0])[0])
+    expect(xml).toContain(`<a:latin typeface="${latin}"`)
+    expect(xml).toContain(`<a:ea typeface="${ea}"`)
+  })
+
+  it('正文继承主题 body 字体，不被全局兜底覆盖', async () => {
+    const themed = deck({
+      theme: { textStyles: { body: { fontFamily: { latin: 'Aptos', ea: 'MiSans' } } } }
+    })
+    const engine = createOfficeKitEngine()
+    const built = await engine.buildDeck({ deck: themed, pages: [pageWithFont()] }, ctx())
+    const back = await loadPresentation(await engine.saveDeck(built.native))
+    const xml = getShapeXmlString(getSlideShapes(getSlides(back)[0])[0])
+    expect(xml).toContain('<a:latin typeface="Aptos"')
+    expect(xml).toContain('<a:ea typeface="MiSans"')
+  })
+
+  it.each([
+    ['contain', [50, 0, 100, 100], undefined],
+    ['contain', [75, 0, 50, 100], { left: 0.5 }],
+    ['cover', [0, 0, 200, 100], { left: 0.5 }]
+  ] as const)('%s 先裁剪，再按可见宽高比适配 %j', async (fit, expected, crop) => {
+    const page: Page = { elements: [{ elementId: 'photo', elementType: 'image', bounds: [0, 0, 200, 100], src: 'square.png', fit, crop }] }
+    const engine = createOfficeKitEngine()
+    const built = await engine.buildDeck({ deck: deck(), pages: [page] }, ctx({ loadMedia: async () => Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64') }))
+    const back = await loadPresentation(await engine.saveDeck(built.native))
+    const pic = getSlideShapes(getSlides(back)[0])[0]
+    const { x, y, w, h } = getShapeBounds(pic)!
+    expect([x, y, w, h].map(n => Number(n) / 12700)).toEqual(expected)
+    const xml = getShapeXmlString(pic)
+    if (crop) expect(xml).toContain('l="50000"')
+    if (fit === 'cover') expect(xml).toMatch(/<a:srcRect[^>]*t="37500"[^>]*b="37500"/)
+  })
+
+  it('custom cropShape 保留 p:pic 并写完整 DrawingML 轮廓', async () => {
+    const page = {
+      elements: [{
+        elementId: 'photo', elementType: 'image', bounds: [0, 0, 380, 420], src: 'media/pixel.png', fit: 'cover',
+        cropShape: { shapeName: 'custom', viewBox: [380, 420], path: 'M 0 0 L 380 0 L 380 420 L 120 420 Z' }
+      }]
+    } as Page
+    const engine = createOfficeKitEngine()
+    const built = await engine.buildDeck({ deck: deck(), pages: [page] }, ctx({
+      loadMedia: async () => Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64'))
+    }))
+    const saved = await engine.saveDeck(built.native)
+    const xml = strFromU8(unzipSync(saved)['ppt/slides/slide1.xml'])
+    expect(xml).toContain('<p:pic>')
+    expect(xml).toContain('<a:custGeom>')
+    expect(xml).toContain('<a:path w="380000" h="420000">')
+    expect(xml).toContain('<a:lnTo><a:pt x="120000" y="420000"/></a:lnTo>')
+    expect(xml).toContain('<a:close/>')
+    expect(xml).toContain('<a:srcRect l="4762" r="4762"/>')
+    expect(built.warnings.join('\n')).not.toContain('cropShape custom 暂不支持')
+  })
+
+  it('调整页序后轮廓仍写入原图片所在部件', async () => {
+    const engine = createOfficeKitEngine()
+    const page: Page = { elements: [{ elementId: 'masked', elementType: 'image', src: 'a.png', bounds: [0, 0, 100, 100], cropShape: { shapeName: 'custom', viewBox: [10, 10], path: 'M0 0L10 0L5 10Z' } }] }
+    const built = await engine.buildDeck({ deck: deck(), pages: [page, pageWithFont()] }, ctx({ loadMedia: async () => Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64') }))
+    const pres = built.native as PresentationData
+    moveSlide(pres, getSlides(pres)[1], 0)
+    const back = await loadPresentation(await engine.saveDeck(pres))
+    expect(getShapeXmlString(getSlideShapes(getSlides(back)[1])[0])).toContain('<a:custGeom>')
+  })
+
+  it.each(['contain', 'cover', 'fill'])('损坏的 %s 图片带页码和元素 ID 阻断', async fit => {
+    const page: Page = { elements: [{ elementId: 'broken', elementType: 'image', bounds: [0, 0, 10, 10], src: 'broken.png', fit }] }
+    await expect(createOfficeKitEngine().buildDeck({ deck: deck(), pages: [page] }, ctx({ loadMedia: async () => Uint8Array.of(1, 2, 3) }))).rejects.toThrow(/第 1 页.*broken/)
+  })
+
+  it('非法 custom cropShape 带页码与元素 ID 阻断', async () => {
+    const page = {
+      elements: [{
+        elementId: 'bad-crop', elementType: 'image', bounds: [0, 0, 100, 100], src: 'media/pixel.png', fit: 'fill',
+        cropShape: { shapeName: 'custom', viewBox: [100, 100], path: 'M 0 0 L nope' }
+      }]
+    } as Page
+    const engine = createOfficeKitEngine()
+    await expect(engine.buildDeck({ deck: deck(), pages: [page] }, ctx({
+      loadMedia: async () => Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64'))
+    }))).rejects.toThrow(/第 1 页.*bad-crop/)
+  })
 })
+
+function pageWithFont(fontFamily?: unknown): Page {
+  return {
+    elements: [{
+      elementId: 'copy', elementType: 'text', bounds: [20, 20, 500, 80],
+      content: { text: '中文 ABC 123', fontSize: 24, ...(fontFamily !== undefined ? { fontFamily } : {}) }
+    }]
+  }
+}

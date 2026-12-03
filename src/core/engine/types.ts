@@ -76,6 +76,7 @@ export interface DeckBuildResult {
   warnings: string[]
   /** Fonts actually referenced by the deck (family names, deduped). */
   fontsUsed: string[]
+  sourceReview?: { restoredPages: number[]; archiveHasBodyFont: boolean }
 }
 
 /* ------------------------------------------------------------------ *

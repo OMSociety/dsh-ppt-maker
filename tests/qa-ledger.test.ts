@@ -122,6 +122,10 @@ describe('质检落账 manifest.qaReport', () => {
     const checked = await call('ppt_check', { dir: 'deck' })
     expect(checked.ok).toBe(true)
     expect(checked.pass).toBe(false)
+    expect(checked.report).toBe('deck/manifest.json#qaReport')
+    const text = JSON.stringify(defs.get('ppt_check')!.output.render({}, checked as never))
+    expect(text).toContain('s1')
+    expect(text).toContain('manifest.json#qaReport')
     let qa = await readQaReport()
     expect(qa.tool).toBe('ppt_check')
     expect(qa.pass).toBe(false)
@@ -129,10 +133,10 @@ describe('质检落账 manifest.qaReport', () => {
     expect(qa.revision).toBe(1)
     expect(qa.issues.some((i) => i.severity === 'blocker')).toBe(true)
 
-    // 2) ppt_export 被门禁阻断：qaReport.pass=false → QaReportMissing 409；
+    // 2) ppt_export 被门禁阻断：qaReport.pass=false → QaCheckFailed 409；
     //    导出侧不覆写账本（落账保持 ppt_check 的结论）
     const blocked = await call('ppt_export', { dir: 'deck', out: 'deck/out.pptx' })
-    expect(blocked).toMatchObject({ ok: false, error: { code: 'QaReportMissing', status: 409 } })
+    expect(blocked).toMatchObject({ ok: false, error: { code: 'QaCheckFailed', status: 409, detail: { blockers: expect.arrayContaining([expect.objectContaining({ severity: 'blocker' })]), report: 'deck/manifest.json#qaReport' } } })
     qa = await readQaReport()
     expect(qa.tool).toBe('ppt_check')
     expect(qa.pass).toBe(false)

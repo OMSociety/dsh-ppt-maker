@@ -39,7 +39,10 @@ import { computeProjectFingerprint } from '../src/core/release/fingerprint.js'
 import { releaseProject } from '../src/core/release/release.js'
 import { setHistoryPolicy, DEFAULT_HISTORY_LIMIT, DEFAULT_MERGE_WINDOW_MS } from '../src/core/project/history.js'
 
+import { readPreviewIndex, readPreviewImage } from '../src/core/preview.js'
+
 const core = {
+  readPreviewIndex, readPreviewImage,
   loadProject,
   editProject,
   undoProject,
@@ -287,7 +290,7 @@ describe('host 路由', () => {
     const r = await apiJson(`${API_PREFIX}/state?sessionId=${SESSION}`)
     expect(r.status).toBe(200)
     expect(r.json!.activeKey).toBe(key)
-    expect(r.json!.projects).toEqual([{ key, dir: 'proj' }])
+    expect(r.json!.projects).toEqual([{ key, dir: 'proj', preview: null }])
     // manifest 也能正常加载（工程目录还在 cwd 临时区里）
     const manifest = r.json!.manifest as Record<string, unknown>
     expect(manifest.title).toBe('host 测试工程')
@@ -731,28 +734,57 @@ describe('host 路由', () => {
     await startServer()
     const { key } = await seedProject()
 
-    // 请求打开
-    sessionStore.requestOpen(SESSION, key)
+    const request = sessionStore.requestOpen(SESSION, key)
+    const waiting = sessionStore.waitForPanelOpen(SESSION, key, request.requestId)
+    const wrong = await apiJson(`${API_PREFIX}/tab-opened`, { method: 'POST', body: { sessionId: SESSION, key, requestId: 'not-requested' } })
+    expect(wrong.status).toBe(409)
     let st = await apiJson(`${API_PREFIX}/state?sessionId=${SESSION}`)
     expect(st.status).toBe(200)
     const openReqs = st.json!.openRequests as Array<{ key: string; at: number }>
     expect(openReqs.length).toBe(1)
     expect(openReqs[0].key).toBe(key)
 
-    // tab-opened 消费掉
-    const opened = await apiJson(`${API_PREFIX}/tab-opened`, { method: 'POST', body: { sessionId: SESSION, key } })
+    const opened = await apiJson(`${API_PREFIX}/tab-opened`, { method: 'POST', body: { sessionId: SESSION, key, requestId: request.requestId } })
+    expect(await waiting).toBe(true)
     expect(opened.status).toBe(200)
     const st2 = await apiJson(`${API_PREFIX}/state?sessionId=${SESSION}`)
     expect((st2.json!.openRequests as unknown[]).length).toBe(0)
 
-    // TTL 到期：手动把 at 推到过去
-    const sessionsMap = (sessionStore as unknown as { sessions?: Map<string, { openRequests: Map<string, number> }> }).sessions
-    if (sessionsMap && sessionsMap.get(SESSION)) {
-      sessionStore.requestOpen(SESSION, key)
-      sessionsMap.get(SESSION)!.openRequests.set(key, Date.now() - 61_000)
-    }
-    const st3 = await apiJson(`${API_PREFIX}/state?sessionId=${SESSION}`)
-    expect((st3.json!.openRequests as unknown[]).length).toBe(0)
+    expect(sessionStore.panelStatus(SESSION, key).state).toBe('already-open')
+    sessionStore.registerProject(SESSION, cwd, 'background', false)
+    expect(sessionStore.activeKey(SESSION)).toBe(key)
+    const next = sessionStore.requestOpen(SESSION, key)
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 61000)
+    try {
+      expect(sessionStore.panelStatus(SESSION, key).state).toBe('unavailable')
+      expect(sessionStore.acknowledgePanelOpen(SESSION, key, next.requestId)).toBe(false)
+      expect(sessionStore.pendingOpenRequests(SESSION)).toEqual([])
+      expect(sessionStore.acknowledgePanelOpen(SESSION, key)).toBe(true)
+      expect(sessionStore.panelStatus(SESSION, key).state).toBe('already-open')
+    } finally { clock.mockRestore() }
+  })
+
+  it('成品 PNG 绑定会话工程键、页面、修订与内容指纹', async () => {
+    await startServer()
+    const { dir, key } = await seedProject()
+    const target = path.join(cwd, dir, '.previews')
+    await mkdir(target)
+    const fingerprint = await computeProjectFingerprint(cwd, dir)
+    const entry = { revision: 0, generatedAt: new Date().toISOString(), fingerprint, images: [{ page: 1, path: '.previews/page-01.png' }] }
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aY9sAAAAASUVORK5CYII=', 'base64')
+    await writeFile(path.join(target, 'index.json'), JSON.stringify(entry))
+    await writeFile(path.join(target, 'page-01.png'), png)
+    const url = `${API_PREFIX}/preview?sessionId=${SESSION}&key=${key}&page=1&v=0&fp=${fingerprint}`
+    const image = await api(url)
+    expect(image.status).toBe(200)
+    expect(image.contentType).toBe('image/png')
+    expect(image.body.equals(png)).toBe(true)
+    expect((await apiJson(`${API_PREFIX}/state?sessionId=${SESSION}`)).json?.projects).toEqual([{ key, dir, preview: entry }])
+    expect((await api(url.replace(SESSION, 'other-session'))).status).toBe(404)
+    expect((await api(url.replace(`key=${key}`, `dir=${dir}`))).status).toBe(400)
+    expect((await api(url.replace('page=1', 'page=../index.json'))).status).toBe(400)
+    expect((await api(url.replace('v=0', 'v=1'))).status).toBe(404)
+    expect((await api(url.replace(fingerprint, '0'.repeat(64)))).status).toBe(404)
   })
 
   it('resolveProjectDir 守卫：key 之外的路径不参与，cwd 内仍存在', async () => {

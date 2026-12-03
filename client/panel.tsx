@@ -28,6 +28,7 @@ import { Stage } from './components/Stage'
 import { Inspector } from './components/Inspector'
 import { HistoryDrawer } from './components/HistoryDrawer'
 import { Toolbar } from './components/Toolbar'
+import { previewViewOf, type WorkbenchViewMode } from './render/preview'
 
 /** 右侧栏标签页（tab chip）里那个小标题：品牌图 + 「PPT 工作台」。 */
 export function Title() {
@@ -246,6 +247,34 @@ function ExportOpenMenu({
 /** 骨架面板：按 store 快照挑视图。 */
 export function SkeletonPanel({ store }: { store: PptStore }) {
   const state = React.useSyncExternalStore(store.subscribe, store.getSnapshot)
+  const root = React.useRef<HTMLDivElement>(null)
+  React.useEffect(() => {
+    if (state.status !== 'ready' || !state.activeKey || !state.deck) return
+    const key = state.activeKey
+    let busy = false
+    let acknowledged = false
+    let intersecting = false
+    const beat = async () => {
+      const node = root.current
+      if (busy || !intersecting || !node?.isConnected || document.visibilityState !== 'visible') return
+      const rect = node.getBoundingClientRect()
+      if (!rect.width || !rect.height || rect.right <= 0 || rect.bottom <= 0 || rect.left >= window.innerWidth || rect.top >= window.innerHeight || !node.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return
+      busy = true
+      try {
+        await api.tabOpened(state.sessionId, key, acknowledged ? undefined : state.openRequestId)
+        acknowledged = true
+      } catch (err) {
+        console.warn('[dsh-ppt-maker] 面板心跳失败：', err)
+      } finally { busy = false }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      intersecting = Boolean(entry?.isIntersecting && entry.intersectionRatio > 0)
+      if (intersecting) void beat()
+    })
+    if (root.current) observer.observe(root.current)
+    const timer = setInterval(() => void beat(), 3000)
+    return () => { observer.disconnect(); clearInterval(timer) }
+  }, [state.sessionId, state.activeKey, state.openRequestId, state.status, Boolean(state.deck)])
   React.useEffect(() => {
     void store.actions.init()
   }, [store])
@@ -255,6 +284,8 @@ export function SkeletonPanel({ store }: { store: PptStore }) {
   const [rightOpen, setRightOpen] = React.useState(false)
   // 版本历史抽屉：顶栏「历史」按钮开合；恢复成功后抽屉自己关。
   const [historyOpen, setHistoryOpen] = React.useState(false)
+  // 用户只选择偏好；版本失配时由 previewViewOf 强制回到可编辑 DOM。
+  const [viewMode, setViewMode] = React.useState<WorkbenchViewMode>('preview')
   // 右栏「手动收起」的标记：记下被收起时的元素 id——只有改选**别的**元素才重置，
   // 同元素重选不弹开。取消选择（点空白）时清空。
   const rightDismissedFor = React.useRef<string | null>(null)
@@ -279,12 +310,20 @@ export function SkeletonPanel({ store }: { store: PptStore }) {
     setRightOpen(false)
   }
 
+  const activeProject = state.projects.find((project) => project.key === state.activeKey) ?? null
+  const manifestRevision = state.externalChange?.revision ?? state.conflict?.revision ?? state.lastSeenRevision
+  const preview = previewViewOf(state.sessionId, activeProject, manifestRevision, state.currentPage, state.draft ? 'edit' : viewMode)
+
   return (
-    <div className="ppt-root">
+    <div className="ppt-root" ref={root}>
       <Toolbar
         store={store}
         historyOpen={historyOpen}
         onShowHistory={() => setHistoryOpen((v) => !v)}
+        viewMode={preview.showPreview ? 'preview' : 'edit'}
+        previewAvailable={preview.available}
+        previewStale={preview.stale}
+        onViewModeChange={setViewMode}
       />
       {state.status === 'loading' && <BlankLoading hint={state.loadingHint} />}
       {state.status === 'error' && <BlankError error={state.error || '面板载入失败'} onRetry={() => void store.actions.init()} />}
@@ -322,10 +361,23 @@ export function SkeletonPanel({ store }: { store: PptStore }) {
             </button>
           )}
 
-          <Stage store={store} />
+          {preview.showPreview && preview.imageUrl ? (
+            <div className="ppt-stage">
+              <img
+                key={preview.imageUrl}
+                className="ppt-final-preview"
+                src={preview.imageUrl}
+                alt={`第 ${state.currentPage + 1} 页成品预览`}
+                onError={() => setViewMode('edit')}
+                draggable={false}
+              />
+            </div>
+          ) : (
+            <Stage store={store} />
+          )}
 
           {/* 右栏：属性面板（选中元素才渲染；收起即完全消失，不留把手） */}
-          {rightOpen ? (
+          {rightOpen && !preview.showPreview ? (
             <div className="ppt-rail ppt-rail-right">
               <Inspector store={store} onCollapse={closeRight} />
             </div>

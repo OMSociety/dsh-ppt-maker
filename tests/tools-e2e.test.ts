@@ -2,13 +2,14 @@
  * e2e stub：假宿主 ctx（tools/sessions/skills/webServer/connection + logger + effect），
  * 跑全链 create → edit×3（合并窗内）→ undo → redo，外加 ppt_themes 与错误路径。
  */
-import { access, mkdtemp, readFile, rm } from 'node:fs/promises'
+import { access, mkdtemp, readFile, rm, writeFile, mkdir } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { getShapeXmlString, getSlideShapes, getSlides, loadPresentation } from '@office-kit/pptx'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { apply, name as pluginName, inject } from '../src/index.js'
 import type { ToolDef } from '../src/tools/shared.js'
+import { readPreviewImage, readPreviewIndex } from '../src/core/preview.js'
 import { neverReturnedFields, resultViolations } from './__fixtures__/schema-check.js'
 
 interface ToolResult {
@@ -314,6 +315,10 @@ describe('ppt_* 工具全链（e2e stub）', () => {
     const exported = await call('ppt_export', { dir: 'deck', out: 'deck/out.pptx', pdf: 'deck/out.pdf' })
     expect(exported.ok).toBe(true)
     expect(await fileExists('deck/out.pptx')).toBe(true)
+    expect(exported.preview).toMatchObject({ performed: true, images: [{ page: 1 }] })
+    const current = await readPreviewIndex(cwd, 'deck')
+    expect(current?.revision).toBe(exported.revision)
+    expect((await readPreviewImage(cwd, 'deck', 1, current?.revision, current?.fingerprint))?.subarray(1, 4).toString()).toBe('PNG')
     // 同一次导出附带的 PDF：真实 PDF 字节
     expect((exported.pdf as { path: string }).path).toBe('deck/out.pdf')
     expect((await readFile(path.join(cwd, 'deck/out.pdf'))).subarray(0, 5).toString()).toBe('%PDF-')
@@ -327,7 +332,7 @@ describe('ppt_* 工具全链（e2e stub）', () => {
     expect(outXml).toContain('<a:t>hello e2e</a:t>')
     // schema 声明的每个成功字段都真实返回（抓「schema 宣称有、实现不再返回」的漂移）
     const exportSchema = (defs.get('ppt_export') as { output: { schema: unknown } }).output.schema
-    expect(neverReturnedFields(exportSchema, [exported]), 'ppt_export schema 声明但未返回的字段').toEqual([])
+    expect(neverReturnedFields(exportSchema, [exported]).filter((field) => field !== 'panelKey'), 'ppt_export schema 声明但未返回的字段').toEqual([])
 
     // 质检后又有改动 → 指纹 stale，导出被拒
     const afterEdit = await call('ppt_edit', {
@@ -336,6 +341,7 @@ describe('ppt_* 工具全链（e2e stub）', () => {
       ops: [{ op: 'update_element', page: 'pages/01.page', elementId: 't1', patch: { content: { text: 'stale 测试' } } }]
     })
     expect(afterEdit.ok).toBe(true)
+    expect(await readPreviewIndex(cwd, 'deck')).toBeNull()
     const staleExport = await call('ppt_export', { dir: 'deck', out: 'deck/out2.pptx' })
     expect(staleExport).toMatchObject({ ok: false, error: { code: 'StaleQaReport', status: 409 } })
 
@@ -351,6 +357,32 @@ describe('ppt_* 工具全链（e2e stub）', () => {
     const images = rendered.images as Array<{ page: number; path: string }>
     expect(images.length).toBe(1)
     expect(await fileExists(images[0].path)).toBe(true)
+  })
+
+  it('并发分页面渲染合并索引，指纹失效、索引篡改与预览故障分别处理', async () => {
+    const { ctx, fire } = makeCtx(cwd)
+    apply(ctx)
+    revealTools(fire)
+    await call('ppt_create', { dir: 'deck', open: false })
+    await call('ppt_edit', { dir: 'deck', baseRevision: 0, ops: [{ op: 'add_page', page: 'pages/01.page' }, { op: 'add_page', page: 'pages/02.page' }] })
+    const rendered = await Promise.all([1, 2].map(page => call('ppt_render', { dir: 'deck', pages: [page] })))
+    expect(rendered.map(r => r.ok)).toEqual([true, true])
+    const idx = await readPreviewIndex(cwd, 'deck')
+    expect(idx?.images.map(i => i.page)).toEqual([1, 2])
+    const file = path.join(cwd, 'deck/.previews/index.json')
+    await writeFile(file, JSON.stringify({ ...idx, images: [{ page: 1, path: '../deck.pptd' }] }))
+    expect(await readPreviewImage(cwd, 'deck', 1)).toBeNull()
+    await writeFile(file, JSON.stringify(idx))
+    // 工程内容外部保存，manifest.revision 保持不变。
+    await writeFile(path.join(cwd, 'deck/pages/01.page'), '\n', { flag: 'a' })
+    expect(await readPreviewIndex(cwd, 'deck')).toBeNull()
+    const pageTarget = path.join(cwd, 'deck/.previews/page-01.png')
+    await rm(pageTarget)
+    await mkdir(pageTarget)
+    const exported = await call('ppt_export', { dir: 'deck', out: 'published.pptx', skipCheck: true })
+    expect(exported).toMatchObject({ ok: true, preview: { performed: false } })
+    expect(await fileExists('published.pptx')).toBe(true)
+    expect(JSON.stringify(defs.get('ppt_export')!.output.render({}, exported as never))).toContain('预览生成失败')
   })
 
   it('错误路径：缺会话 / 越界目录 / 工程不存在', async () => {

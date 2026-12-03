@@ -2,7 +2,8 @@
  * ppt_undo — move the revision cursor backwards (`{ ok, revision, undoneOps }`).
  */
 import { undoProject } from '../core/project/store.js'
-import { requireBaseRevision, renderSummary, resultSchema, resolveSessionCwd, toolError, type PluginToolCtx } from './shared.js'
+import { presentProject } from './present.js'
+import { panelResultProperties, requireBaseRevision, renderSummary, resultSchema, resolveSessionCwd, toolError, type PluginToolCtx } from './shared.js'
 
 export function registerUndoTool(ctx: PluginToolCtx): (() => void) | undefined {
   const off = ctx.tools.register({
@@ -22,6 +23,7 @@ export function registerUndoTool(ctx: PluginToolCtx): (() => void) | undefined {
     },
     output: {
       schema: resultSchema({
+        ...panelResultProperties,
         revision: { type: 'integer' },
         undoneOps: { type: 'array', items: { type: 'string' } },
         warnings: { type: 'array', items: { type: 'string' } }
@@ -34,7 +36,7 @@ export function registerUndoTool(ctx: PluginToolCtx): (() => void) | undefined {
         const result = await undoProject(cwd, args.dir as string, (args.steps as number | undefined) ?? 1, {
           baseRevision: requireBaseRevision(args, '撤销')
         })
-        return { ok: true, revision: result.revision, undoneOps: result.undoneOps, warnings: result.warnings }
+        return { ok: true, ...await presentProject(ctx, exec, cwd, args.dir as string, { focus: false }), revision: result.revision, undoneOps: result.undoneOps, warnings: result.warnings }
       } catch (err) {
         return toolError(err)
       }

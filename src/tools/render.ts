@@ -4,10 +4,10 @@
  * pptx bytes BEFORE font embedding (LibreOffice 会误用嵌入的子集 EOT 字体，
  * 预览必须走未嵌入字节，由系统字体承担渲染).
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import path from 'node:path'
-import { buildProjectDeck, renderPptxImages, saveRawProjectPptx } from '../core/export-pipeline.js'
-import { renderSummary, resultSchema, resolveSessionCwd, toolError, type PluginToolCtx } from './shared.js'
+import { buildProjectDeck, saveRawProjectPptx } from '../core/export-pipeline.js'
+import { renderProjectPreviews } from '../core/preview.js'
+import { panelResultProperties, renderSummary, resultSchema, resolveSessionCwd, toolError, type PluginToolCtx } from './shared.js'
+import { presentProject } from './present.js'
 
 export function registerRenderTool(ctx: PluginToolCtx): (() => void) | undefined {
   const off = ctx.tools.register({
@@ -48,7 +48,9 @@ export function registerRenderTool(ctx: PluginToolCtx): (() => void) | undefined
           }
         },
         missingFonts: { type: 'array', items: { type: 'string' } },
-        warnings: { type: 'array', items: { type: 'string' } }
+        warnings: { type: 'array', items: { type: 'string' } },
+        preview: { type: 'object', additionalProperties: true },
+        ...panelResultProperties
       }),
       render: renderSummary((r) => {
         const images = (r.images as Array<{ page: number; absolutePath?: string }> | undefined) ?? []
@@ -65,36 +67,17 @@ export function registerRenderTool(ctx: PluginToolCtx): (() => void) | undefined
         // 预览必须反映版面本身，由系统字体承担渲染。
         const bytes = await saveRawProjectPptx(pipeline)
 
-        const rendered = await renderPptxImages(bytes, {
+        const rendered = await renderProjectPreviews(cwd, pipeline, bytes, {
           pages: args.pages as number[] | undefined,
-          dpi: (args.dpi as number | undefined) ?? 96
+          dpi: args.dpi as number | undefined
         })
-        try {
-          const previewDir = path.join(pipeline.dir, '.previews')
-          await mkdir(previewDir, { recursive: true })
-          const images: Array<{ page: number; path: string; absolutePath: string; width: number; height: number }> = []
-          for (const image of rendered.result.images) {
-            const page = image.page ?? image.index + 1
-            const target = path.join(previewDir, `page-${String(page).padStart(2, '0')}.png`)
-            const bytesIn = await readFile(image.path)
-            await writeFile(target, bytesIn)
-            images.push({
-              page,
-              path: path.relative(cwd, target).replace(/\\/g, '/'),
-              absolutePath: target,
-              width: image.width,
-              height: image.height
-            })
-          }
-          return {
-            ok: true,
-            revision: pipeline.revision,
-            images,
-            missingFonts: rendered.result.missingFonts,
-            warnings: pipeline.buildWarnings
-          }
-        } finally {
-          await rendered.cleanup()
+        const panel = await presentProject(ctx, exec, cwd, dir, { focus: true, wait: true })
+        return {
+          ok: true,
+          revision: pipeline.revision,
+          ...rendered,
+          warnings: [...pipeline.buildWarnings, ...rendered.missingFonts.map(face => `预览缺少字体：${face}`)],
+          ...panel
         }
       } catch (err) {
         return toolError(err)

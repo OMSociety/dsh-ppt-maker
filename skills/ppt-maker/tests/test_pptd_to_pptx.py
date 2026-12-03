@@ -218,15 +218,18 @@ class ExportEndToEndTests(unittest.TestCase):
         self.assertIn("unknown shapeName", err)
         self.assertIn("dropped total:", err)
 
-    def test_crop_shape_and_image_fill_reported(self):
+    def test_preset_crop_shape_and_image_fill(self):
         body = ("elements:\n- elementId: i1\n  elementType: image\n  bounds: [0, 0, 40, 40]\n"
-                "  src: media/wide.png\n  cropShape: {shapeName: roundRect}\n"
+                "  src: media/wide.png\n  cropShape: {shapeName: roundRect, adjustments: [16667]}\n"
                 "- elementId: s1\n  elementType: shape\n  bounds: [0, 0, 20, 20]\n"
                 "  shapeName: rect\n  fill: {type: image, src: media/wide.png}\n")
         with tempfile.TemporaryDirectory() as name:
             write_deck(name, body)
-            _out, err = run_main(name)
-        self.assertIn("cropShape not supported", err)
+            out, err = run_main(name)
+            geometry = first_pic(slide_root(out)).find(f".//{{{A}}}prstGeom")
+        self.assertEqual(geometry.get("prst"), "roundRect")
+        self.assertEqual(geometry.find(f"{{{A}}}avLst/{{{A}}}gd").get("fmla"), "val 16667")
+        self.assertNotIn("cropShape not supported", err)
         self.assertIn("image fill on shape not supported", err)
 
     def test_page_notes_flip_and_text_rotation_reported(self):
@@ -241,6 +244,102 @@ class ExportEndToEndTests(unittest.TestCase):
         self.assertIn("speaker notes", err)
         self.assertIn("flip not supported", err)
         self.assertIn("rotation not supported", err)
+
+
+class CustomCropAndFontTests(unittest.TestCase):
+    def test_custom_trapezoid_preserves_picture_structure(self):
+        body = ("elements:\n- elementId: trap\n  elementType: image\n  bounds: [10, 20, 200, 100]\n"
+                "  src: media/wide.png\n  crop: {left: 0.1, right: 0.1}\n"
+                "  cropShape: {shapeName: custom, viewBox: [100, 100], path: 'M 10 0 L 90 0 L 100 100 L 0 100 Z'}\n"
+                "  rotation: 15\n  flip: [true, false]\n"
+                "  shadow: {blur: 4, offset: [3, 4], color: '#11223380'}\n")
+        with tempfile.TemporaryDirectory() as name:
+            write_deck(name, body)
+            out, _err = run_main(name)
+            pic = first_pic(slide_root(out))
+            with zipfile.ZipFile(out) as archive:
+                embedded = [archive.read(item) for item in archive.namelist() if item.startswith("ppt/media/")]
+            self.assertIn((Path(name) / "media" / "wide.png").read_bytes(), embedded)
+        geometry = pic.find(f".//{{{A}}}custGeom")
+        path = geometry.find(f"{{{A}}}pathLst/{{{A}}}path")
+        points = path.findall(f"{{{A}}}lnTo/{{{A}}}pt")
+        transform = pic.find(f".//{{{A}}}xfrm")
+        self.assertEqual((path.get("w"), path.get("h")), ("100000", "100000"))
+        self.assertEqual([(p.get("x"), p.get("y")) for p in points],
+                         [("90000", "0"), ("100000", "100000"), ("0", "100000")])
+        self.assertIsNotNone(src_rect(pic))
+        self.assertEqual(transform.get("rot"), "900000")
+        self.assertEqual(transform.get("flipH"), "1")
+        self.assertIsNone(transform.get("flipV"))
+        self.assertIsNotNone(pic.find(f".//{{{A}}}outerShdw"))
+
+    def test_custom_arc_is_emitted_as_cubic_beziers(self):
+        body = ("elements:\n- elementId: arc\n  elementType: image\n  bounds: [0, 0, 100, 100]\n"
+                "  src: media/wide.png\n"
+                "  cropShape: {shapeName: custom, viewBox: [100, 100], path: 'M 0 50 A 50 50 0 0 1 100 50'}\n")
+        with tempfile.TemporaryDirectory() as name:
+            write_deck(name, body)
+            out, _err = run_main(name)
+            root = slide_root(out)
+        curves = root.findall(f".//{{{A}}}custGeom//{{{A}}}cubicBezTo")
+        self.assertGreaterEqual(len(curves), 2)
+        self.assertTrue(all(len(curve.findall(f"{{{A}}}pt")) == 3 for curve in curves))
+
+    def test_invalid_custom_and_unknown_preset_fail_closed(self):
+        cases = {
+            "path": "cropShape: {shapeName: custom, viewBox: [100, 100], path: 'M 0 0 L nope'}",
+            "viewBox": "cropShape: {shapeName: custom, viewBox: [0, 100], path: 'M 0 0 L 1 1'}",
+            "preset": "cropShape: {shapeName: bogusShape}",
+        }
+        for label, crop_shape in cases.items():
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as name:
+                body = ("elements:\n- elementId: bad\n  elementType: image\n  bounds: [0, 0, 100, 100]\n"
+                        f"  src: media/wide.png\n  {crop_shape}\n")
+                write_deck(name, body)
+                with self.assertRaisesRegex(ValueError, r"p1 image/bad") as caught:
+                    run_main(name)
+                self.assertIn(label if label != "preset" else "unknown cropShape preset", str(caught.exception))
+
+    def test_font_slots_and_theme_defaults(self):
+        body = ("elements:\n"
+                "- {elementId: d, elementType: text, bounds: [0, 0, 100, 20], content: {text: default}}\n"
+                "- {elementId: s, elementType: text, bounds: [0, 20, 100, 20], content: {text: single, fontFamily: Arial}}\n"
+                "- {elementId: e, elementType: text, bounds: [0, 40, 100, 20], content: {text: east, fontFamily: {ea: SimSun}}}\n"
+                "- {elementId: l, elementType: text, bounds: [0, 60, 100, 20], content: {text: latin, fontFamily: {latin: Aptos}}}\n"
+                "- elementId: table\n  elementType: table\n  bounds: [0, 80, 100, 30]\n"
+                "  columnWidths: [1]\n  rowHeights: [1]\n  rows: [[{text: table}]]\n")
+        with tempfile.TemporaryDirectory() as name:
+            write_deck(name, body)
+            out, _err = run_main(name)
+            root = slide_root(out)
+            with zipfile.ZipFile(out) as archive:
+                theme = ET.fromstring(archive.read("ppt/theme/theme1.xml"))
+        fonts = [(run.find(f"{{{A}}}rPr/{{{A}}}latin").get("typeface"),
+                  run.find(f"{{{A}}}rPr/{{{A}}}ea").get("typeface"))
+                 for run in root.findall(f".//{{{A}}}r")]
+        self.assertEqual(fonts, [("Calibri", "Microsoft YaHei"), ("Arial", "Arial"),
+                                 ("Calibri", "SimSun"), ("Aptos", "Aptos"),
+                                 ("Calibri", "Microsoft YaHei")])
+        for tag in ("majorFont", "minorFont"):
+            group = theme.find(f".//{{{A}}}{tag}")
+            self.assertEqual(group.find(f"{{{A}}}latin").get("typeface"), "Calibri")
+            self.assertEqual(group.find(f"{{{A}}}ea").get("typeface"), "Microsoft YaHei")
+
+    def test_fill_aspect_ratio_warning_is_non_blocking(self):
+        body = ("elements:\n- elementId: fill1\n  elementType: image\n  bounds: [0, 0, 100, 100]\n"
+                "  src: media/wide.png\n  fit: {mode: fill}\n"
+                "- elementId: quiet\n  elementType: image\n  bounds: [420, 20, 100, 100]\n"
+                "  src: media/wide.png\n  crop: {left: 0.25, top: 0, right: 0.25, bottom: 0}\n"
+                "  fit: {mode: fill}\n")
+        with tempfile.TemporaryDirectory() as name:
+            write_deck(name, body)
+            out, err = run_main(name)
+            self.assertTrue(out.exists())
+        self.assertIn("p1 image/fill1", err)
+        self.assertIn("50.00%", err)
+        self.assertIn("fit:cover", err)
+        self.assertIn("fit:contain", err)
+        self.assertNotIn("image/quiet", err)
 
 
 if __name__ == "__main__":

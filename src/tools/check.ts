@@ -10,9 +10,9 @@
  * advisory only — they never block; rule-layer blockers do.
  */
 import { checkProject } from '../core/export-pipeline.js'
-import { computeProjectFingerprint } from '../core/release/fingerprint.js'
+import { presentProject } from './present.js'
 import { writeQaReport } from '../core/project/store.js'
-import { sessionIdOf, renderSummary, resultSchema, resolveSessionCwd, toolError, type PluginToolCtx } from './shared.js'
+import { panelResultProperties, sessionIdOf, renderSummary, resultSchema, resolveSessionCwd, toolError, type PluginToolCtx } from './shared.js'
 
 export function registerCheckTool(ctx: PluginToolCtx): (() => void) | undefined {
   const off = ctx.tools.register({
@@ -37,6 +37,9 @@ export function registerCheckTool(ctx: PluginToolCtx): (() => void) | undefined 
     },
     output: {
       schema: resultSchema({
+        ...panelResultProperties,
+        report: { type: 'string' },
+        warnings: { type: 'array', items: { type: 'string' } },
         pass: { type: 'boolean' },
         issues: {
           type: 'array',
@@ -58,12 +61,15 @@ export function registerCheckTool(ctx: PluginToolCtx): (() => void) | undefined 
       }),
       render: renderSummary((r) => {
         const issues = (r.issues as Array<{ severity?: string }> | undefined) ?? []
-        const blockers = issues.filter((i) => i.severity === 'blocker').length
+        const blockers = issues.filter((i) => i.severity === 'blocker')
         const ai = r.ai as { performed?: boolean } | undefined
         const aiNote = ai === undefined ? '' : ai.performed === true ? '，AI 已审' : '，AI 降级'
         const pages = (r as { pages?: number[] | null }).pages
         const coverage = Array.isArray(pages) ? `，仅检第 ${pages.join('、')} 页` : '，全页覆盖'
-        return `质检：${r.pass === true ? '通过' : `${blockers} 个阻断`}（共 ${issues.length} 条${aiNote}${coverage}）`
+        const visible = [...blockers, ...issues.filter(i => i.severity !== 'blocker').slice(0, 12)]
+        return [`质检：${r.pass === true ? '通过' : `${blockers.length} 个阻断`}（共 ${issues.length} 条${aiNote}${coverage}）`,
+          ...(r.report ? [`完整报告：${r.report}`] : []), ...visible.map(i => JSON.stringify(i)),
+          ...(visible.length < issues.length ? [`另有 ${issues.length - visible.length} 条非阻断提示，见完整报告。`] : [])].join('\n')
       })
     },
     execute: async (args, exec) => {
@@ -93,9 +99,10 @@ export function registerCheckTool(ctx: PluginToolCtx): (() => void) | undefined 
         // 质检落账（best-effort）：报告随 revision 可追溯，落账失败不反噬质检结论。
         // fingerprint 绑定「质检那一刻的工程内容」——ppt_export 重新计算并比对，
         // 质检后又有改动即 stale，拒导出（见 core/release/fingerprint.ts）。
+        let report: string | undefined
+        const warnings = [...result.buildWarnings]
         try {
           const blockers = result.issues.filter((i) => i.severity === 'blocker').length
-          const fingerprint = await computeProjectFingerprint(cwd, dir)
           await writeQaReport(cwd, dir, {
             tool: 'ppt_check',
             pass: result.pass,
@@ -104,14 +111,16 @@ export function registerCheckTool(ctx: PluginToolCtx): (() => void) | undefined 
             issues: result.issues,
             pages: (args.pages as number[] | undefined) ?? null,
             ai: ai ? (result.ai ?? null) : null,
-            fingerprint
+            fingerprint: result.fingerprint,
+            revision: result.revision
           })
-        } catch {
-          /* 落账是副产物：manifest 写不动时质检结果仍然有效 */
+          report = `${dir.replaceAll('\\', '/').replace(/\/$/, '')}/manifest.json#qaReport`
+        } catch (err) {
+          warnings.push(`质检报告写入失败：${String(err)}`)
         }
 
         const pages = args.pages as number[] | undefined
-        return { ok: true, ...result, ...(pages === undefined ? {} : { pages }) }
+        return { ok: true, ...result, warnings, ...(report ? { report } : {}), ...await presentProject(ctx, exec, cwd, dir, { focus: true }), ...(pages === undefined ? {} : { pages }) }
       } catch (err) {
         return toolError(err)
       }

@@ -103,9 +103,7 @@ import {
   type ChartSpec,
   type Color,
   type ColorTransform,
-  type CustomGeometryInput,
   type Emu,
-  type GeomCommand,
   type GradientFillOptions,
   type PatternFillOptions,
   type LineEndType,
@@ -121,17 +119,24 @@ import {
   type TextOutline,
   type TransitionOptions
 } from '@office-kit/pptx'
+import { imageSize } from 'image-size'
 import { pruneUnreachableParts } from './package-prune.js'
 import { applyChartPatches, chartPatchesOf, recordChartPatch, type ChartPatch, type GradientPaint, type PatternPaint, type PointLabelPatch } from './chart-patch.js'
 import { patternFallbackColor } from '../pptd/pattern-ink.js'
 import { PRESET_ADJUST_GUIDES } from './preset-adjust-guides.js'
 import type { Animation, ElementBase, MasterSpec, Page, PageTransition, Presentation, Theme } from '../pptd/schema.js'
 import { PLACEHOLDER_DEFAULT_LABELS } from '../pptd/schema.js'
+import {
+  DEFAULT_FONT_SLOTS, hasUsableFontFamily, normalizeFontFamily, type FontSlots
+} from '../pptd/typography.js'
 import { SVG_PAGE_TYPE } from '../pptd/schema-v2.js'
 import { compileSvgPage, themeHashOf } from '../svg/compiler.js'
 import { planSourceRestore } from '../reverse/restore.js'
 import { parseRichText, type RichParagraph, type RichRun } from './richtext.js'
 import type { BuildContext, DeckBuildResult, DeckEngine } from './types.js'
+import { svgPathToCustomGeometry } from './svg-path.js'
+import { applyCustomImageGeometry, recordCustomImageGeometry } from './image-geometry.js'
+export { arcToCubics } from './svg-path.js'
 
 /* ------------------------------------------------------------------ *
  * Units
@@ -238,9 +243,14 @@ function toEmu(px: number): Emu {
 
 class ThemeResolver {
   private readonly colors: Record<string, string>
+  private readonly theme: Theme
+  private defaultFont: FontSlots
 
   constructor(theme: Theme | undefined) {
-    this.colors = (theme?.colors ?? {}) as Record<string, string>
+    this.theme = theme ?? {}
+    this.colors = (this.theme.colors ?? {}) as Record<string, string>
+    const body = (this.theme.textStyles as Record<string, any> | undefined)?.body?.fontFamily
+    this.defaultFont = hasUsableFontFamily(body) ? normalizeFontFamily(body) : { ...DEFAULT_FONT_SLOTS }
   }
 
   /** Resolve a PPTD color to an engine Color; unknown $keys stay as-is (validation already flagged them). */
@@ -253,47 +263,28 @@ class ThemeResolver {
     return value as Color
   }
 
-  /** Resolve a possibly-{latin,ea} font family into engine font fields. */
-  fontFamily(value: unknown): { font?: string; fontEastAsian?: string } {
-    if (typeof value === 'string') {
-      // A comma stack is the CSS-style latin,ea pair the reverse map writes
-      // (e.g. "Liter, MiSans"); OOXML has two separate slots, so the stack
-      // must be split — writing it whole produces an illegal typeface name.
-      const parts = splitFontStack(value)
-      if (parts.length === 0) return {}
-      return { font: parts[0], fontEastAsian: parts.length > 1 ? parts[1] : parts[0] }
+  /** Resolve both OOXML font slots, with style/body inheritance for omitted values. */
+  fontFamily(value: unknown, styleKey?: string): FontSlots {
+    let candidate = value
+    if (candidate === undefined) {
+      const styles = this.theme.textStyles as Record<string, any> | undefined
+      candidate = styles?.[styleKey ?? 'body']?.fontFamily ?? styles?.body?.fontFamily
     }
-    if (value && typeof value === 'object') {
-      const rec = value as { latin?: unknown; ea?: unknown }
-      const out: { font?: string; fontEastAsian?: string } = {}
-      if (typeof rec.latin === 'string') out.font = rec.latin
-      if (typeof rec.ea === 'string') out.fontEastAsian = rec.ea
-      return out
-    }
-    return {}
+    return normalizeFontFamily(candidate, this.defaultFont)
+  }
+
+  /** Imported archives contribute their existing minor theme as the omitted-run fallback. */
+  useArchiveDefaults(fonts: { minorLatin?: string; minorEastAsian?: string }): void {
+    this.defaultFont = normalizeFontFamily({ latin: fonts.minorLatin, ea: fonts.minorEastAsian })
   }
 
   /** Record a font family string into fontsUsed. */
   static collectFont(into: Set<string>, value: unknown): void {
-    if (typeof value === 'string') {
-      for (const part of splitFontStack(value)) into.add(part)
-    } else if (value && typeof value === 'object') {
-      const rec = value as { latin?: unknown; ea?: unknown }
-      if (typeof rec.latin === 'string') into.add(rec.latin)
-      if (typeof rec.ea === 'string') into.add(rec.ea)
-    }
+    if (!hasUsableFontFamily(value)) return
+    const slots = normalizeFontFamily(value)
+    into.add(slots.font)
+    into.add(slots.fontEastAsian)
   }
-}
-
-/** CSS generic family keywords never map onto an OOXML typeface slot. */
-const GENERIC_FAMILIES = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'default'])
-
-/** Split a CSS-style font stack ("Liter, MiSans") into plain family names. */
-function splitFontStack(value: string): string[] {
-  return value
-    .split(',')
-    .map((s) => s.trim().replace(/^["']+|["']+$/g, ''))
-    .filter((s) => s !== '' && !GENERIC_FAMILIES.has(s.toLowerCase()))
 }
 
 /* ------------------------------------------------------------------ *
@@ -348,7 +339,7 @@ function resolveContent(
   const out: ResolvedContent = {
     fontSize: pick<number>('fontSize'),
     color: resolver.color(colorRaw),
-    font: resolver.fontFamily(fontFamily),
+    font: resolver.fontFamily(fontFamily, styleKey ?? undefined),
     bold: pick<boolean>('bold'),
     italic: pick<boolean>('italic'),
     lineHeight: pick<number>('lineHeight'),
@@ -413,7 +404,7 @@ function richRunsToSpecs(
       runs,
       // endFormat keeps empty paragraphs' height stable.
       ...(runs.length === 0 && base.fontSize !== undefined
-        ? { endFormat: { size: base.fontSize, ...(base.color !== undefined ? { color: base.color } : {}) } }
+        ? { endFormat: { size: base.fontSize, ...base.font, ...(base.color !== undefined ? { color: base.color } : {}) } }
         : {})
     }
     specs.push(spec)
@@ -464,7 +455,7 @@ function runToSpecs(run: RichRun, base: ResolvedContent, resolver: ThemeResolver
   const colorRaw = run.style.color !== undefined ? run.style.color : base.color
   const color = typeof colorRaw === 'string' ? resolver.color(colorRaw) : colorRaw
   if (color !== undefined) format.color = color
-  if (run.style.fontFamily !== undefined) {
+  if (hasUsableFontFamily(run.style.fontFamily)) {
     ThemeResolver.collectFont(fonts, run.style.fontFamily)
     Object.assign(format, resolver.fontFamily(run.style.fontFamily))
   } else {
@@ -928,6 +919,8 @@ function buildPlaceholder(
   return shape
 }
 
+class InvalidImageInputError extends Error {}
+
 function buildImage(
   slide: SlideData,
   element: Record<string, unknown>,
@@ -937,31 +930,65 @@ function buildImage(
 ): SlideShapeData | null {
   const where = `元素 ${String(element.elementId)}`
   const [x, y, w, h] = (element.bounds as number[]) ?? [0, 0, 100, 100]
-  const fit = (element.fit as { mode?: string } | undefined)?.mode
-  const engineFit = fit === 'contain' ? 'contain' : 'fill'
-  if (fit === 'cover' || fit === undefined) {
-    // cover ≈ fill unless crop given; cover needs intrinsic size the library
-    // only reads for PNG/JPEG — approximate with fill + crop.
-  }
-  const shape = addSlideImage(slide, bytes, { x: toEmu(x), y: toEmu(y), w: toEmu(w), h: toEmu(h), fit: engineFit })
+  const fit = typeof element.fit === 'string' ? element.fit : 'cover'
+  let fittedBounds: [number, number, number, number] = [x, y, w, h]
   const crop = element.crop as { left?: number; top?: number; right?: number; bottom?: number } | undefined
-  if (crop) {
-    setShapeImageCrop(shape, {
-      left: crop.left ?? 0,
-      top: crop.top ?? 0,
-      right: crop.right ?? 0,
-      bottom: crop.bottom ?? 0
-    })
+  let combinedCrop = crop ? {
+    left: crop.left ?? 0, top: crop.top ?? 0, right: crop.right ?? 0, bottom: crop.bottom ?? 0
+  } : undefined
+  if (fit === 'cover' || fit === 'contain') {
+    const dimensions = imageSize(bytes)
+    if (!dimensions.width || !dimensions.height || w <= 0 || h <= 0) {
+      throw new InvalidImageInputError(`${where}：cover 需要有效的图片尺寸与目标框`)
+    }
+    const manual = combinedCrop ?? { left: 0, top: 0, right: 0, bottom: 0 }
+    const availableWidth = 1 - manual.left - manual.right
+    const availableHeight = 1 - manual.top - manual.bottom
+    if (availableWidth <= 0 || availableHeight <= 0) throw new InvalidImageInputError(`${where}：crop 已裁掉整张图片`)
+    const availableRatio = (dimensions.width * availableWidth) / (dimensions.height * availableHeight)
+    const targetRatio = w / h
+    if (fit === 'contain') {
+      const width = Math.min(w, h * availableRatio)
+      const height = Math.min(h, w / availableRatio)
+      fittedBounds = [x + (w - width) / 2, y + (h - height) / 2, width, height]
+    } else if (availableRatio > targetRatio) {
+      combinedCrop = { ...manual }
+      const extra = (1 - targetRatio / availableRatio) * availableWidth / 2
+      combinedCrop.left += extra
+      combinedCrop.right += extra
+    } else if (availableRatio < targetRatio) {
+      combinedCrop = { ...manual }
+      const extra = (1 - availableRatio / targetRatio) * availableHeight / 2
+      combinedCrop.top += extra
+      combinedCrop.bottom += extra
+    }
   }
+  const [fx, fy, fw, fh] = fittedBounds
+  const shape = addSlideImage(slide, bytes, { x: toEmu(fx), y: toEmu(fy), w: toEmu(fw), h: toEmu(fh), fit: 'fill' })
+  if (combinedCrop) setShapeImageCrop(shape, combinedCrop)
   const cropShape = element.cropShape as Record<string, unknown> | undefined
-  if (cropShape && typeof cropShape.shapeName === 'string' && cropShape.shapeName !== 'rect') {
+  if (cropShape !== undefined) {
+    if (!cropShape || typeof cropShape !== 'object' || typeof cropShape.shapeName !== 'string') {
+      throw new InvalidImageInputError(`${where}：cropShape 必须包含字符串 shapeName`)
+    }
     if (cropShape.shapeName === 'custom') {
-      ctx.warnings.push(`${where}：cropShape custom 暂不支持，已按矩形裁剪`)
-    } else {
+      const viewBox = cropShape.viewBox
+      if (!Array.isArray(viewBox) || viewBox.length !== 2 || typeof cropShape.path !== 'string') {
+        throw new InvalidImageInputError(`${where}：cropShape.custom 需要 viewBox:[w,h] 与 path`)
+      }
+      let geometry
+      try {
+        geometry = svgPathToCustomGeometry(cropShape.path, viewBox as [number, number], ctx, where, true)
+      } catch (error) {
+        throw new InvalidImageInputError((error as Error).message)
+      }
+      if (!geometry) throw new InvalidImageInputError(`${where}：cropShape.custom 没有有效轮廓`)
+      recordCustomImageGeometry(slide, getShapeId(shape), geometry)
+    } else if (cropShape.shapeName !== 'rect') {
       try {
         setShapePreset(shape, cropShape.shapeName as never)
-      } catch {
-        ctx.warnings.push(`${where}：cropShape ${String(cropShape.shapeName)} 不是合法预设形状`)
+      } catch (error) {
+        throw new InvalidImageInputError(`${where}：cropShape ${cropShape.shapeName} 不是合法预设形状：${(error as Error).message}`)
       }
     }
   }
@@ -974,7 +1001,7 @@ function buildImage(
   }
   applyBorder(shape, element.border as Record<string, unknown> | undefined, resolver)
   applyShadow(shape, element.shadow as Record<string, unknown> | undefined, resolver)
-  applyCommonGeometry(shape, element as ElementBase, ctx, where)
+  applyCommonGeometry(shape, { ...element, bounds: fittedBounds } as ElementBase, ctx, where)
   return shape
 }
 
@@ -1846,230 +1873,6 @@ function numOrNull(value: number | string | null | undefined): number | null {
 }
 
 /* ------------------------------------------------------------------ *
- * SVG path → CustomGeometryInput (custom shapes, spec §5 Shape.custom)
- * ------------------------------------------------------------------ */
-
-const PATH_SCALE = 1000
-
-function svgPathToCustomGeometry(
-  path: string,
-  viewBox: [number, number],
-  ctx: BuildContext,
-  where: string
-): CustomGeometryInput | null {
-  const tokens = path.match(/[MmLlHhVvCcSsQqZzAa]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g)
-  if (!tokens) return null
-  // CustomGeometryInput.paths — each path carries its own w/h (viewBox space).
-  const paths: CustomGeometryInput['paths'][number][] = []
-  let commands: GeomCommand[] = []
-  let cx = 0
-  let cy = 0
-  let startX = 0
-  let startY = 0
-  // Second control point of the previous C/S segment, for S reflection.
-  let lastCubic: { x: number; y: number } | null = null
-  let nextCubic: { x: number; y: number } | null = null
-  let i = 0
-  let cmd = ''
-  const num = () => Number(tokens[i++])
-  const pushMove = (x: number, y: number) => commands.push({ kind: 'moveTo', pt: { x, y } })
-  const pushLine = (x: number, y: number) => commands.push({ kind: 'lnTo', pt: { x, y } })
-  const pushCubic = (x1: number, y1: number, x2: number, y2: number, x: number, y: number) =>
-    commands.push({ kind: 'cubicBezTo', pts: [{ x: x1, y: y1 }, { x: x2, y: y2 }, { x, y }] })
-  // DrawingML 路径坐标是整数：按 PATH_SCALE 放大 viewBox 与全部点，保住小数精度。
-  const scalePt = (p: { x: number; y: number }) => ({ x: Math.round(p.x * PATH_SCALE), y: Math.round(p.y * PATH_SCALE) })
-  const flush = () => {
-    if (commands.length > 0) {
-      const scaled = commands.map((c): GeomCommand => {
-        if (c.kind === 'moveTo' || c.kind === 'lnTo') return { kind: c.kind, pt: scalePt(c.pt) }
-        if (c.kind === 'cubicBezTo') return { kind: 'cubicBezTo', pts: [scalePt(c.pts[0]), scalePt(c.pts[1]), scalePt(c.pts[2])] }
-        return c
-      })
-      paths.push({ w: Math.round(viewBox[0] * PATH_SCALE), h: Math.round(viewBox[1] * PATH_SCALE), commands: scaled })
-    }
-    commands = []
-  }
-
-  while (i < tokens.length) {
-    const t = tokens[i]
-    if (/^[A-Za-z]$/.test(t)) {
-      cmd = t
-      i++
-      if (cmd === 'Z' || cmd === 'z') {
-        commands.push({ kind: 'close' })
-        cx = startX
-        cy = startY
-        lastCubic = null
-        continue
-      }
-    }
-    const rel = cmd === cmd.toLowerCase()
-    const op = cmd.toUpperCase()
-    nextCubic = null
-    try {
-      if (op === 'M') {
-        const x = num()
-        const y = num()
-        cx = rel ? cx + x : x
-        cy = rel ? cy + y : y
-        // Subpaths stay in one <a:path>: DrawingML fills a path's subpaths with the
-        // even-odd rule, so an inner ring cuts a hole as it does in the icon source.
-        pushMove(cx, cy)
-        startX = cx
-        startY = cy
-        cmd = rel ? 'l' : 'L' // implicit lineTo after M
-      } else if (op === 'L') {
-        const x = num()
-        const y = num()
-        cx = rel ? cx + x : x
-        cy = rel ? cy + y : y
-        pushLine(cx, cy)
-      } else if (op === 'H') {
-        const x = num()
-        cx = rel ? cx + x : x
-        pushLine(cx, cy)
-      } else if (op === 'V') {
-        const y = num()
-        cy = rel ? cy + y : y
-        pushLine(cx, cy)
-      } else if (op === 'C') {
-        const x1 = num()
-        const y1 = num()
-        const x2 = num()
-        const y2 = num()
-        const x = num()
-        const y = num()
-        const p1 = rel ? { x: cx + x1, y: cy + y1 } : { x: x1, y: y1 }
-        const p2 = rel ? { x: cx + x2, y: cy + y2 } : { x: x2, y: y2 }
-        const p = rel ? { x: cx + x, y: cy + y } : { x, y }
-        pushCubic(p1.x, p1.y, p2.x, p2.y, p.x, p.y)
-        cx = p.x
-        cy = p.y
-        nextCubic = p2
-      } else if (op === 'S') {
-        const x2 = num()
-        const y2 = num()
-        const x = num()
-        const y = num()
-        const p1 = lastCubic ? { x: 2 * cx - lastCubic.x, y: 2 * cy - lastCubic.y } : { x: cx, y: cy }
-        const p2 = rel ? { x: cx + x2, y: cy + y2 } : { x: x2, y: y2 }
-        const p = rel ? { x: cx + x, y: cy + y } : { x, y }
-        pushCubic(p1.x, p1.y, p2.x, p2.y, p.x, p.y)
-        cx = p.x
-        cy = p.y
-        nextCubic = p2
-      } else if (op === 'Q') {
-        const x1 = num()
-        const y1 = num()
-        const x = num()
-        const y = num()
-        const q = rel ? { x: cx + x1, y: cy + y1 } : { x: x1, y: y1 }
-        const p = rel ? { x: cx + x, y: cy + y } : { x, y }
-        // Quadratic → cubic: both control points sit 2/3 of the way toward q.
-        pushCubic(cx + (2 / 3) * (q.x - cx), cy + (2 / 3) * (q.y - cy), p.x + (2 / 3) * (q.x - p.x), p.y + (2 / 3) * (q.y - p.y), p.x, p.y)
-        cx = p.x
-        cy = p.y
-      } else if (op === 'A') {
-        const rx = num()
-        const ry = num()
-        const rot = num()
-        const large = num() !== 0
-        const sweep = num() !== 0
-        const x = num()
-        const y = num()
-        const p = rel ? { x: cx + x, y: cy + y } : { x, y }
-        for (const seg of arcToCubics(cx, cy, rx, ry, rot, large, sweep, p.x, p.y)) pushCubic(...seg)
-        cx = p.x
-        cy = p.y
-      } else {
-        break
-      }
-      lastCubic = nextCubic
-    } catch {
-      ctx.warnings.push(`${where}：SVG 路径解析中断`)
-      break
-    }
-  }
-  flush()
-  if (paths.length === 0) return null
-  return { paths }
-}
-
-type CubicSegment = [number, number, number, number, number, number]
-
-/**
- * SVG elliptical arc (endpoint parameterization, SVG 1.1 Appendix F.6) →
- * cubic Bézier segments of at most 90° each. Out-of-range radii are scaled up
- * per F.6.6; a zero radius degenerates to a straight line.
- */
-export function arcToCubics(
-  x1: number,
-  y1: number,
-  rxIn: number,
-  ryIn: number,
-  rotationDeg: number,
-  large: boolean,
-  sweep: boolean,
-  x2: number,
-  y2: number
-): CubicSegment[] {
-  if (x1 === x2 && y1 === y2) return []
-  let rx = Math.abs(rxIn)
-  let ry = Math.abs(ryIn)
-  if (rx === 0 || ry === 0) return [[x1, y1, x2, y2, x2, y2]]
-  const phi = (rotationDeg * Math.PI) / 180
-  const cos = Math.cos(phi)
-  const sin = Math.sin(phi)
-  const dx = (x1 - x2) / 2
-  const dy = (y1 - y2) / 2
-  const x1p = cos * dx + sin * dy
-  const y1p = -sin * dx + cos * dy
-  const lambda = (x1p * x1p) / (rx * rx) + (y1p * y1p) / (ry * ry)
-  if (lambda > 1) {
-    const s = Math.sqrt(lambda)
-    rx *= s
-    ry *= s
-  }
-  const num = rx * rx * ry * ry - rx * rx * y1p * y1p - ry * ry * x1p * x1p
-  const den = rx * rx * y1p * y1p + ry * ry * x1p * x1p
-  const coef = (large === sweep ? -1 : 1) * Math.sqrt(Math.max(0, num / den))
-  const cxp = (coef * rx * y1p) / ry
-  const cyp = (-coef * ry * x1p) / rx
-  const cx = cos * cxp - sin * cyp + (x1 + x2) / 2
-  const cy = sin * cxp + cos * cyp + (y1 + y2) / 2
-  const angle = (ux: number, uy: number, vx: number, vy: number) => {
-    const a = Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)
-    return a
-  }
-  const theta1 = angle(1, 0, (x1p - cxp) / rx, (y1p - cyp) / ry)
-  let delta = angle((x1p - cxp) / rx, (y1p - cyp) / ry, (-x1p - cxp) / rx, (-y1p - cyp) / ry)
-  if (!sweep && delta > 0) delta -= 2 * Math.PI
-  if (sweep && delta < 0) delta += 2 * Math.PI
-  const count = Math.max(1, Math.ceil(Math.abs(delta) / (Math.PI / 2) - 1e-9))
-  const step = delta / count
-  const k = (4 / 3) * Math.tan(step / 4)
-  const point = (t: number) => ({
-    x: cx + rx * Math.cos(t) * cos - ry * Math.sin(t) * sin,
-    y: cy + rx * Math.cos(t) * sin + ry * Math.sin(t) * cos
-  })
-  const deriv = (t: number) => ({
-    x: -rx * Math.sin(t) * cos - ry * Math.cos(t) * sin,
-    y: -rx * Math.sin(t) * sin + ry * Math.cos(t) * cos
-  })
-  const out: CubicSegment[] = []
-  for (let n = 0; n < count; n++) {
-    const a = theta1 + n * step
-    const b = a + step
-    const pa = point(a)
-    const pb = n === count - 1 ? { x: x2, y: y2 } : point(b)
-    const da = deriv(a)
-    const db = deriv(b)
-    out.push([pa.x + k * da.x, pa.y + k * da.y, pb.x - k * db.x, pb.y - k * db.y, pb.x, pb.y])
-  }
-  return out
-}
-
-/* ------------------------------------------------------------------ *
  * Animations & transitions
  * ------------------------------------------------------------------ */
 
@@ -2288,41 +2091,29 @@ const THEME_COLOR_SLOTS = [
  * Both setters throw when the package has no theme part; failures degrade
  * to a warning, never abort the build.
  */
-function applyDeckTheme(pres: PresentationData, theme: Theme | undefined, warnings: string[]): void {
-  if (theme === undefined) return
-
-  const familyOf = (key: string): { latin?: string; ea?: string } => {
-    const fam = theme.textStyles?.[key]?.fontFamily as unknown
-    if (typeof fam === 'string') {
-      const parts = splitFontStack(fam)
-      return parts.length > 0 ? { latin: parts[0], ea: parts.length > 1 ? parts[1] : parts[0] } : {}
-    }
-    if (fam && typeof fam === 'object') {
-      const rec = fam as { latin?: unknown; ea?: unknown }
-      return {
-        ...(typeof rec.latin === 'string' ? { latin: rec.latin } : {}),
-        ...(typeof rec.ea === 'string' ? { ea: rec.ea } : {})
-      }
-    }
-    return {}
-  }
-  const title = familyOf('title')
-  const body = familyOf('body')
+function applyDeckTheme(
+  pres: PresentationData,
+  theme: Theme | undefined,
+  warnings: string[],
+  existing?: { majorLatin?: string; majorEastAsian?: string; minorLatin?: string; minorEastAsian?: string }
+): void {
+  const title = normalizeFontFamily(theme?.textStyles?.title?.fontFamily, normalizeFontFamily({
+    latin: existing?.majorLatin, ea: existing?.majorEastAsian
+  }))
+  const body = normalizeFontFamily(theme?.textStyles?.body?.fontFamily, normalizeFontFamily({
+    latin: existing?.minorLatin, ea: existing?.minorEastAsian
+  }))
   const fontsInput: PresentationFontsInput = {
-    ...(title.latin !== undefined ? { majorLatin: title.latin } : {}),
-    ...(title.ea !== undefined ? { majorEastAsian: title.ea } : {}),
-    ...(body.latin !== undefined ? { minorLatin: body.latin } : {}),
-    ...(body.ea !== undefined ? { minorEastAsian: body.ea } : {})
+    majorLatin: title.font, majorEastAsian: title.fontEastAsian,
+    minorLatin: body.font, minorEastAsian: body.fontEastAsian
   }
-  if (Object.keys(fontsInput).length > 0) {
-    try {
-      setPresentationFonts(pres, fontsInput)
-    } catch (err) {
-      warnings.push(`主题字体方案写入失败：${(err as Error).message}`)
-    }
+  try {
+    setPresentationFonts(pres, fontsInput)
+  } catch (err) {
+    warnings.push(`主题字体方案写入失败：${(err as Error).message}`)
   }
 
-  const colors = (theme.colors ?? {}) as Record<string, unknown>
+  const colors = (theme?.colors ?? {}) as Record<string, unknown>
   const slots: Record<string, string> = {}
   for (const key of THEME_COLOR_SLOTS) {
     const value = colors[key]
@@ -2439,12 +2230,14 @@ export function createOfficeKitEngine(): DeckEngine {
       let pres: PresentationData
       let archiveSlides: SlideData[] = []
       const layoutByPart = new Map<string, SlideLayoutData>()
+      const sourceReview = { restoredPages: [] as number[], archiveHasBodyFont: false }
       if (archive) {
         pres = await loadPresentation(archive)
         archiveSlides = [...getSlides(pres)]
         for (const layout of getSlideLayouts(pres)) layoutByPart.set(getSlideLayoutPartName(layout), layout)
+        let srcFonts: ReturnType<typeof getPresentationFonts> = null
         try {
-          const srcFonts = getPresentationFonts(pres)
+          srcFonts = getPresentationFonts(pres)
           if (srcFonts) {
             for (const f of [srcFonts.majorLatin, srcFonts.majorEastAsian, srcFonts.majorComplexScript,
               srcFonts.minorLatin, srcFonts.minorEastAsian, srcFonts.minorComplexScript]) {
@@ -2452,8 +2245,17 @@ export function createOfficeKitEngine(): DeckEngine {
             }
           }
         } catch {
-          // 字体表缺失不阻断导出。
+          // 字体表缺失时使用全局兜底。
         }
+        const archiveFonts = {
+          majorLatin: srcFonts?.majorLatin ?? undefined,
+          majorEastAsian: srcFonts?.majorEastAsian ?? undefined,
+          minorLatin: srcFonts?.minorLatin ?? undefined,
+          minorEastAsian: srcFonts?.minorEastAsian ?? undefined
+        }
+        sourceReview.archiveHasBodyFont = hasUsableFontFamily({ latin: archiveFonts.minorLatin, ea: archiveFonts.minorEastAsian })
+        resolver.useArchiveDefaults(archiveFonts)
+        applyDeckTheme(pres, undefined, warnings, archiveFonts)
       } else {
         // createPresentation only offers 16:9 / 4:3 canvases; we immediately
         // override with the exact deck size via setSlideSize.
@@ -2488,6 +2290,7 @@ export function createOfficeKitEngine(): DeckEngine {
         if (archive && from !== null && from !== undefined && archiveSlides[from]) {
           const slide = archiveSlides[from]
           reused.add(slide)
+          sourceReview.restoredPages.push(pageIndex + 1)
           slides.push(slide)
           shapesPerPage.set(pageIndex, new Map())
           continue
@@ -2607,6 +2410,9 @@ export function createOfficeKitEngine(): DeckEngine {
                 warnings.push(`${pageLabel}：未知元素类型 ${String(type)}，已跳过`)
             }
           } catch (err) {
+            if (type === 'image' || err instanceof InvalidImageInputError) {
+              throw new InvalidImageInputError(`${pageLabel}：元素 ${String(record.elementId)} 的图片构建失败：${err instanceof Error ? err.message : String(err)}`, { cause: err })
+            }
             if (err instanceof MediaLoadError) throw err
             warnings.push(`${pageLabel}：元素 ${String(record.elementId)}（${String(type)}）构建失败：${(err as Error).message}`)
             shape = null
@@ -2664,6 +2470,7 @@ export function createOfficeKitEngine(): DeckEngine {
         slides,
         shapes: shapesPerPage,
         warnings,
+        sourceReview,
         fontsUsed: [...fonts]
       }
     },
@@ -2672,7 +2479,8 @@ export function createOfficeKitEngine(): DeckEngine {
       const pres = native as PresentationData
       const saved = await savePresentation(pres)
       const patched = applyChartPatches(saved, chartPatchesOf(pres), (slide) => getSlideIndex(pres, slide as SlideData))
-      return pruneUnreachableParts(patched).bytes
+      const withImageGeometry = applyCustomImageGeometry(getSlides(pres), patched)
+      return pruneUnreachableParts(withImageGeometry).bytes
     }
   }
 }

@@ -5,7 +5,8 @@
  */
 import { computeProjectFingerprint } from '../core/release/fingerprint.js'
 import { releaseProject } from '../core/release/release.js'
-import { renderSummary, resultSchema, resolveSessionCwd, toolError, type PluginToolCtx } from './shared.js'
+import { panelResultProperties, renderSummary, resultSchema, resolveSessionCwd, toolError, type PluginToolCtx } from './shared.js'
+import { presentProject } from './present.js'
 
 export function registerExportTool(ctx: PluginToolCtx): (() => void) | undefined {
   const off = ctx.tools.register({
@@ -37,6 +38,8 @@ export function registerExportTool(ctx: PluginToolCtx): (() => void) | undefined
         warnings: { type: 'array', items: { type: 'string' } },
         fontEmbed: { type: 'object', additionalProperties: true },
         postflight: { type: 'object', additionalProperties: true },
+        preview: { type: 'object', additionalProperties: true, properties: { performed: { type: 'boolean' }, reason: { type: 'string' } } },
+        ...panelResultProperties,
         check: {
           type: 'object',
           additionalProperties: true,
@@ -74,7 +77,9 @@ export function registerExportTool(ctx: PluginToolCtx): (() => void) | undefined
           bytes: rel.bytes.byteLength,
           sha256: rel.sha256,
           fontsUsed: rel.fontsUsed,
-          warnings: rel.buildWarnings,
+          warnings: [...rel.buildWarnings, ...(rel.fontEmbed?.warnings ?? []), ...(rel.preview.performed ? rel.preview.missingFonts.map((f) => `预览缺少字体：${f}`) : [rel.preview.reason])],
+          preview: rel.preview,
+          ...await presentProject(ctx, exec, cwd, dir, { focus: true }),
           fontEmbed: rel.fontEmbed
             ? {
                 mode: rel.fontEmbed.mode,
