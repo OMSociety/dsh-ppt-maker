@@ -912,7 +912,6 @@ export function candlestickModelOf(content: Rec, theme: ThemeLike | null | undef
   if (!rows.length) return null
   const upFill = resolveColor(recOf(spec.upBars).fill, theme) ?? '#d93a2b'
   const downFill = resolveColor(recOf(spec.downBars).fill, theme) ?? '#2a9d5c'
-  const lineColor = lineOf(spec.wickStyle, theme, '#555555')?.color ?? '#555555'
   const frame = chartFrameOf(content, size, [], { left: 44, right: 14, top: 14, bottom: 30 }, theme)
   const { plot } = frame
   const axis = axisOf(content.yAxis)

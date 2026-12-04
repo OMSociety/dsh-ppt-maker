@@ -2,7 +2,6 @@
  * 表格的轻量 DOM 直渲：直接消费 PPTD 元素顶层的 rows / columnWidths / rowHeights / style。
  * 合并单元格用显式 gridRow/gridColumn 定位，避免稀疏 rows 被自动排版到错误位置。
  */
-import * as React from 'react'
 import type { ThemeLike } from '../render/resolve'
 import {
   tableCategoryStyleOf,

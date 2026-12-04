@@ -142,7 +142,7 @@ function SvgPageView({ src, width, height }: { src: string; width: number; heigh
         url = URL.createObjectURL(new Blob([bytes], { type: 'image/svg+xml' }))
         setObjectUrl(url)
       })
-      .catch((err: unknown) => {
+      .catch(() => {
         if (!controller.signal.aborted) setFailed(true)
       })
     return () => {
