@@ -48,7 +48,7 @@ export function Stage({ store, previewUrl }: { store: PptStore; previewUrl: stri
   return <div ref={stage} className="ppt-stage" data-page={state.currentPage + 1}>
     <PptdView page={page} size={state.deck?.size ?? [960, 540]} theme={deckTheme(state.deck)}
       resolveMedia={src => store.actions.mediaUrl(src)} className="ppt-stage-pptd" overlay={<>
-        {page && previewUrl && <PreviewImage key={previewUrl} src={previewUrl} hidden={active} page={state.currentPage + 1} />}
+        {page && previewUrl && <PreviewImage key={previewUrl} src={previewUrl} hidden={Boolean(textId && selectedId === textId)} page={state.currentPage + 1} />}
         {editable && <div ref={overlay} className="ppt-overlay" data-editing={active} role="group" tabIndex={0}
           aria-label={`第 ${state.currentPage + 1} 页画布，按 Enter 编辑`}
           onClick={e => { if (e.target === e.currentTarget) store.actions.setSelection([]) }}
