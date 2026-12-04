@@ -31,9 +31,11 @@ export function TextEditor({
   store,
   elementId,
   onDone,
+  onCancel,
 }: {
   store: PptStore
   elementId: string
+  onCancel: () => void
   onDone: () => void
 }) {
   const state = React.useSyncExternalStore(store.subscribe, store.getSnapshot)
@@ -44,7 +46,7 @@ export function TextEditor({
   const editor = textEditorModel(rawText)
 
   const ref = React.useRef<HTMLDivElement | null>(null)
-  const [committed, setCommitted] = React.useState(false)
+  const committed = React.useRef(false)
 
   React.useEffect(() => {
     const el = ref.current
@@ -66,13 +68,13 @@ export function TextEditor({
   const fontSize = typeof target.content?.fontSize === 'number' ? target.content.fontSize : undefined
 
   const commit = async (text: string) => {
-    if (committed) return
+    if (committed.current) return
     // 显示值原样交回 = 没动过：连归一化写入都免了（纯文本简写不会被打包成 <p>）。
     if (text === editor.display) {
       onDone()
       return
     }
-    setCommitted(true)
+    committed.current = true
     const nextValue = editor.commit(text)
     if (nextValue === rawText) {
       onDone()
@@ -80,7 +82,7 @@ export function TextEditor({
     }
     const ok = await store.actions.updateElement(elementId, { content: { ...(target.content ?? {}), text: nextValue } })
     if (ok) onDone()
-    else setCommitted(false) // 409 / 网络错误都要让人能再改改、再发
+    else committed.current = false // 409 / 网络错误都要让人能再改改、再发
   }
 
   return (
@@ -98,9 +100,10 @@ export function TextEditor({
         if (el) void commit(el.innerText)
       }}
       onKeyDown={(e) => {
-        if (e.key === 'Escape') {
+        if (e.key === 'Escape' && !e.nativeEvent.isComposing) {
           e.stopPropagation()
-          onDone()
+          committed.current = true
+          onCancel()
           return
         }
         if ((e.key === 'Enter' || e.key === 'NumpadEnter') && (e.ctrlKey || e.metaKey)) {

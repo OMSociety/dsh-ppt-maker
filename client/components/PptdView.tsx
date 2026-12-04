@@ -68,7 +68,7 @@ export function PptdView({ page, size, theme, resolveMedia, overlay, className }
 
   // 跟随容器尺寸重算缩放：contain 适配后对齐到设备像素，画布完整可见且居中。
   // 逻辑坐标系恒定 = size，缩放只发生在最外层。
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     const el = wrapRef.current
     if (!el) return
     const update = () => {

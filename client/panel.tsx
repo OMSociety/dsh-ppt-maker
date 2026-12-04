@@ -1,23 +1,4 @@
-/**
- * 工作台容器：Toolbar + 可收缩三栏（ThumbStrip | Stage | Inspector）。
- *
- * 视图只管读 store 快照 + 调 actions，不自己发请求、不自己记时序——那是 `store.ts` 的活。
- * 组件分布：
- *   - Toolbar.tsx      撤销/重做/导出/页导航/冲突条
- *   - ProjectList.tsx  没打开工程时的工程卡片列表（含「让模型导入」引导）
- *   - ThumbStrip.tsx   页缩略图竖条（左栏，可收缩）：PptdView DOM 直渲 + 点选 / 拖拽排序 / 页操作
- *   - Stage.tsx        画布：PptdView DOM 直渲 + ElementOverlay 透明选择框 + TextEditor 就地编辑
- *   - Inspector.tsx    属性面板（右栏，可收缩）：选中元素才展开
- *
- * 两栏收起策略不同，且收起时都不渲染对应组件（不占渲染开销）：
- *   - 左栏「收起留把手」（16px 细条），默认展开，点把手收起/展开；
- *   - 右栏「收起即完全消失，不留把手」——只有选中元素才渲染属性面板；取消选择（点空白）
- *     或点面板头的收起钮即消失。再展开的唯一入口是点选元素：改选别的元素自动弹开，
- *     手动收起后本次选中不再弹开，直到改选。
- *
- * 「精确预览」即「导出 .pptx」（Toolbar 按钮）——宿主一次性走完 buildProjectDeck →
- * libreoffice-kit 渲页，不在面板里另起炉灶。
- */
+/** 工作台：工程工具、页列表、画布与元素属性。 */
 import * as React from 'react'
 import type { PptStore } from './store'
 import { api, type OpenApplication } from './api'
@@ -28,7 +9,7 @@ import { Stage } from './components/Stage'
 import { Inspector } from './components/Inspector'
 import { HistoryDrawer } from './components/HistoryDrawer'
 import { Toolbar } from './components/Toolbar'
-import { previewViewOf, type WorkbenchViewMode } from './render/preview'
+import { previewViewOf } from './render/preview'
 
 /** 右侧栏标签页（tab chip）里那个小标题：品牌图 + 「PPT 工作台」。 */
 export function Title() {
@@ -281,38 +262,12 @@ export function SkeletonPanel({ store }: { store: PptStore }) {
 
   // ── 左右栏展开态（面板本地 UI 态，非工程数据，不进 store）──
   const [leftOpen, setLeftOpen] = React.useState(true)
-  const [rightOpen, setRightOpen] = React.useState(false)
-  // 版本历史抽屉：顶栏「历史」按钮开合；恢复成功后抽屉自己关。
   const [historyOpen, setHistoryOpen] = React.useState(false)
-  // 用户只选择偏好；版本失配时由 previewViewOf 强制回到可编辑 DOM。
-  const [viewMode, setViewMode] = React.useState<WorkbenchViewMode>('preview')
-  // 右栏「手动收起」的标记：记下被收起时的元素 id——只有改选**别的**元素才重置，
-  // 同元素重选不弹开。取消选择（点空白）时清空。
-  const rightDismissedFor = React.useRef<string | null>(null)
-
-  const selectedId = state.selection && state.selection.ids.length ? state.selection.ids[0] : null
-  React.useEffect(() => {
-    if (selectedId) {
-      // 换了一个元素（或首次选中）：清掉手动收起标记，让属性面板自动展开。
-      if (rightDismissedFor.current !== selectedId) {
-        rightDismissedFor.current = null
-        setRightOpen(true)
-      }
-    } else {
-      // 取消选择：收起，并清掉手动收起标记（下次选中又可自动展开）。
-      setRightOpen(false)
-      rightDismissedFor.current = null
-    }
-  }, [selectedId])
-
-  const closeRight = () => {
-    rightDismissedFor.current = selectedId
-    setRightOpen(false)
-  }
-
+  const selectedId = state.selection?.ids[0]
+  const [dismissedSelection, dismissSelection] = React.useState<typeof state.selection>(null)
   const activeProject = state.projects.find((project) => project.key === state.activeKey) ?? null
   const manifestRevision = state.externalChange?.revision ?? state.conflict?.revision ?? state.lastSeenRevision
-  const preview = previewViewOf(state.sessionId, activeProject, manifestRevision, state.currentPage, state.draft ? 'edit' : viewMode)
+  const preview = previewViewOf(state.sessionId, activeProject, manifestRevision, state.currentPage)
 
   return (
     <div className="ppt-root" ref={root}>
@@ -320,10 +275,7 @@ export function SkeletonPanel({ store }: { store: PptStore }) {
         store={store}
         historyOpen={historyOpen}
         onShowHistory={() => setHistoryOpen((v) => !v)}
-        viewMode={preview.showPreview ? 'preview' : 'edit'}
-        previewAvailable={preview.available}
         previewStale={preview.stale}
-        onViewModeChange={setViewMode}
       />
       {state.status === 'loading' && <BlankLoading hint={state.loadingHint} />}
       {state.status === 'error' && <BlankError error={state.error || '面板载入失败'} onRetry={() => void store.actions.init()} />}
@@ -361,25 +313,12 @@ export function SkeletonPanel({ store }: { store: PptStore }) {
             </button>
           )}
 
-          {preview.showPreview && preview.imageUrl ? (
-            <div className="ppt-stage">
-              <img
-                key={preview.imageUrl}
-                className="ppt-final-preview"
-                src={preview.imageUrl}
-                alt={`第 ${state.currentPage + 1} 页成品预览`}
-                onError={() => setViewMode('edit')}
-                draggable={false}
-              />
-            </div>
-          ) : (
-            <Stage store={store} />
-          )}
+          <Stage key={`${state.activeKey}:${state.deckPages[state.currentPage]}`} store={store}
+            previewUrl={state.draft || state.saving || state.conflict || state.externalChange ? null : preview.imageUrl} />
 
-          {/* 右栏：属性面板（选中元素才渲染；收起即完全消失，不留把手） */}
-          {rightOpen && !preview.showPreview ? (
+          {selectedId && state.selection !== dismissedSelection ? (
             <div className="ppt-rail ppt-rail-right">
-              <Inspector store={store} onCollapse={closeRight} />
+              <Inspector store={store} onCollapse={() => dismissSelection(state.selection)} />
             </div>
           ) : null}
 

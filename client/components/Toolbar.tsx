@@ -8,24 +8,17 @@
 import * as React from 'react'
 import type { PptStore } from '../store'
 import { ExportGlyph, HistoryGlyph, RedoGlyph, UndoGlyph } from '../icons'
-import type { WorkbenchViewMode } from '../render/preview'
 
 export function Toolbar({
   store,
   historyOpen,
   onShowHistory,
-  viewMode,
-  previewAvailable,
   previewStale,
-  onViewModeChange,
 }: {
   store: PptStore
   historyOpen?: boolean
   onShowHistory?: () => void
-  viewMode: WorkbenchViewMode
-  previewAvailable: boolean
   previewStale: boolean
-  onViewModeChange: (mode: WorkbenchViewMode) => void
 }) {
   const state = React.useSyncExternalStore(store.subscribe, store.getSnapshot)
   const disabled = !state.activeKey || state.saving
@@ -48,28 +41,6 @@ export function Toolbar({
           </span>
         ) : null}
         <span className="ppt-spacer" />
-        {state.activeKey ? (
-          <span className="ppt-view-modes" role="group" aria-label="工作台视图">
-            <button
-              type="button"
-              className={`ppt-btn ppt-btn-mode${viewMode === 'edit' ? ' ppt-btn-on' : ''}`}
-              aria-pressed={viewMode === 'edit'}
-              onClick={() => onViewModeChange('edit')}
-            >
-              编辑视图
-            </button>
-            <button
-              type="button"
-              className={`ppt-btn ppt-btn-mode${viewMode === 'preview' ? ' ppt-btn-on' : ''}`}
-              aria-pressed={viewMode === 'preview'}
-              disabled={!previewAvailable}
-              title={previewAvailable ? '查看最终渲染 PNG' : '渲染或导出后可查看成品预览'}
-              onClick={() => onViewModeChange('preview')}
-            >
-              成品预览
-            </button>
-          </span>
-        ) : null}
         <button
           type="button"
           className={`ppt-btn${historyOpen ? ' ppt-btn-on' : ''}`}

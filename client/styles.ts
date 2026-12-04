@@ -35,10 +35,6 @@ export const CSS = `
 .ppt-toolbar-project{display:inline-flex;align-items:baseline;gap:10px;min-width:0;flex:0 1 auto;overflow:hidden}
 .ppt-toolbar-project strong{font-weight:600;color:var(--dsw-alias-label-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto;min-width:0}
 .ppt-toolbar-meta{color:var(--dsw-alias-label-secondary);white-space:nowrap;flex:none}
-.ppt-view-modes{
-  display:inline-flex;gap:2px;padding:1px;flex:none;border-radius:6px;
-  background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);
-}
 .ppt-preview-stale{color:var(--dsw-alias-label-primary)}
 
 /* ── 主区（ThumbStrip | Stage | Inspector，左右栏可收缩）───────── */
@@ -50,7 +46,7 @@ export const CSS = `
   padding:6px;display:flex;flex-direction:column;gap:6px;
 }
 .ppt-stage{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;padding:10px;min-height:0}
-.ppt-final-preview{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.ppt-final-preview{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 .ppt-inspector{
   width:180px;flex:none;overflow-y:auto;
   border-left:1px solid var(--dsw-alias-border-l2);
@@ -60,7 +56,7 @@ export const CSS = `
 /* 左右栏容器（收起时不渲染内部组件，只留边缘把手） */
 .ppt-rail{display:flex;flex:none;min-height:0;position:relative}
 .ppt-rail-left{border-right:1px solid var(--dsw-alias-border-l2)}
-.ppt-rail-right{border-left:1px solid var(--dsw-alias-border-l2)}
+.ppt-rail-right{position:absolute;inset:0 0 0 auto;z-index:2;background:var(--dsw-alias-bg-base);border-left:1px solid var(--dsw-alias-border-l2)}
 .ppt-rail .ppt-thumbs,.ppt-rail .ppt-inspector{border:none}
 /* 栏内收起小按钮（与「新页」同处 .ppt-thumbs-head 一行，flex 居中对齐） */
 .ppt-rail-collapse{
@@ -304,19 +300,15 @@ export const CSS = `
 .pptd-line{box-sizing:border-box}
 
 /* Stage 画布 + 透明选择框 + 就地编辑器（overlay 在逻辑坐标系内，随 canvas scale） */
-.ppt-stage-empty{width:100%;height:100%}
-.ppt-overlay{position:absolute;inset:0;pointer-events:none}
-/* 激活态（Stage 用）：overlay 容器接收「点空白取消选择」，元素框仍各自 pointer-events:auto */
-.ppt-overlay-active{pointer-events:auto;cursor:default}
-.ppt-element{
-  position:absolute;pointer-events:auto;cursor:pointer;
-  border:1px dashed transparent;transition:border-color .12s ease,background-color .12s ease;
-  box-sizing:border-box;
-}
-.ppt-element:hover{border-color:var(--dsw-alias-border-l1);background:var(--dsw-alias-interactive-bg-hover)}
-.ppt-element-on{border-color:var(--dsw-alias-border-l1);border-style:solid;background:transparent}
-.ppt-element-on:focus-visible{outline:none;box-shadow:0 0 0 2px var(--dsw-alias-interactive-bg-hover)}
-.ppt-element-text{cursor:text}
+.ppt-stage-pptd .pptd-canvas{overflow:hidden}
+.ppt-overlay{position:absolute;inset:0;cursor:pointer}
+.ppt-overlay:focus-visible{outline:2px solid var(--dsw-alias-label-primary);outline-offset:-2px}
+.ppt-overlay[data-editing=true]{cursor:default}
+.ppt-element{position:absolute;cursor:pointer;border:1px dashed transparent;box-sizing:border-box}
+.ppt-overlay[data-editing=true] .ppt-element:hover{border-color:var(--dsw-alias-border-l1);background:var(--dsw-alias-interactive-bg-hover)}
+.ppt-element-on{border-color:var(--dsw-alias-label-primary);border-style:solid}
+.ppt-element:focus-visible{outline:2px solid var(--dsw-alias-label-primary);outline-offset:-2px}
+.ppt-overlay[data-editing=true] .ppt-element-text{cursor:text}
 
 /* ── 就地编辑器（盖在 Stage 上，bounds 与元素对齐）────────── */
 .ppt-textedit{

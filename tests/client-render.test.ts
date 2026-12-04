@@ -335,39 +335,22 @@ describe('preview · 成品 revision 与图片地址', () => {
   }
 
   it('manifest 与 preview.revision 相等且当前页有图时显示最终 PNG', () => {
-    const view = previewViewOf('s1', project, 7, 0, 'preview')
+    const view = previewViewOf('s1', project, 7, 0)
     expect(view).toEqual({
-      available: true,
       stale: false,
-      showPreview: true,
       imageUrl: '/ppt-maker/api/preview?sessionId=s1&key=k1&page=1&v=7&fp=abc&t=2026-12-04T04%3A00%3A00.000Z',
     })
     expect(previewImageUrl('s1', project.key, 1, 7, project.preview.fingerprint, project.preview.generatedAt)).toBe(view.imageUrl)
   })
 
   it('revision 失配时强制编辑 DOM，并报告有未渲染更改', () => {
-    const view = previewViewOf('s1', project, 8, 0, 'preview')
-    expect(view.available).toBe(true)
-    expect(view.stale).toBe(true)
-    expect(view.showPreview).toBe(false)
-    expect(view.imageUrl).toBeNull()
+    expect(previewViewOf('s1', project, 8, 0)).toEqual({ stale: true, imageUrl: null })
   })
 
-  it('用户选择编辑视图时，即使成品新鲜也保留编辑 DOM', () => {
-    expect(previewViewOf('s1', project, 7, 0, 'edit').showPreview).toBe(false)
-    expect(previewViewOf('s1', project, 7, 0, 'edit').stale).toBe(false)
-  })
-
-  it('无成品或当前页缺图时回落编辑 DOM', () => {
-    expect(previewViewOf('s1', { ...project, preview: null }, 7, 0, 'preview')).toEqual({
-      available: false,
-      stale: false,
-      showPreview: false,
-      imageUrl: null,
-    })
-    const missing = previewViewOf('s1', project, 7, 1, 'preview')
-    expect(missing.stale).toBe(false)
-    expect(missing.showPreview).toBe(false)
-    expect(missing.imageUrl).toBeNull()
+  it('无成品或当前页缺图时显示当前页内容', () => {
+    for (const view of [
+      previewViewOf('s1', { ...project, preview: null }, 7, 0),
+      previewViewOf('s1', project, 7, 1),
+    ]) expect(view).toEqual({ stale: false, imageUrl: null })
   })
 })

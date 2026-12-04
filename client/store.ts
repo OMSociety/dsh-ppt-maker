@@ -60,7 +60,7 @@ export interface PptState {
   pagesAst: Record<number, { page: unknown; revision: number }>
   /** 屏上正在看的那一页（ThumbStrip 点选后填）。 */
   currentPage: number
-  /** 画布上选中的元素；null = 没选。 */
+  /** null 为静态画布；编辑时 ids 为空表示点中了页内空白。 */
   selection: Selection | null
   /** 未提交草稿（防轮询覆盖）：由 TextEditor / Inspector 写入。 */
   draft: { baseRevision: number; ops: unknown[] } | null
@@ -105,6 +105,10 @@ function initialState(sessionId: string): PptState {
 export function createPptStore(sessionId: string) {
   let state = initialState(sessionId)
   const listeners = new Set<() => void>()
+  // 合并保存可沿用修订号；作废的是保存之前的那次渲染，新生成的索引仍可使用。
+  const invalidPreview = new Map<string, string>()
+  const previewStamp = (p: NonNullable<ProjectEntry['preview']>) => `${p.fingerprint}:${p.generatedAt}`
+  let pageRequest = 0
   let toastSeq = 0
   const toastTimers = new Set<ReturnType<typeof setTimeout>>()
   // 输入防抖：stage 之后过这么久才 flush（继续打字顺延窗口）。
@@ -255,7 +259,7 @@ export function createPptStore(sessionId: string) {
       // 否则错误屏会一直挂到用户手动点「重试」。
       status: projects.length || nextKey ? 'ready' : 'empty',
       error: null,
-      projects,
+      projects: projects.map(p => p.preview && invalidPreview.get(p.key) === previewStamp(p.preview) ? { ...p, preview: null } : p),
       openRequestId: st.openRequests?.find(r => r.key === nextKey && !(state.activeKey !== nextKey && (state.draft || state.conflict)))?.requestId,
       // canUndo/canRedo 由宿主 /state 的 manifest 轮廓给出（activeKey 工程才有意义）。
       canUndo: Boolean(st.manifest?.canUndo),
@@ -348,9 +352,12 @@ export function createPptStore(sessionId: string) {
         patch({ saving: false })
         return false
       }
+      const preview = state.projects.find(p => p.key === key)?.preview
+      if (preview) invalidPreview.set(key, previewStamp(preview))
       const rest = state.draft && state.draft.ops.length > sent ? state.draft.ops.slice(sent) : []
       patch({
         saving: false,
+        projects: preview ? state.projects.map(p => p.key === key ? { ...p, preview: null } : p) : state.projects,
         lastSeenRevision: res.revision,
         // 残余（在飞期间新 stage 的 op）换到新基线继续挂着；没有残余才清空草稿。
         draft: rest.length ? { baseRevision: res.revision, ops: rest } : null,
@@ -517,7 +524,10 @@ export function createPptStore(sessionId: string) {
      */
     setPage(page: number) {
       if (page === state.currentPage) return
-      patch({ currentPage: page, selection: null, currentPageData: null })
+      const cached = state.pagesAst[page]
+      const valid = cached?.revision === state.lastSeenRevision
+      patch({ currentPage: page, selection: null, currentPageData: valid ? cached.page : null,
+        currentPageRevision: valid ? cached.revision : -1 })
       void actions.ensurePageLoaded()
     },
 
@@ -537,20 +547,26 @@ export function createPptStore(sessionId: string) {
       if (!force && state.currentPageData !== null && state.currentPageRevision === state.lastSeenRevision) return
       const key = state.activeKey
       const path = state.deckPages[page]
+      const request = ++pageRequest
+      const current = () => request === pageRequest && state.currentPage === page && state.activeKey === key && state.deckPages[page] === path
       try {
         const res = await api.page(state.sessionId, key, path)
-        // 期间可能又翻页了或切了工程：只有当前页/当前工程还是这个才落数据
-        if (state.currentPage !== page || state.activeKey !== key) return
+        if (!current() || res.revision < state.lastSeenRevision) return
         patch({ currentPageData: res.page, currentPageRevision: res.revision })
       } catch (error) {
+        if (!current()) return
         patch({ currentPageData: null, currentPageRevision: -1 })
         toast(`第 ${page + 1} 页载入失败：${(error as Error).message}`, 'error')
       }
     },
 
-    /** 画布上点了一个元素（ElementOverlay）；空数组 = 取消选择。 */
+    /** 空数组表示编辑画布上的空白。 */
     setSelection(ids: string[]) {
-      patch({ selection: ids.length ? { page: state.currentPage, ids } : null })
+      patch({ selection: { page: state.currentPage, ids } })
+    },
+
+    exitCanvasEdit() {
+      patch({ selection: null })
     },
 
     /** 工作台的媒体地址由活动工程的宿主路由提供。 */
