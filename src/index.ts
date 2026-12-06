@@ -29,6 +29,7 @@ import { PACKAGE_ROOT } from './root.js'
 import { checkProject } from './core/export-pipeline.js'
 import { computeProjectFingerprint } from './core/release/fingerprint.js'
 import { readPreviewIndex, readPreviewImage } from './core/preview.js'
+import { createAutoPreviewRenderer } from './core/auto-preview.js'
 import { releaseProject } from './core/release/release.js'
 import {
   ProjectError,
@@ -142,6 +143,7 @@ interface HostRoutesModule {
       restoreProject: typeof restoreProject
       readPreviewIndex: typeof readPreviewIndex
       readPreviewImage: typeof readPreviewImage
+      renderPreview: ReturnType<typeof createAutoPreviewRenderer>['render']
       releaseProject: typeof releaseProject
       checkProject: typeof checkProject
       writeQaReport: typeof writeQaReport
@@ -198,6 +200,7 @@ function registerRoutes(ctx: ApplyCtx): () => void {
     }
     let dispose: () => void = () => {}
     let cancelled = false
+    const autoPreview = createAutoPreviewRenderer()
     void loadHostModules()
       .then(({ routes }) => {
         if (cancelled) return
@@ -221,6 +224,7 @@ function registerRoutes(ctx: ApplyCtx): () => void {
             restoreProject,
             readPreviewIndex,
             readPreviewImage,
+            renderPreview: autoPreview.render,
             releaseProject,
             checkProject,
             writeQaReport,
@@ -235,6 +239,7 @@ function registerRoutes(ctx: ApplyCtx): () => void {
       })
     return () => {
       cancelled = true
+      autoPreview.dispose()
       dispose()
     }
   })

@@ -209,6 +209,8 @@ export function apply(ctx: any): void {
       const sessionId = currentSessionId(ctx, readMounted)
       if (!sessionId) return
       polling = true
+      const store = stores.get(sessionId)
+      const generation = store?.getSnapshot().contentGeneration
       try {
         const st = await api.state(sessionId)
         warned = false
@@ -218,7 +220,7 @@ export function apply(ctx: any): void {
           openPanel()
           lastOpened = req.requestId
         }
-        await stores.get(sessionId)?.actions.applyPoll(st)
+        if (store === stores.get(sessionId)) await store?.actions.applyPoll(st, generation)
       } catch (error) {
         // 宿主刚起来时路由可能还没注册：每个「未就绪期」只报一次，别每 3 秒刷屏
         if (!warned) {

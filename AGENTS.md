@@ -63,7 +63,8 @@ Windows PowerShell 里先设环境变量，再跑第二句：`$env:NODE_OPTIONS=
 - `src/index.ts` 的 `apply()` 做三件事：注册技能、懒展开注册 12 个工具、起 webServer 前缀路由。
 - 工具链：`src/tools/*.ts`（raw JSON-Schema 注册）→ `src/core/project/store.ts`（PPTD 工程读写）→ `src/core/engine/officekit.ts`（引擎实现）→ 产物。
 - 工作台链：浏览器每 3s 轮询 `/ppt-maker/api/*` → `plugin/host/routes.mjs` → 经 `deps.core` 注入的同一批 `src/core` 函数（路由侧不 import `lib/`）。每个请求先过宿主准入：`ctx.connection.requestRejection` 存在（宿主 <= 0.2.2-rc.5，WebServer 不传 Peer）时调用它，不存在（>= 0.2.3-alpha.1）时要求 handler 第三参 Peer 的 `principal.kind` 为 `owner`，否则 403；通过后再执行 `sameOrigin` 纵深校验与业务处理。
-- 引擎隔离：`src/core/engine/types.ts` 是接口层，换引擎只动 `officekit.ts`。新增引擎能力先扩接口，再在 `officekit.ts` 实现，其它模块只依赖 `types.ts`。
+- 引擎接口：`src/core/engine/types.ts` 声明 `DeckEngine`；`officekit.ts` 负责构建与保存调度，`officekit/` 内按 style、text、elements、table、chart、slide 分工。内部模块不得反向导入入口；新增引擎能力先扩接口，再实现适配。
+- 自动成品预览：工作台保存后防抖 600ms，经 `POST /render` 请求当前页；`src/core/auto-preview.ts` 复用裸 PPTX → PDF → PNG 管线。`preview-queue.ts` 随路由生命周期串行调度，同工程只保留最新待办；发布前核对 revision 与内容指纹，取消请求不得发布成品图。客户端请求代数用于拦截同修订内修改及切页产生的迟到响应。
 - 客户端 bundle 只允许 require 平台种子表里的 9 个模块（react 系 + cordis + dsh-client-*），种子表逐字写在 [tests/client-bundle.guard.test.ts](tests/client-bundle.guard.test.ts)。
 
 ### 设计取舍（改动前先看它们在守什么）

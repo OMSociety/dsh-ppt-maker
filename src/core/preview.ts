@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { lstat, mkdir, readFile, realpath, rename, writeFile, rm } from 'node:fs/promises'
+import { renameSync } from 'node:fs'
+import { lstat, mkdir, readFile, realpath, writeFile, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { renderPptxImages, type PipelineResult } from './export-pipeline.js'
 import { ProjectError, resolveProjectDir, withProjectLock } from './project/store.js'
@@ -60,16 +61,23 @@ export async function readPreviewImage(cwd: string, dir: string, page: number, e
   })
 }
 
-async function replaceFile(target: string, data: Uint8Array | string) {
-  const tmp = `${target}.${randomUUID()}.tmp`
-  await writeFile(tmp, data, { flag: 'wx' })
-  try { await rename(tmp, target) } finally { await rm(tmp, { force: true }) }
+function checkPreviewCancelled(signal?: AbortSignal): void {
+  if (signal?.aborted) throw new ProjectError('PreviewCancelled', '成品预览请求已取消', { status: 409 })
 }
 
-export async function renderProjectPreviews(cwd: string, pipeline: PipelineResult, pptxBytes: Uint8Array, options: { pages?: number[]; dpi?: number } = {}) {
+export async function renderProjectPreviews(cwd: string, pipeline: PipelineResult, pptxBytes: Uint8Array, options: { pages?: number[]; dpi?: number; signal?: AbortSignal } = {}) {
+  checkPreviewCancelled(options.signal)
   const rendered = await renderPptxImages(pptxBytes, { pages: options.pages, dpi: options.dpi ?? 96 })
+  const staged: Array<{ tmp: string; target: string }> = []
+  const stage = async (target: string, data: Uint8Array | string) => {
+    checkPreviewCancelled(options.signal)
+    const tmp = `${target}.${randomUUID()}.tmp`
+    staged.push({ tmp, target })
+    await writeFile(tmp, data, { flag: 'wx' })
+  }
   try {
     return await withProjectLock(pipeline.dir, async () => {
+      checkPreviewCancelled(options.signal)
       const target = await previewDirectory(cwd, pipeline.dir, true)
       const manifest = JSON.parse(await readFile(path.join(pipeline.dir, 'manifest.json'), 'utf8'))
       if (manifest.revision !== pipeline.revision || await computeProjectFingerprint(cwd, pipeline.dir) !== pipeline.fingerprint) {
@@ -82,13 +90,23 @@ export async function renderProjectPreviews(cwd: string, pipeline: PipelineResul
         const page = image.page ?? image.index + 1
         const name = pageName(page)
         const absolutePath = path.join(target, name)
-        await replaceFile(absolutePath, await readFile(image.path))
+        await stage(absolutePath, await readFile(image.path))
         entries.set(page, { page, path: `.previews/${name}` })
         images.push({ page, path: path.relative(cwd, absolutePath).replaceAll('\\', '/'), absolutePath, width: image.width, height: image.height })
       }
       const preview: ProjectPreviewIndex = { revision: pipeline.revision, fingerprint: pipeline.fingerprint, generatedAt: new Date().toISOString(), images: [...entries.values()].sort((a, b) => a.page - b.page) }
-      await replaceFile(path.join(target, 'index.json'), JSON.stringify(preview, null, 2) + '\n')
+      await stage(path.join(target, 'index.json'), JSON.stringify(preview, null, 2) + '\n')
+      const latestManifest = JSON.parse(await readFile(path.join(pipeline.dir, 'manifest.json'), 'utf8'))
+      if (latestManifest.revision !== pipeline.revision || await computeProjectFingerprint(cwd, pipeline.dir) !== pipeline.fingerprint) {
+        throw new ProjectError('StalePreview', '工程在渲染期间有改动，请重新渲染', { status: 409 })
+      }
+      checkPreviewCancelled(options.signal)
+      // 工程锁保护索引合并；同步提交段让取消事件不能插入最终检查与发布之间。
+      for (const file of staged) renameSync(file.tmp, file.target)
       return { images, missingFonts: rendered.result.missingFonts, preview }
     })
-  } finally { await rendered.cleanup() }
+  } finally {
+    try { await Promise.all(staged.map(file => rm(file.tmp, { force: true }))) }
+    finally { await rendered.cleanup() }
+  }
 }

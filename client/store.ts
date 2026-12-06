@@ -13,6 +13,7 @@
  */
 import { canvasMediaUrl } from './render/media'
 import { api, ConflictError, type StatePayload } from './api'
+import { previewViewOf } from './render/preview'
 
 export interface Toast {
   id: number
@@ -73,6 +74,10 @@ export interface PptState {
   /** 「外部已修改」横幅：轮询看见服务端 revision 变了，但本地 draft 没提交。 */
   externalChange: { revision: number } | null
   toast: Toast | null
+  previewStatus: 'editing' | 'waiting' | 'rendering' | 'ready' | 'error'
+  previewError: string | null
+  /** 修订号可合并，本地内容代数独立标记画布与异步请求。 */
+  contentGeneration: number
 }
 
 function initialState(sessionId: string): PptState {
@@ -99,6 +104,9 @@ function initialState(sessionId: string): PptState {
     conflict: null,
     externalChange: null,
     toast: null,
+    previewStatus: 'editing',
+    previewError: null,
+    contentGeneration: 0,
   }
 }
 
@@ -108,6 +116,16 @@ export function createPptStore(sessionId: string) {
   // 合并保存可沿用修订号；作废的是保存之前的那次渲染，新生成的索引仍可使用。
   const invalidPreview = new Map<string, string>()
   const previewStamp = (p: NonNullable<ProjectEntry['preview']>) => `${p.fingerprint}:${p.generatedAt}`
+  let disposed = false
+  let previewEnabled = true
+  let projectRequest = 0
+  let switchingProject = false
+  let lastFingerprint: string | undefined
+  let previewTimer: ReturnType<typeof setTimeout> | null = null
+  type PreviewTarget = { key: string; page: number; revision: number; generation: number; id: string }
+  let pendingPreview: PreviewTarget | null = null
+  let renderingPreview: { target: PreviewTarget; controller: AbortController } | null = null
+  const failedPreviews = new Map<string, string>()
   let pageRequest = 0
   let toastSeq = 0
   const toastTimers = new Set<ReturnType<typeof setTimeout>>()
@@ -178,7 +196,79 @@ export function createPptStore(sessionId: string) {
     }
     if (!changed) return
     state = { ...state, ...next }
+    reconcilePreview()
     emit()
+  }
+
+  function previewTarget(): PreviewTarget | null {
+    if (disposed || !previewEnabled || switchingProject || state.status !== 'ready' || !state.activeKey ||
+      state.draft || state.saving || state.conflict || state.externalChange || !state.deckPages[state.currentPage]) return null
+    const { activeKey: key, currentPage: page, lastSeenRevision: revision, contentGeneration: generation } = state
+    return { key, page, revision, generation, id: JSON.stringify([key, page, revision, generation]) }
+  }
+
+  function cancelPreview() {
+    if (previewTimer) clearTimeout(previewTimer)
+    previewTimer = null
+    pendingPreview = null
+    renderingPreview?.controller.abort()
+  }
+
+  function invalidateContent() {
+    const key = state.activeKey
+    const preview = state.projects.find(p => p.key === key)?.preview
+    if (key && preview) invalidPreview.set(key, previewStamp(preview))
+    failedPreviews.clear()
+    state = { ...state, contentGeneration: state.contentGeneration + 1,
+      projects: state.projects.map(p => p.key === key ? { ...p, preview: null } : p) }
+  }
+
+  /** 一个在途请求与一个最新目标；所有内容/保存/页切换入口共用此调度。 */
+  function reconcilePreview() {
+    const target = previewTarget()
+    const project = state.projects.find(p => p.key === state.activeKey)
+    const ready = target && previewViewOf(state.sessionId, project, target.revision, target.page).imageUrl
+    const error = target && failedPreviews.get(target.id)
+    const desired = target && !ready && !error ? target : null
+    if (pendingPreview?.id !== desired?.id) {
+      if (previewTimer) clearTimeout(previewTimer)
+      previewTimer = null
+      pendingPreview = desired
+      if (desired && renderingPreview?.target.id !== desired.id) {
+        previewTimer = setTimeout(() => { previewTimer = null; void runPreview() }, 600)
+      }
+    }
+    state = { ...state, previewStatus: !target ? 'editing' : error ? 'error' : ready ? 'ready'
+      : renderingPreview?.target.id === target.id ? 'rendering' : 'waiting', previewError: error || null }
+  }
+
+  async function runPreview() {
+    if (renderingPreview || !pendingPreview || previewTimer) return
+    const target = pendingPreview
+    if (previewTarget()?.id !== target.id) return
+    const controller = new AbortController()
+    const request = { target, controller }
+    renderingPreview = request
+    state = { ...state, previewStatus: 'rendering', previewError: null }
+    emit()
+    try {
+      const result = await api.renderPreview(state.sessionId, target.key, target.page + 1, target.revision, controller.signal)
+      if (controller.signal.aborted || previewTarget()?.id !== target.id) return
+      if (result.revision !== target.revision || result.preview.revision !== target.revision ||
+        (lastFingerprint && result.preview.fingerprint !== lastFingerprint) ||
+        !result.preview.images.some(image => image.page === target.page + 1)) throw new Error('成品预览与当前页版本不一致')
+      lastFingerprint = result.preview.fingerprint
+      patch({ projects: state.projects.map(p => p.key === target.key ? { ...p, preview: result.preview } : p) })
+    } catch (error) {
+      if (controller.signal.aborted || previewTarget()?.id !== target.id) return
+      // StalePreview 也记为本目标失败；只有新内容目标或显式重试才能再调度。
+      failedPreviews.set(target.id, (error as Error).message || '成品预览生成失败')
+    } finally {
+      if (renderingPreview === request) renderingPreview = null
+      reconcilePreview()
+      emit()
+      if (pendingPreview && !previewTimer) void runPreview()
+    }
   }
   /**
    * 状态条提示。普通 info 2.6s / error 5s 自动消；opts.lingerMs 可定制
@@ -186,6 +276,7 @@ export function createPptStore(sessionId: string) {
    * opts.file 挂上主机侧可打开的导出产物路径。
    */
   const toast = (text: string, kind: Toast['kind'] = 'info', opts?: { file?: string; lingerMs?: number }) => {
+    if (disposed) return
     toastSeq += 1
     const id = toastSeq
     patch({ toast: { id, text, kind, file: opts?.file } })
@@ -209,11 +300,19 @@ export function createPptStore(sessionId: string) {
     if (!key) return true
     const reload = key === state.activeKey
     if (reload && !options.force) return true
+    const request = ++projectRequest
+    switchingProject = true
+    cancelPreview()
+    state = { ...state, contentGeneration: state.contentGeneration + 1 }
     try {
       const res = await api.project(state.sessionId, key)
+      if (disposed || request !== projectRequest) return false
+      switchingProject = false
+      lastFingerprint = undefined
       patch({
         status: 'ready',
         activeKey: key,
+        projects: state.projects.some(p => p.key === key) ? state.projects : [...state.projects, { key, dir: res.dir, preview: null }],
         manifest: res.manifest,
         deck: res.deck,
         deckPages: Array.isArray(res.deck?.pages) ? res.deck.pages : [],
@@ -231,6 +330,8 @@ export function createPptStore(sessionId: string) {
       })
       return true
     } catch (error) {
+      if (disposed || request !== projectRequest) return false
+      switchingProject = false
       const message = `打开工程失败：${(error as Error).message}`
       patch({ status: 'error', error: message })
       toast(message, 'error')
@@ -247,11 +348,14 @@ export function createPptStore(sessionId: string) {
    *   3. activeKey 没变但 revision 变了 → 同样无 draft 静默重载、有 draft 亮提示；
    *   4. host 的 active 空了：若本地有草稿，不清面板——draft 属于人，轮询没资格收。
    */
-  async function applyPoll(st: StatePayload) {
+  async function applyPoll(st: StatePayload, generation = state.contentGeneration) {
+    if (disposed || switchingProject || generation !== state.contentGeneration) return
     const projects = Array.isArray(st.projects) ? st.projects : []
     const nextKey = st.activeKey ?? null
     // manifest 是「如果当前有 activeKey，就带上它的 revision」的轮廓（供「外部修改」判对）。
     const nextRevision = nextKey && st.manifest ? st.manifest.revision : -1
+    // 保存期间的磁盘状态可能是本次写入回声；保存响应负责推进基线。
+    if (state.saving || (nextKey === state.activeKey && nextRevision < state.lastSeenRevision)) return
 
     const patchBase: Partial<PptState> = {
       // 不保留 error：applyPoll 只在 /state 成功时被调用（失败走 init/轮询的 catch，根本到不了这里），
@@ -259,7 +363,15 @@ export function createPptStore(sessionId: string) {
       // 否则错误屏会一直挂到用户手动点「重试」。
       status: projects.length || nextKey ? 'ready' : 'empty',
       error: null,
-      projects: projects.map(p => p.preview && invalidPreview.get(p.key) === previewStamp(p.preview) ? { ...p, preview: null } : p),
+      projects: projects.map(p => {
+        const preview = p.preview
+        if (preview && (invalidPreview.get(p.key) === previewStamp(preview) ||
+          (p.key === nextKey && st.manifest?.fingerprint && preview.fingerprint !== st.manifest.fingerprint))) return { ...p, preview: null }
+        const local = state.projects.find(item => item.key === p.key)?.preview
+        // 相同内容的轮询可能先于渲染完成发出；已有索引保持到真实内容变化。
+        if (!preview && local && p.key === nextKey && local.fingerprint === st.manifest?.fingerprint && local.revision === nextRevision) return { ...p, preview: local }
+        return p
+      }),
       openRequestId: st.openRequests?.find(r => r.key === nextKey && !(state.activeKey !== nextKey && (state.draft || state.conflict)))?.requestId,
       // canUndo/canRedo 由宿主 /state 的 manifest 轮廓给出（activeKey 工程才有意义）。
       canUndo: Boolean(st.manifest?.canUndo),
@@ -291,16 +403,21 @@ export function createPptStore(sessionId: string) {
       }
       if (!await switchProject(nextKey)) return
       // switchProject 里已经 patch 了 activeKey / revision；这里补轮询数据即可
+      lastFingerprint = st.manifest?.fingerprint
       patch(patchBase)
       return
     }
 
-    // activeKey 相同，看 revision 有没有动
-    if (nextRevision > state.lastSeenRevision) {
+    // 指纹包含同修订号合并编辑，修订号只用于乐观锁。
+    const fingerprint = st.manifest?.fingerprint
+    const contentChanged = Boolean(fingerprint && lastFingerprint && fingerprint !== lastFingerprint)
+    if (nextRevision > state.lastSeenRevision || contentChanged) {
       if (state.draft || state.conflict) {
         patch({ ...patchBase, externalChange: { revision: nextRevision } })
         return
       }
+      invalidateContent()
+      lastFingerprint = fingerprint
       patch({
         ...patchBase,
         lastSeenRevision: nextRevision,
@@ -315,6 +432,7 @@ export function createPptStore(sessionId: string) {
       return
     }
 
+    if (!state.draft && !state.saving && fingerprint) lastFingerprint = fingerprint
     patch(patchBase)
   }
 
@@ -353,7 +471,8 @@ export function createPptStore(sessionId: string) {
         return false
       }
       const preview = state.projects.find(p => p.key === key)?.preview
-      if (preview) invalidPreview.set(key, previewStamp(preview))
+      invalidateContent()
+      lastFingerprint = undefined
       const rest = state.draft && state.draft.ops.length > sent ? state.draft.ops.slice(sent) : []
       patch({
         saving: false,
@@ -394,7 +513,10 @@ export function createPptStore(sessionId: string) {
       }
       void actions.syncProjectPages()
       // 在飞期间攒过新 op：基线已经推到 res.revision，按新基线再刷一次。
-      if (morePending && rest.length) scheduleFlush()
+      if (morePending && rest.length) {
+        if (disposed) void flush()
+        else scheduleFlush()
+      }
       return true
     } catch (error) {
       flushPending = false
@@ -406,6 +528,14 @@ export function createPptStore(sessionId: string) {
       toast(`保存失败：${(error as Error).message}`, 'error')
       return false
     }
+  }
+
+  async function refreshState() {
+    const generation = state.contentGeneration
+    try {
+      const st = await api.state(state.sessionId)
+      await applyPoll(st, generation)
+    } catch { /* 下次轮询继续同步宿主状态。 */ }
   }
 
   /** 丢弃本地状态后按磁盘重载活动工程：deck、修订基线、当前页与全部缩略图一并刷新。 */
@@ -433,6 +563,7 @@ export function createPptStore(sessionId: string) {
 
     /** 面板挂载时初始化：拉一次 /state，把 projects 与 active 排进 store。 */
     async init() {
+      if (disposed) return
       try {
         patch({ status: 'loading', error: null, loadingHint: null })
         const st = await api.state(state.sessionId)
@@ -440,6 +571,7 @@ export function createPptStore(sessionId: string) {
         sessionRaceSince = -1
         await applyPoll(st)
       } catch (error) {
+        if (disposed) return
         const message = (error as Error).message
         if (message.includes('无法解析会话工作目录')) {
           const now = Date.now()
@@ -548,7 +680,8 @@ export function createPptStore(sessionId: string) {
       const key = state.activeKey
       const path = state.deckPages[page]
       const request = ++pageRequest
-      const current = () => request === pageRequest && state.currentPage === page && state.activeKey === key && state.deckPages[page] === path
+      const generation = state.contentGeneration
+      const current = () => !disposed && generation === state.contentGeneration && request === pageRequest && state.currentPage === page && state.activeKey === key && state.deckPages[page] === path
       try {
         const res = await api.page(state.sessionId, key, path)
         if (!current() || res.revision < state.lastSeenRevision) return
@@ -589,12 +722,13 @@ export function createPptStore(sessionId: string) {
       if (!force && hit && hit.revision === state.lastSeenRevision) return
       const key = state.activeKey
       const path = state.deckPages[pageIndex]
-      const inflightKey = `${force ? 'force' : 'auto'}:${key}#${pageIndex}`
+      const generation = state.contentGeneration
+      const inflightKey = `${force ? 'force' : 'auto'}:${key}#${pageIndex}:${generation}`
       if (astInflight.has(inflightKey)) return
       astInflight.add(inflightKey)
       try {
         const res = await api.page(state.sessionId, key, path)
-        if (state.activeKey !== key) return // 期间切了工程：旧响应不落盘
+        if (disposed || state.activeKey !== key || state.contentGeneration !== generation || state.deckPages[pageIndex] !== path) return
         patch({
           pagesAst: { ...state.pagesAst, [pageIndex]: { page: res.page, revision: res.revision } },
         })
@@ -620,10 +754,11 @@ export function createPptStore(sessionId: string) {
      */
     async syncProjectPages(): Promise<void> {
       const key = state.activeKey
-      if (!key) return
+      if (!key || disposed) return
+      const generation = state.contentGeneration
       try {
         const res = await api.project(state.sessionId, key)
-        if (state.activeKey !== key) return
+        if (disposed || state.activeKey !== key || state.contentGeneration !== generation) return
         patch({
           deck: res.deck,
           deckPages: Array.isArray(res.deck?.pages) ? res.deck.pages : [],
@@ -648,6 +783,7 @@ export function createPptStore(sessionId: string) {
         toast('先处理上方的冲突再改', 'error')
         return false
       }
+      invalidateContent()
       patch(
         state.draft
           ? { draft: { ...state.draft, ops: [...state.draft.ops, op] } }
@@ -669,6 +805,9 @@ export function createPptStore(sessionId: string) {
       const key = state.activeKey
       try {
         const res = await api.undo(state.sessionId, key, state.lastSeenRevision)
+        if (disposed || state.activeKey !== key) return
+        invalidateContent()
+        lastFingerprint = undefined
         patch({
           lastSeenRevision: res.revision,
           conflict: null,
@@ -682,7 +821,7 @@ export function createPptStore(sessionId: string) {
         })
         void actions.ensurePageLoaded()
         void actions.syncProjectPages()
-        void api.state(state.sessionId).then(applyPoll).catch(() => {})
+        void refreshState()
         toast('已撤销', 'info')
       } catch (error) {
         if (error instanceof ConflictError) {
@@ -700,6 +839,9 @@ export function createPptStore(sessionId: string) {
       const key = state.activeKey
       try {
         const res = await api.redo(state.sessionId, key, state.lastSeenRevision)
+        if (disposed || state.activeKey !== key) return
+        invalidateContent()
+        lastFingerprint = undefined
         patch({
           lastSeenRevision: res.revision,
           conflict: null,
@@ -713,7 +855,7 @@ export function createPptStore(sessionId: string) {
         })
         void actions.ensurePageLoaded()
         void actions.syncProjectPages()
-        void api.state(state.sessionId).then(applyPoll).catch(() => {})
+        void refreshState()
         toast('已重做', 'info')
       } catch (error) {
         if (error instanceof ConflictError) {
@@ -734,6 +876,9 @@ export function createPptStore(sessionId: string) {
       const key = state.activeKey
       try {
         const res = await api.restoreHistory(state.sessionId, key, revision, state.lastSeenRevision)
+        if (disposed || state.activeKey !== key) return false
+        invalidateContent()
+        lastFingerprint = undefined
         patch({
           lastSeenRevision: res.revision,
           conflict: null,
@@ -747,7 +892,7 @@ export function createPptStore(sessionId: string) {
         })
         void actions.ensurePageLoaded()
         void actions.syncProjectPages()
-        void api.state(state.sessionId).then(applyPoll).catch(() => {})
+        void refreshState()
         toast(`已恢复到 r${revision}`, 'info')
         return true
       } catch (error) {
@@ -795,6 +940,31 @@ export function createPptStore(sessionId: string) {
       await reloadActive()
     },
 
+    /** 面板挂载态只控制成品预览，保留工程与未提交草稿。 */
+    setPreviewEnabled(enabled: boolean) {
+      if (disposed) return
+      previewEnabled = enabled
+      if (!enabled) cancelPreview()
+      reconcilePreview()
+      emit()
+    },
+    retryPreview() {
+      const target = previewTarget()
+      if (!target) return
+      failedPreviews.delete(target.id)
+      reconcilePreview()
+      emit()
+    },
+    previewImageFailed(url?: string) {
+      const target = previewTarget()
+      if (!target) return
+      const project = state.projects.find(p => p.key === target.key)
+      if (url && previewViewOf(state.sessionId, project, target.revision, target.page).imageUrl !== url) return
+      failedPreviews.set(target.id, '成品预览图片载入失败')
+      const preview = project?.preview
+      if (preview) invalidPreview.set(target.key, previewStamp(preview))
+      patch({ projects: state.projects.map(p => p.key === target.key ? { ...p, preview: null } : p) })
+    },
     flush,
     toast,
   }
@@ -807,6 +977,10 @@ export function createPptStore(sessionId: string) {
     },
     actions,
     dispose() {
+      if (disposed) return
+      disposed = true
+      projectRequest += 1
+      cancelPreview()
       // 关闭面板/销毁 store：防抖窗里可能还压着没送出去的 op，先把最后一笔送掉再清 timer。
       // 冲突未决时不发——那必然再撞一次 409，草稿要留着让用户在横幅上决定。
       // 不 await：调用方是同步的卸载路径，请求由面板宿主侧继续跑完。

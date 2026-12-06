@@ -4,6 +4,7 @@ import type { PptStore } from '../store'
 import { PptdView, type PptdPage } from './PptdView'
 import { TextEditor } from './TextEditor'
 import { deckTheme } from '../render/resolve'
+import { PreviewImage } from './PreviewImage'
 
 export function Stage({ store, previewUrl }: { store: PptStore; previewUrl: string | null }) {
   const state = React.useSyncExternalStore(store.subscribe, store.getSnapshot)
@@ -48,7 +49,10 @@ export function Stage({ store, previewUrl }: { store: PptStore; previewUrl: stri
   return <div ref={stage} className="ppt-stage" data-page={state.currentPage + 1}>
     <PptdView page={page} size={state.deck?.size ?? [960, 540]} theme={deckTheme(state.deck)}
       resolveMedia={src => store.actions.mediaUrl(src)} className="ppt-stage-pptd" overlay={<>
-        {page && previewUrl && <PreviewImage key={previewUrl} src={previewUrl} hidden={Boolean(textId && selectedId === textId)} page={state.currentPage + 1} />}
+        {page && previewUrl && !state.draft && !state.saving && !state.conflict && !state.externalChange &&
+          <PreviewImage key={`${state.activeKey}:${state.currentPage}:${state.contentGeneration}`} src={previewUrl}
+            hidden={Boolean(textId && selectedId === textId)} page={state.currentPage + 1}
+            onError={() => store.actions.previewImageFailed(previewUrl)} />}
         {editable && <div ref={overlay} className="ppt-overlay" data-editing={active} role="group" tabIndex={0}
           aria-label={`第 ${state.currentPage + 1} 页画布，按 Enter 编辑`}
           onClick={e => { if (e.target === e.currentTarget) store.actions.setSelection([]) }}
@@ -86,13 +90,6 @@ export function Stage({ store, previewUrl }: { store: PptStore; previewUrl: stri
           }} />}
       </>} />
   </div>
-}
-
-function PreviewImage({ src, hidden, page }: { src: string; hidden: boolean; page: number }) {
-  const [ready, setReady] = React.useState(false)
-  return <img className="ppt-final-preview" src={src} alt={`第 ${page} 页成品预览`} draggable={false}
-    style={{ visibility: !hidden && ready ? 'visible' : 'hidden' }}
-    onLoad={() => setReady(true)} onError={() => setReady(false)} />
 }
 
 const TYPE_NAMES: Record<string, string> = {

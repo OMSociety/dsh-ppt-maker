@@ -37,6 +37,20 @@ export class ConflictError extends Error {
   }
 }
 
+export class PreviewRenderError extends Error {
+  constructor(readonly code: string, readonly status: number, message = code) {
+    super(message)
+    this.name = 'PreviewRenderError'
+  }
+}
+
+export interface RenderPreviewResult {
+  ok: true
+  revision: number
+  preview: ProjectPreview
+  warnings: string[]
+}
+
 export interface ProjectPreview {
   fingerprint: string
   revision: number
@@ -60,6 +74,7 @@ export interface OpenRequest {
 /** /state 回包里的 manifest 轮廓（宿主只挑这几栏快速返回）。 */
 export interface ManifestOutline {
   revision: number
+  fingerprint?: string
   title?: string | null
   designSystem?: string | null
   theme?: string | null
@@ -236,7 +251,37 @@ async function failExport(res: Response): Promise<never> {
   throw new Error(message)
 }
 
+export const PREVIEW_TIMEOUT_MS = 120_000
+
 export const api = {
+  async renderPreview(sessionId: string, key: string, page: number, revision: number, signal?: AbortSignal): Promise<RenderPreviewResult> {
+    const controller = new AbortController()
+    const abort = () => controller.abort()
+    signal?.addEventListener('abort', abort, { once: true })
+    if (signal?.aborted) abort()
+    let timedOut = false
+    const timer = setTimeout(() => { timedOut = true; controller.abort() }, PREVIEW_TIMEOUT_MS)
+    try {
+      const res = await fetch(`${PREFIX}/render`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ sessionId, key, page, revision }),
+        signal: controller.signal,
+      })
+      const payload = await res.json().catch(() => null)
+      if (!res.ok || !payload || payload.ok !== true) {
+        const code = String(payload?.error || `HTTP ${res.status}`)
+        throw new PreviewRenderError(code, res.status, String(payload?.message || code))
+      }
+      return payload as RenderPreviewResult
+    } catch (error) {
+      if (timedOut) throw new PreviewRenderError('Timeout', 0, '成品预览生成超过 120 秒，可重试')
+      throw error
+    } finally {
+      clearTimeout(timer)
+      signal?.removeEventListener('abort', abort)
+    }
+  },
   state: (sessionId: string) => call<{ ok: true } & StatePayload>(`/state?${q({ sessionId })}`),
 
   tabOpened: (sessionId: string, key: string, requestId?: string) =>

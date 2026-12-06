@@ -13,7 +13,7 @@
  *
  * 用 vitest（沿用 tests/ 口径）；core 直接用 src/core 的真实实现，没有替身。
  */
-import { createServer, type Server } from 'node:http'
+import { createServer, request, type Server } from 'node:http'
 import { mkdtemp, rm, mkdir, writeFile, readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -41,9 +41,13 @@ import { releaseProject } from '../src/core/release/release.js'
 import { setHistoryPolicy, DEFAULT_HISTORY_LIMIT, DEFAULT_MERGE_WINDOW_MS } from '../src/core/project/history.js'
 
 import { readPreviewIndex, readPreviewImage } from '../src/core/preview.js'
+import { createAutoPreviewRenderer } from '../src/core/auto-preview.js'
+
+let autoPreview: ReturnType<typeof createAutoPreviewRenderer>
 
 const core = {
   readPreviewIndex, readPreviewImage,
+  renderPreview: (...args: Parameters<ReturnType<typeof createAutoPreviewRenderer>['render']>) => autoPreview.render(...args),
   loadProject,
   editProject,
   undoProject,
@@ -68,6 +72,7 @@ let server: Server | null = null
 let port = 0
 
 beforeEach(async () => {
+  autoPreview = createAutoPreviewRenderer()
   home = await mkdtemp(path.join(tmpdir(), 'ppt-host-home-'))
   vi.stubEnv('DSH_HOME', home) // store.mjs 持久化的落点——不能碰真实 ~/.dsh
   sessionStore.__clearAllSessionsForTest()
@@ -147,6 +152,7 @@ beforeEach(async () => {
 })
 
 afterEach(async () => {
+  autoPreview.dispose()
   setHistoryPolicy({ limit: DEFAULT_HISTORY_LIMIT, mergeWindowMs: DEFAULT_MERGE_WINDOW_MS })
   await stopServer()
   const anySS = sessionStore as unknown as { sessions?: Map<string, unknown> }
@@ -790,6 +796,109 @@ describe('host 路由', () => {
     await startServer()
     const r1 = await api(`${API_PREFIX}/project?sessionId=${SESSION}&key=nope`)
     expect(r1.status).toBe(404)
+  })
+})
+
+describe('自动成品预览路由', () => {
+  it.each([401, 403] as const)('认证拒绝 %i 时不解析会话、不读请求体、不渲染', async (code) => {
+    const resolveCwd = vi.fn(() => { throw new Error('must not resolve') })
+    const renderPreview = vi.fn()
+    const handler = createApiHandler({ resolveCwd, requestRejection: () => code, core: { ...core, renderPreview } })
+    const req = { method: 'POST', url: `${API_PREFIX}/render`, headers: { host: '127.0.0.1' }, on: vi.fn() }
+    const res = { statusCode: 200, end: vi.fn(), writeHead: vi.fn() }
+    await handler(req as never, res as never)
+    expect(res.statusCode).toBe(code)
+    expect(resolveCwd).not.toHaveBeenCalled()
+    expect(req.on).not.toHaveBeenCalled()
+    expect(renderPreview).not.toHaveBeenCalled()
+  })
+
+  it('缺 key、跨会话 key、缺 JSON 内容类型均拒绝且不渲染', async () => {
+    const renderPreview = vi.fn()
+    await startServer({ core: { ...core, renderPreview } })
+    const { key } = await seedProject()
+    expect((await apiJson(`${API_PREFIX}/render`, { method: 'POST', body: { sessionId: SESSION, page: 1, revision: 0 } })).status).toBe(400)
+    expect((await apiJson(`${API_PREFIX}/render`, { method: 'POST', body: { sessionId: 'other', key, page: 1, revision: 0 } })).status).toBe(404)
+    expect((await api(`${API_PREFIX}/render`, { method: 'POST', body: { sessionId: SESSION, key, page: 1, revision: 0 } })).status).toBe(415)
+    expect(renderPreview).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    { page: 0, revision: 0 },
+    { page: '1', revision: 0 },
+    { page: 1, revision: -1 },
+    { page: 1, revision: 0.5 },
+    { page: 1, revision: Number.MAX_SAFE_INTEGER + 1 },
+  ])('非法页码/修订 %j → 400', async (input) => {
+    const renderPreview = vi.fn()
+    await startServer({ core: { ...core, renderPreview } })
+    const { key } = await seedProject()
+    const result = await apiJson(`${API_PREFIX}/render`, { method: 'POST', body: { sessionId: SESSION, key, ...input } })
+    expect(result.status).toBe(400)
+    expect(renderPreview).not.toHaveBeenCalled()
+  })
+
+  it('成功返回预览与 warnings，并传递工程目录、页码、修订及有效 signal', async () => {
+    const expected = { ok: true, revision: 0, preview: { revision: 0, fingerprint: 'abc', generatedAt: 'now', images: [{ page: 1, path: '.previews/page-01.png' }] }, warnings: ['missing font'] }
+    const renderPreview = vi.fn(async (_cwd: string, _dir: string, options: { page: number; revision: number; signal?: AbortSignal }) => {
+      expect(options.signal).toBeInstanceOf(AbortSignal)
+      expect(options.signal?.aborted).toBe(false)
+      return expected
+    })
+    await startServer({ core: { ...core, renderPreview } })
+    const { key, dir } = await seedProject()
+    const result = await apiJson(`${API_PREFIX}/render`, { method: 'POST', body: { sessionId: SESSION, key, page: 1, revision: 0 } })
+    expect(result.status).toBe(200)
+    expect(result.json).toEqual(expected)
+    expect(renderPreview).toHaveBeenCalledExactlyOnceWith(cwd, dir, { page: 1, revision: 0, signal: expect.any(AbortSignal) })
+    expect(renderPreview.mock.calls[0][2].signal?.aborted).toBe(false)
+  })
+
+  it('真实渲染器在修订过期或页码越界时返回 409/400', async () => {
+    await startServer()
+    const { key } = await seedProject()
+    const stale = await apiJson(`${API_PREFIX}/render`, { method: 'POST', body: { sessionId: SESSION, key, page: 1, revision: 1 } })
+    expect(stale.status).toBe(409)
+    expect(stale.json).toMatchObject({ ok: false, error: 'StalePreview', message: expect.stringContaining('修订已更新') })
+    const outOfRange = await apiJson(`${API_PREFIX}/render`, { method: 'POST', body: { sessionId: SESSION, key, page: 1, revision: 0 } })
+    expect(outOfRange.status).toBe(400)
+    expect(outOfRange.json).toMatchObject({ ok: false, error: 'InvalidPreviewRequest', message: expect.stringContaining('页码超出') })
+  })
+
+  it('客户端断开连接时中止渲染 signal', async () => {
+    let entered!: (signal: AbortSignal) => void
+    const started = new Promise<AbortSignal>((resolve) => { entered = resolve })
+    let cancelled!: () => void
+    const aborted = new Promise<void>((resolve) => { cancelled = resolve })
+    const renderPreview = vi.fn(async (_cwd: string, _dir: string, options: { signal?: AbortSignal }) => {
+      const signal = options.signal!
+      entered(signal)
+      return new Promise((resolve) => signal.addEventListener('abort', () => { cancelled(); resolve({ ok: false }) }, { once: true }))
+    })
+    await startServer({ core: { ...core, renderPreview } })
+    const { key } = await seedProject()
+    const req = request(`http://127.0.0.1:${port}${API_PREFIX}/render`, { method: 'POST', headers: { 'content-type': 'application/json' }, agent: false })
+    req.on('error', () => {})
+    try {
+      req.end(JSON.stringify({ sessionId: SESSION, key, page: 1, revision: 0 }))
+      const signal = await started
+      expect(signal.aborted).toBe(false)
+      req.destroy()
+      await aborted
+      expect(signal.aborted).toBe(true)
+    } finally { req.destroy() }
+  })
+
+  it('/state 暴露活动工程当前内容指纹', async () => {
+    await startServer()
+    const { key, dir } = await seedProject()
+    const before = await apiJson(`${API_PREFIX}/state?sessionId=${SESSION}`)
+    expect((before.json!.manifest as Record<string, unknown>).fingerprint).toBe(await computeProjectFingerprint(cwd, dir))
+    await apiJson(`${API_PREFIX}/edit`, { method: 'POST', body: { sessionId: SESSION, key, baseRevision: 0, ops: [{ op: 'add_page', content: { elements: [] } }] } })
+    const after = await apiJson(`${API_PREFIX}/state?sessionId=${SESSION}`)
+    const manifest = after.json!.manifest as Record<string, unknown>
+    expect(manifest.fingerprint).toBe(await computeProjectFingerprint(cwd, dir))
+    expect(manifest.fingerprint).not.toBe((before.json!.manifest as Record<string, unknown>).fingerprint)
   })
 })
 

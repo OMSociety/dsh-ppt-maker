@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 // client/store.ts 只在相对路径里 import './api'，vitest 的 vi.mock 按同样的相对路径抓。
 const mockApi = vi.hoisted(() => ({
   state: vi.fn(),
+  renderPreview: vi.fn(),
   tabOpened: vi.fn(),
   setActive: vi.fn(),
   project: vi.fn(),
@@ -56,6 +57,8 @@ const PROJECT_R1 = {
 const PAGE_1 = { elements: [{ elementId: 'el-1', elementType: 'text', bounds: [10, 10, 100, 30], content: { text: 'hi' } }] }
 
 function seedStore(): PptStore {
+  mockApi.renderPreview.mockImplementation(async (_session, _key, page, revision) => ({ ok: true, revision,
+    preview: { revision, fingerprint: 'fp', generatedAt: 'now', images: [{ page, path: `.previews/${page}.png` }] }, warnings: [] }))
   mockApi.state.mockResolvedValue(STATE_R1)
   mockApi.project.mockResolvedValue(PROJECT_R1)
   mockApi.tabOpened.mockResolvedValue({ ok: true })
@@ -200,7 +203,7 @@ describe('PptStore 状态纪律', () => {
     store.dispose()
   })
 
-  it('flush 在飞时 applyPoll 撞 revision 前进：saving 亮出、externalChange 亮起、saving 结束后草稿才清', async () => {
+  it('flush 在飞时轮询等待保存响应推进基线，保存结束后草稿才清', async () => {
     const store = seedStore()
     await store.actions.init()
     let resolvePending: ((v: { ok: true; revision: number; applied: number }) => void) | undefined
@@ -218,7 +221,7 @@ describe('PptStore 状态纪律', () => {
     expect(store.getSnapshot().draft).not.toBeNull()
     // 轮询撞上来：不得推进 lastSeenRevision（在飞那次成功了会自动推）
     await store.actions.applyPoll({ ...STATE_R1, manifest: { ...STATE_R1.manifest, revision: 9 } })
-    expect(store.getSnapshot().externalChange).toEqual({ revision: 9 })
+    expect(store.getSnapshot().externalChange).toBeNull()
     expect(store.getSnapshot().lastSeenRevision).toBe(1)
     // flush 成功：draft 清掉、conflict/externalChange 也一并收走（flush 成功补丁里显式清了）
     resolvePending?.({ ok: true, revision: 2, applied: 1 })

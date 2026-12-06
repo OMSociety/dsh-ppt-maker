@@ -82,12 +82,17 @@ function BlankEmpty() {
 function StatusBar({ store }: { store: PptStore }) {
   const state = React.useSyncExternalStore(store.subscribe, store.getSnapshot)
   const toast = state.toast
-  const text = state.saving ? '正在保存…' : toast ? toast.text : ''
+  const previewText = state.previewStatus === 'rendering' ? '编辑预览 · 成品预览生成中…'
+    : state.previewStatus === 'error' ? `成品预览生成失败：${state.previewError}`
+    : state.previewStatus === 'ready' ? '成品预览就绪' : '编辑预览'
+  const text = state.saving ? '正在保存…' : toast ? toast.text : previewText
   const kind = !state.saving && toast?.kind === 'error' ? 'error' : 'info'
   const file = !state.saving && toast?.kind !== 'error' ? toast?.file : undefined
   return (
     <div className="ppt-statusbar" data-kind={kind} role="status" aria-live="polite">
       <span className="ppt-statusbar-text">{text}</span>
+      {state.previewStatus === 'error' && !state.saving && !state.draft && <button type="button"
+        className="ppt-btn ppt-btn-mode" onClick={() => store.actions.retryPreview()}>重试成品预览</button>}
       {file && state.activeKey ? (
         <ExportOpenMenu file={file} sessionId={state.sessionId} sessionKey={state.activeKey} />
       ) : null}
@@ -226,7 +231,7 @@ function ExportOpenMenu({
 }
 
 /** 骨架面板：按 store 快照挑视图。 */
-export function SkeletonPanel({ store }: { store: PptStore }) {
+export function SkeletonPanel({ store, autoPreview = true }: { store: PptStore; autoPreview?: boolean }) {
   const state = React.useSyncExternalStore(store.subscribe, store.getSnapshot)
   const root = React.useRef<HTMLDivElement>(null)
   React.useEffect(() => {
@@ -257,8 +262,10 @@ export function SkeletonPanel({ store }: { store: PptStore }) {
     return () => { observer.disconnect(); clearInterval(timer) }
   }, [state.sessionId, state.activeKey, state.openRequestId, state.status, Boolean(state.deck)])
   React.useEffect(() => {
+    store.actions.setPreviewEnabled(autoPreview)
     void store.actions.init()
-  }, [store])
+    return () => store.actions.setPreviewEnabled(false)
+  }, [store, autoPreview])
 
   // ── 左右栏展开态（面板本地 UI 态，非工程数据，不进 store）──
   const [leftOpen, setLeftOpen] = React.useState(true)

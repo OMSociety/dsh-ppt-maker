@@ -54,6 +54,7 @@ export const MAX_ASSET_BYTES = 5 * 1024 * 1024
  * @property {(cwd: string, dir: string, options?: object) => Promise<object>} checkProject
  * @property {(cwd: string, dir: string, report: unknown) => Promise<void>} writeQaReport
  * @property {(cwd: string, dir: string) => Promise<string>} computeProjectFingerprint
+ * @property {(cwd: string, dir: string, options: {page: number, revision: number, signal?: AbortSignal}) => Promise<object>} renderPreview
  * @property {new (...args: unknown[]) => Error & { status?: number }} ProjectError
  */
 
@@ -259,6 +260,7 @@ const REQUIRED_CORE = [
   'computeProjectFingerprint',
   'readPreviewIndex',
   'readPreviewImage',
+  'renderPreview',
   'ProjectError',
 ]
 
@@ -366,6 +368,7 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
               const loaded = await loadProject(cwd, hit.dir)
               manifest = {
                 revision: loaded.manifest.revision,
+                fingerprint: await core.computeProjectFingerprint(cwd, hit.dir),
                 title: loaded.deck.title ?? null,
                 designSystem: loaded.manifest.designSystem ?? null,
                 theme: loaded.manifest.theme ?? null,
@@ -526,6 +529,31 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
       const type = String(req.headers['content-type'] || '')
       if (!type.includes('application/json')) return fail(res, 415, '写操作必须使用 application/json')
       const body = await readBody(req)
+
+      if (route === 'POST /render') {
+        const { sessionId, cwd } = sessionOf(body, url)
+        const { dir } = projectOf(ss, sessionId, cwd, String(body.key || ''))
+        if (!Number.isSafeInteger(body.page) || body.page < 1 || !Number.isSafeInteger(body.revision) || body.revision < 0) {
+          return fail(res, 400, 'page 必须是正整数，revision 必须是非负整数')
+        }
+        const controller = new AbortController()
+        const abort = () => controller.abort()
+        res.once('close', abort)
+        const timer = setTimeout(abort, 120_000)
+        timer.unref?.()
+        try {
+          const result = await core.renderPreview(cwd, dir, { page: body.page, revision: body.revision, signal: controller.signal })
+          if (!res.destroyed) return json(res, 200, result)
+          return
+        } catch (error) {
+          if (res.destroyed) return
+          if (error instanceof ProjectError) return json(res, error.status ?? 500, { ok: false, error: error.code, message: error.message })
+          throw error
+        } finally {
+          clearTimeout(timer)
+          res.off('close', abort)
+        }
+      }
 
       if (route === 'POST /edit') {
         const { sessionId, cwd } = sessionOf(body, url)

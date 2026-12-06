@@ -31,6 +31,7 @@ window.fetch = async (input: RequestInfo | URL): Promise<Response> => {
   const raw = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
   const url = new URL(raw, window.location.href)
   const route = url.pathname.replace(/^.*\/ppt-maker\/api/, '')
+  if (route === '/tab-opened') return json({ ok: true })
   if (route === '/state') return json({ ok: true, ...data.state })
   if (route === '/project') return json({ ok: true, ...data.project })
   if (route === '/page') {
@@ -172,7 +173,7 @@ const root = createRoot(document.getElementById('root')!)
 root.render(
   <div className="dsh-preview-shell">
     <HostTabStrip />
-    <div className="dsh-preview-panel"><SkeletonPanel store={store} /></div>
+    <div className="dsh-preview-panel"><SkeletonPanel store={store} autoPreview={false} /></div>
   </div>,
 )
 
