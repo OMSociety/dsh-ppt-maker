@@ -26,9 +26,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 变更
 
+- 工作台支持单击选中、双击改字与属性编辑；选中时保持成品预览，修改内容后显示当前编辑结果。
+- 随包技能以简体中文组织任务路线、场景指南与三十套设计主题；主题维护通过 YAML 文档节点同步展示名称，并在全目录校验通过后写入。
+- 持续集成验证 Python 辅助脚本的字体检查、图片预览与 PPTX 输出。
+
 - **开发依赖**：`@types/node` 升到 26.6.11、`vitest` 升到 5.1.2；`react`、`react-dom`、`@types/react` 固定在 18.x，与宿主随包提供的 React 18 运行期保持一致。`dependabot.yml` 对这三者的 semver-major 更新加入 ignore，并把它们移出 dev-tooling 分组，避免分组按 patterns 命中就绕过 ignore 的更新类型限制。
 
 ### Changed
+
+- The workbench supports click-to-select, double-click text editing, and property changes. Selection retains the rendered preview; content changes display the current editable page.
+- The bundled skill organizes task routes, scenario guides, and thirty design themes in Simplified Chinese. Theme maintenance updates display names through YAML document nodes and writes only after catalog validation succeeds.
+- Continuous integration checks the Python helpers for font inspection, image previews, and PPTX output.
 
 - **Dev dependencies**: `@types/node` moves to 26.6.11 and `vitest` to 5.1.2; `react`, `react-dom` and `@types/react` stay on 18.x to match the React 18 runtime the host supplies. `dependabot.yml` ignores semver-major updates for all three and keeps them out of the dev-tooling group, so a pattern match cannot bypass the ignore's update-type limit.
 

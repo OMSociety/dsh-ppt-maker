@@ -1,7 +1,7 @@
 # AGENTS.md — dsh-ppt-maker Agent 宪法
 
 适用范围：本仓库全部目录。这是接手开发的第一入口；对外说明见 [README.md](README.md)。
-最后更新：2026-11-25
+最后更新：2026-12-07
 
 ## 项目概览
 
@@ -29,7 +29,8 @@ DSH（DeepSeek Harness）插件 + 随包技能，做 PPT 的生成、编辑、�
 | 安装依赖 | `npm install` |
 | 构建两类产物 | `npm run build` |
 | 生成 README 工作台预览 | `npm run build:preview`（正式 client 组件 + `docs/preview/fixture.json`；改 client 后需同步重出预览图） |
-| 全部测试 | `npx vitest run`（先设 12GB 堆并串行跑，见下） |
+| TypeScript 全部测试 | `npx vitest run`（先设 12GB 堆并串行跑，见下） |
+| Python 技能脚本测试 | `python -m unittest discover -s skills/ppt-maker/tests -v`（依赖准备见「验收标准」） |
 | 单文件测试 | `npx vitest run tests/host.test.ts` |
 | 类型检查（两个 tsconfig） | `npm run typecheck` |
 | 挂载面静态核对 | `npm run check:mounts` |
@@ -113,7 +114,7 @@ Windows PowerShell 里先设环境变量，再跑第二句：`$env:NODE_OPTIONS=
 
 ## 验收标准
 
-`.github/workflows/ci.yml` 在 windows-latest 与 ubuntu-latest 上跑下面六步；本地验收同样是这六步，改动完成 = 全部通过：
+`.github/workflows/ci.yml` 在 windows-latest 与 ubuntu-latest 上跑下面六步，并在 ubuntu-latest 上跑 Python 技能脚本测试；本地验收须通过六步主链路与下述 Python 测试：
 
 ```bash
 npm run typecheck
@@ -126,6 +127,16 @@ NODE_OPTIONS=--max-old-space-size=12288 npx vitest run --no-file-parallelism
 
 全量测试约 2 分钟。CI 在 windows-latest 与 ubuntu-latest 上跑全量：ubuntu 先装 `fonts-noto-cjk fonts-wqy-zenhei fonts-dejavu-core`，两端都先执行 `node scripts/prepare-vendor-env.mjs` 备好 SVG 转换器环境；依赖真实字体或 Python 环境的用例在缺件时按 `tests/__fixtures__/venv.ts` 与字体候选表跳过并打印缺项。`npm run check:build` 按内容比对 `lib/index.js`、`lib/client.js` 与 HEAD 的哈希（构建是确定性的）。`npm ci` 要能用默认配置直接跑通——锁文件里出现非 `registry.npmjs.org` 的解析地址时，安装会失败。
 
+Python 技能脚本测试使用运行测试的同一解释器安装依赖：PyYAML 读取 PPTD，Pillow 验证图片，python-pptx 与 lxml 写出和检查 PPTX，CairoSVG 渲染自定义裁切遮罩。CI 使用 Python 3.12，ubuntu 安装 `libcairo2` 提供 Cairo 原生运行库；本地也须保证 CairoSVG 可导入。验收时执行：
+
+```bash
+python -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple PyYAML Pillow python-pptx lxml CairoSVG
+python -c "import cairosvg"
+python -m unittest discover -s skills/ppt-maker/tests -v
+```
+
+Python 测试须全部通过且无跳过；缺少 SVG→PNG 渲染器会使自定义裁切像素用例跳过，因此先检查 CairoSVG 导入。修改 `skills/ppt-maker/scripts/` 或 `skills/ppt-maker/tests/` 后必须运行上述测试。
+
 视觉改动要两条渲染链分别看：工作台 DOM 显示，与导出的 PPTX → PDF → PDFium 渲染图；两者一致才算通过。
 
 面板与工作台的改动另有一步机器测不了的验收：在宿主里跑一遍——侧栏出现「PPT 工作台」页签、新会话 invoke `ppt-maker` 技能后 12 个工具进场、`ppt_import` 导入一份 `tests/corpus/` 的 pptx 后可翻页/点选/改字、导出的产物能在 PowerPoint 打开。
@@ -134,7 +145,7 @@ NODE_OPTIONS=--max-old-space-size=12288 npx vitest run --no-file-parallelism
 
 - 分支：`main` 是发布线，工作分支用 `feat/<主题>` 或 `fix/<主题>`（近例：`feat/history-qa-transitions`、`fix/right-rail-collapse-invisible`）。
 - Commit：Conventional Commits + 中文描述，scope 用改动所在的面：`engine` / `tools` / `host` / `workbench` / `fonts` / `reverse` / `docs` / `chore`，如 `feat(engine): …`、`fix(workbench): …`、`docs(readme): …`。
-- PR：以 `.github/workflows/ci.yml` 的结果为准，合并前本地再跑一遍「验收标准」那六步。
+- PR：以 `.github/workflows/ci.yml` 的结果为准，合并前本地再跑一遍「验收标准」的主链路与 Python 技能脚本测试。
 
 ## 已知风险区
 

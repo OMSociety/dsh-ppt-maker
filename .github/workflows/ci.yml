@@ -55,9 +55,19 @@ jobs:
           PIP_INDEX: https://pypi.org/simple
 
       # 字体真件用例：Noto CJK 供中文族名解析，文泉驿正黑（glyf 轮廓 TTC）与 DejaVu 供 EOT 封装与嵌入
-      - name: 安装测试字体（ubuntu）
+      - name: 安装测试字体与 Cairo（ubuntu）
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-wqy-zenhei fonts-dejavu-core
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-wqy-zenhei fonts-dejavu-core libcairo2
+
+      - name: 安装技能脚本测试依赖（ubuntu）
+        if: runner.os == 'Linux'
+        run: python -m pip install --disable-pip-version-check -i https://pypi.org/simple PyYAML Pillow python-pptx lxml CairoSVG
+
+      - name: 技能脚本单元测试（ubuntu）
+        if: runner.os == 'Linux'
+        run: |
+          python -c "import cairosvg"
+          python -m unittest discover -s skills/ppt-maker/tests -v
 
       - name: 全量测试
         run: npx vitest run --no-file-parallelism
