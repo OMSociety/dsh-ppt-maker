@@ -18,6 +18,7 @@ import { mkdtemp, rm, mkdir, writeFile, readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { requestHttp } from './__fixtures__/http.js'
 
 import * as sessionStore from '../plugin/host/store.mjs'
 import { API_PREFIX, createApiHandler, MAX_ASSET_BYTES, sameOrigin } from '../plugin/host/routes.mjs'
@@ -114,14 +115,11 @@ async function stopServer() {
 async function api(pathname: string, init?: { method?: string; headers?: Record<string, string>; body?: unknown }) {
   const method = init?.method ?? 'GET'
   const headers: Record<string, string> = { host: `127.0.0.1:${port}`, ...(init?.headers ?? {}) }
-  const res = await fetch(`http://127.0.0.1:${port}${pathname}`, {
+  return requestHttp(`http://127.0.0.1:${port}${pathname}`, {
     method,
     headers,
     body: init?.body === undefined ? undefined : JSON.stringify(init.body),
   })
-  const buf = Buffer.from(await res.arrayBuffer())
-  const ct = String(res.headers.get('content-type') || '')
-  return { status: res.status, headers: Object.fromEntries(res.headers.entries()), body: buf, contentType: ct }
 }
 
 async function apiJson(pathname: string, init?: { method?: string; headers?: Record<string, string>; body?: unknown }) {
