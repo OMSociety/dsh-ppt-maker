@@ -727,7 +727,8 @@ def main():
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     base = os.path.dirname(os.path.abspath(args.manifest))
-    m = yaml.safe_load(open(args.manifest, encoding="utf-8"))
+    with open(args.manifest, encoding="utf-8") as stream:
+        m = yaml.safe_load(stream)
     size = m.get("size", [960, 540])
     theme = m.get("theme", {}) or {}
     theme_colors = theme.get("colors", {}) or {}
@@ -741,7 +742,8 @@ def main():
         sys.exit("pages 列表必须非空：deck 至少要有一页")
     for pi, rel in enumerate(pages):
         _PAGE_NO = pi + 1
-        page = yaml.safe_load(open(os.path.join(base, rel), encoding="utf-8"))
+        with open(os.path.join(base, rel), encoding="utf-8") as stream:
+            page = yaml.safe_load(stream)
         if page.get("notes"):
             _note("page", str(pi), "speaker notes not supported in local track")
         if page.get("animations"):

@@ -673,7 +673,8 @@ def main():
     base = os.path.dirname(manifest)
     outdir = args.output or os.path.join(base, ".preview")
     os.makedirs(outdir, exist_ok=True)
-    m = yaml.safe_load(open(manifest, encoding="utf-8"))
+    with open(manifest, encoding="utf-8") as stream:
+        m = yaml.safe_load(stream)
     size = m.get("size", [960, 540])
     theme = m.get("theme", {}) or {}
     colors = theme.get("colors", {}) or {}
@@ -682,7 +683,8 @@ def main():
         sys.exit("pages 列表必须非空：deck 至少要有一页")
     imgs = []
     for i, rel in enumerate(pages, 1):
-        page = yaml.safe_load(open(os.path.join(base, rel), encoding="utf-8"))
+        with open(os.path.join(base, rel), encoding="utf-8") as stream:
+            page = yaml.safe_load(stream)
         out, img = render_page(page, theme, colors, size, args.scale, i)
         imgs.append((rel, img))
         print("rendered", out)

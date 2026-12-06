@@ -162,7 +162,8 @@ def present(fam_set, req_installed):
     return False
 
 def collect_fonts(manifest):
-    m = yaml.safe_load(open(manifest, encoding="utf-8"))
+    with open(manifest, encoding="utf-8") as stream:
+        m = yaml.safe_load(stream)
     theme = m.get("theme", {}) or {}
     fonts = set()
     for _k, st in (theme.get("textStyles", {}) or {}).items():
@@ -175,7 +176,8 @@ def collect_fonts(manifest):
     base = os.path.dirname(os.path.abspath(manifest))
     for rel in m.get("pages", []):
         try:
-            page = yaml.safe_load(open(os.path.join(base, rel), encoding="utf-8"))
+            with open(os.path.join(base, rel), encoding="utf-8") as stream:
+                page = yaml.safe_load(stream)
         except Exception:
             continue
         for el in page.get("elements", []):
