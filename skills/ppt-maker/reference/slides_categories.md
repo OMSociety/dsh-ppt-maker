@@ -1,34 +1,36 @@
-# PPT category guide
+# 演示文稿通用规范与场景路由
 
-How to use this guide: the general rules below apply to all scenarios and all pages, and take effect together with the style guidance documents; then determine the matching scenario from the user's input, read that scenario's document, and design according to its expressive focus and approach.
+本指南确立所有演示文稿通用的内容与设计底线，并提供七类常见场景的路由索引。制作具体文稿时，先遵循本页通用规范，再根据受众与任务打开对应场景文档确立叙事骨架与密度基准。
 
-## 1. General rules
+## 一、通用内容与设计底线
 
-### Requirements
-1. **Every page has a clear reader task**: what this page should make the reader understand, believe, decide, or do — think this through before designing.
-2. **Paging has rhythm**: decide for yourself whether a table of contents or section dividers are needed; the reader should feel a change of rhythm as they flip through — some pages are taken in at a glance, others are worth stopping to read carefully.
-3. **Use charts and shape combinations flexibly**: if a body of information can be expressed through a complex chart that goes beyond what the current chart syntax can express, you are encouraged to flexibly use shapes and other means to construct the expression.
-4. **Master-level output**: every PPT is a carefully crafted work of art that could be entered into a competition; pay close attention to every detail of layout, typography, and color — details determine success or failure.
-5. **Use image search/generation sensibly**: use image search/generation tools to obtain images and place them in suitable positions. But image abuse is strictly forbidden. If the user's uploaded files contain useful images, use them on suitable pages.
-6. **Defer to the user and the subject**: user-specified templates, brand guidelines, color schemes, fonts, and style references take priority over this guide.
-7. **Source attribution**: pages involving external facts and data must state the source, date or time period, and measurement basis. Source text should use an <a href="url"> hyperlink pointing to the original report or data page. When citing specific sources in footnotes, likewise use <a href="url"> hyperlinks to the original source to strengthen professional credibility.
+### 1. 结构与表达要求
 
-### Strictly forbidden
-- **Evidence boundaries**: do not fabricate data, citations, customer cases, experimental results, or sources; when material is missing, clearly mark it as a placeholder, an assumption, or to-be-supplied information.
-- **Classic AI patterns**: it is strictly forbidden to use cards to build hierarchy or alignment (rounded rectangles, rectangular cards, cards with a colored side strip): lines, whitespace, and font-size contrast are better solutions; it is strictly forbidden to use the AI color scheme where red, purple, yellow, and green are all gathered on one page.
+1. **每页锁定单一阅读任务**：动笔前先明确这一页要让读者看懂什么、相信什么、判断什么或执行什么，一页只推进一个核心判断。
+2. **编排翻页节奏**：根据篇幅与汇报方式决定是否设置目录页与章节过渡页；高密度证据页与低密度观点/过渡页交替出现，让翻页有明确停顿与呼吸感。
+3. **用结构图揭示关系**：当内容核心是流程、层级、因果、对比或系统边界时，优先使用流程图、矩阵、时间轴或定制矢量结构图呈现，避免堆砌大段纯文字。
+4. **克制配图与图文对齐**：优先使用用户提供的真实材料、截图与图表；补充配图必须直接服务于当页论点，严禁与主题无关的装饰图堆砌。
+5. **尊重既有规范**：用户明确指定模板、品牌识别色、字体或参考样式时，以其要求为最高优先级。
 
-## 2. Scenario determination
+### 2. 证据真实性红线（硬约束）
 
-Based on the user's input, analyze the presentation's audience and reader tasks, determine the scenario it belongs to, and read the corresponding style document.
+严禁编造统计数据、文献引用、实验结果、客户案例或来源链接。原始材料中缺失的信息，必须明确标注为「待补充」「假设」或占位说明，不得用看似精确的虚构数字填补版面。
 
-> Choose one primary scenario. When truly necessary, you may add one auxiliary scenario, but the primary scenario must prevail.
+### 3. 默认版式克制原则
 
-| Scenario type | Typical queries | Reader task | Style document |
+- 优先通过**细分割线、留白间距、对齐轴线与字号/字重对比**建立层级，不默认给每条要点套圆角矩形或矩形卡片边框。
+- 避免不加思考地套用均分三栏、四栏或 2×2 矩阵，分栏比例应与内容逻辑相匹配。
+
+## 二、场景判定与路由索引
+
+根据用户输入分析受众身份与核心任务，选定**一个主场景**并查阅对应指南（复杂文稿可叠加一个辅助场景，冲突时以主场景为准）：
+
+| 场景类别 | 典型需求与文稿类型 | 读者的核心任务 | 查阅指南 |
 |---|---|---|---|
-| Analysis & decision | Consulting, finance, industry research, strategy, market opportunities, business analysis, investment analysis | Compare options, form judgments, support decisions | `reference/slides_categories/analysis-decision.md` |
-| Business proposal | Marketing plans, sales proposals, fundraising pitches, partnership/investment promotion, product proposals, business plans | Understand the value, believe in the plan, take action | `reference/slides_categories/business-plan.md` |
-| Management reporting | Work reports, project retrospectives, quarterly summaries, OKR, management briefings | Grasp the current state, surface problems, confirm actions | `reference/slides_categories/management-report.md` |
-| Academic research | Graduate research projects, thesis defenses, research projects, proposal reports, mid-term reports, final/concluding reports | Evaluate the problem, method, evidence, and contribution | `reference/slides_categories/academic-research.md` |
-| Education & training / knowledge popularization | K-12 courseware, teaching demonstrations, vocational training, patient education, professional popular science | Understand, remember, apply, or act correctly | `reference/slides_categories/education-training.md` |
-| Tech & engineering | Engineering plans, architecture reviews, R&D reports, AI / data / ops / security | See the structure, dependencies, metrics, and trade-offs clearly | `reference/slides_categories/tech-engineering.md` |
-| Brand / creative showcase | Brand stories, design proposals, portfolios, cultural events | Build perception, leave a memory, form identification | `reference/slides_categories/brand-creative.md` |
+| 分析与决策 | 咨询报告、行业研究、市场机会评估、战略分析、投研分析 | 对比备选方案、形成明确判断、支撑业务或投资决策 | `reference/slides_categories/analysis-decision.md` |
+| 商业计划与提案 | 商业计划书、融资路演、营销方案、销售提案、招商合作、产品立项 | 理解商业价值、认同方案可行性、推动合作或签约行动 | `reference/slides_categories/business-plan.md` |
+| 管理与经营汇报 | 工作总结、项目复盘、季度/年度经营分析、OKR 进度、管理层简报 | 掌握当前目标达成状态、定位偏差根因、确认资源与行动项 | `reference/slides_categories/management-report.md` |
+| 学术研究 | 硕博学位论文答辩、开题/中期/结题报告、学术会议演讲、课题汇报 | 评估研究问题价值、方法严谨性、实证证据与学术贡献 | `reference/slides_categories/academic-research.md` |
+| 教育培训与科普 | 课程讲义、职业技能培训、操作指南、入职培训、患者教育、专业科普 | 理解核心概念、掌握操作步骤、通过练习纠偏并迁移应用 | `reference/slides_categories/education-training.md` |
+| 技术与工程 | 技术方案评审、系统架构设计、AI/数据平台提案、安全评审、故障复盘、技术选型 | 看清系统边界、调用依赖、量化性能指标与方案取舍代价 | `reference/slides_categories/tech-engineering.md` |
+| 品牌与创意展示 | 品牌故事、创意提案、设计作品集、文化活动策划、IP 与展览发布 | 建立品牌辨识度、留下强视觉记忆、传递统一风格调性 | `reference/slides_categories/brand-creative.md` |

@@ -139,7 +139,7 @@ class ShapeMapTests(unittest.TestCase):
         # 映射表的键必须全部出现在 reference/shapes.md 的枚举名单里；文档外的键
         # 逐个豁免，防止再次出现 rightTriangle 这类静默漂移。
         shapes_md = (Path(__file__).resolve().parents[1] / "reference" / "shapes.md").read_text(encoding="utf-8")
-        documented = {m.group(1) for m in re.finditer(r"^\|\s*([A-Za-z][A-Za-z0-9]*)\s*\|", shapes_md, re.M)}
+        documented = {m.group(1) for m in re.finditer(r"^\|\s*`?([A-Za-z][A-Za-z0-9]*)`?\s*\|", shapes_md, re.M)}
         documented.discard("shapeName")
         aliases = {"circle"}  # OOXML 记作 ellipse，circle 是常用别名
         undocumented = sorted(set(MODULE.SHAPE_MAP) - aliases - documented)

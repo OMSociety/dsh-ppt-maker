@@ -1,50 +1,33 @@
-# Business Proposal
+# 商业计划与提案场景指南
 
-## A clear storyline with strong persuasion
+**适用范围**：融资路演（BP）、产品与服务提案、招商合作方案、客户销售提案与商业新项目立项汇报。
 
-- The storyline of the whole deck is clear and builds step by step.
-- If a page has a core claim, that most important sentence enjoys the visual privilege of being "marked."
-- **Emotion has a curve**: the deck's emotion is not flat — from unease (the pain point) to hope (the solution) to belief (the evidence) to urge (the action).
-- For a live pitch, click-triggered animations may progressively present “pain point → solution → evidence → action,” the business model, milestones, or the ask; each click should advance only one claim or evidence step.
-- Make good use of data support: assist the proposal with data, tables, and charts at the right positions. Data must be truthful and reliable, with sources stated.
+## 一、叙事主线与情绪递进曲线
 
-## Tell a more complete story through SmartArt structural diagrams
+1. **步步递进的说服结构**：商业计划不是功能说明书，需要围绕听众决策心理设计清晰的情绪推进曲线：
+   - **痛点与紧迫感（触发关注）**：用具体场景与真实成本揭示现状缺口，说明「为什么是现在」；
+   - **解决方案与价值主张（建立希望）**：直截了当地说明产品/方案如何破局、核心差异化壁垒是什么；
+   - **市场规模、商业模式与实证数据（建立信任）**：用可核验的数据证明市场空间、盈利逻辑与早期验证成果；
+   - **团队能力、里程碑与合作/融资诉求（促成行动）**：明确资源需求、资金用途、关键节点与下一步行动，结尾落到具体合作/融资请求（不设孤立「谢谢」结尾页）。
+2. **核心判断享有视觉特权**：每页聚焦一个核心观点，最关键的一句论断通过字号、色块或位置形成全页第一视觉落点，让人一秒抓住主张。
+3. **现场路演动画**：现场 pitch 可按需用点击触发动画（见 `reference/animation-tokens.md`）分步展开「痛点 → 方案 → 证据 → 诉求」、商业模式闭环或里程碑路径，每次点击仅推进一个逻辑步骤；书面发送阅读版默认不加动画。
 
-**SmartArt is the visualization of narrative: boldly use complex structural diagrams to present multi-layered relationships.**
+## 二、实证数据、结构化叙事与翻页呼吸
 
-- Decompose structures from information relationships — sequence, comparison, cycle, causality, and so on — and prefer making them visible with structural diagrams rather than describing them in text.
+1. **数据真实可核验**：市场规模（TAM/SAM/SOM）、客单价、留存率与标杆案例须标明统计口径与出处；尚未发生的财务预测、收入测算与假设参数必须显式标注为「预测 / 内部测算假设」，**严禁编造数据**。
+2. **用结构图讲清复杂关系**：商业模式（多边交易闭环、价值流与资金流）、竞争格局（定位矩阵）、产品架构与实施路线图，优先使用原生形状与连接线绘制清晰的结构图（可用预设形状见 `reference/shapes.md`），避免整页密集项目符号罗列。
+3. **翻页节奏与呼吸感**：
+   - 在高密度市场/财务数据页之间穿插章节过渡页、超大数字里程碑页或单句核心宣言页调节阅读节奏，避免连续多页版式雷同。
+   - 贴合业务场景精选高质量实拍图、产品实物图或界面截图增强代入感（避免脱离业务的抽象科技风素材）。
+4. **精细排印与母题贯穿**：全套建立 `2–3` 个统一视觉母题（如固定编号徽章、主标题强调线或页面角标），图表去除多余网格线与外框并在图形旁直接标出关键数值，表格仅用极细水平线分隔。
 
-## Page turns have breathing room
+## 三、默认模式防护
 
-- Encourage interspersing refined section pages and accent pages among the content pages to markedly elevate the reader's experience. Section pages may use images as backgrounds, covered by a gradient overlay.
-- When the topic suits it, search for images generously and place well-chosen images at the right spots — one picture is worth a thousand words.
+1. **不使用默认圆角卡片墙**：除非用户明确要求，不用圆角矩形卡片框住所有段落，依靠留白、分割线与字阶建立层级。
+2. **不机械均分构图**：不默认使用「标题 + 三等分卡片 + 底部总结」的千篇一律套路，根据内容主次采用非对称分栏或重点放大构图。
+3. **远离套路化配色**：除非用户指定品牌色，避开常见的泛科技蓝紫渐变、喜庆红金堆砌或模板化默认配色，结合行业属性选择克制、有质感的配色方案。
 
-## Key Requirements
-1. Create a top-tier visual experience: treat every detail of typesetting, fonts, and colors with care, crafting it like a work of art — details determine success or failure.
-2. Unless the user explicitly requests it, **strictly forbid using rounded rectangles or rectangular cards** to build hierarchy or alignment: line segments, whitespace, and font/size differences are better solutions.
-3. Unless no other layout is available, forbid evenly divided compositions; do not default to one-third splits, four-way splits, or 2×2 matrices — including three-part formulas such as "three columns + title + conclusion."
+## 四、视觉系统与字体衔接
 
-## Visual References
-
-1. Type is attitude: display type (titles, manifesto lines, big numbers) and body type (body text, notes, sources) have a clear division of labor by family or weight; display type needs poster-level tension, daring extreme contrast in size, weight, and letter spacing — the title itself is a visual work.
-2. Fonts and the color scheme must be matched and harmonious; reference each other when designing.
-3. Rhythm and accent pages: rotate the page-type sequence, never two consecutive pages with the same skeleton; manifesto pages, section divider pages, and big-number hero pages handle emotional gear-shifts and visual emphasis.
-4. Carefully designed layouts: page layouts are ingeniously designed, with beauty and soul — not just simple arrangements of text.
-5. Corner and edge visuals: encourage building shapes into images that aid explanation, or crafting refined, purely decorative symbols out of shapes in empty areas.
-6. De-default charts and tables: all series colors come from the brand palette; data labels mark only key points and sit directly beside the graphic; tables are separated only by thin horizontal lines — no heavy frames, no zebra striping.
-7. Details are quality: pixel-level alignment and letter spacing that hold up under scrutiny at any magnification; the texture is achieved entirely through typesetting, alignment, color blocks, and line discipline — no defaults anywhere; detail is the dividing line between master and mediocrity.
-8. Motifs and text/image separation: establish 2–5 recurring visual motifs throughout the deck (decorations, icons, and illustrations share one language) to form recognizability and an artistic signature.
-
-### Color Palette Reference
-
-**Colors expected in spirit, unexpected in choice**:
-- When the user precisely mentions a company/product/brand name, prefer taking the brand's VI primary color as the structural primary color, and design a matching palette around it.
-- Reject the most common, most mediocre formulaic palettes of each scenario (tech blue-purple gradients, hospital blue-and-white, festive bright-red-and-gold, real-estate sales-office gold-brown, green-leaf environmental style, etc.); reference palettes for some scenarios:
-    * Tech/AI/SaaS/entertainment roadshows: the launch-event color clash of ink black #141414 base + fluorescent yellow-green #C6F24E; or mist white #F2F4F7 base + indigo #2B3A8E + lime #A8E05F; or a dark-base clash of deep purple-black #1A1228 base + neon magenta #E91E8C + electric blue #2D9CDB.
-    * Consumer goods/F&B/food franchise recruitment: creamy apricot #F3D9A4 base + baking brown #6B4226 + brick red #A63A2E; or off-white #F6EFE2 base + ink green #1E3B33 + terracotta #C15F3C; or soil brown #4E3428 base + wheat gold #C9A227 + moss green #5D6B4F.
-    * Luxury/fashion/beauty: the editorial palette of ink black #0D0D0D base + ivory #F5F0E6 + burgundy #6D1F2C; or ivory #F5F0E6 base + ink black #0D0D0D + burgundy #6D1F2C; or the minimalist clash of cool white #F8F8F6 base + charcoal black #1A1A1A + cobalt blue #1F3A93.
-    * Medical/health products: warm white #F5F0E1 base + deep pine green #1F4A3D + apricot yellow #E8B54A; or warm white #F7F5F0 base + deep indigo #1B2A52 + mint #7FC7B5; or charcoal gray #333A42 base + coral pink #E8A09A + light beige #EFE9E0.
-    * Finance/legal/professional services: off-white #F7F3E8 base + ink green #123B2F + brass #B08D3E; or warm gray #C9C4BC base + ink black #1A1A2E + burgundy #7B2D43; or ink black #1C1C1C base + antique bronze #9C6B30 + parchment white #F4EDE1.
-    * Industry/construction/energy/logistics (heavy B2B industries): charcoal black #232323 base + safety orange #E8590C + steel gray #868E96; or sandy white #F3EDE0 base + deep petroleum teal #0F4C5C + warm copper #B5651D; or light gray #D9DDE3 base + midnight blue #101D42 + signal yellow #F5B700.
-    * Education/knowledge-payment products: warm white #FAF6EE base + ink purple #3D2C4F + cream yellow #F2C14E; or off-white #F5F1EA base + deep indigo #22315C + coral orange #F08A5D; or paper white #F7F3E8 base + pine green #2F5233 + apricot yellow #E8B54A.
-- Align background colors toward something more textured, e.g.: ink black #141414, deep ink green #0E2A22, warm paper white #F7F3E8, mist gray #E9E7E2, deep wine red #3B1219.
+- **内置设计系统**：可调用 `ppt_themes(designSystem="consulting")`、`ppt_themes(designSystem="finance")` 或 `ppt_themes(designSystem="promotion")` 选用契合业务气质的主题（如 `red-black-growth` 红黑增长、`honey-orange-memo` 蜜橙备忘、`cream-collage` 奶油拼贴），或提取用户品牌 VI 主色自定方案。
+- **字体配对**：展示型大标题/大数字与高可读性正文分工明确，具体字体推荐与 `assets/fonts/` 加载方式见 `reference/fonts.md`。

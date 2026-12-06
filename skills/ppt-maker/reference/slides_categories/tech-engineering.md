@@ -1,205 +1,81 @@
-# Tech & Engineering
+# 技术与工程场景指南
 
-Scope: sharing and presenting technical solutions, system architecture reviews, AI / data platform proposals, security design reviews, production incident retrospectives, technology selection, testing and validation, API / SDK documentation, and product technical training, among others.
+**适用范围**：技术方案分享、系统架构评审、AI 与数据平台提案、安全设计评审、生产故障复盘、技术选型、测试验证策略、API/SDK 文档与产品技术培训。
 
-Readers may be fellow engineers, but they may also be product partners or customers. The goal is for readers to understand how the system works, judge whether the solution is good, and see the trade-offs, risks, and next steps clearly.
+## 一、核心工程表述原则
 
-## 1. Core Character
+1. **工作原理先行**：首次介绍系统或模块时，先讲清五项基本事实——**输入、输出与成功标准**；**系统范围与外部依赖**；**正常路径、异常路径与降级回退路径**；**数据来源、处理链路与最终落点**；**性能、安全、成本与可靠性的关键临界点**。
+2. **设计理由与代价并列**：
+   - 说明为什么选 A 而不选 B，对比维度须源自真实业务与工程目标。
+   - 与收益并列写明工程代价：性能开销、研发与运维复杂度、团队学习成本、供应商锁定风险、可观测性盲区与迁移成本。
+   - 给出方案的**适用条件与失效边界**，不把局部最优包装成通用最优；严格区分**现状、目标态、候选方案、推论假设与实测结果**。
+   - 上线与变更方案须写明验证门禁、灰度放量方式、触发回滚的条件与恢复路径。
+3. **证据可核验、不编造数据**：
+   - 性能与基准指标须附带测试环境、版本、负载模型、样本规模、时间窗口与统计口径；按问题需要展示 `P50 / P95 / P99`、长尾波动或置信区间，不只给单一平均值。
+   - 团队推论、示例数据与待验证假设须显式标注；证据缺失时标明「待补充 / 假设 / 占位」，**严禁编造压测数据、故障日志或客户案例**。
+   - 首次出现的专业术语与缩写给出简明释义，后文命名保持严格一致。
 
-**Medium-to-high information density, with emphasis on technical explanation and on processes and mechanisms.** Pages are built around architectures, flows, sequences, data, comparisons, and real evidence; text explains the why, while visuals reveal the relationships.
+## 二、七类工程任务叙事骨架
 
-- **Professional**: no empty talk of "high availability" or "high performance." Write out the metrics, environment, boundaries, dependencies, trade-offs, failure conditions, and recovery paths.
-- **Concise**: a relationship one diagram can explain must not meander into an essay; nor may necessary assumptions, evidence, and limitations be omitted just to keep the layout clean.
-- **Concrete**: architecture diagrams must show call directions, data flow, control flow, and trust or failure boundaries; code, configuration, and logs appear only when they genuinely support the argument.
-- **Evidence first**: every page advances one judgment. The title gives the conclusion, the body gives the evidence, and it explains what the evidence means for the solution, the risks, or the next steps.
-- **Restrained**: the wow factor comes from making a complex problem clear — not from glow, particles, walls of cards, and hollow "tech vibes."
+根据主场景确定全套叙事结构（无需强行套用通用目录页）：
 
-## 2. General Prohibitions
-
-The following are red lines running through the entire deck; they take effect before all layout and visual rules, and unless the user explicitly requests otherwise, none may be violated.
-
-- **No cards by default**: unless the user explicitly requests it, strictly forbid using rounded rectangles or rectangular cards to build hierarchy or alignment. Line segments, whitespace, and font-size/weight differences are better solutions.
-- **No evenly divided compositions**: unless no other layout is available, do not default to one-third splits, four-way splits, or 2×2 matrices — including formulaic patterns such as "title + three parallel blocks + conclusion."
-- **No mediocre, common, or AI-typical color schemes**: unless the user explicitly requests them, strictly forbid blue-and-white pairings, blue-purple gradients, cyan-purple neon, rainbow flares, glassmorphism cards, and glowing borders.
-- **No elements that clash with the overall style**: no styles from outside the chosen style may appear, such as using rounded icons or rounded rectangles within a sharp style.
-
-## 3. How to Present Technical Content
-
-### 3.1 Explain how the system works first
-
-When first explaining a system or module, cover these first:
-
-- inputs, outputs, and success criteria;
-- the scope of the system and its external dependencies;
-- the normal path, exception paths, and fallback paths;
-- where data comes from, what processing it goes through, and where it ends up;
-- which positions are the critical boundaries for performance, security, cost, or reliability.
-
-### 3.2 Put design rationale and costs side by side
-
-- Explain why A was chosen and B was not; the comparison dimensions must come from real goals.
-- Write out the costs corresponding to the benefits, including performance, cost, complexity, team capability, vendor lock-in, observability, and migration risk.
-- Give the conditions under which it works and the conditions under which it fails; do not present a local optimum as the universal optimum.
-- Distinguish current state, target state, candidate options, hypothetical inference, and verified results.
-- Launch plans specify validation gates, the gradual rollout method, rollback conditions, and recovery paths.
-
-### 3.3 Evidence must be verifiable
-
-- Metrics come with their source, time, version, test environment, load, sample, and measurement basis.
-- Show P50 / P95 / P99, variability, outliers, or confidence intervals as the question demands — not just averages.
-- Team inferences, illustrative data, and yet-to-be-verified assumptions must be explicitly labeled.
-- When evidence is missing, use "to be filled in," "assumption," or a placeholder; never fabricate benchmarks, logs, cases, or failure causes.
-- Explain terms and abbreviations at their first appearance, and keep naming consistent afterward.
-
-## 4. Narrative Skeletons by Engineering Task
-
-One primary scenario determines the whole deck's structure; other scenarios only supply necessary additions — never stack another visual language on top.
-
-| Engineering task | What the reader must judge | Recommended narrative order |
+| 工程任务 | 读者要做的核心判断 | 推荐叙事顺序 |
 |---|---|---|
-| System architecture review | Whether boundaries, dependencies, bottlenecks, and the evolution path are sound | Goals and constraints → current state → problems → alternatives → target architecture → migration and validation |
-| AI / data platform proposal | Whether the data, models, and service chain are trustworthy; how quality, latency, and cost are traded off | User tasks → data and model pipeline → core mechanisms → evaluation evidence → risk guardrails → launch loop |
-| Security design review | Whether trust boundaries, attack paths, controls, and residual risk are clear | Assets and boundaries → threats → attack paths → controls → residual risk → monitoring and response |
-| Production incident retrospective | What the impact was, how the failure happened, and whether the fixes can prevent recurrence | Impact summary → timeline → direct cause → systemic factors → fixes → prevention validation |
-| Technology selection review | Which option better fits the goals, and which assumptions the conclusion is sensitive to | Goals and criteria → candidates → like-for-like comparison → trade-offs → recommendation → exit conditions |
-| Testing / validation strategy | Whether risks are covered, and whether test layers and release gates suffice | Risk model → layered validation → environment and data → gates → coverage gaps → release decision |
-| External tech talk | Why the core mechanism is valuable, whether the evidence is credible, and where the boundaries lie | Problem → mechanism → technical implementation → evidence → limitations → adoption path |
+| 系统架构评审 | 边界、依赖、瓶颈与演进路径是否合理 | 目标与约束 → 现状 → 核心问题 → 候选方案 → 目标架构 → 迁移与验证 |
+| AI / 数据平台方案 | 数据、模型与服务链路是否可信，质量、延迟与成本如何权衡 | 用户任务 → 数据与模型管线 → 核心机制 → 评估实证 → 风险护栏 → 上线闭环 |
+| 安全设计评审 | 信任边界、攻击路径、控制措施与残余风险是否清晰 | 资产与边界 → 威胁模型 → 攻击路径 → 防护控制 → 残余风险 → 监控与响应 |
+| 生产故障复盘 | 影响面有多大、故障如何发生、修复能否防止复发 | 影响摘要 → 时间线 → 直接根因 → 系统性诱因 → 修复动作 → 防复发验证 |
+| 技术选型评审 | 哪套方案更契合目标，结论对哪些假设最敏感 | 目标与评估标准 → 候选方案 → 同口径对比 → 权衡与代价 → 推荐结论 → 退出条件 |
+| 测试 / 验证策略 | 风险是否覆盖充分，测试分层与发布门禁是否有效 | 风险模型 → 分层验证 → 环境与数据 → 发布门禁 → 覆盖缺口 → 发布决策 |
+| 对外技术分享 | 核心机制为何有价值、实证是否可信、边界在哪里 | 问题背景 → 核心机制 → 技术实现 → 实证结果 → 局限与边界 → 接入路径 |
 
-When no better structure fits, start from "decision summary → goals and constraints → current state / problems → mechanism / architecture → key evidence → alternatives and trade-offs → implementation / validation → risks and next steps," then trim and adapt to the scenario.
+无更贴合结构时，可按「**决策摘要 → 目标与约束 → 现状与问题 → 机制与架构 → 关键证据 → 方案权衡 → 实施与验证 → 风险与下一步**」裁剪展开；结尾必须回到决策结论、验证结果或下一步工程行动，不以孤立「谢谢」结尾。
 
-## 5. Page Rhythm and Information Density
+## 三、页面节奏与常见页型
 
-- Default to medium-high density, but keep only one main judgment and one main evidence object per page.
-- Alternate text-explanation pages and visual-evidence pages; avoid consecutive stacks of structurally identical bullet lists.
-- For complex concepts, give the whole first, then expand layer by layer along stable coordinates; do not redraw the same architecture on every page.
-- Show the normal path, exception paths, and migration path in layers; keep the unchanged parts and highlight only what changes.
-- In live explanations, animations may progressively show data flow, control flow, state changes, failure recovery, or migration processes along stable coordinates; each animation group should express only one causal or state change.
-- Accent pages prioritize key architectures, key comparisons, incident causality, or the final decision — do not manufacture climaxes with big-type slogans.
-- Section transitions appear only when a genuine change of rhythm is needed; short materials are not force-fitted with tables of contents and section covers.
-- End by returning to the decision, the validation results, or the next steps — never replace the conclusion with a lone "Thank you."
+1. **单页一判断、一主证据**：默认保持中等偏高信息密度，但每页仅推进一个核心判断并配置一个主视觉对象（主架构图、主对比表或主性能图），正文主标题用一句话直接给出结论。
+2. **分层展开与坐标复用**：解释复杂系统时先给全局视图，再沿固定空间坐标逐层下钻；展示正常路径、异常路径与迁移阶段时保留不变背景、仅高亮变化部分，不在每页重绘结构完全不同的架构图。
+3. **常见页型分工**：
+   - **概念与背景页**：简明定义配一张主示意图，周围留出呼吸空间；
+   - **架构与流程页**：图形占主导，文字仅保留标题结论、图例与必要边界批注；
+   - **方案对比与选型页**：候选方案在同一评估维度、同尺度与同坐标下并排对比；
+   - **性能与基准页**：图表为主，测试环境、负载条件、基线与结论紧贴图表排布；
+   - **故障与时间线页**：以时间轴为主轴，事件、监控证据与处置动作紧贴对应时刻；
+   - **实施与迁移页**：按真实依赖关系排布阶段、验证门禁与回滚节点；
+   - **附录与口径页**：信息可更紧凑，通过分栏、编号与稳定行距保持可扫读性。
+4. **现场技术分享动画**：现场演示可按需使用点击触发动画（见 `reference/animation-tokens.md`）沿固定坐标逐步演示数据流、控制流、状态迁移或故障恢复过程，每组动画仅表达一个因果或状态变化；评审阅读材料默认不加动画。
 
-### Common page types
+## 四、关系选图与图表、代码、截图纪律
 
-- **Concept / background page**: the necessary explanation paired with one main figure, whitespace spread around the main object.
-- **Architecture / flow page**: graphics dominate; text keeps only the conclusion, the legend, and necessary side notes.
-- **Comparison / selection page**: options compared on the same scale, dimensions, and coordinates.
-- **Metrics / benchmark page**: charts lead; test conditions, baselines, and conclusions stay close to the chart.
-- **Incident / timeline page**: chronological order is the main axis; impact, evidence, and handling stay close to their corresponding events.
-- **Implementation / migration page**: phases, dependencies, gates, and rollback points are laid out according to their real relationships.
-- **Appendix / sources page**: may be denser, but must stay scannable via columns, numbering, and stable line spacing.
+### 1. 根据信息关系选择图形
 
-## 6. Architecture Diagrams and Flowcharts
-
-### 6.1 The relationship determines the graphic
-
-| Relationship | Preferred graphic | Information that must be conveyed |
+| 要表达的关系 | 推荐图形形式 | 必须传达的信息 |
 |---|---|---|
-| System regions and boundaries | Nested or side-by-side right-angled regions | System scope, external dependencies, trust / failure boundaries |
-| Calls and data flow | Node chains or networks with directional arrows | The two parties of each call, protocol / data, sync or async |
-| Multi-role interaction | Sequence diagrams | Roles, message directions, waits, and exception branches |
-| Deployment and failure domains | Topology diagrams | Regions / clusters / instances, redundancy, and isolation scope |
-| State transitions | State machines | States, trigger conditions, transitions, and error states |
-| Option comparison | Side-by-side topologies or matrices at the same scale | Identical evaluation dimensions, structural differences, and costs |
-| Incident causality | Timeline + causal chain / fault tree | Events, evidence, direct causes, contributing factors, and control gaps |
-| Validation coverage | Layered matrices or mapping diagrams | Risks, test layers, pass criteria, and coverage gaps |
+| 系统分区与边界 | 嵌套或并排的直角分区框 | 系统范围、外部依赖、信任边界与故障隔离域 |
+| 调用与数据流向 | 带方向箭头的节点链或拓扑网 | 调用双方、协议与数据格式、同步或异步属性 |
+| 多角色时序交互 | 时序图（Sequence Diagram） | 参与角色、消息方向、等待依赖与异常分支 |
+| 部署与容灾拓扑 | 拓扑结构图 | 地域/集群/实例分布、冗余策略与故障隔离范围 |
+| 状态机流转 | 状态转换图 | 状态集合、触发事件、迁移条件与异常终态 |
+| 多方案架构对比 | 同尺度并排拓扑图或对照矩阵 | 统一评估维度、结构差异与对应代价 |
+| 故障因果推演 | 时间线 + 因果链 / 故障树 | 关键事件、监控证据、直接根因、系统诱因与控制缺口 |
+| 验证覆盖度 | 分层测试矩阵或映射图 | 风险点、验证层级、通过门禁与剩余覆盖缺口 |
 
-### 6.2 Diagramming discipline
+- **架构图绘制规则**：箭头必须有方向与业务含义，标注协议、数据、频率或触发条件；用颜色、线型与文字标签双重区分数据流、控制流与异常路径；连线止于节点边缘，**严禁穿过文字**（交叉过多时调整布局、分层或拆页）；加粗或用强调色突出关键路径，次要路径退为中性灰，不用 3D 箭头与发光效果；能在节点或连线旁直标的内容就地标注，图例仅解释无法就地标注的编码。
 
-- Arrows must have direction and meaning; label the protocol, data, frequency, capacity, or trigger conditions where necessary.
-- Distinguish data flow, control flow, and exception paths; redundant encoding with color, line style, and labels is allowed.
-- External boundaries, internal modules, and critical paths use different but stable grammars.
-- Connectors terminate at node edges and never cross through text; when there are too many crossings, rearrange, layer, or split the page.
-- Bold the critical paths or use the accent color; other paths recede to neutral; no glow and no 3D arrows.
-- For complex architectures, overview first, then zoom into details; keep naming, colors, and coordinate cues consistent.
-- Legends explain only the encodings that cannot be labeled in place; anything that can sit beside its node or path is labeled directly.
+### 2. 数据图表、表格、代码与截图
 
-## 7. Data Charts, Tables, Code, and Screenshots
+- **数据图表**：趋势用折线、对比用柱形或并排点图、构成用堆叠、延迟分布用直方图/箱线图/分位图；主系列用结构色或关键路径色，基线用灰度；关键数值与拐点就地直标并写明含义，测试环境与基线紧贴图表。
+- **对比表格**：细横线分隔、数字按小数点或单位对齐、状态列位置固定；缺失项与不可比项显式标出，不用粗外框与大面积红绿填充。
+- **代码与配置**：仅摘录支撑论点的最小关键片段，先告知读者关注哪几行；使用等宽字体（加载方式见 `reference/fonts.md`），高亮仅用于关键变更行；日志带时间戳、标明来源组件并对敏感凭据脱敏。
+- **界面与监控截图**：紧贴证据边界直角裁切（不统一加手机/电脑样机框、圆角或阴影）；并排对比截图保持等高宽、相同缩放比例与同一水平基线。
 
-### Data charts
+## 五、默认模式防护
 
-- Trends use lines, comparisons use bars or side-by-side dot plots, composition uses stacks, latency distributions use histograms / box plots / quantile plots, and capacity-cost relationships may use scatter plots or sensitivity matrices.
-- Remove default frames, 3D effects, gradients, heavy gridlines, and meaningless legends.
-- Main series use the structural color or critical-path color; baselines and secondary series use grayscale.
-- Key values, inflection points, and anomalies are labeled directly, with the "why" and the "what it means."
-- Test environment, version, load, sample, units, and baseline appear alongside the chart.
+1. **不使用默认圆角卡片墙**：除非用户明确要求，不用圆角矩形卡片堆砌内容；容器仅用于界定系统边界、代码配置块或核心结论框，优先采用直角或微圆角、细描边与浅底色。
+2. **不机械均分构图**：不默认套用「标题 + 三并列块 + 底部总结」的固定模板，按系统结构主次组织版面。
+3. **远离空洞「科技感」装饰**：禁用粒子背景、网格光效、毛玻璃、霓虹渐变与混搭 `3D`/拟物图标，技术汇报的说服力来自结构清晰与证据扎实。
 
-### Tables
+## 六、视觉系统与字体衔接
 
-- Headers, grouping, status, numbers, and notes form clear hierarchy; default themes are not kept.
-- Notes left-aligned, numbers aligned by decimal point or unit, and status columns fixed in position.
-- Use thin separators and light group backgrounds; no thick outer frames, rainbow headers, or large red/green fills.
-- Options are compared on the same dimensions; missing and non-comparable items are explicitly marked.
-
-### Code, configuration, and screenshots
-
-- Keep only the minimal excerpt that supports the argument, and first tell the reader what to look at.
-- Code, interfaces, paths, and fields use monospaced fonts; syntax highlighting only accentuates the key lines or changes.
-- For configuration comparison, prefer a minimal diff or a key-fields table; logs are timestamped, identify the source component, and have sensitive data redacted or anonymized.
-- Crop screenshots tightly to the evidence boundary, keeping them right-angled rectangles; do not uniformly add device frames, rounded corners, or shadows.
-- Side-by-side screenshots keep equal height and width, identical zoom, and the same baseline.
-
-## 8. Visual System
-
-### 8.1 Layout
-
-- A title conveys the conclusion in one sentence, and its visual weight must not exceed the main evidence.
-- Use stable safe margins and a title axis; ordinary pages prefer a single column, a left-right split, or text above and figure below.
-- Architecture nodes land on a regular grid; pages of the same kind keep the same skeleton.
-- Body content is organized by whitespace, alignment, and thin rules by default; cards are used only when content needs delimiting.
-- Panels are used only for system scope, code, configuration, or key conclusions — mostly right-angled or minimally rounded, with thin strokes and light fills, and no generic shadows.
-- Reading-type materials may keep the document name, section, page number, version, and confidentiality level; live-presented materials keep only the necessary identity information.
-
-### 8.2 Colors and fonts
-
-- Reviews, printing, and long-form reading usually use light backgrounds; dark-room launches may use a restrained dark background.
-- When the brand has existing visual assets, inherit them first; without brand constraints, build the palette along the lines of "background color, structural color, critical-path color, status colors, neutrals."
-- Each color carries a stable meaning throughout the deck; critical states are additionally distinguished by text, line style, or shape.
-- Titles and body text prefer highly legible sans-serif faces; when a document feel is needed, titles may use a restrained serif.
-- Code uses monospaced fonts (the built-in list has no monospace; place a JetBrains Mono file in the project assets/fonts/ — see fonts.md); one deck usually uses no more than two body-type families.
-- When content grows, first condense the text, split pages, or adjust the text-to-graphic ratio — only then shrink font size slightly.
-
-### 8.3 Lines, icons, and effects
-
-- Ordinary borders and auxiliary lines are thin and even; only critical paths get visibly bolder.
-- Within one diagram, arrows, corners, endpoints, dash rhythms, and corner radii stay consistent.
-- Technical structures prefer right angles or minimal rounding; circles and curves appear only when semantics require them.
-- Architecture, flows, data, screenshots, and real product visuals take precedence over decorative illustration.
-- Icons must come from one stroke system and serve identification; do not mix emoji, 3D, realistic, and system-default icons.
-- Body surfaces stay clean: no noise, particles, grid-light effects, glassmorphism, or meaningless gradients.
-
-## 9. Sample References
-
-Samples are only for extracting mechanisms; wholesale replication is forbidden. Organize the Style first according to the current readers, evidence, brand, and usage; precise color values, fonts, covers, section pages, and footers are not inherited by default.
-
-### Sample A: Warm Orange & Cool Blue — White-Base Engineering Document Style
-
-- **Traits**: white background with black body text; the warm color carries titles and critical paths, the cool color carries nodes and structure; fixed header and page numbers; suited to reading and printing.
-- **Borrowable**: the warm/cool semantic division, a stable document axis, reuse of architecture coordinates, and hierarchical distinction through boundaries / nodes / paths.
-- **Good for reference**: architecture reviews, technical white papers, platform proposals, and materials that need to unfold the same architecture step by step.
-- **Not inherited automatically**: the orange and blue color values, Inter, the gradient-arc cover, orange table headers, and the fixed header position.
-
-### Sample B: Four-Color Flat — Engineering Walkthrough Style
-
-- **Traits**: white background with dark-gray text, a few high-saturation semantic colors, flat structural diagrams, and solid-color section pages; suited to live walkthroughs and cross-role communication.
-- **Borrowable**: semantic color coding, solid-color section pauses, text/graphic zoning, direct labeling, and equal-width comparison columns.
-- **Good for reference**: product technical training, role collaboration, and talks balancing concepts and flows.
-- **Not inherited automatically**: the fixed four colors, solid-per-chapter backgrounds, the dual-ended footer, and specific brand fonts.
-
-### Sample C: White Base & Deep Ink Blue — Two-Color Short-Line Engineering Walkthrough
-
-- **Traits**: deep ink-blue titles, short colored lines, and a white base forming a stable walkthrough skeleton; explanation pages alternate with evidence pages; visuals float directly on the white ground.
-- **Borrowable**: the fixed title axis, weak navigation, alternation of explanation and evidence, and reduced container noise.
-- **Good for reference**: live tech talks, building concepts step by step, and materials centered on screenshots and mechanism diagrams.
-- **Not inherited automatically**: the orange/green section colors, diagonal section color blocks, the deep-purple ending, the fixed short-line sizes, and the font combination.
-
-Do not write "choose Sample A / B / C" in the plan. If the result still clearly looks like a direct replica of some Sample once the text is hidden, keep adjusting — but do not break relationship expression and consistency just to be novel.
-
-## 10. Pre-Delivery Checklist
-
-- Are inputs, outputs, dependencies, boundaries, the normal path, exception paths, and fallback paths clear?
-- Do key connectors have direction and meaning, and are current state, target state, assumptions, and verified results distinguished?
-- Do metrics carry environment, version, sample, load, units, baseline, and time window?
-- Does each page carry only one main judgment, and does the evidence truly support the title?
-- Does the visual weight fall on the evidence, and are colors, shapes, line styles, and naming consistent?
-- Are there unsourced data, default Office charts, walls of cards, decorative "tech vibes," or Sample replicas?
-- Was technical evidence altered, weakened, or falsified for the sake of visual unity?
+- **内置设计系统**：可调用 `ppt_themes(designSystem="work")`、`ppt_themes(designSystem="consulting")` 或 `ppt_themes(designSystem="academic")` 选用契合评审或分享场景的主题（如 `sky-blue-wayfinding` 天蓝导视、`deep-blue-atlas` 深蓝图谱），或根据受众环境自定浅色评审/深色发布方案。
+- **字体配对**：正文与标题选用高辨识度无衬线字体，代码与日志在工程 `assets/fonts/` 放入等宽字体（如 `JetBrains Mono`），具体配置见 `reference/fonts.md`。

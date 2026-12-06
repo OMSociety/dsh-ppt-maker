@@ -1,68 +1,83 @@
-# Silver-Gray Luxury Magazine · Promotion STYLE DESIGN SYSTEM
+# 银灰奢刊 · 促销设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-A brand presentation that leads with emotion while keeping its evidence auditable, benchmarked against top-tier agency annual reports, campaign retrospectives, and destination/product launch decks. Every slide must land one memorable creative idea, while every claim remains verifiable—bold in form, disciplined with numbers.
+- **一句话风格定位**：克制冷峻的高奢刊物编排——冷白、深黑与低饱和纪实摄影构建沉静底盘，窄幅铜棕与暖金点睛，疏朗叙事页与高密度数据附录页张弛有度。
+- **论证与证据纪律**：
+  - 全套按创意驱动结构推进：**年度/活动核心主张 → 受众与市场依据 → 大创意演进（波次/章节）→ 渠道与内容体系 → 量化成果（区分传播产出与实质成效，实效优先）→ 下一年度方向**（结尾必须落到下年主题、总预算分配与评估框架，不设「谢谢」结尾页）。
+  - 每页聚焦一个核心主张或章节信息；所有传播数据须注明平台、时间周期与样本范围，案例深潜固定按「背景 → 行动 → 量化证据 → 启示」四字段展开，内部估算值显式标注；仅按顺序通读全部页面标题，应能听出完整的创意传播主线。
+- **默认模式防护**：
+  - 不使用红绿涨跌对立色（统一用铜棕—灰阶体系配 `＋` / `－` 或括号）、照片高饱和彩色滤镜与带投影的悬浮卡片（雾白横带保持直角平贴）。
 
-Content and layout:
-1. Creative-led structure: a single proposition for the year/campaign → audience and market evidence → development of the big idea (waves/chapters) → channel and content system → results with full measurement context → direction for the following year.
-2. Make major numbers the hero: give a small set of headline metrics full-slide or large-type emphasis; arrange supporting evidence around them in compact modules.
-3. Use medium density to create rhythm: alternate evidence-dense slides with spacious statement slides; the deck should rise and fall like a story, not fill every space like a report.
+## 二、调色板
 
-Visual style:
-1. Aesthetic: confident, contemporary, and brand-led; use photographic or illustrative texture only when it is genuinely present in the source style—never substitute generic stock imagery.
-2. Typography: one expressive display face carries major propositions in line with the style signature; one highly legible workhorse face handles body copy and data. Set major numbers in the display face. Apply capitalization and tracking rules consistently throughout the deck.
-3. Color: give each deck one brand color family—a primary color plus lighter and darker steps—and one contrasting accent used only for CTAs and highlighted data. Let the style signature determine the background. No rainbow charts.
-4. Graphics: reduce charts to the story line—few series and direct labels. Timelines, funnels, and audience bars are signature graphic forms. Icons must follow the style's established line or fill language; no multicolored clip art.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 数据与审计画布背景 | `#FFFFFF` | 全部白底图表与审计表格页统一纯白背景 |
+| 叙事摄影压暗层 | `#000000` | 满幅低饱和纪实摄影之上按需叠加压暗层（白底页同时作主标题与正文色） |
+| 白底正文主色 | `#252525` | 炭黑正文与常规数据标签（摄影页反白使用 `#FFFFFF`） |
+| 主强调铜棕色 | `#9D5A37` | 专用于主系列柱条、核心大数字或单句核心结论，**单页占比不超过约 `15%`** |
+| 中性灰阶 | `#A6A6A6` / `#E7E6E6` / `#585858` | 承担次系列、常规表格行带与结构分隔 |
+| 暖金数字徽章色 | `#CC9900` / `#D79740` | 仅用于白底图表上方的小号椭圆数字徽章 |
+| 附录表专用浅蓝带 | `#CCEDFF` | **仅限附录调节/对账表隔行带使用，严禁带入叙事页与正文主图** |
 
-Structure and discipline (derived from work we recognize as benchmark quality):
-1. One big idea per slide: the slide title states the campaign proposition or chapter message, and every module on the slide serves that single idea.
-2. Campaign evidence must include complete measurement context: impressions, completion rate, engagement rate, and conversion—always specify platform, period, and sample scope. Vanity numbers without context are a defect.
-3. Timeline slides are first-class citizens: each wave, season, or phase needs a named cadence and phase-specific metrics. A campaign deck without a pacing slide is incomplete.
-4. Audience slides use funnels, tiers, or segment bars—demographics must be tied to behavior and value; never present bare percentages alone.
-5. Results slides distinguish outputs (impressions, content volume) from outcomes (search lift, share of new customers, sell-through rate); outcomes must sit higher in the visual hierarchy than outputs.
-6. Use fixed fields for case deep dives: context → action → numerical evidence → takeaway. Parallel cases must use consistent, comparable fields.
-7. Social/UGC evidence must cite real scale and show a representative content structure; always redraw third-party platform screenshots.
-8. The ending must establish direction: next year's theme, overall budget and allocation, and measurement framework. A closing slide that only says thank you is a defect.
-9. Every number must include its unit, time point, and source/methodology context; label estimates as internal illustrative assumptions.
-10. Imagery and shape language: when permitted by the style signature, proactively source authentic imagery and use creative shape language—torn edges, collage, irregular crops, and signature shapes—instead of ordinary rectangular blocks. Flat rectangles are the last resort, not the default.
+- **正负向与单页色相上限**：不设红绿正负对立色（数值默认用 `#252525` 或保留所属系列色，靠 `＋` / `－` 或括号表达方向）；单页至多使用 **`2` 种非中性彩色**，严禁用铜棕或暖金铺满整页。
 
-Default baseline (derived from the layout skill; PART B may override): one proposition per screen, with each slide communicating only one core message; continuous body copy on content slides must not exceed 3 lines. Visual tension must come clearly from at least one of the following—generous negative space, strong contrast, a large field of the primary brand color, or full-bleed product/portrait imagery—and remain consistent throughout the deck. Do not stack tables; prioritize major numbers, single charts, and comparison bars. Use one decorative language throughout; never mix more than 2 decorative systems.
+## 三、版式骨架与 16:9 适配
 
-**Title read-through test**: Reading only the slide titles across the deck should tell the complete story. If the sequence does not flow, the structure has failed.
+- **标准画布与两类页面骨架**：在 `960×540`（16:9）画布上严格区分叙事页与白底数据页：
+  - **叙事摄影页**：主标题置于左上（内缩 `2%–3%`，常用「章节角色 — 页面判断」作隐性导航），主体横向展开，照片之上用 `1` 条中央雾白横带或 `3–4` 条平行雾白横带收束文字，右下固定反白页码。
+  - **白底数据页**：顶部与底部各设 `1` 道 `1pt` 黑色通栏细线（主标题置于顶线下方），主图表占左侧约 `60%`、右侧约 `30%` 放阐释文字；底部细线内侧左对齐放脚注与统计口径、右对齐放页码。
+- **阅读动线与封面 / 章节专用构图**：阅读顺序固定为「左上标题 → 中央主证据 → 右侧阐释 → 底部统计口径」。封面专用满幅建筑纪实摄影（上半屏保留完整建筑几何结构，下半屏居中放主题宣言与日期）；章节过渡页专用满幅影像配 `1` 句短判断。
 
-Density anchor: the specific minimum for each style—the number of evidence modules and charts per slide, plus annotation conventions—is defined by the style's 【Density Baseline】 reverse-engineered from the source deck. This baseline does not impose a uniform number.
+## 四、字体与字阶
 
-### Global Prohibitions (AI Defaults · Mandatory)
+- **字体组合**：构成「**优雅衬线大标题 + 理性无衬线正文/数据**」的奢刊双字体分工——大标题与核心判断句使用衬线 `{latin: Unna, ea: 思源宋体}`（核心断言可用衬线斜体，大标题与章节角色常用全大写）；正文段落、图表数据、阐释与脚注使用现代无衬线 `{latin: QuattrocentoSans, ea: MiSans}`（禁用花哨展示字排数字，单位与周期紧贴数值）。
+- **字阶比例**（`960×540` 画布下以叙事正文 `14–16pt` 为 `1x` 基准）：
+  - 里程碑大数字：`2.0–2.3x`（`28–36pt`，Bold）
+  - 页面主标题：`1.5–1.7x`（`22–26pt`，衬线 Regular/Bold）
+  - 叙事正文段落：`1x`（`14–16pt`，无衬线 Regular）
+  - 复杂数据图内标签：`0.65–0.75x`（`9–11pt`，Regular，标题仍保持大字阶）
+  - 页码与底部脚注：`0.65–0.75x`（`9–11pt`，Regular）
 
-1. **No cards by default**: unless the user explicitly requests them, never use rounded rectangles or rectangular cards to create hierarchy or alignment. Functional information containers—status indicators, assumption boxes, and quotation frames—do not count as cards. Lines, negative space, type size, and weight differences are better tools.
-2. **No equal-split compositions**: unless no other layout is viable, do not default to 3 equal columns, 4 equal columns, or a 2×2 matrix. Equal splits must be justified by the content structure—3 scenarios naturally support 3 columns; frameworks explicitly named in the source copy are exempt.
-3. **No ungrounded AI color schemes**: institution-specific palettes stated in the content are exempt. Prohibited choices are moderate, familiar, and unjustified defaults—blue-purple gradients, cyan-purple neon, rainbow flares, glass cards, and glowing borders.
-4. **No element that conflicts with the overall style**: do not introduce off-style treatments, such as rounded icons or rounded rectangles in a sharp-edged visual system.
-5. **Keep chart backgrounds transparent**: use transparency or the slide background, except for reversed-out charts on dark backgrounds.
-6. **No empty regions**: do not leave an entire planned region of the content area blank. Every allocated region must be filled with real content; failure to fill it is the most serious form of roughness.
+## 五、图表语言与标志组件
 
-## PART B — Signature System (Template-Specific Signature; Overrides PART A in Case of Conflict)
+### 图表语言
 
-One-line style signature: austere luxury editorial—cool white, deep black, and desaturated documentary photography as the foundation; narrow copper-brown and warm-gold accents; spacious narrative slides; dense data and appendix slides.
+本系统涵盖堆叠柱形图、单柱对比图、饼图、瀑布图、水平时间轴、财务报表与调节对账表：
+1. **堆叠柱正下方配小饼图**：仅当二者共用相同分类维度时，在堆叠柱下方并置小饼图同步呈现总量与构成。
+2. **柱顶暖金椭圆数字徽章**：在柱条上方放置 `1–3` 枚暖金椭圆数字徽章，专门标注第二维度补充指标（非普通数值标签）。
+3. **右栏加粗实体阐释**：白底数据页右侧预留 `3–5` 条短解读，用加粗突出关键实体而非多色染色。
+4. **黑白灰阶瀑布图**：仅使用纯黑与灰阶柱条配括号负数，终点柱可用深黑强调。
+5. **附录表浅蓝隔行带**：仅在末尾审计/调节附录表中使用 `#CCEDFF` 隔行带与细黑线（严禁带入正文主图表）。
 
-【Color Palette】Backgrounds: narrative slides use full-bleed desaturated photography, overlaid with #000000 for darkening when necessary; data slides use #FFFFFF only. Primary text: #252525 or #000000 on white, and #FFFFFF over photography. Titles follow the same rule, with no separate title color. Primary accent: #9D5A37 copper-brown, reserved for the primary series, key numbers, or a single conclusion, covering no more than approximately 15% of the slide. Secondary colors: #A6A6A6 and #E7E6E6 carry secondary series, row bands, and structure; #CC9900 or #D79740 is reserved for small highlights. Chart series use #9D5A37 / #A6A6A6 / #000000 / #CC9900 / #585858. Appendix tables use alternating #CCEDFF rows, never on narrative slides. Positive/negative values: default to #252525; when a value belongs to a specific series, retain the series color and rely on +/− or parentheses for interpretation. Use at most 2 non-neutral colors per slide. Never flood a slide with copper-brown or warm gold.
+### 标志组件（单页上限）
 
-【Layout Skeleton】Source canvas: 720×405 pt, 16:9. Narrative slide titles sit at the upper left with 2%–3% inset, commonly using “chapter role — slide judgment” as an implicit breadcrumb. The main content unfolds horizontally; information over imagery is consolidated with 1 central mist-white band or 3–4 parallel bands. Data slides use a pure white background with a 1 pt black rule at both top and bottom; the title sits below the top rule. The main chart occupies approximately 60% on the left, and interpretation approximately 30% on the right. Narrative slide numbers are reversed in white at the lower right; data slide numbers sit at the lower right inside the bottom rule, while footnotes align left along that rule. Reading path: upper-left title → central primary evidence → right-side interpretation → bottom methodology. Cover only: full-bleed architectural photography, preserving the building geometry in the upper half, with the theme statement and date centered in the lower section. Section divider only: a full-bleed image carrying only 1 short judgment.
+1. **纪实摄影（硬性视觉要素）**：叙事页必须使用建筑、材质、工艺、人物或现场环境的高质感纪实摄影（满幅或占半屏），严禁用插画、抽象渐变或虚构场景替代，且严禁带入财务/附录数据区。
+2. **雾白直角水平横带**：隔离照片与正文，每页至多 `4` 条，横向贯通内容区，直角平贴无投影无毛玻璃。
+3. **极细水平线**：分隔标题、时间轴节点或页脚，每页 `1–3` 条，不围成封闭方框。
+4. **暖金椭圆数字徽章**：仅置于金融数据图上方，每页至多 `3` 枚。
 
-【Typography】Source-deck facts: titles and large judgments use the serif Georgia; body copy, data, and interpretation use the sans serif Tahoma. Appendix tables additionally use Times New Roman, restricted to that area. Render with {latin: Unna, ea: 思源宋体} (serif titles) and {latin: QuattrocentoSans, ea: MiSans} (sans body/data). Narrative body copy is 12–14 pt=1x; slide titles are 20 pt≈1.5–1.7x; milestone numbers are 28 pt≈2–2.3x; slide numbers/footnotes are 8–10 pt≈0.65–0.75x. Type inside data charts may be reduced to 7–10 pt, while titles remain 20 pt. Large titles and chapter roles favor ALL CAPS; assertions may use serif italics. Do not set numbers in script or decorative styles; units and periods follow the value immediately.
+## 六、禁用项
 
-【Chart Language】Actually used in the source: stacked bars, single-bar comparisons, pie charts, waterfall charts, horizontal timelines, financial statements, and adjustment/reconciliation tables. Signature: Place small pie charts directly beneath stacked bars to show total volume and composition together; use this only when both share the same categories. Signature: Place 1–3 warm-gold oval number badges above bars when needed, labeling only a secondary measure rather than ordinary data labels. Signature: Reserve the right side of data slides for 3–5 short interpretations; bold key entities instead of coloring them. Signature: Use only monochrome black/gray bars and parenthesized negative values in waterfall charts; the endpoint may use a dark bar. Signature: Appendix tables use alternating #CCEDFF bands and thin black rules; never apply this language to body charts.
+- 禁止在叙事摄影上叠高饱和预制彩色滤镜（靠画面明暗与黑白文字建立对比）。
+- 禁止用红绿表达正负数值（会破坏铜棕—灰阶体系）。
+- 禁止把 `#CCEDFF` 表格隔行带与附录超小字密度带入主叙事页。
+- 禁止在白底数据页铺设大幅照片（黑白摄影图表页仅作极低频例外）。
+- 禁止把雾白水平横带做成带投影或毛玻璃的悬浮卡片。
 
-【Signature Components】Photography is a hard requirement on narrative slides: use only premium documentary photography of architecture, materials, craftsmanship, people, or on-site environments, either full-bleed or occupying half the slide. Never substitute illustration, abstract gradients, or fabricated scenes, and never carry photography into financial/appendix data areas. Mist-white right-angled horizontal bands: separate conclusions over imagery from the background; use no more than 4 per slide, extending horizontally across the content area. Hairline horizontal rules: use only to separate titles, timeline nodes, or footers; use 1–3 per slide and never close them into frames. Warm-gold oval number badges: use only above financial charts, with no more than 3 per slide.
+## 七、典型页型与密度基线
 
-【Prohibited】Do not apply high-saturation premade color overlays to narrative photography; create contrast through image luminance and black/white type. Do not use red and green for positive/negative values, as this would break the copper-brown–grayscale system. Do not bring #CCEDFF table bands, small-type appendix density, or Times New Roman into primary narrative slides. Do not place large photographs across white-background data slides; black-and-white photographic chart slides are occasional exceptions, not a general rule. Do not turn mist-white horizontal bands into floating glass cards or shadowed containers.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 全幅摄影论断页 | 单句核心判断或章节过渡 | 满幅摄影 `100%` + 中下部 `15%–25%` 文字 | `1–2` 块 | 短标题 + 极细水平线 | 多口径定义统计数据 |
+| 摄影证据横带页 | `3–4` 条并行要点阐释 | 标题 `12%` + 雾白横带 `55%` + 页脚 `8%` | `3–5` 块 | 雾白直角水平横带 | 长篇复杂因果论证 |
+| 摄影时间轴页 | 阶段演进与关键节点 | 标题 `12%` + 水平节点 `65%` + 引文/口径 `15%` | `4–7` 节点 | 大号数字 + 极细横线 | 非时序并行分类 |
+| 白底图表解读页 | 规模、构成或驱动力分析 | 标题 `15%` + 左图 `55%–65%` + 右文 `25%–35%` | `1–2` 图 + `3–5` 要点 | 铜棕柱、数字徽章、页脚线 | 纯粹情绪口号宣言 |
+| 审计 / 调节表页 | 跨期明细与口径对账 | 标题 `12%` + 表体 `72%` + 注释 `10%` | `1–2` 表 | 灰身行带、附录浅蓝带 | 总结宣言页 |
+| 白底 / 摄影分屏页（偶用） | 单一概念 + 单张肖像或产品图 | 左文 `45%` + 右图 `55%` | `2–3` 块 | 无多余组件 | 多系列复杂数据 |
 
-【Slide Types and Layouts】Full-bleed photographic argument slide｜1 judgment/transition｜image 100%, text in the lower-middle 15%–25%｜1–2 blocks｜short title + hairline rule｜unsuitable for data requiring multiple methodological definitions.
-Photographic evidence-band slide｜3–4 parallel points｜title 12%, mist-white bands 55%, footer 8%｜3–5 blocks｜mist-white horizontal bands｜unsuitable for extended argumentation.
-Photographic timeline slide｜phase evolution｜title 12%, horizontal nodes 65%, quotation/methodology 15%｜4–7 nodes｜large numbers + hairline rules｜unsuitable for non-sequential categories.
-White-background chart interpretation slide｜scale, composition, or drivers｜title 15%, left chart 55%–65%, right text 25%–35%｜1–2 charts + 3–5 points｜copper-brown bars, number badges, footer rule｜unsuitable for emotional statements.
-Audit/adjustment table slide｜cross-period details/methodology reconciliation｜title 12%, table body 72%, notes 10%｜1–2 tables｜gray body bands, pale-blue appendix bands｜unsuitable for conclusion slides.
-Occasional · split white-ground/photographic slide｜1 concept and 1 portrait/product photograph｜left text 45%, right image 55%｜2–3 blocks｜no component｜unsuitable for multi-series data.
-
-【Density Baseline】Full-bleed argument slides should contain 1–2 blocks of 12–40 words/characters equivalent each, using negative space in the image for breathing room. Photographic evidence slides should contain 3–5 blocks of 20–60 words/characters equivalent each; keep breathing room between horizontal bands, but do not leave an entire region empty. White-background chart slides typically contain 1 primary chart, with at most 1 set of small pie charts; label every segment of stacked bars and label proportions on pie charts, then add 3–5 interpretations of 25–70 words/characters equivalent each. Audit slides contain 1–2 tables with 8–20 rows; appendices may extend to 15–30 rows with 1–4 lines of small-type notes and do not set the minimum for body slides. On white-background slides, preserve whitespace between the title and main chart, between the chart and interpretation column, and above the footnote rule.
+- **密度与留白基准**：
+  - 全幅论断页含 `1–2` 块（每块 **`12–40` 字**，利用照片负空间呼吸）；摄影证据横带页含 `3–5` 块（每块 **`20–60` 字**，横带间留白但不在正文区留大空洞）。
+  - 白底图表页配置 `1` 张主图 + 至多 `1` 组小饼图（堆叠段与饼图扇区逐段标值）+ `3–5` 条阐释（每条 **`25–70` 字**）；审计表页 `1–2` 表（`8–20` 行，附录可延展至 `15–30` 行配 `1–4` 行小注，附录密度不作为正文最低门槛）。
+  - 白底页留白集中于主标题与主图之间、图表与阐释栏之间以及脚注横线上方。

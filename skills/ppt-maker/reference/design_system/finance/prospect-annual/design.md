@@ -1,68 +1,88 @@
-# Prospect Annual · Finance STYLE DESIGN SYSTEM
+# 远景年报 · 金融设计系统
 
-**Full creative commitment**: apply your complete creativity and imagination, treating every page as an independent, complete design work worthy of scrutiny. Structure, composition, charts, imagery, and visual narrative must be content-driven — never fall back on default layouts.
+## 一、风格定位与核心纪律
 
-**No AI slop**: no low-judgment, templated, decoration-stacked AI default output, including unjustified card arrays, evenly split grids, gratuitous blue-purple gradients or glassmorphism, icon walls, hollow oversized type, repeated skeletons, and visual gimmicks unrelated to the content. Every page must show clear design judgment with a basis in the content.
+- **一句话风格定位**：深海军蓝与宽阔留白为底，荧光薄荷绿与冷薰衣草紫锁定视觉焦点；在四栏研究页上，超大号浓缩判断句与单块彩色结论面板共同塑造年报级节奏。
+- **论证与证据纪律**：
+  - 全套按论点驱动推进：交易型文稿沿「执行摘要 → 投资亮点 → 目标与市场 → 业务与财务诊断 → 估值与回报 → 风险与缓释 → 决策请求」展开；研究展望沿「核心立场 → 实证论据 → 情景分析 → 配置建议」展开，结尾必须落到明确的决策建议或配置立场（不设「谢谢」结尾页）。
+  - 正文主标题必须是**完整投资判断句**（直接陈述结论，如「产能稀缺将推动该资产估值重定价」），配一行说明覆盖范围与阅读口径的副标题；每页回应投委会的一个核心问题。
+  - 所有数字必须标明单位、时间截点与统计口径，估算值显式标注；回报率统一以情景区间（悲观/基准/乐观及驱动假设）呈现，估值结论须配敏感性分析与可比公司/先例交易/DCF 交叉锚定；核心假设显式入框置同页，风险与缓释措施成对出现。
+  - 每页底部小号灰字注明资料来源、统计口径与时间范围；仅按顺序通读全部页面标题，应能听出完整的投研论证链。
+- **默认模式防护**：
+  - 不使用圆角矩形或默认信息卡片墙（状态灯、假设框、引文框及本系统专用的浅薄荷/浅紫单块结论面板除外），依靠四栏栅格、细横线、留白与字阶对比建立秩序。
+  - 图表背景保持透明或与画布同色（深底页反白处理），数值直接标注在柱顶与端点旁，不依赖图例框推算结论。
 
-**Landscape delivery**: the final presentation is uniformly 16:9 landscape. Portrait or non-16:9 source material serves only as style observation and must be recomposed into 16:9 landscape — the original canvas ratio must not be carried over directly.
+## 二、调色板
 
-**Layout coordination**: style.md governs the final style rules (fonts / colors / components / chart language / prohibitions); the "layout / visual task" line that 用户任务简报 gives for each page governs that page's content structure, primary anchor, and reading order — both are binding execution specs. Layout intent follows the 用户任务简报的任务行 first; final visuals follow style.md.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 正文画布主背景 | `#FFFFFF` | 全部常规正文研究页纯白底色 |
+| 封面 / 章节过渡深底 | `#000533` | 深海军蓝，满版铺设仅限封面与章节过渡页；正文页作主文字与标题色 |
+| 主强调荧光薄荷绿 | `#1EFF8F` | 章节展示大字、箭头磁贴、核心重点列与图表主系列 |
+| 辅助冷薰衣草紫 | `#A29AFF` | 章节展示大字、折线图与装饰方块；淡化为 `#C7C2FF` / `#DAD7FF` 作引文面板或次级栏底色 |
+| 结论与聚焦面板浅底 | `#A5FFD2` / `#D2FFE9` | `#A5FFD2` 用于标准结论面板；`#D2FFE9` 用于聚焦分析整块面板 |
+| 目录与专题破例色 | `#78FFBC` / `#FBFFCC` / `#FFE900` | `#78FFBC` 仅限目录页破例满版；`#FBFFCC` 底配 `#FFE900` 仅限偶用特别专题页 |
+| 图表系列色阶 | `#001AFF` / `#1EFF8F` / `#A29AFF` / `#DAD7FF` | 多系列堆叠需要时可补充 `#FFE380` 与 `#998C00` |
+| 正向与负向语义色 | 固定红绿金融涨跌对立色 | 仅在需要表达金融正负向变动时使用，全套保持统一 |
 
-## PART A — Category Baseline (General Minimum)
+- **单页色相上限**：常规正文页为深海军蓝 `#000533` + **`1–2` 族彩色色相**（多系列堆叠图表除外），严禁用高饱和强调色铺满正文画布。
 
-Institutional-grade investment research presentations, benchmarked against top-tier fund research reports, due diligence, and strategy outlooks (bulge-bracket bank and sovereign wealth fund standards). Chart-heavy, text-dense, more report-like than consulting decks: arguments are carried by Excel-style financial model tables (three-statement models, scenario analyses, sensitivity grids). Every number traceable, every assumption explicit, every conclusion actionable.
+## 三、版式骨架与 16:9 适配
 
-Content and layout:
-1. Thesis-driven structure: deal decks run "Summary → Investment highlights → Target/Market → Business plan/Financial diagnostics → Valuation and returns → Risks and mitigants → Decision request"; research outlooks run "Core stance → Evidence → Scenario analysis → Allocation recommendation". The ending must land on an explicit decision or stance.
-2. Tables are the protagonist: valuation ranges, comparable companies, three financial statements, scenario analyses, sensitivity grids, with Excel financial-model row/column discipline (assumption columns, driver rows, and check rows clearly distinguished); charts serve the numbers (football-field valuation charts, IRR bridges, waterfall attributions, scenario fan charts) and are never decorative.
-3. High but ordered density: multi-column layouts with clear information hierarchy; each page answers one investment-committee question; density comes from evidence modules, not walls of text.
+- **标准画布与四栏栅格**：在 `960×540`（16:9）画布上，四边保留紧凑安全边距，基于四栏栅格以均匀节奏展开并保持窄而一致的槽距；主标题固定左上，页脚居中放运行短标题、右对齐放页码（导航仅出现在目录页）。
+- **16:9 横版适配与阅读动线**：保留四栏结构、左右分工、页脚与章节马赛克；收紧标题到正文间距并将正文上提，减少四栏内单栏行数，高竖向三栏面板转为跨越右侧 `2–3` 栏的横向面板。阅读路径固定为「判断主标题 → 左侧阐释 → 右侧实证图表 → 彩色结论面板」。
+- **封面与章节过渡页**：采用 `#000533` 深海军蓝满版底，左侧放置超大主标题，右侧配置「箭头磁贴 + 圆角方块马赛克」（仅贴右半与右边，严禁进入正文页）。
 
-Visual style:
-1. Aesthetic: restrained, authoritative, compliance-clean. No lifestyle photography, no decorative icons, no marketing superlatives.
-2. Typography: use serif for titles when institutional gravitas is needed; sans serif for table body text, chart labels, and all numerals; numbers are always column-aligned.
-3. Color: a conservative institutional palette — navy/charcoal structural colors, one restrained accent (e.g., gold or signal blue) reserved for key figures and recommended actions; positive/negative signs use one consistent red-green pair, expressing financial meaning only.
-4. Graphics: thin table rules, precise vector chart lines, fine connector lines on bridge charts; no 3D, no shadows, and gradient fills are not a routine chart language.
+## 四、字体与字阶
 
-Structure and discipline (distilled from the artifacts we consider benchmarks):
-1. Every body-page title must be a complete investment assertion (e.g., "This asset will reprice on capacity scarcity" — not "Market overview"), with a one-line subtitle stating scope and how to read the page.
-2. Every number carries unit, as-of date, and basis; estimates must be labeled (illustrative / internal estimate); no bare numbers.
-3. Returns are given only as scenario ranges (bear/base/bull, with probabilities or driving assumptions) — never a single-point IRR; any valuation conclusion must be paired with a sensitivity table.
-4. Assumptions must be made explicit in boxes, placed on the page where the conclusion depends on them; hidden assumptions are treated as defects.
-5. Risks and mitigants appear in pairs (risk → probability/impact → mitigant → owner/status); a page with risks but no mitigants is a defect.
-6. Valuation pages must be anchored: comparable companies, precedent transactions, or a DCF cross-check — a multiple without a reference set is not evidence.
-7. Parallel evidence runs in 2–3 equal-width columns; numbered arguments each carry a one-line bolded claim plus one short proof sentence.
-8. Chart annotation discipline: data labels attached to marks, bridge-chart connector blocks labeled block by block, forecast segments dashed, key drivers named inside the chart; charts may not rely on legends alone.
-9. The ending must land on a decision or stance: items submitted for decision (approve / reject / conditionally approve) or an explicit allocation stance (overweight / underweight / range), with a to-do list and timeline — never close with a thank-you page.
+- **字体组合**：全套采用无衬线字体（**禁用衬线体**）——超大展示标题与正文主断言使用超重窄黑无衬线体（可在工程目录 `assets/fonts/` 放入 `Archivo Black` 等超重窄无衬线字体，或使用 `MiSans` Bold，参见 `reference/fonts.md`）；正文段落、图题与数据标签使用 `{latin: Liter, ea: MiSans}`（Regular / Bold）。
+- **16:9 字阶规范**（`960×540` 画布下以正文 `13–15pt` 为 `1x` 基准）：
+  - 封面与章节展示宣言：`4.5–6.0x`（`60–84pt`，Bold，仅限特殊页作全幅主角）
+  - 正文主判断标题：`2.0–2.4x`（`26–34pt`，Bold，句首大写）
+  - 抽拉引文与小节标题：`1.15–1.35x`（`15–19pt`，Bold）
+  - 正文段落与表体：`1x`（`13–15pt`，Regular）
+  - 栏顶与折线端点数字：`0.85–1.0x`（贴近图表标签字阶，**不设独立超大 KPI 层级**）
+  - 底部资料来源与页脚：`0.65–0.75x`（`9–11pt`，Regular）
+- **排版细节**：章节眉题使用全大写，其余标题统一用句首大写。
 
-Default baseline (内部设计沉淀; PART B may override): numbers first — key metrics (amounts / growth rates / multiples) must be set larger than body text and presented standalone, immediately adjacent to unit and basis; keep at least one class of high-density financial table (three statements / comps / sensitivity), with right-aligned numbers, thousands separators, and negative-number conventions unified deck-wide; positive/negative semantic colors fixed — up/positive and down/negative each use one fixed color that never changes across the deck; forecast and history must be visually distinguishable (dashes / light tints / hatched bands) and labeled with the basis; every page carries source, basis, and time range in small gray type at the page bottom — numbers without sources are not allowed in the main visual area; a single temperament per deck (dark navy/charcoal with metallic accents OR traditional white ground with blue-gray) — pick one per deck.
+## 五、图表语言与标志组件
 
-Density anchor: each style's specific floor (evidence modules per page, chart count, annotation habits) follows the 【Density Baseline】 reverse-engineered from that style's source material — this baseline imposes no uniform numbers.
+### 图表语言
 
-### Global Prohibitions
+正文默认不设复杂数据表（确需表格时按细横线、右对齐数字、千分位与统一负数格式处理），图表以以下六类为主：
+1. **半屏实证主图**：图表标题居上，图表主体占据右侧两栏，左侧两栏承载阐释文字与彩色结论面板。
+2. **簇状柱形图与过零点柱形图**：逐柱直接标注数值，清晰呈现正负方向或分组对比。
+3. **折线图与多系列 / 双轴折线图**：仅在首尾端点与关键极值处直接标值，图例仅标识系列名称（不依赖图例推算结论）。
+4. **柱点双轴组合图与堆叠柱形图**：使用 `#001AFF`、`#1EFF8F`、`#A29AFF` 等高区分度色阶，预测区间带偶用、不强制迁移。
+- **标注与出处纪律**：图表背景与画布同色，资料来源与统计口径紧贴图表正下方排布。
 
-1. **No default cards**: unless the user explicitly requests it, never use rounded rectangles or rectangular cards to build hierarchy or alignment — containers that serve an information function (status lights, assumption boxes, quote frames) do not count as cards. Rules, whitespace, and differences in type size and weight are the better tools.
-2. **No evenly split compositions**: unless no other layout is truly available, do not default to three-way splits, four-way splits, or 2×2 matrices — even splits must be justified by content structure (three scenarios naturally take three columns; frameworks explicitly named by the content are exempt).
-3. **No unjustified AI color schemes**: institutional palettes specified in the content are exempt; what is banned are bland, common, unjustified default colors — blue-purple gradients, cyan-purple neon, rainbow flares, glass cards, glowing borders.
-4. **No elements that clash with the overall style**: nothing outside the style system may appear — for example, rounded icons or rounded rectangles in a sharp style.
-5. **Transparent chart backgrounds**: transparent or the page background color, except reverse-white treatments on dark grounds.
-6. **Avoid large blank areas**: keep reasonable density in the body area; padding out or diluting content into sparse pages is treated as a defect. Whitespace for breathing, grouping, and rhythm is allowed — form follows content; never stuff material in just to fill the page.
+### 标志组件（单页上限）
 
-## PART B — Signature System (this template's signature; where it conflicts with PART A, this section governs)
+1. **浅薄荷 / 浅紫圆角结论面板**：填充 `#A5FFD2`、`#C7C2FF` 或 `#DAD7FF`，跨 `1–2` 栏放置于所阐释的文字或图表旁，**常规正文页稳定使用 `1` 块、至多 `2` 块**，严禁遮挡图表或扩充为卡片墙。
+2. **箭头磁贴 + 圆角方块马赛克**：由 `#1EFF8F` 箭头磁贴与 `#A29AFF` 圆角方块组合而成，**仅限封面与章节过渡页右侧边缘使用**。
+3. **居中运行标题 + 右对齐页码页脚**：全套正文页底部标配。
+4. **前言人物肖像（低频）**：仅在开篇前言页偶用。
 
-One-line style signature: deep navy and generous whitespace as the ground, neon mint green and cool lavender purple setting the focus; on four-column research pages, giant condensed assertions and single-block colored conclusion panels create annual-report rhythm.
+## 六、禁用项
 
-【Color Palette】 Body background #FFFFFF; primary text and body titles #000533; full-bleed #000533 only on covers/section pages. Primary accent #1EFF8F for section display type, arrow tiles, and key columns; supporting #A29AFF for section display type, line charts, and decorative squares, diluted to #C7C2FF and #DAD7FF for quote panels or secondary columns. Conclusion panels use #A5FFD2; whole-block focus panels use #D2FFE9. The table of contents may exceptionally go full-bleed #78FFBC; occasional special features may use a #FBFFCC ground with #FFE900. Chart series prefer #001AFF, #1EFF8F, #A29AFF/#DAD7FF, adding #FFE380 and #998C00 as needed when stacking. Positive/negative colors inherit from PART A — the source has formed no stable increment. Each page is usually deep navy plus 1–2 hue families; multi-series charts are the exception; saturated accents must not blanket the body.
+- 禁止使用衬线字体作标题（全套保持超重窄黑无衬线标题）。
+- 禁止在常规正文页使用满版深海军蓝、亮薄荷绿或紫色背景（深底仅限封面与章节页，亮绿满版仅限目录页）。
+- 禁止将结论面板复制成多行多列卡片墙。
+- 禁止把摄影照片铺进常规正文页背景。
+- 禁止在折线图上逐点添加圆点标记与数值标签。
+- 禁止在章节页之外复用箭头磁贴与方块马赛克。
 
-【Layout Skeleton】 Source facts: canvas 1224×792, 17:11 (1.545:1); narrow margins on all four sides; four columns unfold at an even rhythm with narrow, consistent gutters. Title fixed upper-left; section openers hold an oversized assertion across roughly the top quarter with four columns below, and continuation pages go straight to four columns or "left two columns of text, right two columns of charts". Navigation appears only in the table of contents — numbered items with horizontal rules and three columns of information; the footer centers the running title and right-aligns the page number. Reading path: assertion → left-side explanation → right-side evidence charts → colored conclusion panel. Cover/section only: deep-navy ground, oversized title at left, and at right one arrow tile above a rounded-square mosaic. 16:9 migration: unify finally to 16:9 landscape, keep the four columns, the left-right division of labor, the footer, and the section mosaics; compress title-to-body spacing and pull the body forward; reduce line counts within the four columns; tall three-column panels become horizontal panels spanning 2–3 right-side columns.
+## 七、典型页型与密度基线
 
-【Typography】 Source facts: the whole deck is sans serif; the PDF font table verifies display headings in `SharpGroteskBold-14`, body and charts in `Inter-Regular`, emphasis in `Inter-Bold`. Render: titles in Anton (ultra-condensed bold feel, font file in project assets/fonts/) or MiSans Bold; body/charts in Inter (font file in project assets/fonts/) or Liter (Chinese: MiSans). Body text stays compact and continuously readable; subheads and chart captions are only slightly stronger than body; main assertions and pull quotes form clear focal points; section slogans and cover slogans become full-page protagonists only on their special pages. No standalone KPI tier — column-top and endpoint numerals sit close to the chart-label level; footnotes recede noticeably. Section eyebrows are all caps, everything else uses sentence-style titles; no serif. In 16:9 landscape, keep the "ultra-condensed bold display titles + Inter body" hierarchy and weight relations — do not carry over the source's absolute sizes or ratios.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 大标题总览页 | 章节立场与首轮核心证据 | 顶部 `25%–30%` 超大断言 + 下方四栏 | `5–6` 块 | 结论面板、可选右侧单图 | 平铺多指标网格 |
+| 双栏论点 + 半屏图表页 | 深度论点与单一主图交叉印证 | 左侧 `48%` 阐释 + 右侧 `52%` 图表 | `4–5` 块 | `1` 块结论面板、直标数值 | 多张并列小图 |
+| 四栏续页 / 多主题概览（偶用） | 并行因素与多维度拆解 | 四窄栏 + 底部或侧边 `1–2` 块结论面板 | `5–7` 块 | 浅紫判断面板 | 单一证据特写放大 |
+| 聚焦分析面板页（偶用） | 单一判断配多段阐释与组合图 | 左栏限制文字 + 右三栏浅薄荷面板（含题/文/图） | `4–6` 块 | 浅薄荷整块聚焦面板 | 无关多主题罗列 |
+| 全幅专题分析页（偶用） | 单一专题的历史—驱动—展望 | 浅色满版底 + 左主图 + 中阐释 + 右结论 | `5` 块 | 单色结论块 | 连续多页重复使用 |
 
-【Chart Language】 Actually used: line charts, multi-series/dual-axis lines, clustered columns, column + dot dual-axis, stacked columns, and zero-crossing columns; no data tables in the body — when tables are required, inherit PART A. Signature: Half-page evidence chart: chart title above, the chart occupying the right two columns, the left two columns holding explanation and conclusion panel. Signature: Layered annotation: column charts label every column, line charts mark only endpoints/key values, legends identify series only. Signature: Forecast bands are used only occasionally and are not mandatory to migrate. Backgrounds follow the page; sources sit directly under charts.
-
-【Signature Components】 Body pages stably use 1 — at most 2 — light rounded conclusion/quote panels in #A5FFD2, #C7C2FF, or #DAD7FF, spanning one to two columns, placed close to the text or chart they explain, never covering charts and never split into card walls. The cover and 4 section pages use the "arrow tile + rounded-square mosaic", hugging the right half / right edge only, never entering the body. The running title and page number are the footer anchors. Portraits appear only occasionally in the foreword.
-
-【Prohibited】 No serif titles — gravitas is carried by the ultra-condensed bold. No full-bleed deep navy/mint/purple on ordinary body pages — dark grounds go only to covers/sections, and bright-green full-bleed only to the table of contents. No replicating conclusion panels into card walls. No extending photos into body backgrounds. No per-point markers and numerals on line charts. No reusing the arrow mosaic outside section pages.
-
-【Slide Types and Layouts】 Big-title overview page ｜ section stance and first round of evidence ｜ top 25–30% giant assertion, four columns below ｜ 5–6 blocks ｜ conclusion panels, optional single right-side chart ｜ not suited to tiled multi-metric layouts. Two-column argument + half-page chart page ｜ text and one main chart cross-validating ｜ left 48% explanation, right 52% charts ｜ 4–5 blocks ｜ 1 conclusion panel + direct labels ｜ not suited to many small charts. Four-column continuation / multi-theme survey (occasional) ｜ parallel factors ｜ four narrow columns, 1–2 conclusion panels at bottom/side ｜ 5–7 blocks ｜ light-purple judgment boxes ｜ not suited to single-evidence magnification. Focused analysis panel page (occasional) ｜ one judgment with multiple explanation passages and one chart ｜ left column limits the text, right three columns hold a light-mint panel containing title, explanation, and chart ｜ 4–6 blocks ｜ combined charts inside panels ｜ not suited to unrelated topics. Full-bleed feature analysis (occasional) ｜ a single feature's history–drivers–outlook ｜ light full-page ground, main chart at left, explanation in the middle, conclusion at right ｜ 5 blocks ｜ single-color conclusion block ｜ not to be applied repeatedly.
-
-【Density Baseline】 The 12 body pages typically hold 4–6 independent blocks, with a few four-column pages reaching 7; the 8 chart body pages each carry exactly 1 chart. Explanation blocks run about 120–220 words/characters equivalent, main assertions 24–50, conclusion panels 30–70; column charts label every column, line charts mark only key points. Whitespace concentrates between title and body, in gutters, and above the footer; the content area keeps no orphan blocks. Covers/section pages are the low-density exception.
+- **密度与留白基准**：
+  - 常规正文页承载 **`4–6` 个独立模块**（少数四栏页可达 `7` 块）；含图正文页每页严格配置 **`1` 张主图**。
+  - 阐释文本块控制在 **`120–220` 字**，主判断断言 **`24–50` 字**，结论面板 **`30–70` 字**；柱形图逐柱标值，折线图仅标关键点位。
+  - 留白集中于标题与正文之间、四栏槽距以及页脚上方，正文主区不留无故空块（封面与章节页为低密度例外）。

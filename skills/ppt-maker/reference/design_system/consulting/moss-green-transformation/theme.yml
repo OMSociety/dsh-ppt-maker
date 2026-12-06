@@ -1,6 +1,6 @@
 # 由 design.md（PART B）手工提炼。深色主题：炭黑底 + 苔绿→薄荷数据叙事。
 # design.md 只给相对倍率（body=1x、title 2.6–3x 等），未给绝对 pt，故 textStyles 不写 fontSize。
-name: Moss Green Transformation · Consulting STYLE DESIGN SYSTEM
+name: 苔绿转型 · 咨询设计系统
 colors:
   background: '#2C2C2C'   # 炭黑满铺（覆盖 PART A 白底，approx.）
   ink: '#F3F3F3'          # 标题/正文主色、表头文字、关键数字（approx.）

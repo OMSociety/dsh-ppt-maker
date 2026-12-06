@@ -1,97 +1,95 @@
-# Deep Blue Atlas · Academic STYLE DESIGN SYSTEM
+# 深蓝图谱 · 学术设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-Academic presentations benchmarked against top-tier research talks and thesis defenses (NeurIPS/CHI/SIGGRAPH main-track caliber): clarity of argument outranks decoration; the whole deck must read as one reproducible scientific claim, not marketing collateral. Academic register throughout — the disciplined vocabulary of research questions, hypotheses, evidence, significance, contributions, and limitations; no marketing or business-speak mixed in.
+- **一句话风格定位**：纯白底版上的深蓝线性推理系统——超大号结论型主标题先声夺人，正交线段与节点搭建逻辑骨架，青色锁定全页唯一核心证据点，微量橙红标注阈值与例外情况。
+- **论证与证据纪律**：
+  - 叙事结构与研究方法依学科及材料而定（详见 `reference/slides_categories/academic-research.md`），主题仅约束深蓝线性推理的视觉呈现，不强制特定实验环节。
+  - 每页正文标题必须是**完整判断句**（直接陈述发现或命题，而非空泛章节标签），占据顶部约 `1/4` 区域；每条定量结论同页须有图表、三线表或文献出处支撑，所有数字带单位、时间范围与统计口径，不确定性如实交代置信或边界区间。
+  - 涉及实证对比时，主结果表宜含基线对照并标出最优值，同时列出绝对值与相对变化；涉及文献引证时放在当页底部紧凑脚注行，仅按顺序通读全部页面标题，应能听出完整的学术推理脉络。
+- **默认模式防护**：
+  - 全套彻底**无面板、无卡片、无摄影**：仅靠非对称分栏、留白与极细线条建立秩序，每页至多 `1` 张主图或主表，不堆砌多张独立小图。
 
-Content and layout:
-1. Fixed argument skeleton: research question → gap in related work → data and method → main results → ablation/analysis → limitations → future work; short decks may compress, but the order may not be reversed.
-2. Evidence first: results tables must include baseline comparison columns with the best values marked, relative gains beside absolute numbers; core contributions presented as formally typeset equations; method pages carry reproducibility information (data scale, annotation protocol, key hyperparameters).
-3. Medium information density: one claim per page, evidence organized around that claim; pages are designed, not filled — whitespace is a legitimate device for separating stages of the argument.
+## 二、调色板
 
-Visual style:
-1. Aesthetics: plain, precise, scholarly; no slogans, decorative photography, or icon clip art.
-2. Body text and labels in a clear sans-serif; titles may use serif when the source style does; equations formally typeset (KaTeX-grade), with proper numbering and italicized variables.
-3. One two-color system: a primary structural color + one accent, grays carrying hierarchy; negative/ablation signals use a single consistent warning color.
-4. Diagrams in thin, precise vector lines, tables in minimal horizontal rules; charts carry axis labels, units, and sample basis; never truncate the y-axis to exaggerate differences; correlation and causation are explicitly distinguished in the copy; no 3D, shadows, or gradients as decoration.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 画布主背景 | `#FFFFFF` | 全套统一纯白画布，**白色留白覆盖 `90%` 以上面积**，不设深色满版页 |
+| 主结构深蓝 | `#203D74` | 主标题、正文加粗重点、表头、关键数字、图表主线、节点箭头与决策树边线 |
+| 次级结构深蓝 | `#2C477A` | 小节标题与次级结构连接线 |
+| 主强调青色 | `#49B7D0` | 副标题、两位序号、激活状态、点估计、事件节点与当前步骤（**兼作全套唯一正向/有效语义色，本系统不用绿色**；绝不作大面积背景填充） |
+| 中性说明灰 | `#7F899E` | 解释性正文、坐标轴标签、辅助注释与图内直标说明 |
+| 浅蓝灰 | `#B5C0D0` | 右下角页码、次级注记与极细参考线 |
+| 分割灰 | `#D9DEE7` | 表格细横线、行分隔线与非对称分栏边界线 |
+| 网格灰 | `#E7ECF1` | 极淡水平图表网格线 |
+| 负向阈值红 | `#E94B3B` | 仅微量用于不适用/排除状态、预设阈值参考线与风险临界线 |
+| 提醒橙 | `#FD9F66` | 仅极微量用于需特别关注但非负向的例外数字 |
 
-Structure and discipline:
-1. Every body-page title must be a claim (a finding, not a section name), with supporting evidence following on the page; every quantitative conclusion is backed on-page by a chart, table, or citation — no orphan numbers.
-2. Figures must be self-contained: axis labels with units, in-figure annotation or legends, captions giving sample size and confidence basis.
-3. Ablation and limitations pages are mandatory; numbers must carry units, time ranges, datasets, and statistical basis; uncertainty is expressed as confidence intervals.
-4. The opening is a problem statement plus a one-sentence contribution; the close is numbered conclusions plus a list of open questions; citations sit as compact footnote lines at the page bottom — no full-page reference walls.
+- **单页色相上限**：禁止多系列彩虹配色；单页仅保留「深蓝 / 青 / 灰」三族色相（红橙仅作微量临界信号），每个着色元素必须承担明确的信息编码职责。
 
-Global prohibitions (mandatory): no default cards (containers serving information functions do not count as cards); no evenly split compositions unless justified by content structure; no unmotivated AI color schemes (blue-purple gradients, neon, glass cards, glowing borders); no elements that clash with the overall style; chart backgrounds transparent or the page background color; care with large empty areas — and no padding just to fill space.
+## 三、版式骨架与 16:9 适配
 
-Density anchor: per-page minimums for evidence modules, charts, and labeling follow the density-baseline section in PART B; this baseline imposes no uniform numbers.
+- **标准画布与页眉页脚**：在 `960×540`（16:9）画布上，左右外边距约 `5%–7%`，顶部边距约 `6%–8%`；主标题左对齐占据顶部约 `1/4`，正文内容自画布高度 `28%–32%` 处展开；右下固定浅灰「当前页 / 总页数」（封面省略），无顶部导航栏、无常驻侧边栏、无角标 Logo。
+- **Z 字阅读动线与非对称分栏**：阅读路径固定为「结论主标题 → 主图/主表 → 侧栏阐释 → 底部全宽总结线」。正文严格采用**非对称分栏**（按页型选用约 `58:42`、`37:63`、`31:38:31` 或 `72:28`），各区仅以留白与细灰线分隔，严禁使用底色面板。
 
-## PART B — Signature System
+## 四、字体与字阶
 
-One-line style signature: a deep-blue linear-reasoning system on white — oversized conclusory titles deliver the judgment first, orthogonal segments and nodes organize the evidence, cyan singles out the one key piece of evidence, and trace orange-red handles thresholds and exceptions.
+- **字体组合**：`{latin: QuattrocentoSans, ea: MiSans}`——全套采用单一现代无衬线字体（笔画均匀、字怀开放；**严禁出现衬线、手写、斜体或等宽代码字体**）。
+- **字阶比例**（`960×540` 画布下以正文 `14–16pt` 为 `1x` 基准）：
+  - 封面主标题：`3.0–3.5x`（`44–54pt`，Bold）
+  - 结果大数字：`2.0–2.8x`（`30–42pt`，SemiBold/Bold）
+  - 正文结论主标题：`2.1–2.5x`（`30–38pt`，Regular/Medium——**靠大字号而非极粗字重建立理性权威**）
+  - 小节标题：`1.25–1.5x`（`18–22pt`，SemiBold）
+  - 解释正文段落：`1x`（`14–16pt`，Regular）
+  - 辅助注记与页码：`0.65–0.8x`（`10–12pt`，浅蓝灰）
 
-【Color Palette】
-All hex values below are approximations pixel-sampled from the reference images (marked "approx."):
-- Page background #FFFFFF (approx.): a uniform pure-white canvas across the deck, white covering over 90% of the area, no dark pages.
-- Primary structural deep blue #203D74 (approx.): page titles, body emphasis, table headers, key figures, chart main lines, nodes, arrows, and decision-tree edges — the system's first visual anchor.
-- Secondary deep blue #2C477A (approx.): section subheads and secondary structural lines, carrying the deep blue's anti-aliased tiers.
-- Primary accent cyan #49B7D0 (approx.): subtitles, two-digit numerals, selected/active states, point estimates, event nodes, current step; never used as large-area fill, and it doubles as the entire "positive/valid" semantics (this style uses no green).
-- Neutral gray #7F899E (approx.): explanatory text, axis labels, auxiliary notes, and legend-style annotations.
-- Light blue-gray #B5C0D0 (approx.): page numbers, secondary notes, de-emphasized information, and fine reference lines.
-- Divider gray #D9DEE7 (approx.): table hairlines, row separators, inter-column boundaries.
-- Grid gray #E7ECF1 (approx.): horizontal chart gridlines, faintest structural lines.
-- Negative red #E94B3B (approx.): inapplicable/excluded states, ex-ante threshold lines, risk reference lines — trace amounts only.
-- Reminder orange #FD9F66 (approx.): exceptions and flagged figures needing attention without a negative verdict — even more trace than red.
-Color discipline: no multi-series rainbow palette; within a page, no more than the three hue families deep blue / cyan / gray; every colored element must be able to explain its information role.
+## 五、图表语言与标志组件
 
-【Layout Skeleton】
-Source facts: 16:9 canvas (sample images ~1467×825 px). Outer margins ~5–7% left/right, 6–8% top; page titles left-aligned, occupying roughly the top quarter; body content begins at ~28–32% of page height. The reading path is a Z: title → main figure/table → sidebar explanation → bottom conclusion line. Columns are always asymmetric — ratios such as ~58:42, 37:63, 31:38:31, 72:28 chosen per page type — with zones separated only by whitespace and fine gray rules, never panels. A light-gray "current page / total pages" number is fixed at lower right, omitted on the cover; no header navigation bar, no fixed sidebar, no logo corner mark. The bands between title zone and main figure, the inter-column transitions, and the page edges are fixed whitespace.
+### 图表语言
 
-【Typography】
-Source facts: a modern sans-serif character throughout — even stroke widths, flat terminals, open letterforms, close to a modern gothic/humanist sans (render with {latin: QuattrocentoSans, ea: MiSans}); Latin and numerals equally clean sans (the JPGs cannot confirm exact family names). Taking body text as 1x: small notes/page numbers 0.65–0.8x; section subheads 1.25–1.5x, semi-bold; page titles 2.1–2.5x, regular-to-medium weight, authority built through size rather than extreme boldness; cover main title 3–3.5x, distinctly bold; result big numbers 2–2.8x, semi-bold to bold. Weight hierarchy: page titles regular/medium, section heads semi-bold, key conclusions and figures bold, explanatory text regular, auxiliary information demoted to gray. No serif, script, italic, or monospace code faces anywhere in the set.
+本系统**仅使用以下 7 类图形**，所有标签就地直标（不依赖图例框），每页至多 `1` 张主图或主表：
+1. **单系列折线图**：极淡水平网格、无图例、关键节点直接标值 + 一句图内注释。
+2. **三线学术宽表**：仅在表头下方与表底设两道深蓝横线（无竖线、无外框、无斑马纹），关键差异单元格切换为青色 `#49B7D0`。
+3. **正交决策树**：菱形判断节点 + 直角折线 + 终端小箭头，分支标签沿线排布；叶节点固定为「深蓝粗体名称 + 红/青状态词 + 灰色说明」。
+4. **分段时间轴**：粗深蓝主轴 + 短刻度，排除阶段切换为灰色虚线并加断轴折线；青色圆点标记关键时刻，竖向引线连接上下注释。
+5. **简化森林图（置信区间图）**：深蓝区间横线 + 端帽 + 青色点估计 + 灰色参考虚线 + 红色预设阈值线。
+6. **迷你区间标尺**：两端带刻度的细线，左端灰色基线值、右端深蓝粗体准则值，上下紧贴指标行与逻辑行。
+7. **水平流程链**：青色编号步骤由细箭头串联，允许至多 `1` 条回溯括号线表达迭代验证。
 
-【Chart Language】
-Only types that actually appear in the samples:
-- Signature: Single-series line chart: light-gray horizontal grid, no legend, node values labeled directly, one in-chart sentence of annotation.
-- Signature: Three-line academic wide table: only two deep-blue rules, below the header and at the foot — no vertical lines, no outer frame, no zebra striping; key-difference cells switch to cyan, variable differences legible without a legend.
-- Signature: Orthogonal decision tree: diamond decision nodes + right-angle polylines + small terminal arrows, branch labels placed along the lines; leaf nodes = deep-blue bold name + status word (red = inapplicable, cyan = applicable) + gray explanation.
-- Signature: Segmented timeline: thick deep-blue main axis + short ticks; excluded phases switch to gray dashed lines with axis-break jogs; cyan dots mark key instants, vertical leader lines connect annotations.
-- Signature: Confidence-interval plot (simplified forest plot): deep-blue interval lines + end caps + cyan point estimates + gray reference dashes + a red ex-ante threshold line.
-- Mini interval scale: fine line with ticks at both ends, baseline value in gray at left, criterion value in deep-blue bold at right, flanking metric rows and logic rows.
-- Horizontal process chain: cyan-numbered steps joined by thin arrows, with one looping bracket line allowed to express retrospective iteration.
-Shared discipline: labels placed directly, no legend dependence; one main figure per page — never pile up multiple independent charts.
+### 标志组件（单页上限）
 
-【Signature Components】
-- Conclusory display title: one complete long-form assertion per body page, left-aligned, occupying the top quarter; on the cover, a main title plus core proposition performs the same function.
-- Two-digit cyan numerals: 01/02-style navigation numbers, small but conspicuous, used for list items and process steps — the deck's wayfinding.
-- Cyan evidence points: one to three cyan focuses per page (point estimate, key node, selected path, current step) — the reader's sole landing spot, never a fill.
-- Lines as grammar: dividers, axes, leader lines, and table rules carry all structural expression — the style's most stable visual fingerprint.
-- Panel-free zones: multi-column areas are zoned by whitespace and fine gray rules alone — no rounded cards, no shadows, no fill blocks.
-- Short-tick anchor lists: resolution/threshold lists use short cyan vertical ticks as per-item anchors instead of bullets.
-- Bottom conclusion line: one full-width deep-blue bold line at the foot of body pages, sealing the page's argument.
-- Light lower-right page number: light gray "current page / total pages", omitted on the cover.
-- Restrained geometric nodes: diamond = decision, dot = status/estimate, short tick = list anchor, arrow = direction; no general-purpose icon library.
+- **结论型展示主标题**：每页正文 `1` 句完整长判断，左对齐占顶部约 `1/4`（封面由主标题 + 核心命题承担）。
+- **两位青色序号**：`01` / `02` 导航编号，小巧醒目，引导列表项与流程步骤。
+- **青色证据聚焦点**：每页 `1–3` 处青色焦点（点估计、关键节点、选中路径或当前步骤），作为全页唯一视觉落点，绝不铺作色块。
+- **青色短竖刻度列表锚点**：判断与阈值列表用青色短竖刻度替代圆点项目符号。
+- **底部总结线**：正文页底端通栏深蓝加粗单句结论，收束全页论证。
+- **克制几何节点**：仅使用菱形（判断）、圆点（状态/估计）、短刻度（列表锚点）与箭头（方向），不引入通用图标库。
 
-【Prohibited】
-- No dark full-bleed backgrounds; deep blue is for text and lines, never page fills.
-- No photos, people images, product shots, screenshots, illustrations, or large image backgrounds.
-- No gradients, glows, shadows, glassmorphism, transparency layering, or 3D effects.
-- No rounded cards, card walls, colored panels, or heavy information boxes.
-- No colored icons, emoji, stickers, badge-style labels, or decorative graphic assets; no logos, brand corner marks, permanent sidebars, or header navigation bars.
-- No vertical table lines, heavy outer frames, or zebra row fills; tables use horizontal rules only.
-- No pies, donuts, default office-suite legends, or multi-color categorical charts.
-- No green for positive states; positive/valid semantics are carried entirely by cyan.
-- No free-curve connectors, radial mind maps, or dense network node graphs — the "atlas feel" comes from orthogonal-line relationship expression, not webs.
-- No long centered copy, slogan-style one-liner pages, or decorative giant background numerals; no serif, script, italic, or display faces.
+## 六、禁用项
 
-【Slide Types and Layouts】
-Cover | module opening | left ~2/3 information zone + right 1/3 whitespace | eyebrow + oversized main title + cyan subtitle + one line of meta info + fine divider + bolded core proposition + supplementary note | ~7 text blocks, no charts, no page number.
-Problem evidence page | phenomenon data + misreading teardown | ~58:42 two columns | 1 main figure + 3 numbered items + bottom conclusion band | direct-labeled line chart, cyan numerals | not suited to parallel multi-topic content.
-Logic hypothesis page | falsifiable hypothesis statements | narrow left column with large relational words + wide middle column of explanation + mini interval plot at right | 3 logic rows + 2 dividers | not suited to long formula derivations.
-Comparison table page | groups/approaches compared side by side | full-width three-line table (~88% of page width) + basis note below + key-points passage + conclusion line | high density relieved by generous row height.
-Decision-tree page | option selection converging | ~37:63, conclusion first in the left column + orthogonal decision tree at right | 2–3 decision nodes + 4 leaf nodes | wide gaps between branches to avoid line crossings.
-Timeline page | measurement windows / phase schedule | full-width single axis (~86% of page width) + annotations above and below the axis + 2-line bottom note | medium-low density, breathing room around the axis.
-Results decision page | metric comparison + point estimates + action branches | ~31:38:31 three columns + bottom three-column action zone | the deck's density ceiling, order maintained by three-column alignment.
-Convergence page | scaling resolutions | ~72:28 main zone + right resolution rail | process chain + loop line + threshold checklist + limitations note | does not end on a thank-you page.
+- 禁止深色满版背景（深蓝仅用于文字与线条，绝不填充整页）。
+- 禁止任何摄影照片、人物图、产品截图、插画或大图背景。
+- 禁止渐变、发光、阴影、毛玻璃、透明叠层与 3D 效果。
+- 禁止圆角卡片、卡片墙、彩色底板面板与重边框信息框。
+- 禁止彩色图标、emoji、贴纸、徽章标签、Logo 角标、常驻侧边栏与顶部导航栏。
+- 禁止表格竖线、粗外框与斑马纹底色；禁止饼图、环形图、默认办公软件图例与多色分类图。
+- 禁止用绿色表达正向/有效状态（统一用青色 `#49B7D0`）。
+- 禁止自由曲线连接线、放射状思维导图与密集网络图；禁止居中长文、口号式单句页与衬线/斜体/等宽字体。
 
-【Density Baseline】
-One core visual object per page: 1 main figure/table/framework — never pile up multiple independent charts. Body pages carry ~7–15 text and graphic blocks; line charts directly label 3–5 nodes; comparison tables 2–4 data rows × 4–6 columns with generous row height; decision trees 2–3 decision nodes and at most 4 leaves; timelines carry at most 8 time-point labels; results pages allow 2 sets of mini metrics + 1 interval plot + 3 columns of action branches. Numbered lists run 3–5 items per page, each a one-line bolded claim + one gray explanatory sentence. Whitespace concentrates between title and main figure, in asymmetric-column transitions, and at the page edges; the body area holds no large empty block, nor may anything be stuffed in to fill. At most 3 cyan focuses per page; red and orange combined remain trace.
+## 七、典型页型与密度基线
+
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 封面页 | 报告或模块开篇 | 左侧 `2/3` 信息区 + 右侧 `1/3` 留白 | 约 `7` 个文本块 | 眉题、超大标题、青色副题、核心命题 | 统计图表与页码 |
+| 问题实证页 | 现象数据与误区拆解 | 约 `58:42` 双栏 | `1` 主图 + `3` 编号项 + 底部总结线 | 直标折线图、青色两位序号 | 并行多主题罗列 |
+| 逻辑假设页 | 可证伪假设陈述 | 窄左栏大关系词 + 宽中栏阐释 + 右侧迷你区间标尺 | `3` 逻辑行 + `2` 分割线 | 迷你区间标尺 | 长篇公式推导 |
+| 对比三线表页 | 多组方法或条件横向对照 | 通栏三线表（宽约 `88%`）+ 口径注 + 要点 + 总结线 | `1` 主表 + `2` 说明块 | 三线学术宽表、青色差异格 | 竖线与斑马纹 |
+| 决策树收敛页 | 方案筛选与边界收敛 | 约 `37:63`，左栏结论先行 + 右侧正交决策树 | `2–3` 判断节点 + `≤4` 叶节点 | 菱形节点、直角折线 | 交叉连线 |
+| 分段时间轴页 | 观测窗口与阶段排期 | 通栏单轴（宽约 `86%`）+ 上下注释 + 底部双行注 | `≤8` 时间点标注 | 断轴虚线、青色事件点 | 高密度多列数值 |
+| 结果决策页 | 指标对照、点估计与行动分支 | 约 `31:38:31` 三栏 + 底部三栏行动区 | `2` 组微指标 + `1` 森林图 + `3` 分支 | 置信区间图、青色点估计 | 无量化口径描述 |
+| 收敛展望页 | 缩放准则与未决边界 | 约 `72:28` 主区 + 右侧准则导轨 | 流程链 + 回溯线 + 刻度清单 + 局限注 | 短竖刻度列表锚点 | 「谢谢」结尾页 |
+
+- **密度与留白基准**：
+  - 每页严格保持 **`1` 个核心视觉对象**（`1` 张主图、主表或逻辑框架，严禁多图堆砌）；正文页承载约 **`7–15` 个图文块**。
+  - 折线图直标 `3–5` 个节点，对比三线表 `2–4` 数据行 × `4–6` 列（充裕行高），决策树 `2–3` 个判断节点且叶节点不超过 `4` 个，时间轴不超过 `8` 个时间点；编号列表每页 `3–5` 条（每条「加粗单行论断 + 一句灰色阐释」）。
+  - 每页至多 `3` 处青色聚焦点，红与橙合计仅微量；留白集中于标题与主图之间、非对称分栏过渡处及画布外缘，既不在正文区留空块，也不硬塞装饰填满页面。

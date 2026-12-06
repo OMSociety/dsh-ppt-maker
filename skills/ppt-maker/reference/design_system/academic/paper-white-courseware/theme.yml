@@ -1,6 +1,6 @@
 # 由 design.md（PART B）手工提炼。字号为 design.md「16:9 adaptation」声明值（区间取中值）：
 # body 16–18→17、titles 34–40→37、large figures 56–72→64；脚注 8pt 为 Letter 竖版源稿实测，960×540 未声明，caption 不写字号。
-name: Paper White Courseware · Academic STYLE DESIGN SYSTEM
+name: 纸白讲义 · 学术设计系统
 colors:
   background: '#FDFAF5'   # 纸白底色（满铺，保留纸感暖度）
   ink: '#56687A'          # 正文主色（全部长文不用纯黑）

@@ -1,7 +1,7 @@
 # 由 design.md（PART B）手工提炼。叙事页底为全幅摄影（必要时 #000000 压暗），白底只属数据页。
 # 字号：源画布 720×405pt（body 12–14/标题 20/里程碑数 28/脚注 8–10），design.md 未给 960×540 等效值，不写 fontSize。
 # 正负值默认 $ink（属某系列时保留系列色，靠 +/− 或括号解释）；禁红绿涨跌。
-name: Silver Gray Luxury Magazine · Promotion STYLE DESIGN SYSTEM
+name: 银灰奢刊 · 促销设计系统
 colors:
   background: '#FFFFFF'   # 数据页白底（叙事页为满幅摄影）
   ink: '#252525'          # 白底正文/标题（无独立标题色）；正负值默认色

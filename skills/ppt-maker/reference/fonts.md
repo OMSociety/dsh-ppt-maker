@@ -1,51 +1,67 @@
-# Font system
+# 字体选型与跨平台回落规范
 
-## Selection principles
+## 一、选型与双语配对原则
 
-1. Language matching: when the user's query is in Chinese or a Chinese PPT deliverable is requested, both Chinese and English fonts need to be specified; otherwise, only English fonts need to be set
-2. Selection approach: it is recommended to prioritize highly readable fonts for body text, and to use stylized fonts plus special treatments (all caps, widened letter spacing, bold, italics, etc.) in titles or special pages to strengthen the style
-3. The font combination must support the overall visual style positioning
-4. Name consistency: **make sure font names are exactly identical, including capitalization and spaces, so that the model can use them correctly**
+1. **双语协同声明**：中文或中英混排演示文稿需同时指定西文字体与中文字体（`{latin: "<西文名>", ea: "<中文名>"}`），纯英文文稿仅需声明西文字体，确保数字与拉丁字母拥有协调的字重和字宽。
+2. **正文易读优先，标题建立性格**：正文与图表标签优先选用字怀开放、多字重完备的无衬线体或易读衬线体；封面、章节页与主标题可搭配展示型字体或字距、大小写变化强化风格调性。
+3. **字号与字重服务层级**：全套文稿控制在 1–2 个字体家族内，通过字号阶梯与字重（Regular / Medium / Bold）区分主次，不靠频繁切换字体制造变化。
+4. **字面量严格一致**：`fontFamily` 中的字体名（含大小写与空格）必须与下表规范名或工程 `assets/fonts/` 内字体族名完全一致。
 
-## Font list
+## 二、内置推荐字体清单
 
-### English fonts
+### 1. 西文字体
 
-| Font name | Font type | Style and characteristics | Suitable scenarios | Stylized font |
+| 规范字体名 | 字体类别 | 字形特征 | 适用场景 | 风格化展示字 |
 |---|---|---|---|---|
-| Liter | Sans-serif | Modern neo-grotesque style; low contrast, balanced proportions, optimized for screens; clean and rational | Tech, product | No |
-| HedvigLettersSans | Sans-serif | A "non-designer perspective" design; slightly irregular with a distinctive personality and strong brand character | Creative design, branding | No |
-| Oranienbaum | Serif | Modern high-contrast serif; strongly geometric with elegant lines and a classical temperament | Culture, art, fashion | No |
-| QuattrocentoSans | Sans-serif | Classic, elegant sans-serif; gentle, highly readable, clear at small sizes | Academic, corporate, education | No |
-| SortsMillGoudy | Serif | Revival of the classical print style of Goudy Old Style; soft serifs, pleasant to read | Literature, humanities | No |
-| Unna | Serif | Neoclassical serif with a pronounced vertical rhythm; elegant yet forceful | Literature, publishing, academia | Yes |
-| Coda | Sans-serif | Rounded and friendly; soft curves, high openness | Business, friendly brand tone | Yes |
-| Jersey15 | Sans-serif (sports style) | Sports jersey style; squared structure with a noticeable grid feel (supports English + digits only) | Sports, tech showcase pages | Yes |
-| Jersey20Charted | Pixel font (grid shading) | Sports-number style with a shaded grid that reinforces an athletic texture (supports English + digits only) | Sports, mechanical, decorative showcase pages | Yes |
+| `Liter` | 无衬线体 | 现代新无衬线，低笔画对比、比例均衡，专为屏幕阅读优化 | 科技、产品、通用正文 | 否 |
+| `HedvigLettersSans` | 无衬线体 | 带微幅手工不规则感的个性无衬线，辨识度高 | 创意设计、品牌提案 | 否 |
+| `Oranienbaum` | 衬线体 | 现代高对比几何衬线，线条优雅，具古典刊物气质 | 文化、艺术、时尚 | 否 |
+| `QuattrocentoSans` | 无衬线体 | 温润典雅的人文无衬线，小字号下依然清晰易读 | 学术、咨询、教育 | 否 |
+| `SortsMillGoudy` | 衬线体 | 经典印刷衬线复刻，衬线柔和，适合长段文本 | 文学、人文社科 | 否 |
+| `Unna` | 衬线体 | 新古典主义衬线，垂直节奏鲜明，兼具优雅与力量感 | 出版、学术、高端品牌 | 是 |
+| `Coda` | 无衬线体 | 圆润友好、开口宽阔的现代无衬线 | 商业提案、亲和品牌 | 是 |
+| `Jersey15` | 运动像素体 | 球衣号码风格方正网格字（仅支持英文与数字） | 体育、科技展示标题 | 是 |
+| `Jersey20Charted` | 网底像素体 | 带网格阴影的运动数字展示体（仅支持英文与数字） | 体育、机械、装饰数字 | 是 |
 
-### Chinese fonts
+### 2. 中文字体
 
-| Font name | Font type | Style and characteristics | Suitable scenarios | Stylized font |
+| 规范字体名 | 字体类别 | 字形特征 | 适用场景 | 风格化展示字 |
 |---|---|---|---|---|
-| MiSans | Sans-serif (heiti) | Xiaomi system font; clean and modern, variable weights, excellent on-screen rendering (multilingual support) | Tech, corporate, product | No |
-| Noto Sans SC | Sans-serif (heiti) | A branch of Source Han Sans; well-regulated structure, neutral style, extremely broad coverage. **Because it is so widely used, use it as little as possible** | Report-style | No |
-| 思源宋体 | Serif (songti) | Source Han Serif; refined songti structure with stroke contrast; elegant reading experience (multilingual support) | Literature, design, formal presentations | No |
-| 阿里妈妈刀隶体 | Calligraphy (clerical script) | Alimama DaoLi; clerical-script style with blade-like strokes; strength and archaic simplicity combined | China-chic, culture, art displays | Yes |
-| 阿里妈妈东方大楷 | Calligraphy (regular script) | Alimama Dongfang Dakai; based on the Yan style of calligraphy; full and rounded, heavy and powerful | Culture, brand launches, guofeng (Chinese-style) themes | Yes |
-| 阿里妈妈数黑体 | Sans-serif (heiti) | Alimama ShuHei; geometric heiti; uniform and regular with a strong commercial feel | Business, tech, e-commerce | No |
-| 站酷文艺体 | Handwriting | Zcool WenYi; clean and fresh with a slight handwritten feel and a strong literary/artistic vibe | Light design, lifestyle | Yes |
-| 飞波正点体 | Calligraphy (brush) | Feibo Zhengdian; brush-writing style with heavy strokes, full of power | Film posters, e-commerce, brand display | Yes |
-| 得意黑 | Sans-serif (slanted heiti) | Smiley Sans; tall, slanted heiti combining humanist and geometric qualities with a strong modern feel. **Does not support a non-italic upright style** | Creative tech, brand display | Yes |
-| 霞鹜新致宋 | Serif (songti) | LXGW XinZhiSong; based on IPAmj Mincho; bright, elegant, well-structured | Literature, classical style, print style | No |
+| `MiSans` | 无衬线（黑体） | 现代几何人文黑体，结构干净、多字重完备，屏幕渲染清晰（支持多语言） | 科技、企业、通用首选 | 否 |
+| `Noto Sans SC` | 无衬线（黑体） | 思源黑体分支，字形端正中性、字符集极全（风格偏常规，非必要不作首选） | 通用报告、兜底兼容 | 否 |
+| `思源宋体` | 衬线（宋体） | 思源宋体家族，横细竖粗对比鲜明，正式感与阅读质感兼具 | 学术人文、文化、正式刊物 | 否 |
+| `阿里妈妈刀隶体` | 书法（隶书） | 融合刀刻笔意与隶书结构的展示字体，古朴有力 | 国潮、文化、艺术展览 | 是 |
+| `阿里妈妈东方大楷` | 书法（楷书） | 颜体楷书为骨，饱满厚重、端庄大气 | 传统文化、品牌发布 | 是 |
+| `阿里妈妈数黑体` | 无衬线（黑体） | 几何厚重展示黑体，笔画饱满有力，商业张力强 | 商业大字、电商、科技主标 | 否 |
+| `站酷文艺体` | 手写体 | 清新纤细的手写美术体，文艺气息突出 | 生活方式、轻设计 | 是 |
+| `飞波正点体` | 书法（毛笔） | 粗犷有力的毛笔书写字体，视觉冲击力强 | 影视海报、活动主视觉 | 是 |
+| `得意黑` | 倾斜美术黑体 | 窄高倾斜的现代展示黑体（**仅提供斜体字形，不支持正体**） | 创意科技、潮流品牌标题 | 是 |
+| `霞鹜新致宋` | 衬线（宋体） | 明快清秀的印刷宋体，古籍与文艺刊物质感突出 | 文史哲学术、出版物 | 否 |
 
-### Mixed CJK–Latin fonts
+### 3. 中英混排字体
 
-| Font name | Font type | Style and characteristics | Suitable scenarios | Stylized font |
+| 规范字体名 | 字体类别 | 字形特征 | 适用场景 | 风格化展示字 |
 |---|---|---|---|---|
-| 精品点阵体 | Pixel font | Jingpin Dianzhen; 9×9 dot-matrix pixel style with an extremely retro electronic feel | Games, tech, pixel art | Yes |
-| LXGW Bright | Serif (fangsong/kaiti) | LXGW WenKai family; combines fangsong and kaiti characteristics; gentle and clear letterforms | Literature, education, humanities | No |
-| ZCOOL KuaiLe | Handwriting (rounded) | ZCOOL KuaiLe; lively, cute, playful and cartoonish; youthful energy | Anime, children, entertainment | Yes |
+| `精品点阵体` | 像素体 | 9×9 点阵像素风格，复古电子屏幕质感 | 游戏、极客、像素艺术 | 是 |
+| `LXGW Bright` | 仿宋 / 楷体 | 霞鹜文楷家族，兼具楷书温润与仿宋清秀，长文阅读舒适 | 教育课件、人文讲义 | 否 |
+| `ZCOOL KuaiLe` | 圆体手写 | 活泼圆润的卡通手写风格 | 少儿教育、动漫、轻松活动 | 是 |
 
-## Custom fonts (project font files)
+## 三、跨平台系统字体回落矩阵
 
-Use custom fonts to strengthen expressiveness or to fill font categories the built-in list does not cover (e.g. JetBrains Mono for monospace, Archivo Black for ultra-heavy sans-serif, EB Garamond for classical serif). Put the font file (`.ttf` / `.otf` / `.ttc`, with an embeddable fsType) in the project `assets/fonts/` directory, then reference its internal family name in `fontFamily`. Rendering, measurement and font embedding all resolve `assets/fonts/` before system fonts; a family found in neither place is reported as missing.
+不同操作系统预装字体存在差异。若未将字体文件放入工程 `assets/fonts/`，可参考下表为目标运行平台选择最接近的系统实装替代字体（具体实装名称检测见 `reference/local-fonts.md`）：
+
+| 排版角色 | Windows 常见实装 | macOS 常见实装 | Linux / 容器常见实装 |
+|---|---|---|---|
+| 中文无衬线正文 | `MiSans` / `Microsoft YaHei`（微软雅黑） | `PingFang SC`（苹方） / `Hiragino Sans GB` | `Noto Sans CJK SC` / `WenQuanYi Zen Hei` |
+| 中文衬线 / 宋体 | `思源宋体 CN` / `SimSun`（宋体） | `Songti SC`（宋体-简） | `Noto Serif CJK SC` |
+| 西文无衬线正文 | `Segoe UI` / `Calibri` / `Arial` | `SF Pro Text` / `Helvetica Neue` / `Arial` | `Liberation Sans` / `DejaVu Sans` |
+| 西文衬线正文 | `Georgia` / `Cambria` | `Georgia` / `Times New Roman` | `Liberation Serif` / `DejaVu Serif` |
+| 等宽代码与编号 | `Consolas` / `Cascadia Mono` | `Menlo` / `SF Mono` | `DejaVu Sans Mono` / `Liberation Mono` |
+
+## 四、工程自定义字体（`assets/fonts/`）
+
+当需要使用内置清单之外的字体（如等宽代码字体 `JetBrains Mono`、超粗展示字体 `Archivo Black` 或古典衬线 `EB Garamond`），或需要保证 Windows / macOS / Linux 三端渲染与导出完全一致时：
+
+1. 将字体文件（`.ttf`、`.otf` 或 `.ttc`）放入工程目录下的 `assets/fonts/`（仅使用允许嵌入的字体许可）。
+2. 在 `deck.pptd` 或页面元素中直接填写该字体文件内部的真实族名作为 `fontFamily`。
+3. 渲染、字宽量测与导出嵌入均会**优先检索工程 `assets/fonts/`**，未命中时再检索操作系统已装字体；两处均未找到时，`ppt_check` 会报告缺字体警告。

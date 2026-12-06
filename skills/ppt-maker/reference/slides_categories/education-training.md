@@ -1,256 +1,82 @@
-# Education & Training
+# 教育培训与知识普及场景指南
 
-Scope: courseware, job-skill training, operation guides, teacher materials, study handbooks, public education, onboarding training, capability building, and knowledge popularization. The reader may be listening live or reading independently; their task is not merely to understand a page, but to form understanding they can retell, methods they can execute, and actions they can transfer.
+**适用范围**：课程讲义、职业技能培训、标准操作指南（SOP）、教师授课课件、自学手册与专业知识普及。
 
-> Core position: design the learning first, the pages second; complete the content skeleton first, the visual system second. Reference samples only provide design cues worth borrowing — they are not default templates, nor styles that must be replicated. Courseware should carry enough content to support learning; do not turn body content into posters or whitespace albums for the sake of a "premium feel."
+> **核心立场**：先设计学习路径，再设计页面视觉；先搭好教学内容骨架，再确定视觉系统。课件必须承载足以支撑理解与迁移的实质内容，不把教学正文做成空洞留白的宣传海报。
 
-## 1. Define the Learning Task First; Do Not Pick a Style First
+## 一、先界定学习任务，再动笔排布页面
 
-Before production, write down the following information; if any of it is missing, fill it in with reasonable assumptions and mark it in the design document.
+动笔前先从用户需求中梳理以下六项学习边界（缺省项做合理假设并向用户说明）：
 
-- **Learner**: age, level of expertise, prior knowledge, easily confused terms, accessibility needs.
-- **Usage**: live projection, printed handouts, self-study reading, or mixed use; roughly how long each page stays in view.
-- **Entry state**: what the learner does not know now, cannot do now, or is prone to getting wrong at which step.
-- **Exit capability**: after the material, what the learner can explain, differentiate, judge, operate, check, or retell. Goals must be observable.
-- **Material boundaries**: which parts are external facts, and which are team inferences, fictional exercises, illustrative data, or to-be-filled material.
-- **Real task**: in what work, classroom, or life scenario the learner will next apply this method.
+- **学习者画像**：年龄段、专业背景、前置知识水平、易混淆概念与无障碍阅读需求。
+- **使用场景**：现场投屏讲授、打印纸质讲义、独立自学阅读或混合使用（决定单页信息密度与是否添加点击动画）。
+- **入口状态**：学习者当前不知道什么、不会做什么，或在哪个步骤最容易出错。
+- **出口能力**：学完本份材料后，学习者能够解释、区分、判断、操作、核对或复述的具体目标（须可观测、可检验）。
+- **材料边界**：区分外部客观事实、教学推演结论、虚构练习情境与待补充数据。
+- **真实迁移场景**：学习者离开材料后将在什么课堂、岗位或生活情境中应用这套方法。
 
-Do not first decide "use blue, use rounded corners, use some Sample" and then cram content into the pages. Every visual choice must be explainable as: it helped the learner see which relationship, remember which step, or complete which judgment.
+每一项视觉选择都应服务于学习目标——帮助学习者看清某个结构关系、记住某个操作步骤或完成某项正误判断。
 
-## 2. General Prohibitions
+## 二、六步教学闭环与单页单一学习动作
 
-The following are red lines running through the entire deck; they take effect before all layout and visual rules, and unless the user explicitly requests otherwise, none may be violated.
+### 1. 六步教学闭环
 
-- **No cards by default**: unless the user explicitly requests it, strictly forbid using rounded rectangles or rectangular cards to build hierarchy or alignment. Line segments, whitespace, and font-size/weight differences are better solutions.
-- **No evenly divided compositions**: unless no other layout is available, do not default to one-third splits, four-way splits, or 2×2 matrices — including formulaic patterns such as "title + three parallel blocks + conclusion."
-- **No mediocre, common, or AI-typical color schemes**: unless the user explicitly requests them, strictly forbid blue-and-white pairings, blue-purple gradients, cyan-purple neon, rainbow flares, glassmorphism cards, and glowing borders.
-- **No elements that clash with the overall style**: no styles from outside the chosen style may appear, such as using rounded icons or rounded rectangles within a sharp style.
+默认教学推进路径为：**导入 → 理解 → 示范 → 练习 → 反馈 → 迁移**。短篇幅材料无需每步单独成页，但省略某步时应基于任务本身不需要，而非版面塞不下：
 
-## 3. The Teaching Loop: Every Chapter and Every Page Needs a Take-Away Action
+- **导入（Orientation）**：用真实问题或典型情境说明「为什么值得学、学完能解决什么问题、与前后章节如何衔接」，不用空洞口号开场。
+- **理解（Comprehension）**：先给出学习者可复述的一句核心定义，再展开适用边界、内部构成、正反例与概念辨析（新术语须在正文界定，不能只躲在图注里）。
+- **示范（Demonstration）**：展示完整处理过程与中间判断依据，而不只给最终答案；把关键分叉点、选择标准与常见误区放在同一条阅读路径上。
+- **练习（Practice）**：明确给出任务输入、操作步骤与完成标准；虚构练习案例须显式标注「练习情境 / 示例材料」。
+- **反馈（Feedback）**：讲清对错原因、错误定位与下次自检方法；练习题干页与答案解析页在视觉上一眼可区分。
+- **迁移（Transfer）**：用检查清单、操作模板、速查卡片或下一步行动清单连接真实场景，不用泛泛的「学以致用」口号收尾。
 
-The default learning path is: **orientation → comprehension → demonstration → practice → feedback → transfer**. Not every short material needs a separate page for each stage, but when a stage is missing, you must be able to say that the task itself does not call for it — not that the page ran out of space.
+### 2. 单页只承担一个主学习动作
 
-- In live teaching, click-triggered animations may progressively present questions and answers, derivations, physical or mathematical processes, operational steps and error correction, or simulated physics or chemistry experiments; each click advances only one learning step, and self-study and printed materials use no animations by default.
-- **Orientation**: explain why this is worth learning, what the learner can do after completing it, and how it relates to the chapters before and after. Use a real problem or scenario instead of grand slogans.
-- **Comprehension**: first give one core definition the learner can retell, then the boundaries, composition, counterexamples, or relationships. New terms must not appear only in figure captions.
-- **Demonstration**: show the process and the intermediate judgments, not just the final answer; put the key forks, the basis for each choice, and the common misconceptions on the same reading path.
-- **Practice**: specify the input, the actions, and the completion criteria. Practice scenarios may be fictional, but must be labeled "practice scenario / illustrative material."
-- **Feedback**: explain why an answer is right or wrong, where the error lies, and how to check next time. Answer pages and question pages must be distinguishable at a glance.
-- **Transfer**: connect to real use with checklists, templates, job-aid cards, or next-step actions; do not substitute a slogan for transfer.
+- **概念页**：让学习者说清「是什么以及边界在哪里」；
+- **方法页**：让学习者知道「什么时候用以及如何选择」；
+- **流程页**：让学习者掌握「先做什么、后做什么、如何核对」；
+- **示范 / 案例页**：让学习者看清从材料到结论的判断过程；
+- **练习页**：让学习者动手操作或做出判断；
+- **反馈 / 复盘页**：纠正典型错误并提炼通用原则。
 
-Each page carries only one primary learning action:
+**标题须预告本页学习收获**：优先使用设问句、结论句或「动作 + 对象」（例如「如何区分相关性与因果推断的三个边界」），避免「背景」「概述」「相关内容」等空泛标签。
 
-- Concept pages get the learner to state clearly "what it is and where its boundaries lie."
-- Method pages get the learner to know "when to use it and how to choose."
-- Process pages get the learner to know "what to do first, what next, and how to check."
-- Demonstration / case pages let the learner see the judgment process.
-- Practice pages get the learner to act or make a choice.
-- Feedback / review pages correct and distill principles.
+## 三、密度底线与要素分工
 
-Titles must foretell the page's takeaway. Prefer question sentences, conclusion sentences, or "action + object"; avoid mere section labels like "Background," "Overview," or "Related content." Put all key definitions, steps, and answer criteria into the material — do not rely on the presenter to fill them in live.
+1. **密度定位为「中等偏满」**：
+   - 正文页通常包含三层结构：**学习问题 / 结论主标题 → 单一主展示物 → 阐释、任务、核对标准或出处层**。
+   - 正文主内容区通常由实质文字、图表、表格、流程图或练习任务充实（约占主内容区 `60%` 以上）；投屏授课版可适当精简段落、自学版需把定义与判断条件写全在页面上，但两者均不能用大面积空白掩盖内容单薄。
+   - 留白用于模块分组、建立阅读顺序与突出重点，不设无故空洞。
+2. **文字、图形、示例与练习各司其职**：
+   - **文字**：解释概念边界、前提条件与判断依据。
+   - **结构图**：揭示真实逻辑关系——顺序用流程轴、层级用树状或嵌套结构、对比用并列分区、因果用单向链条、闭环才用循环图；每条连线须有明确方向或含义，删除装饰性箭头与无意义圆环。
+   - **示例**：降低理解门槛，须分层标注教学角色（示范 / 对比 / 诊断 / 迁移），外部数据注明来源与统计口径，虚构案例显式标明。
+   - **练习**：检验关键能力掌握度，不堆砌无关游戏化元素。
+3. **版本差异与动画克制**：现场授课可按需使用点击触发动画（见 `reference/animation-tokens.md`）分步揭示问答、公式推导、操作步骤或纠错提示，每次点击仅推进一个学习步骤；独立自学与打印讲义默认不加动画。
 
-## 4. Default Density for Courseware: Full Content; Whitespace Has a Job
+## 四、可组合页面骨架
 
-Courseware is not a poster, nor a full script shrunk down and plastered across pages. The default density is "medium, leaning full": the learner can spot the main object at a glance, and can also find, on the same page, the support needed to understand or act.
+根据教学动作按需组合以下九类页面骨架（无需全部使用）：
 
-- Body pages usually have at least three layers: learning question / conclusion title → one main exhibit → one layer of explanation, task, check, or source.
-- As a starting point, about 60% or more of a body page's main content area should be occupied by meaningful text, figures, tables, flows, or exercises; this is a density guardrail, not a hard ratio. Projection pages may reduce text and self-study pages may add explanation, but neither may use emptiness to mask insufficient content.
-- Whitespace is for grouping, establishing reading order, and highlighting key points — it is not the page's main product. Except for covers, section openers, key manifestos, or closing pages, do not produce consecutive pages of "one sentence + a big blank."
-- A page may have quiet areas, but only with an explicit reason: a pause, a transition, a memory anchor, or an emotional close. The reason should be writable into the page outline, not explained after the fact.
-- High-density pages reduce decoration and add grouping and labels; low-density pages add retellable definitions, examples, check questions, or next steps — not random graphics.
-- One set of courseware may have many page types, but the grid, the title anchor, the type hierarchy, the navigation position, and the color semantics stay stable. A unified system does not mean copying the same template onto every page.
+| 页面类型 | 核心内容构成 | 关键约束 |
+|---|---|---|
+| 学习路线页 | 核心学习问题、章节顺序与出口能力 | 用短句与路径图呈现，不堆砌冗长目录表 |
+| 核心概念页 | 一句核心定义 + 边界/构成 + 直观正反例或结构图 | 定义醒目可复述，边界清晰 |
+| 方法地图页 | 整体框架 + 当前所处模块 + 下一步展开提示 | 保持全套框架坐标一致 |
+| 分步示范页 | 输入材料 + 中间判断步骤 + 选择依据 + 最终结果 | 易错分叉点与依据同路径呈现 |
+| 案例证据页 | 案例教学角色标签 + 事实材料 + 解析 + 可迁移原则 + 出处 | 区分客观事实与教学解读 |
+| 对比易错页 | 两种做法或正误状态同骨架并排 + 判定标准 + 常见误区 | 对照维度完全对齐 |
+| 实操练习页 | 任务指令 + 输入情境 + 作答/操作区 + 完成标准 | 不在同一页直接暴露答案 |
+| 反馈解析页 | 参考做法 + 判定理由 + 错误定位 + 下次自检口诀 | 明确标识「参考解析 / 反馈」 |
+| 迁移速查页 | 检查清单、操作模板、参考资源与下一步行动 | 给出可直接带走的行动工具 |
 
-Let density vary with the learning action:
+## 五、默认模式防护
 
-| Page type | What it carries | Default density | What must be visible |
-| --- | --- | --- | --- |
-| Route / opening | Learning questions, goals, chapter relationships | Low to medium | Where we come from and where we are going |
-| Core concept | Definitions, boundaries, main relationships | Medium | One definition and one intuitive anchor |
-| Demonstration / case | Material, process, judgments, conclusion | Medium to high | The difference between evidence and interpretation |
-| Practice / worksheet | Input, operations, completion criteria | Medium to high | What the learner must do right now |
-| Feedback / review | Answers, reasons, error correction, principles | Medium | Why this judgment is made |
-| Transfer / summary | Checklists, templates, resources, next steps | Medium | How to use this after leaving the material |
+1. **不使用默认圆角卡片墙**：除非用户明确要求，不用圆角矩形卡片堆砌内容，卡片仅用于隔离可操作练习区或状态提示，优先用细分割线、编号、留白与字阶建层级。
+2. **不机械均分版面**：不默认套用「标题 + 三并列卡片 + 总结」的僵化公式，根据教学关系选择单向流程、左右对照或主展示区 + 侧边核对栏。
+3. **色彩编码双重保障**：全套保持单一主结构色与少量固定语义色（章节/角色/状态），关键步骤与正误状态同时通过文字、编号或图形区分，不单纯依赖颜色传达信息。
 
-## 5. Division of Labor: Text, Graphics, Examples, and Exercises Do Not Impersonate Each Other
+## 六、视觉系统与字体衔接
 
-- Text explains meaning, boundaries, conditions, and the basis for judgments.
-- Graphics reveal real relationships: flows for sequence, trees or nesting for hierarchy, parallel regions for comparison, one-way chains for causality, and cycles only where a genuine loop exists.
-- Examples lower abstraction, but facts, results, and explanations must be layered; a case's teaching role is labeled first (demonstration, comparison, diagnosis, or transfer).
-- Exercises test mastery; do not fill pages with irrelevant games.
-
-One structural diagram expresses one primary relationship. Every connector needs a direction or a meaning; delete decorative arrows, meaningless rings, and nodes that exist only to fill the page. A key model is explained in full at first appearance, then keeps the same name, shape, color, and reading direction.
-
-External facts, data, quotations, and method sources stay close to their corresponding exhibits, stating at least the source entity and the necessary measurement basis. Illustrative data, team inferences, and fictional material must be explicitly labeled. Without reliable data, use schematic structures or qualitative comparisons — never generate realistic-looking precise values.
-
-Images are used only when "seeing works better than describing." An image may serve as observational evidence or establish a situation; purely decorative images must not crowd out the main learning object. The content of screenshots, photos, illustrations, and charts must be chosen fresh for each new topic — do not copy an object just because a reference sample used it.
-
-## 6. Order of Visual Decisions: Samples Are a Reference Library, Not an Answer Key
-
-Make visual decisions in this order:
-
-1. Complete the learning objectives, the chapter path, and the page-by-page outline.
-2. Select each page's main learning object and density tier — do not pick colors or motifs first.
-3. Based on the topic, audience, scenario, and evidence types, write a one-page visual brief: temperament, grid, type hierarchy, color roles, graphic grammar, image strategy, component boundaries, headers/footers, and density.
-4. When a reference sample is needed, extract only "explainable design decisions," then translate them into the current topic.
-5. Form one main system plus several page-type variants; do not stitch together the motifs, fonts, cards, and colors of multiple samples.
-
-### The Correct Way to Use Reference Samples
-
-When you receive a Sample, template, or screenshot, first look at the page's actual visual effect (do not just extract the copy), then write a "reference extraction card" recording only:
-
-- **Borrowable functions**: e.g., a stable grid, role color codes, step navigation, evidence zoning.
-- **Borrowable tone**: e.g., restrained, friendly, rigorous, live-event feel, or public-communication feel.
-- **Borrowable graphic grammar**: e.g., parallel modules, time paths, nested hierarchy, or photo frames.
-- **Objects that cannot be inherited**: the sample's brands, photos, characters, specific copy, proprietary color values, and decorative motifs.
-- **Applicable page types**: only note whether it suits concepts, cases, exercises, or steps — do not expand it into a whole-deck template.
-
-One material borrows at most two or three mutually compatible features from a single reference sample; after borrowing, re-name the semantics of colors and components. Without a sample, still build the system yourself from the learning task. No single reference sample enjoys default priority; each is only one reference direction among others.
-
-## 7. Reference Directions (Inspiration Only; New Directions May Be Generated)
-
-These directions help you understand design choices quickly; they are not fixed palettes, font tables, or page templates. Take only the parts that fit the task.
-
-### Direction A: Editorial Study Handbook (Editorial-Style Reference)
-
-- **Borrowable**: a clear title–exhibit–explanation hierarchy; a stable reading grid; few and explicit accent colors; cases, methods, and sources placed in their own zones; images separated from text.
-- **Suits**: concept teaching, methodology, case reading, blended courses, and materials that require self-study.
-- **No need to copy**: the blue-and-white palette, geometrically cropped images, capsule labels, fixed hairlines, large chapter whitespace, or any specific photo subject.
-- **Density note**: body pages are mainly medium density; cases and exercises can be fuller; only opening and closing pages drop density noticeably.
-
-### Direction B: Role / System Infographics
-
-- **Borrowable**: stable color codes distinguishing roles or modules; nesting, sectors, matrices, or interlocking blocks expressing real relationships; action text kept tight against its owning module.
-- **Suits**: multi-role collaboration, public education, system composition, division of responsibilities, and action maps.
-- **No need to copy**: colorful collages, full-page color blocks, flat silhouettes, right-angled modules, or any specific color combinations.
-- **Density note**: the smaller the module, the shorter its text; relationship-diagram pages keep the necessary gaps; role-action pages may be denser, but meaning must never ride on color alone.
-
-### Direction C: Steps / Work Records
-
-- **Borrowable**: a persistently visible progress cue; numbered steps; clear containers for photos, screenshots, or worksheets; layered actions, risks, and check items.
-- **Suits**: operation guides, compliance, safety, job skills, and on-site training.
-- **No need to copy**: file folders, paper textures, monospaced labels, fixed bottom stacks, or any skeuomorphic decoration.
-- **Density note**: each step page answers at least "what to do, why, and how to check"; route and review pages are not emptied for decoration.
-
-### Direction D: Evidence / Data Editorial (Build Your Own as Needed)
-
-- **Borrowable**: making charts, tables, or screenshots the main exhibit; the title gives the learning question or conclusion first; side text explains the measurement basis, the observation points, and the next step.
-- **Suits**: professional popular-science content, results interpretation, before-after comparison, research training, and courses needing evidence support.
-- **No need to copy**: dashboard black backgrounds, rainbow charts, giant numbers, dense annotations, or industry-specific brand styles.
-- **Density note**: data pages may be full, but each chart serves only one question; without data, do not force charts just to "look like a report."
-
-If the topic fits none of these directions, establish a new reference direction and write down "what it helps the learner accomplish" — rather than adding more decorative rules to it.
-
-## 8. Page Skeletons: Choose the Learning Action First, Then the Layout
-
-Every page is written as a minimal closed loop of "title + main exhibit + support layer + action / check + source." The following page types are composable — not all must be used.
-
-- **Learning route**: learning questions, chapter order, and exit capabilities; use short sentences and a path, not a long table of contents.
-- **Concept page**: one definition + boundaries / composition + one intuitive example or structural diagram.
-- **Method map**: the overall framework + current step / current module + a cue for what unfolds next.
-- **Demonstration page**: input material + intermediate judgments + basis for choices + result; put the error-prone forks on the same path.
-- **Case-evidence page**: a case-role label + factual material + interpretation + transferable judgments + source.
-- **Comparison / error-prone page**: two approaches or states placed side by side on the same skeleton + judgment criteria + common mistakes.
-- **Practice page**: task instructions + input / scenario + work area + completion criteria; do not hide the answer on the same page.
-- **Feedback page**: the reference approach + reasons + error location + how to check next time; make clear that this is the answer or the feedback.
-- **Transfer page**: checklists, templates, job-aid cards, resources, and next-step actions; avoid merely writing "apply what you learned."
-
-A presentation version may move extended explanation into speaker notes, but the page must still keep the learning question, the main exhibit, the task / judgment criteria, and the necessary sources. A self-study version writes the definitions and conditions needed for understanding on the page itself.
-
-## 9. Minimum Constraints for the Visual System
-
-### Grid and Hierarchy
-
-- First fix the main content area, the title anchor, the content's left axis, and the page-number / source position; then decide the page variants.
-- Each page has only one first visual entry: the learning question or principle is seen first, the main exhibit second, the explanation / task / source third.
-- Titles, body text, figure notes, and sources use the same type family or a clear two-family relationship; the Chinese fallback must genuinely work. Do not force in a font that does not support Chinese just to imitate a sample.
-- Titles and body text establish hierarchy through size, weight, and position. Projection materials prioritize body-text readability; self-study materials may add explanation, but body text is never pressed down to footnote size.
-- Ordinary body text reaches at least 4.5:1 contrast against the background; when contrast is insufficient, change the text color or background directly — do not patch it with shadows and strokes.
-
-### Color
-
-- Without brand guidelines, first choose a neutral background, one structural color, and one necessary semantic accent: few and stable colors are easier to learn from than many and lively ones.
-- Every color carries a fixed meaning (chapter, role, state, focus, or link) and must not decorate randomly; always also encode with text, shape, position, or icons alongside color.
-- A page is usually governed by a neutral background + one main structural color; add a second color family only when a genuine role / category mapping exists.
-- Body text on dark grounds uses high-contrast light colors; body text on light grounds uses near-black. Small type never sits on high-saturation colors.
-
-**Starting point when there is no sample (not a fixed style)**: adopt a near-white or light-gray background, near-black body text, one structural accent color, and one low-frequency semantic color; build the title-and-body hierarchy with a neutral sans-serif; pair a fixed title left axis with a "main exhibit + explanation / task" layout; keep body pages medium-leaning-full, with only covers, section openers, and closing pages noticeably dropping density. Then adjust by topic, audience, and material evidence — do not treat this starting set as a new template.
-
-### Cards, Components, and Graphics
-
-- Cards are used only for grouping, carrying states, or forming operable regions; continuously stacking cards is not a default layout.
-- Rounding, right angles, strokes, shadows, and capsules are all component grammar — once decided, stay consistent throughout; do not take one from each different Sample.
-- Shadows, textures, gradients, and decorative icons are used only when they serve a hierarchical or situational function. Anything whose removal does not hurt understanding should be removed.
-- Default Office charts, SmartArt, rainbow palettes, thick black table frames, and untuned bullet lists must be redone.
-
-### Images and Charts
-
-- Every image must state "what to see and why it needs to be seen"; evidence images, operation screenshots, and situational images are each labeled with their purpose.
-- Charts carry "see the relationship," side text carries "how to interpret and what to do next"; do not repeat the chart's labels verbatim.
-- Charts keep the necessary units, time range, legend, key labels, measurement basis, and source; delete non-essential gridlines, frames, and decoration.
-- Tables use clear headers, horizontal separators, correct alignment, and the necessary focus rows; do not use full rows of high-saturation color or color alone to express states.
-
-## 10. Model Execution Protocol
-
-### 1. Content First
-
-First write the learner, entry state, exit capability, usage, evidence boundaries, and practice tasks; then write the chapter path. Record at least, for every page:
-
-> Chapter / page type / learning action / title / main exhibit / explanation or task / feedback or check / source / density tier
-
-Check whether every chapter has comprehension, demonstration, application, feedback, and transfer; if not, first add the content or note why it does not apply.
-
-### 2. Reference-Sample Extraction
-
-If there is a Sample, template, or screenshot, finish the reference extraction card before writing the visual brief. The card must not directly copy the object layer (brands, photos, copy, proprietary color values, proprietary motifs); keep only the transferable structure, tone, and graphic relationships. All reference samples are merely candidate references and must not become implicit defaults.
-
-### 3. Visual Brief
-
-The visual brief states at least:
-
-- the audience and usage environment;
-- the topic's temperament and density targets;
-- one main grid and two to six page types;
-- the hierarchy of title / body / source;
-- the semantic division of colors and the contrast plan;
-- the graphic grammars for flows, hierarchy, comparison, and evidence respectively;
-- the usage boundaries for images, screenshots, and illustrations;
-- the fixed positions of header, footer, page number, source, and navigation;
-- which elements appear only on covers, section pages, or closing pages.
-
-### 4. Page-by-Page Generation
-
-- Write titles that foretell the learning takeaway.
-- Choose the single main learning object.
-- Complete the definitions, boundaries, labels, tasks, check criteria, and sources.
-- Apply the grid, hierarchy, and components per the visual brief — do not copy a Sample page by page.
-- Delete graphics, images, quotes, and repeated text that serve no teaching function.
-- Check content and overflow first, then make visual fine-tuning; do not mask excessive content by shrinking font size.
-
-### 5. Pre-Delivery Validation
-
-Use the existing PPTD / PPTX validation and screenshot workflow to check overflow, overlap, truncation, garbled text, low contrast, missing page numbers, and missing sources. Review key pages individually at minimum; do not declare completion from thumbnails alone.
-
-## 11. Delivery Acceptance and Reverse Checks
-
-### Content and Teaching
-
-- Reading only the titles, can you state the complete learning path — not a string of section names?
-- With the title covered, can the main exhibit still say what it teaches and what to do?
-- Does each page carry only one main learning action, and does the explanation truly lead to action?
-- Do exercises specify input, actions, and completion criteria? Does feedback explain the reasons and the error-correction method?
-- Are facts, illustrative material, inferences, and fictional material clearly distinguished? Does external evidence have sources and measurement basis?
-- Do the same concepts, roles, steps, and states keep the same name, color, and shape throughout?
-
-### Density and Visuals
-
-- Do body pages have enough content to support learning, rather than big titles plus blanks? Do consecutive sparse pages have an explicit teaching reason?
-- Does each page have one visual entry and one quiet area; are the title, charts, cards, and big images all competing for first attention at the same time?
-- With color removed, are steps, roles, states, and categories still legible?
-- With the reference sample's photos, color values, and motifs removed, is the courseware still a self-consistent system?
-- Is there only one main visual grammar, while different learning actions may use different page types?
-- Are images sharp, relevant, unstretched, with no text pressed over complex areas?
-- Do charts, tables, and structural diagrams express real relationships, rather than filling the page?
-
-### The Final Cut
-
-Ask item by item: "If I delete this, what does the learner lose?" If the answer is only "the page will look emptier," delete it. What truly needs filling is not decoration, but definitions, examples, judgment criteria, exercises, feedback, or transfer actions.
+- **内置设计系统**：可调用 `ppt_themes(designSystem="academic")` 查看教育与学术主题（如 `blue-line-courseware` 蓝线课件、`paper-white-courseware` 纸白讲义、`pastel-derivation` 粉彩推导），也可按受众年龄段与学科气质自定视觉方案。
+- **字体配对**：优先选用字形清晰、中英文混排稳健的无衬线黑体（如 `MiSans`）或教学楷韵字体（如 `LXGW Bright`），确保投屏与打印清晰可读，具体字表见 `reference/fonts.md`。

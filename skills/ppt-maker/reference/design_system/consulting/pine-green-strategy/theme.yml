@@ -1,6 +1,6 @@
 # 由 design.md（PART B）手工提炼。源画布 12192000×6858000 EMU = 960×540pt，与 PPTD 画布一致，
 # 故字号直接采用声明 pt（区间取中值）：body 12–16→14、title 24、大数字 32–40→36、章节码 18–27→22、脚注 7–9→8。
-name: Pine Green Strategy · Consulting STYLE DESIGN SYSTEM
+name: 松绿战略 · 咨询设计系统
 colors:
   background: '#FFFFFF'   # 主底色（正文大区）
   panel: '#F1F1F1'        # 浅灰：解释列、底部 so-what 条（仅分区间，不做正文主背景）

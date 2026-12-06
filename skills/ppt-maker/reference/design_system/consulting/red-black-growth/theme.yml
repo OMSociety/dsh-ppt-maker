@@ -1,7 +1,7 @@
 # 由 design.md（PART B）手工提炼。源画布 13.333×7.5in = 960×540pt，与 PPTD 画布一致，
 # 字号直接采用声明 pt：body 8.5、title 24、大数字 20–30→25、footnote 7.5。
 # 单一珊瑚红焦点：red 仅表强调，不设独立 positive/negative（负向用 ink/gray + 箭头 + 文字）。
-name: Red-Black Growth · Consulting STYLE DESIGN SYSTEM
+name: 红黑增长 · 咨询设计系统
 colors:
   background: '#FFFFFF'   # 白底满铺
   ink: '#454545'          # 正文、轴标签、连接线；负向值也用它

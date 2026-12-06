@@ -1,6 +1,6 @@
 # 由 design.md（PART B）手工提炼。design.md 只给相对倍率（body=1x、titles 1.6–2x 等），
 # 未给 960×540 绝对 pt，故 textStyles 不写 fontSize。
-name: Wine Red Data · Academic STYLE DESIGN SYSTEM
+name: 酒红数据 · 学术设计系统
 colors:
   background: '#FFFFFF'   # 内容页底色（约 108/150 页）
   panel: '#F3F3F3'        # 浅灰：封面/目录页底、定义/引文框

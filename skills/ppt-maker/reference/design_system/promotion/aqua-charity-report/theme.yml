@@ -1,7 +1,7 @@
 # 由 design.md（PART B）手工提炼。design.md 明确 16:9 不沿用源绝对字号与倍率，不写 fontSize。
 # 每页只用黄/蓝两个彩色；黄仅在特殊页可铺整幅。无正/负红绿：符号直接写 $ink，$primary 不编码涨跌。
 # 表格仅以无边框列表出现，无可声明的表样式 → 不写 tableStyles。
-name: Aqua Charity Report · Promotion STYLE DESIGN SYSTEM
+name: 水蓝公益年报 · 促销设计系统
 colors:
   background: '#FAF7F0'   # 标准版面暖白
   frame: '#FFFFFF'        # 外框画廊白边；兼暗图上反白字

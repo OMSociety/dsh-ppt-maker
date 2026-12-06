@@ -1,6 +1,6 @@
 # 由 design.md（PART B）手工提炼。design.md 只给相对倍率（body=1x、title 1.8–2.2x 等），
 # 未给绝对 pt，故 textStyles 不写 fontSize。标题与正文使用两套字体对（衬线标题 + 无衬线正文）。
-name: Indigo Due Diligence · Consulting STYLE DESIGN SYSTEM
+name: 靛蓝尽调 · 咨询设计系统
 colors:
   background: '#FFFFFF'   # 内容页底色
   panel: '#E5E6E5'        # 冷灰：目录页右半 / 右侧判断面板

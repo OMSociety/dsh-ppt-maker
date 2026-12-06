@@ -1,6 +1,6 @@
 # 由 design.md（PART B）手工提炼。16:9 迁移时 design.md 明确「不沿用源稿绝对字号与倍率」，
 # 故 textStyles 不写 fontSize；正/负态文档未设专色（沿用 secondary 表示正负号与零线）。
-name: Apricot White Brief · Consulting STYLE DESIGN SYSTEM
+name: 杏白简报 · 咨询设计系统
 colors:
   background: '#FFFFFF'   # 纯白满铺，图表与正文下不另垫色
   ink: '#000000'          # 正文、主标题、轴文字

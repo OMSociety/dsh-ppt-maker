@@ -1,111 +1,90 @@
-# Warm Clay Works · Work STYLE DESIGN SYSTEM
+# 暖陶工坊 · 工作设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-**Master-crafted**: every page is polished to the standard of a master charging a six-figure fee per slide — layout, type, color, and alignment carry no defaults and no AI-template smell; details decide success.
+- **一句话风格定位**：手工窑烧器物般的温润经营叙事——暖米白全幅纸底上，墨棕楷韵衬线主标题、单点陶橙强调、柔粉角落圆环、极细竖线分栏与带口径大数字构成低密度、大留白的高定质感。
+- **论证与证据纪律**：
+  - 全套按结论先行结构推进：**总体达成结论总览（首屏即给整体完成度判断与 `3–5` 项核心指标目标/实际对比，不设空洞封面）→ 核心指标对比 → 结构拆解 → 偏差定量归因 → 项目状态（状态词胶囊+进度证据+含责任人/截止日的纠偏动作）→ 成本效率 → 下期行动承诺 → 需决策与支持事项（附延迟后果，不设「谢谢」结尾页）**。
+  - 每个指标同时呈现目标、实际与达成率；所有数字标明单位、周期与统计口径，并在底部标明资料来源；每页底部细线下方以单句核心判断（关键词标陶橙）收束。
+  - 仅按顺序通读全部页面标题，应能听出完整的经营复盘主线。
+- **默认模式防护**：
+  - 全套严格锁定暖陶色系（**零冷色、零蓝绿紫、零红黄绿交通灯**），不使用折线图、饼图/环形图、面积图、散点图、雷达图、双轴图、3D、投影或圆角卡片墙；正文页不放照片与图标。
 
-Conclusion-first business reporting, benchmarked against top-tier business reviews and project progress briefings: every page scannable in 30 seconds, every number able to withstand drill-down — status backed by evidence, deviations attributed, asks spelled out.
+## 二、调色板
 
-Content and layout:
-1. Management structure: executive overview (one-page verdict on completion) → core metrics vs. targets → revenue/mix analysis → deviation attribution → project status → cost and efficiency → next-period actions → items needing decisions and support.
-2. Status visualization is the signature: target vs. actual tables, progress with numeric labels, deviation attribution, milestone timelines; status components drawn one way across the deck.
-3. Grid discipline: pages are built from aligned status modules and tables; zero decoration; every module answers "so what" on the spot.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 画布主背景 | `#F9F4E9` | 全套统一暖米白全幅纸底，图表区不设独立底色 |
+| 墨棕主文字与正向 | `#5C4630` | 主标题、核心大数字、表内重点与正向状态词（兼作正向语义色） |
+| 主强调陶橙与负向 | `#C0651F` | 兼容 `#C96E25`，**每页仅设 1 处陶橙视觉焦点**——用于核心数值、柱形图、引文竖线与负向状态加粗（除角落装饰圆外，正文区不铺大色块） |
+| 章节眉题橙棕 | `#C0762F` | 仅用于顶部「`NN | 章节名`」眉题标签 |
+| 柔粉装饰与编号底 | `#F2DCD4` | 角落装饰圆组、封面照片错位底框与 `01–04` 编号方块底色（编号块可略深至 `#F5D9CE`），仅作柔和装饰 |
+| 正文灰棕 | `#7A6A56` | 常规正文段落、副标题与阐释文字 |
+| 脚注灰褐 | `#A08F78` | 底部资料来源、口径脚注与右下页码 |
+| 表头驼棕 | `#A37850` | 无竖线对比表的表头行与列标签 |
+| 细分割线米褐 | `#DCD2BE` / `#CBBFA9` | 栏间 `1pt` 竖线用 `#DCD2BE`，底部通栏横线与表格行线用 `#CBBFA9` |
 
-Visual style:
-1. Aesthetics: crisp and corporate; the reader can audit the quarter from the pages alone.
-2. Type: a restrained set of families, hierarchy built on weight and size rather than decorative lettering; numbers always column-aligned.
-3. Color: a neutral structural palette, status colors strictly reserved for meaning, one accent for emphasis and current-period highlights; status colors never decorate.
-4. Graphics: simple chart types; fine table rules, right-aligned numbers; no 3D, no pictographs as data, no gradient fills.
+- **柱内文字与正负语义**：柱形图内部数值反白为 `#F9F4E9` 暖米白；正负向语义不借用红绿，统一用「陶橙 `#C0651F` 加粗 = 负向/未达标，墨棕 `#5C4630` 常规 = 正向/达标」。
 
-Structure and discipline:
-1. Page one is always the verdict: one sentence on overall completion + target vs. actual for 3–5 headline metrics; no filler cover fluff.
-2. Every metric shows the trio — target / actual / attainment rate; actual without target is a defect.
-3. Deviation pages attribute quantitatively: the gap decomposes into named causes that sum exactly to the total gap — no unexplained remainder.
-4. Project status comes as a trio: status + evidence (progress, milestones) + corrective action (with owner and date).
-5. Next-period actions are commitments, not wishes: each carries an owner, a deadline, and an expected quantified effect.
-6. Trend pages mark the reporting-period boundary, with inflection causes annotated inside the chart; forecast segments use dashed lines labeled with their basis.
-7. Parallel modules align strictly to the grid: same row, same height, same baseline; mixed content is grouped by meaning, not scattered.
-8. Numbers must carry unit, period, and basis; estimates and modeled values follow the conventions of the source materials.
-9. The deck closes on items for management decision and support, each with the consequence of delay; no thank-you page endings.
+## 三、版式骨架与 16:9 适配
 
-### Global Prohibitions (AI Default Patterns · Mandatory)
-1. No default cards — containers serving information functions (status lights, assumption boxes, quote boxes) do not count as cards; rules, whitespace, and size/weight contrast are the better solution.
-2. No evenly split compositions — unless the split is justified by content structure.
-3. No unmotivated AI color schemes — blue-purple gradients, cyan-purple neon, rainbow flares, glass cards, glowing borders.
-4. No element that clashes with the overall style.
-5. Transparent chart backgrounds — transparent or the page background color, except reversed-out on dark.
-6. Care with large empty areas — whitespace for breathing, grouping, and rhythm is allowed; padding to fill space, or stretching thin content into a crowded page, is treated as a defect.
+- **标准画布与固定顶部序列**：在 `960×540`（16:9）画布上，正文页左边距 `60pt`、内容宽 `840pt`（封面与特殊页左边距可放宽至约 `98pt`），顶部自上而下固定三层：**眉题（`y ≈ 46`，`NN | 章节名`）→ 单行判断主标题（`y ≈ 72`）→ 单行口径与读法副标题（`y ≈ 116`）**。
+- **主体分栏与固定底部收束**：主体区占 `y ≈ 150–460`，常用 `55:45` 或 `60:40` 双栏（中间以 `1pt` 竖线分隔）、左侧 `25%–30%` 指标导轨 + 右侧 `70%–75%` 主区，或以 `1pt` 竖线分隔的通栏多列。底部 `y ≈ 484` 设通栏 `1pt` 横线，其下放单句核心结论（关键词标陶橙）与右下页码。
+- **角落装饰与承诺结尾页**：每页仅贴合画布四角的出血边缘放置 `1–2` 组「实心圆 + 细描边圆环」装饰组（严禁进入正文区）；全套唯独「行动承诺结尾页」允许将眉题、标题、四列「基线 → 目标」大数字与底部说明全部居中排布。
 
-Density anchor: per-page minimums for evidence modules, charts, and labeling habits follow the density-baseline section reverse-engineered from the source deck for this style — this baseline imposes no uniform numbers.
+## 四、字体与字阶
 
-## PART B — Signature System
+全套严格限定三款字体的职责分工，严禁引入第四款字体：
+- **楷韵衬线标题**：`{latin: QuattrocentoSans, ea: LXGW Bright}`——用于页面主标题、封面引文与中文大数字单位（主标题 `26pt`、字距 `+3`，封面 `30pt`）。
+- **现代无衬线正文**：`{latin: Liter, ea: MiSans}`——用于章节眉题、副标题、正文段落、表格与脚注（正文 `10.5–12pt`、行高 `1.5–1.65`，眉题 `12pt`、字距 `+3–4`）。
+- **展示衬线大数字**：`Oranienbaum`——专门用于核心大数字与页码（大数字 `28–34pt`，紧贴同行基线的 `13–14pt` 小单位；页码 `10.5pt`）。
+- **排版细节**：层级完全依靠字号、字重与字距建立，禁用斜体标题与花哨艺术字。
 
-One-line style signature: a "kiln-crafted" business narrative on warm off-white — ink-brown kai-flavored serif titles, a single terracotta-orange accent point, blush-pink soft ornaments, hairline-split columns, big numbers with their basis — low density and generous whitespace, like a handmade annual fired with restraint.
+## 五、图表语言与标志组件
 
-【Color Palette】
-All hex values are approximations sampled from the reference images (fine strokes anti-aliased, sampling deviation ±8):
-- Page background warm off-white, approx. #F9F4E9: full-bleed throughout, chart areas get no separate fill.
-- Primary text ink brown, approx. #5C4630: titles, big numbers, in-table emphasis, step titles; fine serif strokes read lighter in the samples (sampled ~#8F5A27) — the deep ink brown is authoritative.
-- Primary accent terracotta orange, approx. #C0651F (solid dots and bars in the samples read ~#C96E25): the single lit point per page — key numbers, negative status words, short thick rules, quote bars, bar charts; no large color blocks in body areas (corner-ornament circles excepted).
-- Secondary accent label orange-brown, approx. #C0762F: used only for kicker section labels.
-- Soft ornament blush pink, approx. #F2DCD4: corner-ornament circles, photo backing, numbered pink chips (chips may go half a step deeper, approx. #F5D9CE); soft ornament only, carrying no information hierarchy.
-- Body gray-brown, approx. #7A6A56: body text, subtitles, explanatory passages.
-- Light note taupe, approx. #A08F78: source lines, basis footnotes, page numbers.
-- Secondary header camel brown, approx. #A37850: table header rows, column labels.
-- Two hairline sets: vertical dividers approx. #DCD2BE, bottom rules and row dividers approx. #CBBFA9; coil outlines approx. #7A5732.
-- In-bar labels reverse out in the page's off-white; positive/negative semantics borrow no red or green — negative = terracotta orange bold, positive = ink brown regular.
+### 图表语言
 
-【Layout Skeleton】
-Canvas 960×540 pt (16:9). Body pages: left margin 60 pt, content width 840 pt; cover and special pages may widen the left margin to ~98 pt. Fixed top sequence: kicker (y≈46, "NN | section name") → title (y≈72, one-line assertion) → subtitle (y≈116, one line of basis and how-to-read). Body zone y≈150–460: left/right columns split by a 1 pt vertical hairline at ratios of 55/45, 60/40, or a left 25–30% stats rail + right 70–75% main zone; full-width multi-column layouts likewise separate columns with 1 pt vertical hairlines. Fixed bottom close: full-width 1 pt rule at y≈484 → one verdict/summary line (key phrases in terracotta orange) → page number at lower right. Reading path constant: section label → assertion title → basis subtitle → body evidence → bottom verdict line. Corner-ornament circle groups hug the four bleed corners only, 1–2 groups per page, never entering the body area. The closing/commitment page may center everything (label, title, column groups, bottom note all centered) — the deck's only exception.
+本系统**仅使用以下图形与表格形式**（严禁折线、饼图、面积、散点、雷达、双轴与复杂网格图）：
+1. **单系列陶橙垂直柱形图**：纯平 `#C0651F` 陶橙柱条，柱内顶部反白标注数值，仅保留底部基线（无 y 轴、无网格线），图下方附口径与阅读注释。
+2. **无竖线对比表**：仅保留细水平行线与充裕行高，最新一期或重点列以陶橙点亮，空值写长破折号 `—`，表下挂 `1–2` 行注释。
+3. **通栏文字状态表**：用纯文字状态词替代交通灯，未达标负向状态词加粗标陶橙，行序按偏差严重程度排列。
+4. **五列竖线 KPI 指标带**：由 `1pt` 细竖线分隔 `4–5` 列，每列为「小标签 + 带小单位大数字 + 两行说明」三层结构，每页至多点亮 `1` 列为陶橙。
+5. **左侧大数字导轨 & 基线→目标跃迁数字**：左侧叠放 `2–3` 组大数字（每组附一行陶橙口径小注），或同行排布「`基线值 → 目标值 + 单位`」配下方淡色出处。
+6. **水平四步流程轴**：柔粉编号方块 + 细连线 + 步骤小标题 + `2–3` 行阐释。
 
-【Typography】
-The source deck assigns three families distinct roles; never introduce a fourth:
-- Kai-flavored serif (recreated with LXGW Bright): page titles, cover quotations, CJK big numbers and units; titles 26 pt with +3 tracking, cover 30 pt.
-- Sans-serif (recreated with MiSans): section labels, subtitles, body, tables, notes; body 10.5–12 pt with 1.5–1.65 line height, labels 12 pt with +3–4 tracking.
-- Display serif numerals (recreated with Oranienbaum): big numbers and page numbers; big numbers 28–34 pt set beside 13–14 pt small units on one baseline; page numbers 10.5 pt.
-Hierarchy rests on size, weight, and tracking alone — no decorative lettering, no italic titles; numerals always use the display serif, tight against units and signs.
+### 标志组件（单页上限）
 
-【Chart Language】
-Only types that actually appear in the samples:
-- Signature: Single-series vertical bar chart (recurs in samples): flat terracotta-orange bars, reversed-white values labeled inside each bar, baseline only — no y-axis, no grid; basis and reading notes below the chart, no curve fitting.
-- Signature: Borderless comparison table (recurs in samples): fine horizontal rules only, generous row height; latest/key column lit in terracotta orange, blanks as em dashes; 1–2 lines of notes hang below every table.
-- Signature: Full-width status table: text status chips instead of status lights, negative chips in bold terracotta, rows sorted by deviation severity; sorting and basis noted below the table.
-- KPI big-number strip: 4–5 columns split by thin vertical rules, each column a three-part stack of "small label + big number with small unit + two lines of explanation"; exactly one column per page lit in terracotta.
-- Big-number stats rail: 2–3 stacked on the left, each with one small terracotta basis note.
-- Baseline→target transition figures: "value → value + unit" set in one line, with a faint source line below.
-- Horizontal step-flow axis: pink numbered chips + hairline connectors + step titles + 2–3 lines of explanation.
-- Photography: cover-type pages only — portrait-format photo with an offset blush-pink backing (shifted ~20 pt up-left); body pages use no photos.
-Absent: lines, pies/donuts, areas, scatters, radars, dual axes, and any 3D, gradient, or dense-grid chart.
+- **出血角落圆环组**：实心圆叠细描边圆环，贴附画布四角边缘，使用陶橙、柔粉或陶驼色 `#DEC7B5`，常规页 `1–2` 组（封面四角全设）。
+- **柔粉编号方块**：`01–04` 方形色块配陶橙数字，用于编号列表。
+- **顶部章节眉题**：`NN | 章节名` 格式，全套每页必备。
+- **短粗陶橙横线**：约 `40×3pt`，置于主标题下方，**仅限封面与结尾页使用**。
+- **底部细线总结行**：通栏 `1pt` 横线 + 单句收束结论（关键词标陶橙），每页正文底端必备。
+- **竖线引文块**：陶橙短竖线 + 引文 + 破折号出处，仅限侧栏使用。
+- **封面错位粉底摄影**：仅封面可使用一张竖版纪实摄影，背后错位衬一块柔粉矩形（向左上偏移约 `20pt`）；正文页严禁放照片。
+- **统一文字状态词**：全套统一使用规范状态词（陶橙负向 / 墨棕正向），替代红黄绿圆灯。
 
-【Signature Components】
-- Corner-ornament circle groups: solid circles overlapped by thin outlined rings, hugging the bleed corners, in terracotta orange or blush pink (occasionally clay camel, approx. #DEC7B5); 1–2 groups per page, all four corners on the cover — the style's most instantly recognizable mark.
-- Blush-pink numbered chips: 01–04 pink squares for numbered lists, numerals in terracotta orange.
-- Kicker section label: "NN | section name" in small wide-tracked orange-brown type, on every page.
-- Short thick terracotta cover rule: ~40×3 pt beneath the title, cover and closing pages only.
-- Bottom hairline verdict row: full-width hairline + one-line summary with key phrases in terracotta — closes every body page.
-- Quote bar block: terracotta vertical bar + quotation + em-dash attribution, side columns only.
-- Offset pink photo-backing frame: blush-pink rectangle shifted behind the photo, cover-type pages only.
-- Text status chips: on-target / off-target / shortfall — unified wording deck-wide, two colors only (terracotta negative, ink brown positive).
+## 六、禁用项
 
-【Prohibited】
-- No cool hues or AI default colors: blues, greens, purples, blue-purple gradients, cyan-purple neon, glass textures — zero color outside the warm-clay family.
-- No red/green/amber traffic lights, no decorative status colors; status uses text chips + the terracotta/ink-brown pair only.
-- No pies, donuts, lines, radars, 3D, shadows, gradient fills, dense gridlines, or dual-axis charts.
-- No rounded-rectangle card walls, evenly split matrix piles, or "icon + title + paragraph" three-part AI modules.
-- No dark full-page reversal or large dark blocks; the deck is off-white throughout.
-- No decorative icons, illustrations, pictographs, or sticker-style embellishment.
-- No centered display titles on body pages (the closing page excepted); no photos on body pages.
-- No white chart frames or separate chart fills; the chart area is the page background.
+- 禁止使用任何冷色与默认 AI 配色（蓝、绿、紫、蓝紫渐变、青紫霓虹与毛玻璃效果一律禁用）。
+- 禁止使用红/黄/绿交通灯与装饰性状态色。
+- 禁止绘制饼图、环形图、折线图、雷达图、3D 图表、投影、渐变填充、密集网格线与双轴图。
+- 禁止堆叠圆角矩形卡片墙、机械均分矩阵或「图标 + 标题 + 段落」三件套模块。
+- 禁止深色反白满版页或大面积深色色块，全套保持暖米白纸底。
+- 禁止使用装饰图标、插画或贴纸；正文页禁止居中大标题（结尾页除外），正文页禁止放照片。
 
-【Slide Types and Layouts】
-Cover | text left, image right: label + serif display title + short terracotta rule + one-line quotation + one-line description, 3 big numbers in a row; portrait photo at right with pink backing; ornaments at all four corners; two-line basis footnote at bottom | no charts.
-Overview verdict page | left 30% three stacked big numbers + vertical rule + right 65% pink-chip numbered list of 4 items (title + two lines each) + bottom verdict row | a one-page completion judgment.
-Chart attribution page | left 55% single-series bar chart + caption + vertical rule + right 40% attribution column (terracotta subhead + paragraph + hairline + big-number conclusion) | one chart tells one cause.
-Comparison table + evidence rail page | left 55% comparison table (key column lit) + table notes + vertical rule + right 35% two or three stat rows + quote bar block | suited to generational/option comparisons.
-Process page | left 25% two big numbers + vertical rule + right 70% horizontal 4-step flow axis + bottom summary | suited to handling chains / procedures.
-KPI full-width strip page | 5 columns of big numbers with vertical dividers, a single terracotta-lit column + bottom summary | suited to resource/capacity inventories; the lower half may hold a broad breathing field.
-Status table page | full-width 5-column status table (metric / evidence / target / status chip / next step) + bottom note | shortfalls unvarnished, negatives in terracotta.
-Commitment closing page | centered label + title, 4 columns of "baseline → target" transition figures + faint source notes, one centered mechanism line at bottom | the deck's only centered type, corner ornaments echoing the cover.
+## 七、典型页型与密度基线
 
-【Density Baseline】
-Low density with generous whitespace is this style's signature, not a defect: 1 theme + 3–5 evidence modules per page; 2–5 big numbers per page, each with a small basis note; body blocks run 2–4 lines, roughly 30–70 words/characters equivalent; titles are one-line assertions, subtitles one line of basis. Tables 4–6 rows × 3–5 columns; bar charts 3–4 bars, each labeled; numbered lists of 4 items, flows of 4 steps, KPIs in 4–5 columns. Exactly one terracotta-lit point per page; at most 2 corner-ornament groups per page. The mid-lower body may hold broad whitespace (the samples' norm), but the top sequence and bottom verdict row must be complete; whitespace between columns and between title and body is a grouping device — never fill it with walls of text.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 封面页 | 文稿开篇定调 | 左侧文字区 + 右侧竖版照片，四角装饰圆 | 眉题+标题+引文+`3`大数字+照片 | 短粗陶橙线、错位粉底照片 | 统计图表 |
+| 总体达成总览页 | 首屏经营结果总判断 | 左 `30%` 叠排 `3` 大数字 + 竖线 + 右 `65%` `4` 项粉块列表 + 底总结行 | `4–6` 块 | 柔粉编号方块、底部总结行 | 长段密集表格 |
+| 图表归因分析页 | 单一指标或偏差拆解 | 左 `55%` 单系列柱图 + 竖线 + 右 `40%` 归因栏（陶橙小标题+段落+大数字） | `3–4` 块 | 陶橙柱形图、柱内反白值 | 多系列对比图 |
+| 对比表 + 证据导轨页 | 代际或备选方案对比 | 左 `55%` 对比表（重点列点亮）+ 竖线 + 右 `35%` 指标行与引文块 | `4–5` 块 | 竖线引文块、亮列对比表 | 无因果流程 |
+| 流程推进页 | 处理链路与标准步骤 | 左 `25%` 两大数字 + 竖线 + 右 `70%` 水平四步流程轴 + 底总结 | `5–6` 块 | 柔粉编号方块、水平流程轴 | 高密度明细表 |
+| 五列 KPI 横带页 | 资源与产能盘点 | `5` 列大数字配细竖线分隔（单列点亮陶橙）+ 底部总结行 | `5` 列 + 底总结 | 五列 KPI 带、下半屏留白 | 复杂多图组合 |
+| 通栏状态核查表页 | 跨指标达标核查与纠偏 | 通栏 `5` 列表格（指标/证据/目标/状态词/下一步）+ 表注 | `1` 主表 | 陶橙加粗负向状态词 | 交通灯图标 |
+| 行动承诺结尾页 | 下期目标锁定与签约收束 | 居中眉题与标题 + `4` 列「基线→目标」数字 + 居中收束句 | `4` 列 + 底句 | 全页居中排布、四角圆环 | 任何其他页型 |
+
+- **密度与留白基准**：
+  - **低密度与大留白是本系统的核心辨识度**：每页 `1` 个主题 + `3–5` 个证据模块，每页 `2–5` 个带口径小注的大数字，正文段落 `2–4` 行（`30–70` 字）；表格 `4–6` 行 × `3–5` 列，柱形图 `3–4` 根柱条（逐柱标值），编号列表 `4` 项，流程 `4` 步。
+  - 每页严格保持 **1 处陶橙视觉焦点**与至多 `2` 组角落装饰圆；中下部允许留出宽阔呼吸留白，但顶部三层序列与底部细线总结行必须完整。

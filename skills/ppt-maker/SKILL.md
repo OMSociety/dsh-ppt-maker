@@ -1,163 +1,169 @@
 ---
 name: ppt-maker
-description: 设计、生成、重做与导出 PPT 演示文稿：从内容出发设计整套页面，成品逐元素可编辑。工具优先：用插件注册的十二个 ppt_* 工具完成创建/编辑/撤销/重做/渲染/质检/导出，以及把既有 .pptx 逆向成 PPTD 工程或外科手术式轻改（引擎 @office-kit/pptx，本地纯 TS 构建最终 pptx，成品逐元素可编辑）；Python 脚本是逃生舱，只在库拒收的破损文件上启用。内置学术/咨询/金融/促销/工作五族共 30 套设计系统。当用户要求 PPT、PowerPoint、PPTX、幻灯片、演示文稿、答辩/汇报/路演/讲义/课件、信息图、海报，或要求套用设计风格、美化或改写已有 PPT、转换 .pptd/.pptx 时使用。只需查看、转换格式或提取一份现成 Office 文件内容、不涉及设计与改稿时，用会话里的通用 Office 能力。
+description: 设计、生成、重做与导出逐元素可编辑的 PPT 演示文稿。优先使用注册的十二个 ppt_* 工具完成创建、批量编辑、撤销重做、SVG 页面编译、光栅渲染、规则与视觉质检、PPTX/PDF 导出，以及既有 .pptx 逆向建工程或局部轻改。内置学术、咨询、金融、促销、工作五族共 30 套设计系统。当用户要求制作或修改 PPT、PowerPoint、PPTX、幻灯片、演示文稿、答辩、汇报、路演、讲义、课件、信息图、海报，或要求套用设计风格、美化既有演示文稿、转换 .pptd 与 .pptx 时使用。
 ---
 
-# ppt-maker：把内容做成好用、好看、好改的 PPT
+# ppt-maker：制作结构清晰、视觉统一、逐元素可编辑的演示文稿
 
-你交付的不是「一组填了字的页面」，而是一份**完成度足以直接交付、打开就能接着改**的演示文稿：每页只承载一件事，一眼看出重点，全套视觉像同一个人设计的，导出的 .pptx 里每个字、每个形状都能在 PowerPoint 里直接选中修改。
+本技能面向演示文稿的设计、制作、改稿与导出任务。最终交付的 `.pptx` 由纯 TypeScript 引擎在本地构建，除随包附带的占位保留原件（如未展开的 SmartArt、OLE、音视频等）与 SVG 页经转换器生成的矢量组外，其余原生文本框、形状、图表与表格在 PowerPoint 或 WPS 中均可直接选中编辑。操作全程优先调用插件注册的十二个 `ppt_*` 工具（参数 `dir` 为相对当前会话工作目录的工程路径）。
 
-工作方式只有一条主线：**用 PPTD 写页面 → 用工具渲染出真实成品图 → 亲眼看 → 改 → 质检 → 导出**。PPTD 是 YAML 写的中间格式（`deck.pptd` + 每页一个 `pages/*.page`），完整规格在插件包根目录的 `docs/pptd-spec.md`（相对本技能目录为 `../../docs/pptd-spec.md`）；写不确定的字段先查规格，别凭印象猜。
+## 一、任务路线选择（先选路，再动手）
 
-## 一、工具
+接到需求后，先根据用户提供的材料与目标选定唯一路线，再查阅对应参考文档：
 
-十二个工具全部由插件注册，参数里的 `dir` 是工程目录（相对会话工作目录）。做 PPT 一律走工具，不要自己写脚本调库。
-
-| 工具 | 用途 | 关键返回 |
+| 用户带来了什么、想得到什么 | 第一步动作 | 验收与完成条件 |
 |---|---|---|
-| `ppt_themes` | 列出内置设计系统 | `themes[]`，`executable: true` 的主题能直接写入主题表 |
-| `ppt_create` | 新建工程 | `manifest.revision`（=0，之后所有写操作的基准） |
-| `ppt_edit` | 批量原子编辑（一次一串 ops，任一失败整批不落盘） | `revision`、`warnings` |
-| `ppt_undo` / `ppt_redo` | 撤销 / 重做 | `revision` |
-| `ppt_svg` | SVG 页面轨：写 SVG 源并挂页，或立即编译早检 | `put` 返回 `ref`、`revision`；`compile` 返回 `compiled` |
-| `ppt_render` | 构建最终 pptx 并光栅化成每页 PNG | `images[].absolutePath` |
-| `ppt_check` | 规则质检（`ai: true` 追加 AI 视觉建议） | `pass`、`issues[]` |
-| `ppt_export` | 导出 .pptx，可同时出 PDF（质检门禁 + 字体嵌入 + 回读校验） | `path`、`pdf`、`sha256` |
-| `ppt_import` | 把既有 .pptx 全量逆向成 PPTD 工程 | `dir`、`report` |
-| `ppt_patch` | 对 .pptx 做外科手术式轻改（改字 / 换图 / 调页序） | `path`、`lostParts` |
-| `ppt_open` | 按需重新定位到指定工程 | `panelState`、`panelOpened` |
+| 提纲、文档或素材，要新做一套文稿 | 明确受众、核心判断、已有素材与交付格式；用 `ppt_create` 建工程，先做代表页验证视觉方向再铺开全套 | 全页 `ppt_check` 无阻断项，`ppt_render` 逐页看图无瑕疵，`ppt_export` 导出并交付成品路径 |
+| 已有 `.pptx`，只要改字、换图或调页序 | 定位目标页与对象，直接调用 `ppt_patch` 另存新文件（不建 PPTD 工程） | 核对目标改动生效、输出路径与 `lostParts`（`lostParts.length > 0` 时向用户说明），完整保留原件 |
+| 已有 `.pptx`，要重排、换风格或系统改稿 | 调用 `ppt_import` 逆向建工程，先读 `import.report.yml` 确认 `dropped` 与 `degraded` 保真边界，再按需改稿 | 用户关注的页面完成改稿并验收；向用户如实交代保留沿用页与降级/占位边界 |
+| 已有 PPTD 工程，要继续修改 | 读取 `<dir>/manifest.json` 获取当前 `revision` 与页面列表，仅修改本次目标范围 | 变更已落盘，重渲预览与全页 `ppt_check` 对应当前最新内容 |
 
-**乐观锁**：`ppt_edit`、`ppt_undo`、`ppt_redo`、每次 `ppt_svg action: put` 都必须带 `baseRevision`，值取**上一次写操作返回的 `revision`**（`ppt_create` 之后是 0）。成功变更后 `manifest.revision` 递增；用返回值，不要从历史组推算。`historyCursor` 单独标识当前撤销组，同组编辑可以一起撤销。打开 2.0.4 工程时只读，首次成功变更时记录游标。返回 409 说明工程在你之后被改过（多半是用户在工作台里动了手），409 的 `error.detail.expected` 就是当前修订号；先弄清对方改了什么再改，不要盲目重试。
+> **提示**：若用户带来的是**图片或 PDF 复刻任务**（非 `.pptx` 原稿），先逐页查看参考图或提取 PDF 内容与版式结构，再按「新做一套文稿」路线用 `ppt_create` 与 `ppt_edit` 重建为逐元素可编辑的 PPTD 页面（需要复杂矢量整页时走 `ppt_svg`），不要把整页截图直接当单张图片贴入。
 
-## 二、工作流
+## 二、共用工程主线
 
-### 1. 弄清楚这份 PPT 要做什么
+新建文稿、逆向重排与既有工程续改均沿同一条工程主线推进：**明确需求 → 建工程 → 定风格与建代表页 → 批量建页 → 渲染看图 → 写入同步 → 质检 → 导出交付**。
 
-动手前先回答四个问题：**给谁看、看完希望他知道或做什么、只能记住一句话的话是哪句、以什么方式被看到**（投屏、发送阅读、打印、展陈、存档……）。答案会影响信息密度、页数与阅读路径的取舍。
+### 1. 明确需求与素材边界
 
-- 先读完用户给的全部文件与链接。材料撑不起页数时先检索补充（用户说不扩展除外）。
-- 页数、风格、受众有冲突或说不清时，用 `ask_user_question` 一次问一件事，把推荐项放第一位并标 `(Recommended)`。不要替用户脑补关键取舍。
+- 动手前先理清四个问题：**受众是谁、看完要理解或决定什么、全套只能记住一句话是哪句、以什么方式观看**（现场投屏、发送阅读、打印或展陈）。
+- 先完整读取用户提供的全部文件与链接。材料撑不起篇幅时主动检索补充（用户明确要求不扩展除外）；信息缺失或页数、风格存在歧义时，用 `ask_user_question` 每次聚焦一个问题，将推荐方案排在第一位并标注 `(Recommended)`。
+- 严禁编造数据、引用或案例；缺失事实如实标注占位或假设。
 
-### 2. 建工程
+### 2. 创建或定位工程
 
-为 `ppt_create` 或全量 `ppt_import` 选新目录或空目录。遇到 `409 ProjectAlreadyExists` 就换目录，保留原有文件。用 `ppt_create` 建工程（`dir`、`title`，选了设计系统就带 `designSystem` / `theme`）；改已有的 PPT 见第六节。
+- 新建工程调用 `ppt_create`（传入空目录或新目录 `dir`、`title`，选用内置主题时同时传入 `designSystem` 与 `theme`）。若返回 `409 ProjectAlreadyExists`，更换新目录以保护已有文件。
+- 续改工程直接读取 `<dir>/manifest.json`，以其中的 `revision` 作为后续编辑基线。
 
-### 3. 定视觉方向，再建页
+### 3. 定视觉方向并建代表页
 
-先定一套贯穿全篇的视觉系统，再逐页落地（见第三节）。然后：
+- 确定贯穿全套的视觉方案（详见第三节索引）。选用 `executable: true` 的内置主题时，`deck.theme` 已预置 `colors`、`textStyles` 与 `tableStyles`，页内元素通过 `$key` 引用（如 `color: "$primary"`、`style: "$title"`）。
+- 页眉、页脚、品牌角标等跨页共享元素写入 `deck.masters` 母版与版式，各页通过 `layoutRef: { name: "<版式名>" }` 挂接，避免逐页重复绘制。
+- 页数较多时，先制作封面与 1–2 页代表性正文页，调用 `ppt_render` 出图确认方向后再批量扩展全套。
 
-- `ppt_edit` 用 `add_page` / `add_element` / `update_element` / `update_page` 批量建页。页面参数写文件相对路径，如 `page: "pages/01.page"`。
-- 选了 `executable` 主题时，`deck.theme` 里已有 colors / textStyles / tableStyles，页内用 `$key` 引用（如 `style: "$title"`、`color: "$primary"`），全篇改色只需改主题表。
-- 共享装饰（品牌色条、页脚、角标）写进 `deck.masters` 母版与版式（规格 §3.4），页用 `layoutRef` 挂接，不要每页复制一遍。
+### 4. 渲染看图与视觉审稿
 
-页数多时，先做出能代表整体风格的几页，`ppt_render` 出图自查；方向拿不准就给用户看一眼再铺开。
+- `ppt_render` 会构建最终 `.pptx` 字节并经 LibreOffice + PDFium 光栅化为每页 PNG（输出至 `<dir>/.previews/page-NN.png`）。
+- 每次渲染后，对返回的每个 `absolutePath` 调用 `read_image` 逐页目视检查：
+  - **视觉焦点**：本页唯一核心结论是否一眼突出，其余元素是否起到衬托而非干扰作用；
+  - **对齐与间距**：同列元素左边缘是否严格对齐，图标与文字是否居中，组间留白是否大于组内间距；
+  - **文字与对比度**：大字号标题与多行正文是否被裁切或溢出文本框，文字与底色对比是否清晰；
+  - **跨页连贯性**：相邻页面在边距、字阶与配色上是否统一，同时避免连续多页机械套用同一种版式。
+- 细节拿不准时传入 `dpi: 288` 放大渲染复查，改完重渲直至无明显缺陷。
 
-### 4. 看图，改到满意
+### 5. 写入操作与乐观锁同步
 
-`ppt_render` 渲染的是**最终 pptx 的真实光栅化结果**，不是示意图。对返回的每个 `absolutePath` 调 `read_image` 逐页看，像设计师审稿一样挑毛病：
+- 所有工程写入操作（`ppt_edit`、`ppt_undo`、`ppt_redo`、`ppt_svg` 的 `action: "put"`）均为原子提交，且必须传入 `baseRevision`。
+- `baseRevision` 取**上一次写操作返回的 `revision`**（`ppt_create` 后为 `0`），不要自行根据历史条数推算。
+- **遇到 `409 RevisionMismatch` 时**：说明工程在你读取之后已被修改（通常来自右侧栏工作台的手动编辑），错误详情 `error.detail.expected` 即当前最新修订号。此时必须先读取工程文件核对对方改了什么，再基于最新状态增量修改，严禁直接用旧基线覆盖重试。
 
-- 重点是不是一眼就能看到？视线从哪里进、到哪里结束？
-- 对齐：同一列元素的左边缘是否真的在一条线上？小图标与旁边文字是否垂直居中？
-- 间距是否有节奏（同级间距相等、组间大于组内）？有没有挤在角落或大片无意义的空？
-- 文字有没有被裁、压住画面、和背景对比不足？
-- 换一页看，配色、字号层级、页边距是否一致？
+### 6. 质检门禁与导出交付
 
-可疑处放大渲染（`dpi: 288`）再判断。改完重渲，直到你自己愿意把它署上名交出去。
+- **规则质检（`ppt_check`）**：默认检查全部页面，基于工程实际字体字形量测文字溢出，并检查元素出界、重叠、结构完整性、对比度与缺失字体，结果写入 `<dir>/manifest.json` 的 `qaReport`：
+  - **首次未检（`QaReportMissing`）**：导出前尚未运行过 `ppt_check`，当前工程没有质检落账，须先跑一次全页 `ppt_check`；
+  - **报告过期（`StaleQaReport`）**：质检后只要修改过工程，QA 指纹即失效并被 `ppt_export` 拒绝，重新运行全页 `ppt_check` 即可；
+  - **覆盖不全（`QaCoverageIncomplete`）**：带 `pages` 参数的局部抽检结果不能用于放行整份导出，导出前必须运行不带 `pages` 的全页检查；
+  - **已检未过（存在 `blocker`）**：根据返回的 `page`、`elementId` 与 `suggestion` 逐项修复后重检；
+  - **警告（`warning`）**：逐条核对。未指定可继承字体的文本默认使用西文 `Calibri` 与中文 `Microsoft YaHei`，品牌用字应显式声明；有意的图文叠放（如白字压色块）会触发重叠提示，确认符合设计意图即可放行；
+  - **AI 视觉层（`ai: true`）**：追加多模态视觉建议，仅作参考不阻断导出；若当前模型路由不支持图像，工具会降级返回 PNG 路径列表供自行 `read_image` 复核。
+- **成品导出（`ppt_export`）**：校验 QA 指纹通过后构建 `.pptx`、执行字体嵌入并做成品 ZIP 回读校验（`postflight`），任一环节出错均拒绝落盘。`skipCheck: true` 仅跳过 QA 指纹门禁（`postflight` 仍强制执行），不可作为常规质检失败后的绕过手段。用户需要 PDF 时传入 `pdf: "<路径>.pdf"` 同步输出。
+- **交付与工作台状态**：交付时提供工程目录与导出文件路径。创建、导入、渲染与导出成功时工具会自动请求右侧栏工作台定位到对应工程：返回值 `panelOpened: true` 表示面板已确认打开，`panelState: "pending"` 表示请求尚在队列中，此时不要向用户声称面板已展开；用户要求切换工程时单独调用 `ppt_open`。
+- 若当前会话还配有通用 Office 工具，可先用其读取旧格式 `.ppt` / `.odp` 原稿内容，再决定走 `ppt_patch` 或 `ppt_import`。
 
-### 5. 质检
+## 三、按需查阅索引（遇到什么问题 → 打开哪份文档）
 
-`ppt_check` 默认全页规则质检：文字溢出按工程实际字体的真实字形量宽，对比度逐段判定，另查出界、重叠、结构、缺字体。
+不必通读全部参考文件，按当前任务按需查阅即可：
 
-- **blocker**（溢出 / 出界 / 结构损坏）按返回的页码、元素 ID 和建议修复后重检。完整报告在工程 `manifest.json` 的 `qaReport`，首次未检、已检未过、报告过期和漏检页面分别处理。
-- **warning** 逐条过目。没有可继承字体的文本会使用 Calibri（西文）和 Microsoft YaHei（东亚文字）；品牌用字应在主题或元素显式指定。有意的叠放（文字压在色块上、斜线穿过圆）会报重叠，确认是设计意图即可。
-- `ai: true` 追加多模态视觉建议，只出建议不阻断；当前模型路由不支持图像时会降级成 PNG 路径清单，由你自己 `read_image` 复核。
-- 只检部分页（带 `pages`）的结果不能放行整份导出。
+| 遇到的问题或任务 | 打开哪份文档（相对本技能目录） |
+|---|---|
+| 确定某类文稿的论证骨架、内容密度、图表选型与常见忌讳 | 先读 `reference/slides_categories.md`，再打开对应的七类场景指南之一：`reference/slides_categories/academic-research.md`（学术研究）、`analysis-decision.md`（分析决策）、`brand-creative.md`（品牌创意）、`business-plan.md`（商业计划）、`education-training.md`（教育培训）、`management-report.md`（管理汇报）、`tech-engineering.md`（技术工程） |
+| 选用内置设计系统，查清某套主题的色值作用域、16:9 字阶、标志组件与禁用红线 | 先调 `ppt_themes` 获取目录，再读 `reference/design_system/<族>/<主题>/design.md` |
+| 制作单页海报、信息图或自定义宽高比画布 | `reference/general-poster.md` |
+| 挑选跨平台字体配对、系统回落字族或嵌入自定义字体文件 | `reference/fonts.md`（选型与跨平台回落）与 `reference/local-fonts.md`（规范名与本机实装名映射） |
+| 查找 177 个 OOXML 预设形状名（`shapeName`）与 `adjustments` 调整参数 | `reference/shapes.md` |
+| 为页面或元素配置动画 preset、页面转场与时长参数 | `reference/animation-tokens.md` |
+| 核对 YAML 精确字段、样式继承链、图表数据列格式、逆向规则或错误码定义 | 插件包根目录的 `docs/pptd-spec.md`（相对本技能目录为 `../../docs/pptd-spec.md`） |
 
-### 6. 导出与交付
+## 四、工具速查表（12 个 `ppt_*` 工具）
 
-`ppt_export` 先比对质检指纹：质检之后工程有任何改动都会判过期并拒绝，重新跑一遍 `ppt_check` 即可。随后构建、嵌入字体、回读校验（成品 ZIP 重新解析，有错误就拒绝落盘），成功后返回 SHA-256 并写入 `manifest.exportReport`。`skipCheck: true` 只跳过质检门禁，回读校验照跑。用户要 PDF 时传 `pdf: "<路径>.pdf"`，同一次导出会把成品转成 PDF。
+| 工具名 | 核心职责 | 关键参数与返回字段 |
+|---|---|---|
+| `ppt_themes` | 列出内置五族 30 套设计系统主题 | 可选 `designSystem`；返回 `themes[{ designSystem, theme, name, path, executable }]` |
+| `ppt_create` | 在新目录或空目录初始化 PPTD 工程 | 必填 `dir`；可选 `title`、`size`、`designSystem`、`theme`、`open`；返回 `manifest`（`revision: 0`） |
+| `ppt_edit` | 对工程执行原子批量编辑（任一 op 失败整批回滚） | 必填 `dir`、`baseRevision`、`ops[]`（`add_page`/`remove_page`/`move_page`/`update_page`/`page_duplicate`/`add_element`/`update_element`/`remove_element`/`update_svg_source`）；返回 `revision`、`warnings` |
+| `ppt_undo` / `ppt_redo` | 沿历史快照游标撤销或重做 | 必填 `dir`、`baseRevision`；可选 `steps`；返回 `revision`、`undoneOps`/`redoneOps` |
+| `ppt_svg` | 写入 SVG 页源并挂接页面，或立即编译早检 | `action: "put"`（带 `baseRevision`、`name`、`svg`、可选 `page`）或 `"compile"`（带 `ref`）；返回 `ref`、`revision`、`compiled` |
+| `ppt_render` | 构建最终 `.pptx` 字节并光栅化为每页 PNG | 必填 `dir`；可选 `pages`、`dpi`（默认 `96`）；返回 `images[{ page, path, absolutePath }]` |
+| `ppt_check` | 运行规则质检（可选附加 AI 视觉建议） | 必填 `dir`；可选 `pages`、`ai`；返回 `pass`、`issues[]`、`warnings[]` |
+| `ppt_export` | 校对 QA 指纹、嵌入字体并导出 `.pptx`（可同步导出 `.pdf`） | 必填 `dir`、`out`；可选 `pdf`、`skipCheck`；返回 `path`、`pdf`、`sha256`、`fontsUsed`、`warnings` |
+| `ppt_import` | 将既有 `.pptx` 全量逆向为可编辑 PPTD 工程 | 必填 `source`；可选 `targetDir`、`title`、`mode`（`"full"`/`"surgical"`）；返回 `projectDir`、`revision`、`droppedList`、`degradedList` |
+| `ppt_patch` | 对 `.pptx` 做外科手术式轻改并另存 | 必填 `source`、`ops[]`（`set_text`/`replace_image`/`move_page`）；可选 `out`；返回 `out`、`lostParts`、`appliedOps` |
+| `ppt_open` | 请求右侧栏工作台定位到指定 PPTD 工程 | 必填 `dir`；返回 `panelState`、`panelOpened` |
 
-用户在工作台里点「导出 .pptx」时，插件会就地补跑全页规则质检，有 blocker 才拦下并列出问题。
+## 五、一次写对的格式硬约束
 
-交付时给出可点击的工程目录和 `.pptx` 路径。创建、导入、渲染和导出成功时，工具会请求侧栏定位到对应工程；连续编辑只同步内容。`panelOpened: true` 表示收到面板确认；`pending` 表示请求仍在等待，不要向用户声称已经显示。用户明确要求回到某个工程时才需要单独调用 `ppt_open`。
+### 1. 文本、形状与几何
 
-会话里如果还有通用的 Office 工具，可以配合使用：用它们读取或预览用户给的旧格式 `.ppt`、`.odp`，或把导出的 `.pptx` 转成其他格式。读一份现成 PPT 的内容时，先用它们看一遍原稿，再决定用 `ppt_patch` 轻改还是用 `ppt_import` 重做。这些工具是否存在、叫什么名字，以当前会话实际提供的为准。
+- **文本样式写入 `content`**：`fontSize`、`color`、`bold`、`fontFamily`、`align`、`lineHeight`、`letterSpacing`、`padding`、`outline`、`shadow` 均放在 `content` 对象内；元素顶层只放 `elementId`、`elementType`、`bounds`、`rotation`、`opacity`、`group` 等通用属性。
+- **文本框高度留足余量**：单行高度按 `fontSize × 1.3` 起算并额外留出数像素缓冲，多行按行数倍增；大字号标题框过矮会触发文字溢出 `blocker`。默认内边距 `content.padding` 为 `[3.6, 7.2, 3.6, 7.2]`（上、右、下、左，单位 px），需与色块或基线严格齐平时设为 `[0, 0, 0, 0]`。
+- **形状不能内嵌文字**：带文字的色块或标签必须拆成底层的 `shape` 与上层的 `text` 两个元素（可用同一 `group` 路径绑定为整体）。
+- **填充必须写成对象**：例如 `fill: { type: "solid", color: "#D0021B" }`，渐变填充至少包含 2 个色标，预设图案写 `fill: { type: "pattern", preset: "...", foreground: "#...", background: "#..." }`；直接写十六进制字符串会被校验拒绝。
+- **自定义路径与画布出血**：`shapeName: "custom"` 必须同时声明 `viewBox: [w, h]` 与 `path`（支持 `M L H V C S Q A Z`），且 `viewBox` 宽高比必须与 `bounds` 宽高比一致，否则图形会被拉伸变形。元素超出画布边界会触发出界错误——需要「圆角被页边裁切」或「斜带贯穿页边」效果时，用 `custom` 路径直接绘制裁切后的轮廓，使 `bounds` 保持在画布范围内。
+- **线条元素**：`elementType: "line"` 必须同时提供 `viewBox` 与至少包含两个坐标点的 `points`；粗斜带建议用细长 `custom` 平行四边形代替以获得更稳健的端点控制。
 
-## 三、怎样做出好看的页
+### 2. 图片取景、适配与可编辑轮廓
 
-这一节是审稿时可以拿来自问的几个角度，不是规则。用户给了风格、品牌或参考稿，以它们为准；内容本身需要时，任何一条都可以被打破。
+- **素材自包含**：先将本地或下载的图片存入工程 `<dir>/media/` 目录，再在 `.page` 中写相对路径（如 `src: "media/cover.jpg"`），禁止引用工程外路径或远程 URL。
+- **三步处理顺序**：引擎固定按 **`crop`（归一化取景框） → `fit`（缩放适配） → `cropShape`（最终裁剪轮廓）** 顺序处理：
+  - `fit: "cover"`（默认）：保持原图纵横比等比缩放并铺满目标框，超出部分裁切，人物与物体不发生拉伸变形；
+  - `fit: "contain"`：保持纵横比完整放入目标框内，不裁切任何边缘；
+  - `fit: "fill"`：按目标框宽高独立拉伸（仅用于明确需要艺术变形的场景）。
+- **可编辑斜边 / 异形裁剪**：使用原图配合 `fit: "cover"` 与 `cropShape`（支持 `reference/shapes.md` 预设名或 `custom` 矢量路径）。后续调整斜边角度只需修改 `cropShape.path` 顶点坐标，无需重新处理源图：
 
-**焦点**。这页最想让人看到的是什么？它在画面上是否足够突出，其余元素是在衬托它还是在和它抢？
+```yaml
+- elementId: hero-photo
+  elementType: image
+  bounds: [520, 90, 380, 420]
+  src: media/site-photo.jpg
+  fit: cover
+  cropShape:
+    shapeName: custom
+    viewBox: [380, 420]
+    path: "M0 0 L380 0 L380 420 L120 420 Z"
+```
 
-**形式与信息**。这页的信息更像数量、比例、顺序、对比、层级，还是一段叙述、一种氛围？选中的版式是在表达它，还是只是先有了版式再往里填字？同一个内容往往有好几种表达，值得多试一种再定。
+### 3. 图表与表格
 
-**一致与变化**。翻页时它像不像同一份作品——色彩、字体、边距、页眉页脚是否有一套贯穿的逻辑？与此同时，连续几页是不是在重复同一种排法？
+- **原生 8 类图表**：`chart` 元素无顶层 `type`，由 `series[i].type` 决定，原生支持 `bar`、`line`、`area`、`pie`（含环形 `innerRadius`）、`scatter`、`bubble`、`radar`、`candlestick`。`bar`、`line`、`area` 三类可在同一张直角坐标图内混排；`pie`、`scatter`、`bubble`、`radar`、`candlestick` 各自仅能与同类系列同图，不与柱/线/面积混排（例如同一图内可放多个 `scatter` 或多个 `radar` 系列）。
+- **扩展图表强分流（硬约束）**：`waterfall`（瀑布）、`heatmap`（热力）、`treemap`（矩形树图）、`sunburst`（旭日）、`sankey`（桑基）以及所有曲面图、三维图表在原生 PPTX 引擎中无对应写入接口，直接用 `chart` 写出会在导出时退化为占位框。需要此类图表时，**一律改用 `ppt_svg` 矢量页绘制**（或用基础形状组合实现简易结构）。
+- **高频图表配置**：横向条形图设 `yAxis.type: "category"` 且 `encode: { x: "数值列", y: "类别列" }`；环形图中心大字可通过 `dataLabels.points` 单独开启某切片标签并用 `offset` 移至圆心、同时设置 `size: { w, h }` 防折行；雷达图后序系列覆盖前序系列，纯描边系列（`areaColor: false`）应排在填充系列之后。
+- **表格约束**：`rows` 为二维数组，`columnWidths` 与 `rowHeights` 均为总和为 `1` 的比例数组；四边描边按 `[上, 右, 下, 左]` 顺序配置（`null` 表示无框线）；表格不支持旋转。
 
-**对齐、间距与层级**。元素的边缘与中线是否有意落在一起，间距是否有节奏，字号、字重、颜色是否让人一眼分出主次？这些毛病很少有人说得出来，但会让人觉得「不舒服」，放大渲染最容易看出来。
+## 六、专项工作流
 
-**留白与密度**。空白是在托住内容，还是让画面显得没做完？元素是在传达信息，还是在填空？密度和它被看到的方式是否相称？
+### 1. SVG 页面轨（复杂整页与扩展图表）
 
-**语言**。标题和正文是否说的是具体的事实、数字与判断？能更短的地方，是否已经更短？
-**参考资料**（按需读，不必全读）：
+当单页包含复杂渐变、自由矢量插画或瀑布/桑基/热力等扩展图表时，走 SVG 页面轨：
 
-- 场景规范：`reference/slides_categories.md` 及 `reference/slides_categories/` 下的学术、商业计划、管理汇报、技术工程、教育培训、品牌创意、分析决策七类。
-- 设计系统：`reference/design_system/<族>/<主题>/design.md`。用户指定了就以那一套为准；没指定时预设只是起点之一，也可以完全自定风格。
-- 海报与信息图：`reference/general-poster.md`，单页强视觉交付按它的画布比例与质量基线做。
-- 形状：`reference/shapes.md`（177 个预设形状及调整参数）；字体：`reference/fonts.md`、`reference/local-fonts.md`；动画词表：`reference/animation-tokens.md`。
+1. 调用 `ppt_edit` 新增 `pageType: "svg"` 且 `svgSource: { ref: "media/svg/<名称>.svg" }` 的页面（`elements` 必须保持为空数组 `[]`，且不得写页内 `animations`）。SVG 的 `viewBox` 应与 `deck.size` 保持同比例（如 `0 0 960 540`），内文所用字体需与工程声明及 `assets/fonts/` 或系统已装字体保持一致，避免编译与嵌字时出现字形回落或比例留边。
+2. 调用 `ppt_svg`（`action: "put"`，传当前 `baseRevision`、`name`、`svg` 完整源码及可选 `page` 路径）写入并挂载，获取新 `revision`；后续直接局部修改 SVG 源码也可调用 `ppt_edit` 的 `update_svg_source` op。
+3. 调用 `ppt_svg`（`action: "compile"`，传 `ref`）立即执行编译早检；导出时整页会编译为原生 DrawingML 形状组（不支持逐元素回导成 PPTD 编辑项，修改须改 SVG 源码后重编）。
 
-## 四、一次写对的要点
+> **提示**：首次使用 SVG 页面若报错 `SvgCompilerMissing`，按错误提示在插件包根目录运行 `node <插件包根目录>/scripts/prepare-vendor-env.mjs` 初始化 Python 转换环境（需 Python 3.10+；默认使用清华镜像源，Windows PowerShell 可用 `$env:PIP_INDEX="..."`、macOS/Linux 可用 `PIP_INDEX="..."` 覆盖源地址，可用 `PYTHON` 指定解释器）。
 
-这些是最常让页面「写了却不显示」或被质检拦下的地方：
+### 2. 既有 `.pptx` 改造（轻改 vs 逆向重排）
 
-- **文本样式写在 `content` 里**：`content: {text, fontSize, color, bold, fontFamily, align, lineHeight, letterSpacing, padding, outline, shadow}`；元素顶层只放 `elementId`、`elementType`、`bounds`、`rotation`、`opacity` 等几何属性。
-- **文本框高度给足**：单行高度约为 `fontSize × 1.3`，再留几像素余量；多行按行数乘。框太矮会报溢出 blocker。大字号标题尤其要留够高度。
-- **形状不能内嵌文字**：带字的色块 = 一个 `shape` + 一个叠在上面的 `text`。
-- **填充写成对象**：`fill: {type: "solid", color: "#d0021b"}`；渐变要 ≥2 个停靠点。写成字符串会被拒。
-- **自定义形状**：`shapeName: "custom"` 必须同时给 `viewBox` 与 `path`（支持 `M L H V C S Q A Z`），且 `viewBox` 宽高比等于 `bounds` 宽高比，否则会被拉伸变形。
-- **出血效果**：形状超出画布会被判出界。想要「圆被页边裁掉一角」「斜带贯穿到边」的效果，用 `custom` 路径把形状直接画成裁切后的轮廓，`bounds` 保持在画布内。
-- **线条**：`line` 必须给 `viewBox` 与 `points`（至少两点）；粗斜线用细长的 `custom` 平行四边形更可控。
-- **横向条形图**：`yAxis.type: "category"`，系列的 `encode.x` 指向数值列、`encode.y` 指向类目列。要每个类目一种颜色：每个类目建一个系列、同设 `stack: "value"`，数据行里其他系列的格子留 `null`。关图例用 `legend.show: false`，标数值用 `dataLabels.show: true`。
-- **图表填充与逐点标签**：柱、面积、饼的系列填充可写图案；饼图的 `dataLabels.points` 能给单个切片换位置、字号与颜色——把一个点的标签用 `offset` 挪到环中心、其余点 `show: false`，就成了环中央的大字；数字长又离切片远时补 `size: {w, h}` 给足标签框，否则会逐字折行。图表的绘图区位置写 `plotLayout`。
-- **散点 / 气泡 / 雷达 / K 线**：散点、气泡每个系列各有 `encode.x`、`encode.y`（气泡再加 `size`），一张长表可用 `dataFilter: {col, value}` 按列值分成多个系列；`marker: {shape, size, fill}` 控制标记。雷达用 `encode.category` 放辐条、每个系列一列数值，`areaColor: false` 只画轮廓，数值范围写 `spokeAxis: {min, max}`。K 线用一个 `type: candlestick` 系列，`encode: {x, open?, high, low, close}`，省略 `open` 画高低收，`upBars` / `downBars` 的 `fill` 定涨跌色。这四类只能与自己同类的系列同图，混排会落成占位。雷达里后一个系列盖在前一个上面，要让只描边的系列不被填充色块挡住，把它排在填充系列之后。瀑布、热力、树图、旭日、桑基与曲面、三维图表没有原生写法，近期也没有支持计划，需要时画成 SVG 页。
-- **表格**：`rows` 是二维数组，`columnWidths`、`rowHeights` 是比例且各自加起来为 1，`rowHeights` 的项数等于行数。只要底部细横线：`border: [null, null, {style: solid, width: 1, color: "#c4bcab"}, null]`（顺序为上、右、下、左）。表格不能旋转。
-- **图片**：先把素材保存到工程内的 `media/`，再用相对路径引用。渲染、导出遇到网址、工程外文件或缺件时，先补齐工程内素材并修正引用。照片默认用 `cover` 等比铺满，须完整保留主体时用 `contain`。斜边照片用原图加 `cropShape: {shapeName: "custom", viewBox: [380,420], path: "M0 0 L380 0 L380 420 L120 420 Z"}`；改轮廓只需改路径。`fill` 可以用于刻意的艺术拉伸；收到变形提示时核对画面意图。配图优先级：用户材料 → 官方来源 → 检索到的真实图片 → 生成图；不放与页面结论无关的凑数图。
+- **局部轻改（`ppt_patch`）**：仅需改文字（`set_text`）、替换图片（`replace_image`）或调整页序（`move_page`，`toIndex` 从 `0` 起算）时使用。工具以原文件为底稿另存为 `<源名>-patched.pptx`（绝不原地覆盖源文件），SmartArt、嵌入工作簿等未建模部件原样保留；检查返回的 `lostParts` 数组，非空（`lostParts.length > 0`）时须向用户说明。
+- **全量逆向重排（`ppt_import`）**：需要大改版式、更换视觉风格或重绘图表时使用。导入后第一时间读取工程根目录生成的 `import.report.yml`：
+  - `dropped`：未建模而整件丢弃的源部件（如无绘图缓存的 SmartArt、OLE 对象、音视频、三维图形与三维/曲面图表），原位已插入 `placeholder` 占位元素；
+  - `degraded`：元素已保留但部分特性降级的项目（如带绘图缓存的 SmartArt 展开为普通形状组合后失去自动重排能力、文字自动缩放转为字面量等）。
+  - 务必向用户如实交代 `dropped` 与 `degraded` 范围。导出时未修改的页面会直接沿用源存档（`source/original.pptx`）保持原样，修改过的页面按 PPTD 重建并把 `placeholder` 对应的原件从源存档拷回；若需替换占位内容，直接删除该 `placeholder` 并绘制新元素，不要编辑占位框本身。
 
-### 更多可用的表达手段
+### 3. 字体嵌入、动画与备注
 
-- **组合 `group`**：同一个 `group` 路径的元素导出后在 PowerPoint 里是一个组合，可整体拖动、缩放。写法 `group: ["g-step-1"]`；可嵌套，外层在前：`["g-flow", "g-step-1"]`。适合把总是一起改的元素（图标与标签、色块与上面的数字、流程节点的底框与说明）绑在一起。
-- **文本内边距 `content.padding`**：`[上, 右, 下, 左]`（px），默认 `[3.6, 7.2, 3.6, 7.2]`。需要文字与色块边缘、线条或另一列文字严格对齐时设成 `[0, 0, 0, 0]`，再用 `bounds` 精确定位。
-- **字间距 `content.letterSpacing` 与分散对齐 `align: "distributed"`**：字间距单位为 pt，可为负；`distributed` 让每行文字撑满框宽。
-- **形状调整值 `adjustments`**：控制预设形状的圆角大小、箭杆粗细、弧形起止角度、星形内径等，参数顺序与默认值见 `reference/shapes.md`。成品里用户还能拖黄色手柄继续调。
-- **渐变描边 `border.gradient`**：线条与形状轮廓按渐变绘制，停靠点颜色可写 `#RRGGBBAA` 带透明度（如实色渐隐到 `#RRGGBB00`）。
-- **图案填充 `fill: {type: "pattern", preset, foreground, background}`**：OOXML 预设图案（斜线、网格、点阵、砖纹等，预设名见规格 §5）。
-- **文字渐变、描边与阴影**：`content.gradient`（整段文字共用一个渐变）、`content.outline: {width, color}`、`content.shadow: {blur, color, offset}`。形状、线条与图片的投影写在元素顶层 `shadow`。
+- **字体解析与嵌入**：引擎按 `工程 assets/fonts/ → 操作系统已装字体索引` 两步解析。导出时 `deck.pptd` 的 `export.fontEmbed` 支持三档：`subset`（默认，仅嵌入实际用到字符的子集，体积小）、`full`（嵌入完整字体文件，便于接收方增删文字，体积较大）、`off`（不嵌入）。字体须为允许嵌入的 `fsType` 许可，自定义字体推荐放入工程 `assets/fonts/`；跨平台字体配对与实装名映射见 `reference/fonts.md` 与 `reference/local-fonts.md`。
+- **动画与转场**：默认不添加动画，仅在用户要求或现场演示需要分步揭示时添加。页面转场由 `export.transition` 控制（默认 `morph` 平滑 2000ms，相邻两页保留相同 `elementId` 的元素会自动产生位移缩放过渡；另可选 `fade`、`auto`、`none`），时长通过 `export.transitionMs` 调整。完整动画与转场词表见 `reference/animation-tokens.md`；演讲备注写在各页 `notes` 字段。
 
-## 五、SVG 页面轨
+## 七、附录：离线排障脚本
 
-整页的视觉复杂到 PPTD 元素难以表达时（精细渐变、自由曲线、多层叠加的封面或章节页），把这一页画成一份 SVG：
-
-1. 先用 `ppt_edit` 建一页 `pageType: svg`、`svgSource.ref` 指向源文件的空页。
-2. `ppt_svg action: put` 带最新 `baseRevision`，把 SVG 写到 `media/svg/<名称>.svg`。要挂页就同时传入 SVG 页的 `page`；写源与挂页一起提交，返回的 `revision` 是下一次写入的基准。
-3. `ppt_svg action: compile` 立即编译早检。
-
-SVG 画布用 deck 尺寸（同比例的 `viewBox`），字体用 deck 里声明过的字体。导出时整页编译成 DrawingML 原生形状，成品里的文字和形状依然可选中、可编辑。SVG 页不支持元素级 `update_element`，要改就改源后重新 `put`。编译失败会直接报错，不会悄悄换成占位页。首次使用报 `SvgCompilerMissing` 时，按报错给出的绝对路径运行 `node <插件包根目录>/scripts/prepare-vendor-env.mjs` 建 Python 环境（需 Python 3.10+，约 50MB；默认清华源，可用环境变量 `PIP_INDEX` 换源）。
-
-## 六、改已有的 PPT
-
-- **只改几个字、换张图、调页序**：用 `ppt_patch`。它以原文件为基础另存改稿，未编辑的部分直接沿用，SmartArt、嵌入表格等库不建模的部件原样保留。看返回的 `lostParts`，不为 0 时要告诉用户。
-- **要大改或重新设计**：用 `ppt_import` 全量逆向成 PPTD 工程，改完再 `ppt_export`。常见的原生图表会变成可编辑的 `chart`，有可用绘图缓存的 SmartArt 展开成一组可编辑形状，组合关系记在 `group` 里。导入后先读 `import.report.yml`：`dropped` 是没能转换、原位放了占位的对象（无可用绘图缓存的 SmartArt、OLE、媒体、三维、少见图表类型等），`degraded` 是转换时有损失的属性（如自动缩字、带字形状被拆成形状加文字、SmartArt 展开后不再自动排版）。把这些如实告诉用户。导出以原文件为骨架：没改的页原样沿用；改过的页按 PPTD 重建，页上的占位会从原文件拷回原件。占位只是原件的替身，不要去编辑它的内容，要改就整个换成你自己画的元素。只改几个字、换张图时，`ppt_patch` 仍然更轻更稳。
-- **复刻图片或 PDF**：尽量 1:1。看不清处放大观察；照片、头像等无法用图形近似的内容裁出来存 `media/` 作为图片插入。
-
-## 七、字体嵌入
-
-导出时自动把实际用到的字体嵌入 .pptx，对方电脑没装字体也能正常显示。`deck.pptd` 的 `export.fontEmbed` 有三档：`subset`（默认，只嵌用到的字符；对方新增文字可能缺字）、`full`（整字体嵌入，可自由编辑，体积大）、`off`（不嵌入）。字体文件放在工程的 `assets/fonts/` 下。
-
-嵌入受字体许可约束：禁止嵌入的字体会被跳过并给出警告，`ppt_check` 会提前列出每款字体的判定和替代建议。嵌入意味着随文件分发字体，授权责任在用户；内置设计系统推荐的免费商用字体（思源系、MiSans、阿里妈妈系、站酷、LXGW 等）一般可嵌，以运行时实测结果为准。
-
-## 八、动画与备注
-
-默认不加，用户要求或用于现场演示时再加；动画用来安排信息出现的顺序。页面转场由 `export.transition` 控制（默认 `morph` 平滑，2 秒：相邻页保留同名元素时做位移缩放，名字不同则整体淡入；可选 `fade`、`auto`、`none`）。转场时长用 `export.transitionMs`（毫秒）调，默认平滑 2 秒、其余 0.7 秒：快节奏的风格取 300–500，沉稳的风格取 800–1500，平滑想看清位移取 1500–2500；想让平滑出效果，相邻两页给要移动的元素起同一个 `elementId`。动画词表 95 个、转场 42 个见 `reference/animation-tokens.md`，完整规则见规格附录 A/B。演讲备注写在页的 `notes` 字段，同样按需添加。
-
-## 九、Python 逃生舱
-
-`scripts/` 下的 `pptd_to_pptx.py`、`pptd_to_png.py`、`check_fonts.py` 只用于引擎拒收的破损文件，或工具确实覆盖不了的边角场景。它们对表格、图表、动画只支持一个子集，常规创建、编辑、导出不要走这条路。依赖 `PyYAML`、`Pillow`、`python-pptx`，缺包时先装齐。
+技能目录 `scripts/` 下随包附带三份离线诊断工具（Windows 使用 `python`，macOS 与 Linux 使用 `python3`）：`check_fonts.py` 用于离线核对工程所用字体与本机实装映射；`pptd_to_pptx.py` 与 `pptd_to_png.py` 仅在无插件宿主环境下用于基础元素预览（依赖 `PyYAML`、`Pillow`、`python-pptx`），**不渲染原生图表也不执行字体嵌入**，常规交付与导出必须始终通过 `ppt_render` 与 `ppt_export` 完成。

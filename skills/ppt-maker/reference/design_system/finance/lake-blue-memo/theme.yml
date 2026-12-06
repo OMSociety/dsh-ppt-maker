@@ -1,6 +1,6 @@
 # 由 design.md（PART B）手工提炼。字号取 design.md「16:9 migration」在 960×540 的声明值（px≈pt，区间取中值）：
 # body 16–18→17、captions 13–15→14、sources 11–13→12、pull quotes 28–34→31、content titles 56–64→60、section titles 84–96→90。
-name: Lake Blue Memo · Finance STYLE DESIGN SYSTEM
+name: 湖蓝备忘 · 金融设计系统
 colors:
   background: '#FFFFFF'   # 内容页底（绝大部分）
   panel: '#EEF3F9'        # 近白蓝：仅开篇声明页整页铺

@@ -1,6 +1,6 @@
 # 由 design.md（PART B）手工提炼。design.md 明确「16:9 不沿用源稿绝对字号与倍率」，故 textStyles 不写 fontSize。
 # 双字体对：衬线标题/结论数字 + 无衬线正文/标签。positive 即 primary（文档明确），#A95228 不是负向色。
-name: Ebony Ledger · Finance STYLE DESIGN SYSTEM
+name: 乌木账本 · 金融设计系统
 colors:
   background: '#FFFFFF'   # 纯白底
   ink: '#000000'          # 正文与标题；黑色只承载文字、基线、顶部横条

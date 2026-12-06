@@ -1,7 +1,7 @@
 # 由 design.md（PART B）手工提炼。源画布 13.333×7.5in = 960×540pt（与 PPTD 一致），字号直接采用声明 pt：
 # body Cambria 8pt=1x、module headings 8–12、page titles 36–40→38、large figures 24–28→26、footnotes 6、cover ~75（特例）。
 # 双字体对：无衬线标题/标签 + 衬线正文（PART A 单无衬线默认的显式覆盖）。无红绿涨跌：符号+灰阶+琥珀表达。
-name: Warm Jade Annual Report · Work STYLE DESIGN SYSTEM
+name: 暖玉年报 · 工作设计系统
 colors:
   background: '#FBF9EE'   # 暖象牙底（大部分内容页）；摄影/深底上标题反白也用它
   panel: '#FFFFFF'        # 连续白底：仅 ESG/数据表章节

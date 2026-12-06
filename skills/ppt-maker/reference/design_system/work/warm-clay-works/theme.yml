@@ -3,7 +3,7 @@
 # labels 12（+3–4 字距）、大数字 28–34→31（旁置 13–14pt 小单位同基线）、页码 10.5。
 # 三字体分工（禁第四款）：楷意衬线 LXGW Bright=页题/封面引文/中文大数字与单位；MiSans=标签/副题/正文/表格/注；
 # Oranienbaum=大数字与页码。正负语义：负=陶橙加粗、正=墨棕常规，不借红绿。
-name: Warm Clay Works · Work STYLE DESIGN SYSTEM
+name: 暖陶工坊 · 工作设计系统
 colors:
   background: '#F9F4E9'   # 暖米白全幅底；图表区无独立填充
   ink: '#7A6A56'          # 灰棕：正文、副题、解释段落

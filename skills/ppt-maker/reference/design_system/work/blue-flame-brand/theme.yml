@@ -2,7 +2,7 @@
 # 字号：只给倍率（标题 2.3–2.5x、KPI 2–3.5x、注 0.65–0.8x），样本画布 1467×825 无绝对 pt → 不写 fontSize。
 # design.md 未给 render 字体对（只说现代无衬线为主、表体可整体换宋/明朝风衬线）→ textStyles 不写 fontFamily（不编造）。
 # 绿/红仅状态灯语义（on-track/delayed），「达成」永远用焰青 primary，禁止绿表达成。
-name: Blue Flame Brand · Work STYLE DESIGN SYSTEM
+name: 蓝焰品牌 · 工作设计系统
 colors:
   background: '#06070B'   # 近黑蓝正文页底（approx.）；图表区无独立填充
   darkbg: '#020307'       # 封面/收尾页再深一级（approx.）

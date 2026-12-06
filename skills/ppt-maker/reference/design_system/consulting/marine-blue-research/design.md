@@ -1,75 +1,84 @@
-# Marine Blue Research · Consulting STYLE DESIGN SYSTEM
+# 海蓝行研 · 咨询设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-Professional, information-dense consulting presentations benchmarked against the style of leading strategy consulting firms (McKinsey/BCG), with a premium editorial aesthetic.
+- **一句话风格定位**：白底藏青楷体判断主标题，青蓝主图表配克制橙色点缀，章节过渡采用灰度静物摄影，高密度多栏布局每页以单行浅灰「核心启示」收尾。
+- **论证与证据纪律**：
+  - 每页正文标题必须是**完整判断句**（直接给出行业研究结论），模块小标题下方配青色细横线；每页围绕一个分析框架或主图表展开，所有数字带单位、时间范围与统计口径。
+  - 底部固定「资料来源与脚注（左下）+ 页码（右下）」，不添加水印、保密章或占位徽标；仅按顺序通读全部页面标题，应能听出完整的行研推理主线。
+- **默认模式防护**：
+  - 严格使用直角单元格、细实线与虚线分隔对比项，不使用圆角卡片墙；不依靠独立图例框解释图表，数值直接标注在柱顶、折线端点或胶囊内。
 
-Content and Layout:
-1. Rich data visualization: Fill slides with sophisticated, precise charts (stacked columns, waterfall charts, line charts) and detailed data tables with complete row-and-column structures.
-2. Structured frameworks: Include strategy maps or 2×2 matrices constructed with fine, crisp lines.
-3. High information density: Use sophisticated, multi-column layouts that resemble real-world business analysis presentations rather than cover-like slides dominated by empty space.
+## 二、调色板
 
-Visual Style:
-1. Aesthetic: Balance a technology-forward feel with information richness. Keep it clean, clear, and authoritative.
-2. Typography: Use a bold sans serif for main titles; chart labels and numerical data use the same sans family.
-3. Color palette: Use a pure white background and pure black text; apply deep royal blue to charts and graphic elements, with varying shades of gray to distinguish hierarchy.
-4. Graphics: Use thin borders for tables and precise vector lines for charts.
+严格执行面积与功能分工纪律：
 
-Structure and Discipline (distilled from deliverables we regard as benchmarks):
-1. Every content-slide title must be a complete assertion (a conclusion statement), followed by a one-line scope/methodology subtitle explaining what the slide covers and how to read it.
-2. Every content slide includes a chapter breadcrumb/tab bar with the current chapter highlighted, so any slide can be located within the narrative.
-3. Use one named analytical framework per slide, never a loose collage: a pressure-convergence column chart; a phased timeline with a TODAY marker and stage gates; a three-scenario table (conservative/base/accelerated); a Five Forces diagram; a heat table; a difficulty × impact 2×2 with an observation zone; an upstream/midstream/downstream value chain; or a multidimensional profile matrix. Select the framework to match the content.
-4. Present parallel evidence in 2–3 equal-width columns; number independent judgments (1/2/3), each with a bold assertion line + one brief explanation.
-5. Chart annotation discipline: Place data labels directly on marks; add growth/level callouts (such as "+42% p.a."); include TODAY markers; use dashed lines for forecasts; and name observable indicators for uncertain variables. Never rely on legends alone.
-6. Conclude most slides with a synthesis strip at the bottom ("How to Read This Slide"/"Profile Interpretation"/a one-line so-what), translating the evidence above into a single takeaway.
-7. Three mandatory fixed elements: source/footnote line at bottom left and page number at bottom right; never omit them or treat them as decoration. The generated deck must never include watermarks, confidentiality notices/stamps, copyright lines, or logo placeholders.
-8. Open with a one-slide executive overview + a numbered, paginated table of contents; close with numbered conclusions (claims, not summaries) + an implications slide organized by reader type (such as policymakers/operators/buyers), with each column ending in actions.
-9. Every number must include its unit, time range, and basis of calculation; express uncertainty through monitorable indicators rather than hedging language.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 画布主背景 | `#FFFFFF` | 全部正文页背景（照片过渡页文字区亦须保留纯白底板） |
+| 正文与坐标轴 | `#000000` | 正文段落、坐标轴线与数值标签 |
+| 眉题与判断主标题 | `#00295F` | 藏青色主标题与模块核心断言 |
+| 主强调青色 | `#00ACEE` | 细分割线、图表主系列与当前章节高亮，**单页面积不超过 `1/4`**，与深蓝共同承载正向语义 |
+| 深蓝结构色 | `#0064BC` | 图表次系列、桥接图终值与矩阵深色单元格（配反白文字） |
+| 浅蓝辅助色 | `#BEE0FF` | 低强调矩阵单元格底色 |
+| 中性基线灰 | `#D5D6D9` | 历史基线柱条、其他项与未激活目录条 |
+| 底部总结条底色 | `#F1F2F1` | 仅用于页面底部单行「核心启示」横带 |
+| 节点编号橙 | `#F17E00` | 仅用于图表第三系列与时间轴/流程编号圆点，**不表正负语义** |
+| 行内高亮与地图底 | `#F2E292` / `#C3CFE0` | `#F2E292` 仅作关键词行内高亮，`#C3CFE0` 仅作地图底色 |
 
-Default baseline (derived from the layout skill; PART B may override): Content slides use information-dense, multi-column layouts and must contain at least one complex chart or one multi-row, multi-column data table. Never use "one oversized sentence + a vast empty area" as a content slide. Build framework diagrams (strategy maps/2×2/driver trees) with fine, crisp vector lines rather than stacked color blocks. Limit each slide to ≤2 primary hues.
+- **负向与单页色相上限**：负向变化使用中性灰配黑色向下箭头表达；每页彩色色相不超过 3 种，严禁用 `#F17E00` 橙色作区块或整页背景填充。
 
-**Title read-through test**: Reading only the slide titles in sequence should tell the complete story; if they do not flow coherently, the structure has not been established.
+## 三、版式骨架与 16:9 适配
 
-> Priority note: This section defines the minimum baseline for consulting contexts. Where the signature system below (PART B) conflicts with it, the signature system takes precedence—especially for background, color palette, and typography. The typography/color guidance above applies only as a default when the signature system is silent.
+- **标准画布与页眉**：在 `960×540`（16:9）画布上，左上放置青色眉题（`11–13pt`）与藏青判断主标题（`22–24pt`，左对齐可折两行），每个模块标题下方配一条 `#00ACEE` 青色细横线。
+- **分栏与底部总结条**：主体按内容分为 `2–4` 栏（横向对比页左侧行标签列占 `10%–15%`）；绝大多数正文页底部配置一条 `#F1F2F1` 浅灰总结条（青色标签 + `2–4` 条短句提炼本页核心启示），其下为左下出处与右下页码。
+- **导航与摄影页面**：不设常驻面包屑栏，章节位置通过左上眉题与章节过渡页提示；目录页采用 `5` 条灰色横条（当前章高亮为 `#00ACEE` 青条，子节叠大号白色矩形）；灰度静物摄影仅限封面、目录、章节页与少数核心发现页。
 
-### Global Prohibitions (AI Default Patterns · Mandatory)
+## 四、字体与字阶
 
-1. **Do not default to cards**: Unless explicitly requested by the user, do not use rounded rectangles or rectangular cards to create hierarchy or alignment—containers with a functional information role (status indicators, assumption boxes, quotation boxes) are not considered cards. Lines, whitespace, and differences in type size and weight are preferable.
-2. **Do not default to equal-split compositions**: Unless no other viable layout exists, do not default to three-way splits, four-way splits, or two-by-two matrices. Equal division must be justified by the content structure (three scenarios naturally require three columns; frameworks explicitly named in the body content are exempt).
-3. **Do not use unmotivated AI color schemes**: Institution-specific palettes defined in the content are exempt. Prohibited choices are generic, commonplace, and unjustified defaults—blue-purple gradients, cyan-purple neon, rainbow flares, glass cards, and glowing borders.
-4. **Do not use elements that clash with the overall style**: Never introduce out-of-style treatments, such as rounded icons or rounded rectangles within a sharp-edged visual system.
-5. **Keep chart backgrounds transparent**: Use transparency or the slide background color, except for reversed charts on dark backgrounds.
-6. **Do not leave regions empty**: Do not leave large blank blocks in the content area. Every planned region must be filled with real content; failure to fill it is the most serious form of rough execution.
+- **字体组合**：中文正文与标题采用带楷体韵味的 `{latin: QuattrocentoSans, ea: LXGW Bright}`，西文、百分比、CAGR 与关键数字采用 `QuattrocentoSans`（关键数字加粗）。
+- **字阶比例**（`960×540` 画布下以正文 `13–15pt` 为 `1x` 基准）：
+  - 判断主标题与核心大数字：`约 1.6x`（`22–24pt`，Bold）
+  - 短章节标题：`约 1.2x`（`17–18pt`）
+  - 眉题标签：`约 0.9x`（`12–13pt`）
+  - 正文段落：`1x`（`13–15pt`，Regular）
+  - 底部出处与页码：`约 0.8x`（`10–12pt`，Regular）
 
-## PART B — Signature System (Distinctive Template Signature; This Section Overrides PART A in Case of Conflict)
+## 五、图表语言与标志组件
 
-One-line style signature: Navy Kaiti-style conclusion statements on white, cyan-blue charts with restrained orange accents, and grayscale still-life photography for chapter breaks; dense multi-column layouts, each ending with a one-line so-what strip.
+### 图表语言
 
-【Color Palette】
-Area discipline: Deep blue appears only in selected columns/deep cells; light blue only in matrix cells; gray only as a baseline or neutral block; panel gray only as a banded background; orange only for a single series/numbering; yellow only for inline highlights; and the map color only on maps.
-Background #FFFFFF (content-slide background; retain white space in text areas even on photo slides); primary text #000000 (body text/axes); title #00295F (eyebrow/assertion); primary cyan #00ACEE (fine lines/primary series/current chapter, ≤1/4 of area); deep blue #0064BC (secondary series/final value/deep cell); light blue #BEE0FF (low-emphasis cell); gray #D5D6D9 (baseline/other); panel gray #F1F2F1 (synthesis strip); orange #F17E00 (third series/numbering, not for positive/negative meaning); approximations #F2E292 (inline highlight), #C3CFE0 (map). Use cyan/blue for positive values and gray + black arrows for negative values; ≤3 chromatic hues per slide; never use orange as a background fill.
+- **堆叠柱形图**：柱内直接标注构成占比，柱顶标总计值，旁置指标胶囊标出 CAGR。
+- **桥接 / 瀑布图**：按「灰色基线 → 青色增量 → 深蓝终值」配色，虚线连接各阶梯，变化量直接标注在端点旁。
+- **三阶蓝阶矩阵**：由深蓝（配白字）、浅蓝 `#BEE0FF` 与中性灰 `#D5D6D9` 构成三档对比，行间用虚线分隔，左侧保留行标签列。
+- **前后对比微条**：灰色基线横条直接衔接青色提升段，末端标注提升后数值。
+- **流程 / 时间轴与地图**：黑色主轴与灰色箭头串联节点，用 `#00ACEE` 青色圆点定位、用 `#F17E00` 橙色圆点编号；地理分布可使用 `#C3CFE0` 底色地图。
 
-【Layout Skeleton】
-Source-file specifications: 720×405 pt, 16:9. Cyan eyebrow at top left (8–10 pt) + navy title (16 pt), with a fine cyan rule beneath each module heading; main body in 2–4 columns. On comparison slides, left-side labels occupy approximately 10–15%, with explanations/excerpts on the right. Most slides end with a light-gray so-what strip (cyan label + 2–4 short statements); footer conventions inherit PART A and showed no observed overrides in the source. Do not use a persistent breadcrumb. Chapters are signaled by the eyebrow/chapter-divider slides. Photography is reserved for the cover/table of contents/chapter slides; the table of contents uses five gray bars with the current bar in cyan, and subsections are overlaid with large white rectangles.
+### 标志组件（单页上限）
 
-【Typography】
-Source-file specifications: Chinese text uses STKaiti (render with LXGW Bright); Latin letters/numerals use Calibri (render with QuattrocentoSans), with QuattrocentoSans Bold for key figures. Body text 9–10 pt=1x; title 16 pt≈1.6x; short chapter title 12 pt; large figure 16 pt; footnote 8 pt≈0.8x. Titles are left-aligned and may span two lines; percentages, CAGR, and English abbreviations use Calibri.
+- **灰度静物摄影**：硬性视觉元素，仅用于封面、目录、章节过渡与少数发现页，文字置于白/灰信息面板上。
+- **底部浅灰总结条**：每页至多 `1` 条，用于提炼「核心启示（so-what）」而非纯装饰。
+- **指标胶囊**：承载 CAGR、市场份额或倍数，紧贴对应图表放置。
+- **右侧访谈摘录块**：置于对比矩阵右侧，配超大号蓝色引号与青色细竖线。
+- **橙色编号圆点与青/灰勾选圆**：分别附着于时间轴节点与能力矩阵单元格。
 
-【Chart Language】
-Stacked columns (recurring): show shares within columns, totals above columns, and adjacent CAGR capsules. Bridge/waterfall charts (recurring): gray baseline—cyan increment—deep-blue final value, connected with dashed lines, with the change value attached to the endpoint. Blue-scale matrices (recurring): three levels in deep blue/light blue + gray, with dashed row separators, white text in deep cells, and labels reserved on the left. Before-and-after microbars (recurring): a gray baseline bar connected to a cyan improvement segment, with the value attached to the bar end. Processes/timelines (recurring): connect nodes along black axes/gray arrows, locate positions with cyan dots, and number them with orange dots; maps may occasionally use a #C3CFE0 base.
+## 六、禁用项
 
-【Signature Components】
-Grayscale still-life photography is a hard requirement: Use it only on the cover, table of contents, chapter transitions, and a limited number of findings slides. Place text on white/gray information panels; do not add arbitrary photography to content-heavy chart slides. The so-what strip translates conclusions rather than serving as decoration. Metric capsules contain CAGR/share/multiples and sit directly beside the chart. Interview excerpts always appear on the right with an oversized blue quotation mark + a fine cyan rule. Orange numbered dots and cyan/gray check circles attach respectively to nodes and capability cells.
+- 禁止照片遮挡或叠压正文区域，禁止用任意插画替代章节灰度静物摄影。
+- 禁止把 `#F17E00` 橙色用作默认正负向或涨跌编码。
+- 禁止用独立图例框替代直接写在柱顶、圆点与折线端点的数值标签。
+- 禁止使用圆角卡片墙与脱离内容结构的机械均分分栏。
 
-【Prohibited】
-Photography must not overlap body content, and chapter photography must not be replaced with arbitrary illustrations. Orange must not serve as the default positive/negative encoding. Continue to present comparisons with square-cornered cells/fine borders/dashed lines; legends must not replace labels placed directly on columns, dots, and line endpoints. All other prohibitions inherit PART A; no additional overrides were observed in the source.
+## 七、典型页型与密度基线
 
-【Slide Types and Layouts】
-Primary evidence chart slide｜trend/scale｜main chart 60–70% + explanation 30–40%｜1–3 charts｜capsules/direct labels/synthesis strip｜not suitable for cell-by-cell comparison.
-Multi-metric matrix slide｜competitors/regions/capabilities｜labels 10–15% + matrix 65–75% + excerpt 15–20%｜3–6 rows × 4–7 columns｜blue-scale cells/quotation mark｜not suitable for a single trend.
-Unit-economics bridge chart slide｜before-and-after change and drivers｜left bridge 35–45% + right-side drivers 55–65%｜1 bridge + 4–6 rows｜change capsule/assumption strip｜not suitable for causal-free parallel listing.
-Process/timeline/map slide｜process/evolution/geography｜graphic 70–80% + annotations 20–30%｜1 graphic + 3–8 nodes｜cyan nodes/orange numbering｜not suitable for lengthy item-by-item argumentation.
-Key findings text slide (occasional)｜multiple findings/excerpts｜light-gray background approximately 90%｜4–8 items, 1–3 lines each｜blue numbering/yellow highlights｜not a substitute for a data slide.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 主证据图表页 | 市场规模与趋势分析 | 主图 `60%–70%` + 右侧解读 `30%–40%` | `1–3` 图 + `2–4` 说明 | 指标胶囊、直标数值、底部总结条 | 逐格多维对比 |
+| 多指标矩阵页 | 竞品、区域或能力横向评分 | 左标签 `10%–15%` + 矩阵 `65%–75%` + 右摘录 `15%–20%` | `3–6` 行 × `4–7` 列 | 蓝阶单元格、访谈引号块 | 单一时间趋势 |
+| 单元经济桥接图页 | 收入/成本前后变化与驱动拆解 | 左桥接图 `35%–45%` + 右驱动行 `55%–65%` | `1` 桥图 + `4–6` 行 | 变化量胶囊、口径条 | 无因果的并列清单 |
+| 流程 / 时间轴 / 地图页 | 工艺步骤、演进阶段与地域分布 | 图形 `70%–80%` + 侧注 `20%–30%` | `1` 图形（`3–8` 节点） | 青色定位点、橙色编号 | 长篇逐条辩论 |
+| 核心发现纯文页（偶用） | 多条定性发现与访谈汇总 | 浅灰底约 `90%` 区域 | `4–8` 条（每条 `1–3` 行） | 蓝色编号、黄色行内高亮 | 替代核心数据页 |
 
-【Density Baseline】
-Chart slide: 1–3 charts and 2–4 explanatory blocks; matrix: 3–6 rows × 4–7 columns, with 1–3 lines per cell; process/timeline: 5–9 nodes. Synthesis strip: 2–4 items, each 15–35 words/characters equivalent; excerpt: 25–60 words/characters equivalent. Directly label column/line endpoints and capsules with totals/shares/changes. Concentrate whitespace between titles and fine rules, around chart edges, and near the footer.
+- **密度与留白基准**：
+  - 图表页含 `1–3` 张图与 `2–4` 块说明；矩阵页为 `3–6` 行 × `4–7` 列（每格 `1–3` 行）；流程/时间轴含 `5–9` 个节点；底部总结条含 `2–4` 条短句（每条 `15–35` 字）；访谈摘录 `25–60` 字。
+  - 留白集中于主标题与青色细横线之间、图表外缘以及底部总结条与页脚之间。

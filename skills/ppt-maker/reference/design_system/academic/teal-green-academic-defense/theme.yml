@@ -1,5 +1,5 @@
 # 由 design.md（PART B）手工提炼。字号为 design.md 声明的 960×540 等效值（17/27/47/11pt）。
-name: Teal-Green Academic Defense · Academic STYLE DESIGN SYSTEM
+name: 青绿答辩 · 学术设计系统
 colors:
   background: '#FFFFFF'   # 页面底色
   panel: '#F7F7F4'        # 近白：仅章节标题框内部

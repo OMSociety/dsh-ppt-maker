@@ -1,241 +1,114 @@
-# General Infographics and Posters
+# 单页海报与信息图设计指南
 
-Use this guide only when the user explicitly requests an infographic, poster, or a highly visual single-page design. Do not load this guide for ordinary PPT requests.
+仅在用户明确要求制作海报、信息图或高视觉密度单页作品时查阅本指南；常规多页演示文稿按 `reference/slides_categories.md` 选路。
 
-This guide defines only the design decision process and quality baselines; it does not prescribe fixed color schemes, fonts, maps, timelines, grids, or page skeletons. Design independently based on the subject, audience, materials, and usage scenario; never copy a sample by default just because it is more detailed.
+本指南规定单页视觉作品的设计决策流程与质量底线，不预设固定配色、字体或版式骨架——设计必须从具体主题、受众、已有素材与传播场景出发，避免机械套用样例。
 
-## Production Workflow
+## 一、制作流程
 
-### 1. Understand the Subject and Communication Goals
+### 1. 明确传播目标与传播环境
 
-First confirm:
+动笔前先核清五个基本条件：
+- **核心任务**：这张海报要让读者第一眼看到什么、理解什么、记住什么或采取什么行动；
+- **观看场景**：受众群体、观看距离（手机近距离浏览、展板远距离扫视或印刷传阅）与平均停留时长；
+- **显式约束**：用户指定的尺寸、宽高比、主色、风格调性、必含文案与交付格式；
+- **主导信息关系**：页面核心要表达的是时间演进、空间分布、步骤流程、对比差异、层级结构、实物剖析，还是态度与氛围传达；
+- **素材充分度**：现有图片、数据与事实是否足以支撑所选的视觉表达形式。
 
-- What this poster should make readers see, understand, remember, or do.
-- The primary audience, viewing distance, display medium, and available reading time.
-- The size, aspect ratio, colors, style, content, and output format explicitly requested by the user.
-- The core relationship the material truly needs to express: time, space, process, contrast, hierarchy, object structure, or pure spirit/atmosphere conveyance.
-- Whether the available images, data, and verifiable facts are sufficient to support the chosen form of expression.
+### 2. 比较构图方向与主视觉媒介
 
-### 2. Explore Different Directions First, Then Choose One
+在写入 `.page` 文件前，先在内部构思 2–3 个有实质差异的视觉方向（至少在**主视觉焦点**、**信息组织结构**或**空间构图方式**两项上明显不同），并确保至少一个方案将整张画布视作统一的视觉场或场景，而非先切分成等宽卡片。
 
-Before writing any `.page` file or placing elements, internally form 2–3 visual directions with substantive differences. They should differ in at least two of the following:
+在确定方案前，先对比哪类主视觉媒介最能承载当前主题：
+- **人物、器物、材料、环境或事件现场**是核心证据时：实际审视至少 2 张构图或视觉气质不同的候选图片（用户原图、检索图或生成图），比较主体辨识度、缩略图记忆点与文字安全区后再定；
+- **流程、层级、系统、因果或空间关系**是核心内容时：对比至少 2 种结构不同的可编辑矢量结构图或信息图草图，再决定采用摄影主图、定制矢量图、结构化图表或图文混合方案。
 
-- Primary visual focus: image, typography, object, data, map/relationship diagram, or abstract graphics.
-- Information structure: linear narrative, radial hub, local zoom, layered section, juxtaposed comparison, image matrix, or a single scene.
-- Spatial organization: full-bleed, off-axis, symmetric, high-density, generous whitespace, or zoned structure.
+### 3. 响应内简短方向确认
 
-At least one candidate direction should treat the entire canvas as one visual field, scene, or object relationship, rather than first splitting the content into containers of equal width and height. Cards may appear among the candidates, but must not automatically become the default just because the information has three or four items.
+新建海报或信息图时，在调用 `ppt_edit` 建页前，先在当前响应中用简洁要点锁定设计简报（核心一句话信息、画布比例与尺寸、主视觉媒介与构图动线、色彩与字体角色分工、须规避的退化套路），随后直接创建页面，保持工程目录仅包含标准 PPTD 结构文件（`deck.pptd`、`manifest.json`、`pages/` 与 `media/`）。若用户已提供完整视觉规范或模板，直接按用户要求执行。
 
-Before finalizing a direction, compare which primary visual medium best carries the content. Whenever people, artifacts, materials, environments, or event scenes are important evidence for the subject, actually examine at least 2 existing images, search results, generated images, proofs, or reference screenshots that differ substantively in composition or visual language; whenever process, hierarchy, system, propagation, causality, contrast, or spatial relationships are central, compare at least 2 editable vector or SmartArt-like figure drafts with clearly different structures. After comparing subject recognizability, thumbnail memorability, information capacity, compositional coexistence, and editability, choose photography/real-object imagery, generated images, custom vectors, structured figures, or a hybrid solution. Do not default to pure vectors just because PPTD vectors are easier to implement or because searching/generating assets takes time, and do not force in images unrelated to the content just to "have assets."
+## 二、画布比例与方向
 
-Choose one direction based on the subject's characteristics, the user's tone, asset quality, and the primary reading task. You don't need to deliver three designs, but don't start building the moment you see the first workable option.
+先确定投放场景与画布尺寸，再规划栅格、字阶与信息密度，不把海报默认等同于竖版或直接沿用 `16:9`：
 
-Available grammars include but are not limited to typography-led, photography-led, object/section annotation, archival collage, data field, spatial map, or relationship diagram. These are angles for thinking, not templates that must be applied.
+1. 用户明确指定尺寸或宽高比时，严格按用户要求设置 `deck.pptd` 的 `size`。
+2. 用户未指定时，根据展示媒介、信息体量、主阅读动线与内容关系自主选定比例。
+3. 信息量过大时，优先精炼文案、分层组织或拆分为系列多页，严禁用极小字号把全部文字硬塞进单页。
+4. 选定画布比例后直接按该比例构图，不得先按 `16:9` 排版再强行拉伸或裁切。
 
-### 3. Write `style.md` in the Project
+| 常见比例 | PPTD 参考尺寸（`[宽, 高]`） | 典型应用场景 |
+|---|---|---|
+| `9:16` 竖版 | `[720, 1280]` | 手机端长图阅读、社交平台竖屏传播 |
+| `3:4` 竖版 | `[960, 1280]` | 印刷海报、展架、人物或器物主视觉海报 |
+| `1:1` 方版 | `[1080, 1080]` | 社交媒体方图、中心对称或放射构图 |
+| `4:3` 横版 | `[1280, 960]` | 较高密度图文信息图、文档内嵌展板 |
+| `16:9` 横版 | `[1280, 720]` | 宽屏展示、横向时间轴与多栏对比信息图 |
 
-For a newly created poster/infographic, create a brief `style.md` in the PPTD project root before writing `.page` files. It is the design brief for the current task — not a new skill file, not a hard process gate, and not an extra deliverable.
+> **提示**：PPTD 画布支持任意 `[width, height]` 正数尺寸，上表仅为常见参考比例。
 
-Review the user's assets, actual image candidates, and the fonts available in `reference/fonts.md` before finalizing `style.md`. Keep the content short, specific, and actionable; it typically includes:
+## 三、内容关系与图形选型
 
-```markdown
-# Style Brief
-- Goal and audience:
-- Output scenario and canvas:
-- Core message in one sentence:
-- Chosen visual concept/metaphor:
-- Primary visual focus:
-- Poster-level visual move (why this is not an ordinary content page):
-- Visual DNA (background/material, typographic/geometric temperament, how images coexist with structured information):
-- Primary visual medium and asset/SmartArt-like figure candidates compared, with reasons for the choice:
-- Reading order and composition:
-- Color scheme and each color's role:
-- Chinese and English fonts, size hierarchy, and usage:
-- Image selection, cropping, and treatment:
-- Graphics/chart/connector language (if needed):
-- Information density, whitespace, and alignment:
-- Tropes to avoid:
-```
+先用一句话写出本页核心结论，再选择最贴切的关系表达方式。只有当结构关系本身是核心信息时才绘制结构图，不为了「显得丰富」硬塞地图、时间轴或图标矩阵：
 
-- Explain why this direction was chosen, and record in one sentence the main reason the other directions were not chosen; also state which trope the chosen direction is most likely to degenerate into (for example, an ordinary technical report, a retro propaganda page, a commercial promotion, or a uniform card wall), so it can be checked against during screenshot review.
-- When the user has already provided a complete design system, template, or strong style constraints, `style.md` only converts them into actionable decisions; do not invent new styles that conflict with the user's requirements.
-- After viewing actual images or discovering asset limitations, you may update `style.md` once before refining the pages. Do not turn it into a lengthy process log.
-- Creating a new `style.md` is not mandatory when making local edits to an existing artifact; it is only needed when redesigning the overall visual.
-
-## Canvas Ratio and Orientation
-
-Determine the output scenario and canvas first, then design the grid, font sizes, and content structure. Do not equate a poster with portrait orientation by default, and do not default to inheriting PPT's 16:9.
-
-1. When the user explicitly specifies a size, orientation, or ratio, strictly use the user's requirement.
-2. When the user has not specified, choose on your own based on the deployment scenario, information richness, primary reading order, and relationship structure.
-3. When there is too much information, prioritize distilling, layering, or splitting into a few pages; do not cram everything into a single page with extremely small font sizes.
-4. Once the canvas is chosen, compose directly for that ratio; do not build it in 16:9 first and then stretch or crop the whole thing into another ratio.
-
-| Common ratio | PPTD reference size | Common scenarios |
-|---|---:|---|
-| 9:16 portrait | `[720, 1280]` | Mobile reading, social media, vertical narrative |
-| 3:4 portrait | `[960, 1280]` | Print-like posters, person/object hero visuals |
-| 1:1 square | `[1080, 1080]` | Social media, centered structures, moderate information volume |
-| 4:3 landscape | `[1280, 960]` | Higher-density text-image content, document embedding |
-| 16:9 landscape | `[1280, 720]` | Widescreen display, horizontal relationships and parallel multi-column layouts |
-
-A PPTD canvas can use any `[width, height]`; the sizes in the table are references, not enumerated restrictions.
-
-## Content Relationships and Graphic Selection
-
-First state the page's core message in one sentence, then choose the graphic that best expresses it. Use a structure diagram only when the relationship itself is central; do not add maps, timelines, routes, flowcharts, matrices, or indexes just to look rich. Parallel relationships do not automatically equal cards: first consider groups of objects in the same scene, sequences of images/symbols, scale differences, spatial adjacency, color bands, rule lines, or typographic rhythm.
-
-When the core message is process, hierarchy, system, propagation, causality, contrast, or spatial relationships, treat structured graphics (SmartArt-like figures), maps, routes, or method diagrams as primary visual material. The chosen structure diagram should occupy enough area and participate in the whole-page composition, implemented with editable PPTD elements where possible; generating native OOXML SmartArt objects is not required, but do not let it degenerate into a row of rounded boxes, generic icons, and thin arrows just for the sake of "editability." It can form one continuous visual field together with the main object, scene imagery, close-up details, and anchored captions.
-
-| Core relationship | Possible expressions |
+| 核心内容关系 | 推荐视觉表达形式 |
 |---|---|
-| Time evolution, stage changes | Timeline, milestones, before/after states |
-| Paths, propagation, migration | Maps, routes, flows, or networks |
-| Steps, mechanisms, methods | Process, swimlanes, input–process–output |
-| Differences between objects or viewpoints | Juxtaposed comparison, matrix, scale axis |
-| Hierarchy, composition, systems | Tree hierarchy, architecture, layered section |
-| Physical objects, products, paper method details | Object annotation, local zoom, visual anatomy |
-| Multiple facts or samples | Image matrix, taxonomy map, data field |
-| Emotion, ideas, attitudes | Single strong image, pure typographic composition, abstract form |
+| 时间演进与阶段变化 | 时间轴、里程碑节点、前后状态对比 |
+| 路径、传播与迁徙 | 地理底图、路线网络、流向图（复杂流向可用 `ppt_svg` 实现） |
+| 步骤、机制与工作流 | 流程图、泳道图、输入—处理—输出链 |
+| 对象或观点差异 | 并排对比栏、对照矩阵、刻度标尺 |
+| 层级、构成与系统边界 | 树状层级图、嵌套架构图、分层剖面 |
+| 实物、产品或方法细节 | 实物局部放大、解剖标注线、结构拆解 |
+| 多组事实或样本归类 | 影像矩阵、分类图谱、数据信息场 |
+| 情绪、态度与品牌主张 | 单幅强张力主图、纯字体排印构图、抽象几何秩序 |
 
-- When the user explicitly requests a "map," provide a geographic base or outline that can establish spatial relationships; do not pass off an abstract polyline as a map.
-- For routes, propagation, and migration, choose on your own among a full-bleed map, a local locator, a radial network, land-sea layering, or multiple branch routes based on semantics; do not default to thin horizontal lines.
-- For architecture diagrams, UML, and paper method figures, first ensure the nodes, interfaces, directions, grouping, and legends are correct before visual beautification.
+- 涉及「地图」时必须提供真实的地理轮廓或底图建立空间关系，不得用抽象折线冒充地图。
+- 涉及架构图、UML 或学术方法图时，先确保节点归属、连线方向、层级边界与图例准确无误，再做视觉细节打磨。
 
-## Design Freedom and Quality Baselines
+## 四、设计自由度与质量底线
 
-- Colors, fonts, image treatment, and composition arise from the subject and `style.md`. Unless the user explicitly requests it, do not default to black-white-silver-gray, a single-point fluorescent accent, giant cropped type, archival micro-labels, or thin-line timelines.
-- A poster should first establish one dominant visual grammar, with other elements serving it. Do not cram the hero image, giant type, map, timeline, icon matrix, and data charts in all at once just to seem "rich."
-- Establish at least one visual memory point that remains recognizable in a full-page thumbnail or at a distance, carried by the hero image, giant type, a large object, a full-bleed color field, a scene, or the core relationship diagram. If the thumbnail shows only a title and a set of regular boxes, recompose.
-- When producing multiple pieces on different subjects in succession, do not default to reusing the previous one's main composition, accent-color roles, image proportion, and linear graphics.
-- Grids, whitespace, cards, collages, asymmetry, or full-bleed are all optional means, not the default correct answer. Avoid stuffing every category of content below the title into equal-width, equal-height rectangles with rounded corners, outlines, or shadows, forming a "three-card/four-card + CTA" slide or app-interface skeleton. Use containers only when the container itself has clear semantics and will not form a uniform card wall; otherwise prefer organizing content with layout zones, proportion, color blocks, rule lines, spatial adjacency, object groups, or typographic rhythm.
-- A page may have very little text, or it may have several high-density modules; but the core message, primary visual focus, and reading path must be clear. Organize rich content primarily through scale hierarchy, local zooms, captions, and spatial relationships; do not disguise sparse content as rich with repeated cards or oversized padding, and do not compress a large number of facts into unreadably small text.
-- Body text, annotations, legends, and sources must be readable in the actual output scenario. When there is too much information, cut, layer, or split pages; do not solve it with tiny font sizes.
-- Data, facts, dates, locations, labels, units, and sources must stay faithful to the user's materials or verifiable information. For precise figures that cannot be confirmed, use qualitative statements, approximations, or omit them; do not fabricate statistics, coordinates, issue numbers, or publication details for an "archival feel."
+- **建立单一主导视觉语法**：每张海报确立一个核心视觉主导（大字排印、写实主图、实物剖析或核心关系图），其余元素围绕它服务，不把大图、超大字、地图、时间轴和图标墙同时堆砌在一张画布上。
+- **确保缩略图记忆点**：在整页缩略图或远距离视角下，必须能一眼认出主题与至少一个视觉记忆点；如果缩略图只看到「一行标题 + 几排规整方框」，立即重构版式。
+- **拒绝默认卡片墙**：避免把标题下方所有分类都塞进等宽等高的圆角矩形卡片里，形成「三张卡片 + 底部按钮」的网页或界面骨架；优先用版面分区、比例反差、色块、分割线、空间邻近与字阶节奏组织信息。
+- **连续制作不撞脸**：连续设计多张不同主题的海报时，每张都应从各自主题与素材重新推导构图、色彩与视觉重心，不直接复用上一张的骨架。
+- **真实阅读字号**：正文、标注与图例在目标输出尺寸下必须清晰可读，信息过载时做减法或分页，不靠缩小字号硬塞。
 
-### Few-shot: Multiple Complete Briefs and Anonymous Visual-Move Fragments
+## 五、手法参考简报与可拆解局部构图片段
 
-The following complete samples are used to expand the design moves, primary visual media, and risk awareness you can draw on; they are not fixed visual families, subject mappings, or templates awaiting selection. The concept name, visual DNA, colors, fonts, canvas, and composition of an actual brief must be re-derived from the current subject, assets, and reading relationships; you may recombine a few compatible moves across samples, or devise your own entirely — do not just pick the most similar label and copy the whole set.
+以下匿名简报与局部构图片段用于拓宽视觉手法视野，**不是固定风格库或一对一模板**。实际执行时须结合具体主题与素材重新定义视觉概念，可组合一两个兼容手法，也可完全自创。
 
-#### Poster Editorial
+### 1. 六组参考手法简报
 
-```markdown
-# Style Brief — Poster Editorial
-- Goal and audience: designed for quick browsing and short dwell; make the subject memorable first, then let readers discover archival details.
-- Output scenario and canvas: choose landscape or portrait based on the actual medium; do not take a 16:9 layout and crop it.
-- Core message: string together the object, time, and context with one judgment that takes a position; do not use section-style empty titles.
-- Visual concept: "a contemporary, editorially curated object archive"; calm, sharp, with print tension, without imitating a real magazine cover.
-- Primary visual focus: choose only one of three as the protagonist — a high-contrast object image, an object silhouette, or giant type.
-- Reading order and composition: use a rigorous grid with a clear dense-versus-sparse counterpoint; the title, exhibit item, and micro captions form three scales, but not every poster is required to have a route or timeline.
-- Color: Editorial White `#F7F6F2` and Deep Black `#0B0B0B` carry the main relationship; silver-gray is used only for secondary information; choose at most one small-area accent from Signal Red `#F20505`, Fluoro Lime `#D6FF00`, or Acid Orange `#FF4A1C`.
-- Fonts: the main title uses 得意黑/阿里妈妈数黑体 with HedvigLettersSans; the body uses MiSans/Liter; at most three font families, and the numbering font does not carry body text.
-- Image treatment: prefer images with strong contours, close-ups, and room for bold cropping; they may be converted to black and white or desaturated, but keep the object's recognition points.
-- Graphic language: use hairlines, short labels, and small nodes only when content relationships need them; maps must have a spatial base, and data charts must have real data.
-- Information density: keep one clear visual breathing area; archival details may be dense, but body text and captions must be readable at the actual output size.
-- Must avoid: rounded-card walls, evenly distributed accent colors, fake logos/issue numbers/archives, and stacking giant type, a map, a timeline, and an icon matrix all at once just to seem rich.
-- Reason for choosing: when the subject needs to be highly memorable while retaining traceable details, this direction is superior to a generic commercial infographic.
-```
+- **手法一：刊物编辑档案风**
+  - **视觉思路**：当代策展型档案编排，克制锐利，标题、展品主图与微缩标注形成三级尺度反差；暖纸白与深黑构建主秩序，至多点缀一种高饱和强调色（如信号红或荧光黄绿），留出明确呼吸留白。
+  - **适用与忌讳**：适合需要兼顾强记忆点与可溯源细节的文化、器物或专题展板；忌讳圆角卡片墙与伪造刊号徽标。
+- **手法二：几何比例构成风**
+  - **视觉思路**：将核心概念转化为圆形、矩形、比例分割线与字形的张力关系，让标题穿插或嵌入主几何图形之中，数据与事实沿坐标比例落位。
+  - **适用与忌讳**：适合比例对比、阶段构成或概念模型解析；忌讳均分填色，避免沦为儿童积木感或彩色卡片墙。
+- **手法三：实物肌理证据风**
+  - **视觉思路**：以大幅实物微距、扫描件、剖面或工艺痕迹跨越画布主区域，说明文字直接锚定在可见细节旁，辅图以切片或序列呈现溯源关系。
+  - **适用与忌讳**：适合工艺、材料、文物与产品细节科普；忌讳把高清实物图缩小成一排小卡片，或套用千篇一律的做旧牛皮纸边框。
+- **手法四：暗场信号轨迹风**
+  - **视觉思路**：以深暗底色营造空间纵深，用高对比主体、光带或轨迹线贯穿画布并串联事实节点，强调色仅用于方向、节点与异常预警，正文保持高对比安全区。
+  - **适用与忌讳**：适合路线追踪、频谱、时序信号与夜场主题；忌讳满屏霓虹发光、毛玻璃面板与黑底灰字。
+- **手法五：科学观察剖面风**
+  - **视觉思路**：把整页视作可核查的观察场，让标本、生态剖面、比例尺、图例与因果标注共享同一空间坐标，读者先看清对象结构，再沿引线理解机制。
+  - **适用与忌讳**：适合自然科学、工程原理与结构机制图解；忌讳退化为「左图右框」的普通技术报告。
+- **手法六：动态斜切拼贴风**
+  - **视觉思路**：利用大胆裁切的主体轮廓、斜向色带与编号节点制造强烈动势，正文段落仍回归整齐栅格以保证易读性。
+  - **适用与忌讳**：适合青年活动、文化节展与态度宣言海报；忌讳过度倾斜导致阅读眩晕或沦为促销传单。
 
-#### Geometric Composition
+### 2. 可拆解局部构图片段
 
-```markdown
-# Style Brief — Geometric Composition
-- Visual concept: translate the core concept into tension among circles, squares, lines, proportions, and glyphs; do not use geometric blocks to decorate empty space.
-- Primary visual focus: one geometric relationship or glyph composition occupying the main area, not multiple evenly distributed colored rectangles.
-- Poster-level visual move: let the title pass through, embed into, or cut across the main geometry, so text and composition together become the image, instead of the title hovering above the content.
-- Visual DNA: decide color roles and typographic temperament from the subject; establish order with proportion, axes, numbering, and scale, with factual information taking its place along the geometric relationships.
-- Information organization: bind concept differences, proportions, stages, or a work index to shape relationships; secondary material is tucked into the edges or a narrow index band.
-- Must avoid: evenly tiling primary colors, a children's-building-block feel, random circles and squares unrelated to the content, and degenerating the geometric composition into a colored card wall.
-```
+- 让主标题穿过、嵌入或切开承载信息的主几何图形，使文字与图形共同构成主画面，而非标题孤立悬在上方；
+- 让实物、纹理或剖面跨越画布主跨度，说明直接锚定在细节上，其余图片以局部放大切片或序列关系排列；
+- 让路径、光带或运动轨迹横贯画布串联事实节点，同时保留必要的地理、阶段与时间刻度；
+- 让标本、比例尺、图例与因果关系共享同一连续观察场，保持场景沉浸感；
+- 将可辨识的超大标题、强裁切影像与斜向节奏交织，用统一的角度与间距约束控制画面秩序。
 
-#### Material Evidence
+## 六、素材真实性、版权与可编辑交付
 
-```markdown
-# Style Brief — Material Evidence
-- Visual concept: treat materials, artifacts, surface traces, or the making process as evidence, letting tactile quality and provenance relationships tell the content together.
-- Primary visual focus: a sufficiently large macro, scan, section, or artifact detail; other images relate to it as slices, sequences, or provenance evidence.
-- Poster-level visual move: let the texture or object span the main extent of the canvas, with captions anchored directly to visible details; do not shrink high-quality assets into specimen cards.
-- Visual DNA: extract color, grain, and line language from the actual object; fonts and labels serve the material's temperament; maps, genealogies, or processes appear only when relationships need them.
-- Information organization: organize facts through source labels, local zooms, material genealogy, craft steps, or propagation paths, keeping one clear breathing area.
-- Must avoid: uniform brown retro templates, travel souvenir albums, forged old archives, decorative seals, and a row of equally sized object cards.
-```
-
-#### Dark-Field Signals
-
-```markdown
-# Style Brief — Dark-Field Signals
-- Visual concept: in a dark field, use localized light sources, trajectories, scales, or rhythmic signals to establish a sense of direction; black is space, not background fill.
-- Primary visual focus: one brightly lit object, motion image, glowing trail, or high-contrast glyph form, with other elements building distance and speed around it.
-- Poster-level visual move: let a signal line, path, or band of light cross the canvas and connect fact nodes, so the subject and direction of motion remain recognizable from a distance.
-- Visual DNA: accent colors serve only nodes, directions, numbers, or warnings; numeric fonts, coordinates, and scanning elements must serve reading rather than create tech noise.
-- Information organization: organize route, time, frequency, cohort, or status data along a common coordinate field; keep a stable high-contrast safe zone for body text.
-- Must avoid: full-page neon, bloom effects, cyber dashboards, small gray text on black, and packing every data group into a glowing panel.
-```
-
-#### Scientific Observation
-
-```markdown
-# Style Brief — Scientific Observation
-- Visual concept: treat the page as a verifiable observation field, using objects, sections, relationships, and scale to explain a mechanism, rather than presenting a popular-science column.
-- Primary visual focus: a main specimen, an ecological section, a system relationship, or a local zoom; readers see the object first, then understand the mechanism along the annotations.
-- Poster-level visual move: let scale, depth, hierarchy, flow direction, or causality run through the whole page, with imagery and legend sharing the same spatial coordinates.
-- Visual DNA: colors distinguish objects, relationships, and risks; annotation lines, units, legends, sources, and confidence boundaries stay readable and checkable.
-- Information organization: mechanisms, specimens, and evidence are organized through spatial adjacency and connecting relationships; use a small amount of comparison when necessary, and do not default to three-column cards.
-- Must avoid: technical-report front pages, white dashboards, equal-width info boxes, decorative data, and unverifiable precise figures.
-```
-
-#### Dynamic Collage
-
-```markdown
-# Style Brief — Dynamic Collage
-- Visual concept: use directional glyphs, cropped imagery, color bands, and event fragments to create a manifesto feel, with rhythm coming from content conflicts rather than decorative noise.
-- Primary visual focus: one boldly cropped title, figure/object silhouette, or high-contrast image; do not let multiple assets compete evenly for attention.
-- Poster-level visual move: interweave the title, imagery, and a diagonal or offset structure to form a direction and posture recognizable from a distance.
-- Visual DNA: maintain one dominant contrast relationship; collage edges, numbering, event nodes, and short phrases share a unified logic of angle, weight, and spacing.
-- Information organization: compress viewpoints, impacts, events, or stages into a few directional band sequences; body text returns to a stable grid to stay readable.
-- Must avoid: promotional ads, price tags, meaningless torn paper, slogan stacking, too many angles, and enlarging all text at once.
-```
-
-#### Detachable Anonymous Move Fragments
-
-The following provide only local compositional knowledge, not complete directions; do not name the fragments, and do not match subjects to them one by one. First state the current page's core message and dominant relationship, then adapt one or two of these moves as needed, or devise your own entirely:
-
-- Let the title pass through, embed into, or cut across a main geometry that carries information; facts take their place along proportions, axes, numbering, or shape relationships — the geometry is not just space-filling decoration.
-- Let objects, textures, macros, or sections span the main extent of the canvas, with captions anchored directly to visible details; other images form slice, sequence, or provenance relationships rather than shrinking into a row of specimen cards.
-- Let routes, light bands, or motion trails cross the canvas and connect fact nodes while retaining the necessary geographic, scene, branch, and time information; paths can be formed by imagery, terrain, or spatial relationships rather than defaulting to thin-line charts.
-- Let specimens, sections, scale, legends, and causal relationships share one continuous observation field; when immersion matters, preserve the continuity of the environment rather than degenerating into a "main image left + evidence box right" technical report.
-- Interweave a recognizable title or object, cropped imagery, and a directional structure; events and viewpoints unfold along a unified rhythm, and avoid letting the title's recognizability drown in collage noise.
-
-In an actual task, regenerate `style.md` from the subject, assets, and reading relationships, using a concept name unique to the current task. Do not first look through the fragments for the "most similar category," and do not write "selected the so-and-so family" in the brief. Keep one dominant visual grammar, with other moves only as compatible support; the final direction must explain why it suits the current content, rather than merely swapping the sample's subject text and accent color.
-
-## Imagery, Copyright, and Authenticity
-
-- Prefer images with a clear subject, usable room for cropping, and genuine semantic relevance to the content. Ensure objects and evidence are correct before stylizing.
-- When relying on images to determine composition, actually view the candidate images before deciding subject placement, crop lines, and text safe areas; do not decide from keywords or imagination alone.
-- Once a good enough candidate image has been found or generated, let it truly enter the main composition; do not swap specific people, artifacts, materials, or environments back into generic vector icons, silhouettes, or schematic stand-ins just to save implementation effort.
-- When choosing photography or real-object imagery as the primary visual grammar, let key images occupy enough area on the canvas to create a memorable impression; do not shrink all high-quality assets into small circular images inside cards or decorative thumbnails. Multiple images can form an overall relationship through cropping, overlapping, matrixing, sequencing, or local zoom.
-- When choosing custom vectors as the primary visual grammar, let contours, proportions, connections, scale, or annotations express the specific information of the current subject; do not pass off generic icons, default process boxes, or decorative geometry as content. Complex vector figures should likewise have a clear visual focus and a thumbnail memory point.
-- When mixing imagery and vectors, define the division of labor clearly: imagery carries object evidence, materials, people, or environments; vectors carry relationships, paths, scale, legends, and annotations — and anchor them to each other within the same composition, rather than splitting into two unrelated blocks above and below.
-- Use self-owned, licensed, officially citable, or generated images. Do not forge real magazines, institutions, brand logos, issue numbers, watermarks, or attribution.
-- AI images must not pose as historical archives, scientific evidence, or real data. Label them "AI-generated illustration" when necessary.
-
-## Editable Delivery and Verification
-
-- Keep text, shapes, connectors, data labels, and legends as editable PPTD elements as much as possible; do not merge the entire infographic into a single bitmap.
-- When the user only wants images such as PNG or JPG, still complete the editable source in PPTD first, then screenshot or render it to an image.
-- Check out-of-bounds, overflow, overlap, and structural issues against the pptd format rules; visually review focus, reading order, contrast, font sizes, and image cropping.
-- Look at the full-page overview first, then the details: the overview should reveal the subject and at least one visual memory point; if the main impression is a title, regular cards, and button-like color blocks, restructure first instead of only fine-tuning font sizes and spacing.
-- After fixing problem pages, validate and review again, and only then package the PPTX or output images.
-
-## Pre-Production Checklist
-
-- Have you explored different directions based on the subject and written a specific, actionable `style.md` in the project?
-- Do the canvas ratio and orientation fit the user's requirements, the deployment scenario, the content structure, and the reading order?
-- Are the core message, primary visual focus, and dominant visual grammar clear?
-- Did you actually compare hero-image or structure-diagram candidates before finalizing, and does the chosen asset/figure truly enter the main composition?
-- Is there a poster-level visual move recognizable at thumbnail size, rather than an ordinary content page, card wall, or app interface?
-- Do the map, timeline, routes, flowcharts, matrix, and index genuinely express core relationships, rather than serving as decoration or density filler?
-- Do the colors, fonts, image treatment, composition, and graphic language come from the current subject, rather than defaulting to reusing the previous poster case?
-- Are facts, data, dates, locations, units, captions, sources, and copyright boundaries complete and verifiable?
-- Are body text, annotations, and legends readable at the actual output size, without relying on extremely small fonts to cram in information?
-- Does the visual result in the screenshot truly match `style.md`, rather than merely passing the syntax check?
+1. **审图后定构图**：依赖摄影或实拍图构图时，先用 `read_image` 实际查看候选图像的主体位置、留白区与裁切余地，再确定文字安全区与裁剪框，不凭关键词盲目排版。
+2. **让好素材真正做主角**：找到高质量实拍或专题图像后，给予其足够的画布面积与构图权重，不将其缩小成卡片里的小圆图或用通用矢量小图标替代。
+3. **图文分工清晰**：混合使用影像与矢量元素时，影像负责呈现真实器物、人物与现场环境，矢量线条与标注负责表达路径、比例尺与因果关系，并在同一坐标系内相互锚定。
+4. **版权与真实性红线**：仅使用自有、获授权、可公开引用或生成的图像；严禁伪造真实杂志封面、机构徽标、刊号、水印或虚假数据。AI 生成的示意图不得冒充历史档案或科学实拍证据，必要时标注「示意图」。
+5. **保持元素可编辑并完成验收**：文本、形状、连线、数据标签与图例均尽量使用可编辑的 PPTD 元素（或可编译为原生形状的 `ppt_svg`），不把整张海报合并成单张位图。即使最终需求是 PNG 或 JPG，也先完成可编辑 PPTD 工程并通过 `ppt_check` 与 `ppt_render` 逐项复核缩略图与局部细节，再导出交付。

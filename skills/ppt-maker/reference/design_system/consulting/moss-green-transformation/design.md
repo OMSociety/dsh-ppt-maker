@@ -1,69 +1,83 @@
-# Moss Green Transformation · Consulting STYLE DESIGN SYSTEM
+# 苔绿转型 · 咨询设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-A professional, information-dense consulting presentation benchmarked against leading strategy firms (McKinsey/BCG), with a premium editorial aesthetic.
+- **一句话风格定位**：深炭灰底色上的苔绿至薄荷绿数据叙事，通过短标签、结论型主标题与直角深绿证据块，高密度呈现数字化与组织转型路线图。
+- **论证与证据纪律**：
+  - 每页正文标题必须是**完整判断句**（1–2 行结论断言），标题下配一行范围或口径副标题；每页聚焦单一转型判断与对应的图表、矩阵或路线图。
+  - 所有数字必须附带单位、时间范围与统计口径，并在左下脚注标明出处；仅按顺序通读全部页面标题，应能听出完整的转型推进主线。
+- **默认模式防护**：
+  - 全部正文页保持深炭灰底色与直角细框几何语言，不使用圆角卡片、毛玻璃或发光边框；不在柱形图或矩阵格内省略数值仅靠图例说明。
 
-Content and layout:
-1. Rich data visualization: Fill pages with sophisticated, precise charts (stacked bars, waterfall charts, line charts) and detailed data tables with complete rows and columns.
-2. Structured frameworks: Include strategy maps or 2×2 matrices constructed with fine, crisp lines.
-3. High information density: Use complex, multi-column layouts that resemble real business-analysis presentations, rather than cover-style pages dominated by empty space.
+## 二、调色板
 
-Visual style:
-1. Aesthetic: Balance a technology-forward feel with information density. Keep it clean, clear, and authoritative.
-2. Typography: Use a bold sans serif for primary titles; chart labels and numerical data use the same sans family.
-3. Color palette: Pure white background and pure black text; use deep navy blue for charts and graphic elements, with a range of grays to distinguish hierarchy.
-4. Graphics: Use thin borders for tables and precise vector lines for charts.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 画布主背景 | `#2C2C2C` | 全部页面统一深炭灰满版底色 |
+| 标题与主文字 | `#F3F3F3` | 主标题、表头与核心数值（柔和暖白，避免刺眼） |
+| 次级文字 | `#B7B7B7` | 副标题、坐标轴标签与底部出处脚注 |
+| 章节标签与表头绿 | `#125E42` | 仅用于左上章节短签与表格首行背景 |
+| 深绿证据块底色 | `#0A3021` | 三列信息块、试点条与结论框底色，配细边框，**单页面积不超过 `1/3`** |
+| 主强调亮绿 | `#36AA7E` | 高亮选中柱段、正向增长值、当前阶段与状态指示 |
+| 基线深灰绿 | `#345A4D` | 历史基线系列与未选中状态 |
+| 高亮数值浅绿 | `#86C5AA` | 仅用于少数重点指标数字 |
+| 缺口 / 警示洋红 | `#C05172` | 仅用于能力缺口或风险警示点，**严禁作装饰性填充** |
 
-Structure and discipline (distilled from work we consider best-in-class):
-1. Every content-page title must be a complete assertion (a conclusion sentence), followed by a one-line scope/methodology subtitle stating what the page covers and how to read it.
-2. Every content page must include a chapter breadcrumb/tab bar with the current chapter highlighted, so any page can be located within the overall storyline.
-3. Use one named analytical framework per page, never a loose collage: a convergence-pressure column, a phased timeline with a TODAY marker and stage gates, a three-scenario table (conservative/base/accelerated), a Five Forces diagram, a heat table, a difficulty × impact 2×2 (with a watch zone), a three-part upstream/midstream/downstream value chain, or a multidimensional profile matrix—choose the framework to fit the content.
-4. Present parallel evidence in 2–3 equal-width columns; number independent judgments (1/2/3), each with a bold assertion line and one concise explanatory sentence.
-5. Chart-annotation discipline: Put data labels directly on marks; include growth/level callouts (such as “+42% p.a.”), TODAY markers, dashed lines for forecasts, and named monitoring indicators for uncertain variables. Never rely on the legend alone.
-6. Close most pages with a synthesis strip at the bottom (“How to Read This Page” / “Profile Interpretation” / a one-sentence so-what) that converts the evidence above into a single takeaway.
-7. Fixed page triad: source/footnote line at bottom left and page number at bottom right; never omit or treat them as decoration. Generated decks must never include watermarks, confidentiality notices/stamps, copyright lines, or logo placeholders.
-8. Open with a one-page executive-summary overview followed by a numbered, paginated agenda; close with numbered conclusions (claims, not summaries) and an implications page divided by audience type (such as policymakers/operators/buyers), with each column ending in concrete actions.
-9. Every number must include its unit, time range, and measurement basis; express uncertainty through observable monitoring indicators, not hedging language.
+- **单页色相上限**：每页仅保留「炭灰 + 绿」两族色相，洋红 `#C05172` 仅作负向例外点缀，严禁用强调色铺满页面。
 
-Default baseline (内部设计沉淀; PART B may override): Content pages use dense, multi-column layouts and contain at least one complex chart or one multi-row, multi-column data table. Never use “one oversized sentence + vast empty space” as a content page. Construct framework diagrams (strategy maps/2×2/driver trees) with fine, crisp vector lines rather than stacked color blocks. Tables use thin borders with no heavy fills. Limit each page to ≤2 primary hues.
+## 三、版式骨架与 16:9 适配
 
-**Title read-through test**: Reading only the titles across the deck should communicate the complete story; if they do not flow coherently, the structure is not working.
+- **标准画布与垂直序列**：在 `960×540`（16:9）画布上，正文页自上而下固定为：**左上绿色全大写章节短签 → 1–2 行结论型主标题 → 1 行范围/方法副标题 → 细分割线 → 证据区**（标题区占顶部约 `1/4`）。
+- **分栏、导航与阅读动线**：证据区依内容采用 `60:40` 双栏、三列等宽深绿信息块或通栏矩阵表，栏间保留窄槽距与直角细框；不设顶部多标签导航栏，仅以左上单条绿色章节短签标示当前章；阅读路径为「章节标签 → 标题 → 副标题 → 自左向右证据 → 底部单句结论」，底部细线上左放出处、右放页码。
+- **封面专属构图**：封面左侧用细绿竖线与上下横线框住主标题，右侧放置暗底圆环、方点与柔化绿光（正文页严禁复用封面光晕与圆环）。
 
-> Priority note: This section defines the minimum baseline for consulting use cases. Where the signature system below (PART B) conflicts with it, the signature system takes precedence—especially for background, color, and typography. The typography and color guidance above serves only as a default where the signature system is silent.
+## 四、字体与字阶
 
-### Global Prohibitions (AI Defaults · Mandatory)
+- **字体组合**：`{latin: Liter, ea: MiSans}`（标题 Bold，正文 Regular；左上英文章节短签全大写并加宽字距）。
+- **字阶比例**（`960×540` 画布下以正文 `13–15pt` 为 `1x` 基准）：
+  - 核心价值大数字：`3.4–4.0x`（`46–56pt`，Bold，亮绿或浅绿）
+  - 结论型主标题：`2.6–3.0x`（`35–42pt`，Bold，可折两行）
+  - 正文段落与格内要点：`1x`（`13–15pt`，Regular）
+  - 范围副标题：`0.8x`（`11–12pt`，Regular）
+  - 底部出处与页码：`0.6x`（`8–9pt`，Regular）
+- **排版细节**：`P1 / P2 / P3`、`Q1–Q4` 与 `01 / 02 / 03` 使用规整西文数字，百分比与单位紧贴数值不留空格。
 
-1. **Do not default to cards**: Unless the user explicitly requests them, do not use rounded rectangles or rectangular cards to create hierarchy or alignment—containers with a functional information role (status indicators, hypothesis boxes, quotation boxes) are not considered cards. Lines, whitespace, and differences in font size and weight are preferable.
-2. **Do not default to evenly divided compositions**: Unless no other layout is viable, do not default to thirds, quarters, or 2×2 matrices. Equal division must be justified by the content structure (three scenarios naturally require three columns; frameworks explicitly named in the body are exempt).
-3. **Do not use arbitrary AI-default colors**: A designated institutional palette specified in the content is exempt. The prohibition applies to generic, commonplace, unsupported defaults—blue-purple gradients, cyan-purple neon, rainbow flares, glass cards, and glowing borders.
-4. **Do not introduce elements that conflict with the overall style**: No out-of-style treatments—for example, rounded icons or rounded rectangles within a sharp-edged visual system.
-5. **Keep chart backgrounds transparent**: Use transparency or the page background, except when reversing content out on a dark background.
-6. **Do not leave blank regions**: Leave no large empty block in the content area. Every planned region must be filled with real content; an underfilled region is the most serious form of visual roughness.
+## 五、图表语言与标志组件
 
-## PART B — Signature System (Distinctive Template Signature; Overrides PART A in Case of Conflict)
+### 图表语言
 
-Based on a small source sample of 6 slides.
+- **水平堆叠条形图**：百分比直接写入各色段内部，右侧配 `3` 条编号解读。
+- **点阵成熟度矩阵表**：单元格用点阵数量表示成熟度等级，仅在缺口列少数单元格用 `#C05172` 洋红标示短板。
+- **试点—价值双栏图**：左侧竖向叠放 `P1–P3` 试点条，右侧放大展示 `3` 项量化价值指标。
+- **季度转型路线图表**：顶部用分段绿带标示阶段，下方展开 `Q1–Q4` 网格单元格（图表与表格背景保持炭灰或透明，配细边框）。
 
-One-sentence style signature: A moss-green-to-mint data narrative on a dark charcoal background, compressing a high-density transformation roadmap through short labels, conclusion-led headlines, and deep-green evidence blocks.
+### 标志组件（单页上限）
 
-【Color Palette】Use an approximate `#2C2C2C` background that fills the canvas and overrides the white background in PART A. Use approximate `#F3F3F3` for titles/primary text, including titles, table headers, and key figures. Use approximate `#B7B7B7` for secondary text such as subtitles, footnotes, and axis labels, limited to a small number of text layers. Use `#125E42` for section labels/table headers, only as short bars or phase bands. Use `#0A3021` for evidence cards and conclusion boxes, constrained by thin borders within the content area and typically occupying no more than one-third of it. Use `#36AA7E` as the primary accent, only to highlight selected bar segments, positive values, phases, and status indicators. Use `#345A4D` for baseline series, paired with bright green to show comparisons/unselected states. Use approximate `#86C5AA` only for a small number of highlighted figures. Use approximate `#C05172` only for gaps or warning points. Retain only two primary hue families per page—charcoal and green—with burgundy reserved as a negative exception. Do not flood the page with the accent color, and do not let deep-green blocks replace the full-page background.
+1. **左上绿色章节短签**：每页 `1` 处，短绿条配全大写英文标签。
+2. **副标题下细分割线**：硬性分隔标题区与证据区。
+3. **直角细框深绿证据块**：`#0A3021` 底色配直角细框，同级至多 `3` 块。
+4. **底部 / 右栏结论带**：每页至多 `1` 处，以单句核心启示收束全页。
+5. **底部出处与页码**：每页保留在最底端最小字阶。
 
-【Layout Skeleton】Source facts: 960×540, 16:9. Content pages follow a fixed sequence: “top-left all-caps English section label—1–2-line conclusion-led title—1-line scope/methodology subtitle—thin divider—evidence area,” with the title area occupying approximately the top quarter. Depending on the content, use a 60/40 two-column evidence area, a three-column group of equal-width cards, or a full-width table, with narrow gutters and square, thin borders. Chapter location is indicated by a single green kicker, not a multi-item horizontal tab bar; when overriding the navigation in PART A, retain only the current section label. The reading path is label → title → subtitle → evidence from left to right → bottom-line conclusion. Use a thin footer rule, source/methodology at left, and page number at right. Cover only: frame the title on the left with a thin green vertical line plus horizontal rules above and below; place dark-background rings, square dots, and a blurred green glow on the right. Do not reuse these elements on content pages.
+## 六、禁用项
 
-【Typography】Only page images are available in the source, so the font families cannot be verified. Chinese titles, body text, and tables all have a sans-serif appearance (render with {latin: Liter, ea: MiSans}); titles are bold and body text is regular. English section labels are all caps with expanded letter spacing. Body text = 1x, title ≈2.6–3x, large figures ≈3.4–4x, subtitle ≈0.8x, and footnote ≈0.6x. Titles may span two lines but must preserve a complete assertion. Set P1/P2/P3, Q1–Q4, and 01/02/03 in clean, regular Latin letters and numerals; keep percentages and units tight to the figure, and render key values in bold bright green or light green.
+- 禁止将正文页改回白色或浅色满版背景。
+- 禁止使用蓝紫配色、霓虹渐变或发光边框。
+- 禁止把深绿证据块改为圆角卡片、毛玻璃面板或整页满铺底色。
+- 禁止在顶部铺设多标签导航栏或宽幅导航带。
+- 禁止柱条或表格内不写数值仅靠图例说明。
+- 禁止将封面的几何圆环与光晕复制到正文页，禁止将洋红 `#C05172` 作装饰或大面积填充。
 
-【Chart Language】Observed chart types: horizontal stacked bars, three-column information cards, a maturity table, a pilot–value two-column layout, and a quarterly roadmap table. Signature treatments: Place percentages directly inside stacked-bar segments and pair them with 3 numbered interpretations on the right. Use dot-matrix levels in the maturity table, with burgundy limited to a few cells in the gap column. On the pilot page, stack P1–P3 vertically on the left and enlarge 3 value figures on the right. In the roadmap, use segmented green bands for phases, then populate a Q1–Q4 grid. Place labels directly within bars, phase bands, or cells; never rely on the legend alone. Tables use thin borders with charcoal/transparent backgrounds.
+## 七、典型页型与密度基线
 
-【Signature Components】1) Section kicker: one per content page at the top left—a short green bar, all-caps English, shown only once. 2) Thin divider below the subtitle: a hard boundary between the title area and the evidence area. 3) Deep-green evidence blocks: three-column cards, pilot strips, conclusion boxes, or bottom synthesis strips, with square corners and thin borders; use no more than 3 at the same hierarchy level on one page. 4) Conclusion strip/box: at most once per content page, positioned at the bottom or below the right column, and closed with a one-sentence so-what. 5) Source line and bottom-right page number: retain on every page at the smallest font size. Use the geometric glow on covers only occasionally, confined to the empty area on the right.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 结论双栏图表页 | 核心定量发现 + 归因解读 | 左 `60%` 水平堆叠条 + 右 `40%` 编号解读/结论框 | `1` 图 + `3` 条解读 | 段内百分比、底部结论句 | 多主题并列 |
+| 三列深绿信息卡页 | 三个平行场景或能力维度 | 三列等宽深绿框（每列按「现状—转型—用例—收益」排布） | `3` 列信息块 | 深绿直角框、底部收益数字 | 时间序列趋势 |
+| 成熟度矩阵表页 | 能力短板诊断与行动 | 约 `5` 列 × `5` 行通栏表 + 底部结论带 | `1` 表 + `1` 结论带 | 点阵等级、少量洋红缺口格 | 长段连续叙事 |
+| 试点—价值双栏页 | 举措落地与价值验证 | 左 `60%` 三个试点条 + 右 `40%` 三项指标 | `3` 试点 + `3` 指标 | `P1–P3` 标签、亮绿大数字 | 多系列复杂图表 |
+| 季度路线图页 | 分阶段实施排期 | 阶段绿带 + `Q1–Q4` × 三行（工具/人才/治理）网格 | 约 `12` 个行动格 | 分段绿带、季度网格 | 单一指标对比 |
 
-【Prohibited】1) Reverting content pages to a white background or full-page light color; 2) blue-purple treatments, neon gradients, or glowing borders; 3) turning deep-green evidence blocks into rounded/glass cards or using them as a full-page fill; 4) multi-item tab navigation or a large top navigation band; 5) providing only a legend without labels inside bars or cells; 6) copying the cover's geometric glow onto content pages; 7) using burgundy decoratively or as a large-area fill.
-
-【Slide Types and Layouts】
-Conclusion-led two-column chart page (occasional)｜Core quantitative finding + explanation｜Approximately 60% stacked bars on the left; approximately 40% numbered interpretation/conclusion box on the right｜1 chart + 3 explanations｜In-bar labels, so-what｜Not suitable for multiple topics.
-Three-column deep-green information-card page (occasional)｜Three parallel scenarios/capabilities｜Three equal-width columns, each structured as title—current state—transformation—use case—benefit｜3 blocks｜Deep-green cards, bottom benefit figures｜Not suitable for time series.
-Maturity-matrix table page (occasional)｜Capability gaps and actions｜Full-width table of approximately 5 columns × 5 rows, with a bottom conclusion band｜1 table + 1 synthesis｜Dot-matrix levels｜Not suitable for long-form narrative.
-Pilot–value two-column page (occasional)｜Initiatives and proof of value｜Approximately 60% for three pilots on the left; approximately 40% for three metrics on the right｜3 cards + 3 metrics｜P1/P2/P3, bright-green figures｜Not suitable for multi-series charts.
-Quarterly roadmap table (occasional)｜Phased implementation｜Phase bands + a Q1–Q4 grid across three rows: tools/talent/governance｜Approximately 12 action cells｜Phase bands, quarterly grid｜Not suitable for single-metric comparison.
-
-【Density Baseline】Content pages in the sample typically contain 3–6 independent blocks: a two-column page contains 1 chart + 3 interpretations; a three-column page contains 3 cards, each with 3–4 text levels; the maturity table is approximately 5×5; the pilot page contains 3 cards + 3 metrics; and the roadmap spans 4 quarters × 3 rows. Use only 1 complex chart per page, or replace it with 1 table/1 card group. Bar charts place percentages inside bars; tables use short terms with dot-matrix levels; each roadmap cell contains 1–3 short statements. Explanatory blocks should be approximately 20–70 words/characters equivalent; titles should occupy 1–2 lines and subtitles 1 line. Reserve whitespace only for narrow bands between columns, between cards, and above the footer; do not leave large empty blocks in the content area.
+- **密度与留白基准**：
+  - 每页包含 **`3–6` 个独立模块**（单一复杂图表、矩阵表或三列信息块择一为主），说明块控制在 **`20–70` 字**（主标题 `1–2` 行、副标题 `1` 行），路线图每格放 `1–3` 条短句。
+  - 留白集中于栏间窄缝、信息块间隙与底部页脚线上方，正文区不留大块空白。

@@ -1,7 +1,7 @@
 # 由 design.md（PART B）手工提炼。正文/标题/深色色块/正负值统一河蓝 #246B81（ink 兼任主品牌色，不单列 primary）；
 # 章节辅助色每章六选一（lightblue 可铺底；burgundy/yellowgreen/purple/warmgray/orange 各属一个主题节）。
 # 无红绿正负对：正负均用 $ink 配「＋/－」文字判断。design.md 明确 16:9 不保留源绝对字号与倍率，不写 fontSize。
-name: Travel Green Handbook · Promotion STYLE DESIGN SYSTEM
+name: 旅绿手册 · 促销设计系统
 colors:
   background: '#EFEBE5'   # 灰米纸底（不得换成纯白；纯白只留给样本底/图内留白）
   ink: '#246B81'          # 河蓝：正文/标题统一色，兼深色色块、正负值（配 ＋/－）、新图表第一系列

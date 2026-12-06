@@ -1,6 +1,6 @@
 # 由 design.md（PART B）手工提炼。design.md 明确「16:9 不沿用源稿绝对字号与倍率」，故 textStyles 不写 fontSize。
 # 调色板无灰色，muted 缺席；正/负色文档未形成稳定增量（继承 PART A 通用约定），不列入。
-name: Prospect Annual · Finance STYLE DESIGN SYSTEM
+name: 远景年报 · 金融设计系统
 colors:
   background: '#FFFFFF'   # 正文页底
   ink: '#000533'          # 深藏蓝：正文与正文页标题；封面/章节页可整页满铺

@@ -1,36 +1,39 @@
-# Analysis & Decision
+# 分析决策场景指南
 
-## Solid, compact content with extremely high-density layout
+**适用范围**：咨询研究报告、行业与市场分析、战略规划、商业尽调、投资分析与多方案评估汇报。
 
-1. Unless the presentation is explicitly intended for on-stage presenting, treat it as a reading-type deck by default. Design the entire work around this goal, and demonstrate the standard of a top-tier research report or consulting firm.
-2. Every page has enough depth: the core conclusion can be grasped quickly, while reading the full page takes 5 minutes.
-3. Support cascades from conclusion to evidence: once the title states a judgment, the page should carry several self-standing supporting judgments that connect the conclusion to the evidence, each with one verifiable sentence of support.
-4. Body-page titles are preferably declarative sentences ("Europe's electric heavy-truck batteries reach 48 GWh by 2030 — 16x growth in six years under a strong policy push"), but decide whether to use a declarative sentence based on the actual content.
-5. Do not add animations by default; if the user requests animations, use them only to reveal reasoning, comparisons, or decision logic step by step during live presentations.
+## 一、阅读定位与结论级联结构
 
-## Make data and structured information the body of the argument
+1. **默认按阅读型报告设计**：除非用户明确要求用于现场舞台演讲，否则统一按独立阅读型深度简报构建——读者扫一眼主标题即可抓住核心判断，细读全页可消化完整的论证链条（约 5 分钟阅读深度）。
+2. **结论先行并逐层级联**：
+   - 每页正文主标题必须是**完整商业判断句**（例如「2030 年欧洲电动重卡电池需求将达 48 GWh，强政策驱动下六年增长 16 倍」），视内容需要配一行说明覆盖范围与口径的副标题。
+   - 主标题下方配置若干独立支撑判断句串联结论与实证图表，每条支撑判断配一句可核验的证据说明。
+3. **固定信息位置纪律**：
+   - **结论判断** → 顶部固定主标题区；
+   - **定量与结构证据** → 中部主体图表、表格与分析框架区；
+   - **业务解读与含义** → 图表旁或下方的阐释栏；
+   - **资料来源与统计口径** → 底部固定来源行（注明 `Source:`、时间范围与统计口径）；
+   - **行动建议与决策请求** → 集中于收尾决策页，不在过程分析页零散穿插。
+4. **动画策略**：阅读型分析报告默认不加动画；仅当用户明确要求现场演示时，可用点击触发动画（见 `reference/animation-tokens.md`）逐步揭示推演逻辑、方案对比或决策树分支。
 
-1. Data is the core support of the argument: search thoroughly around the topic to obtain real data, and present it fully through all kinds of charts and tables; the source of every piece of data must be stated — never fabricate data.
-2. Charts come complete with axes, units, legends, sources, and measurement basis, so that a chart stands on its own apart from the body text.
-3. Mark data inflection points and key values on charts and explain their meaning; accompany each chart with text stating the judgment it proves, the findings visible on it, the implications for the decision, and the source and boundaries.
-4. Encourage using SmartArt shape combinations to present information; when structural relationships exist between pieces of content — sequence, comparison, cycle, causality, and so on — prefer making them visible with a structural diagram rather than describing them in text.
-5. Encourage drawing and combining shapes to build complex charts and SmartArt, supported by text explanations — plain text alone is too flat.
+## 二、让数据与结构框架成为论证主体
 
-## Key Requirements
-1. Create a top-tier visual experience: every detail of typesetting, fonts, colors, and alignment must be treated with care; accept no defaults — details determine success or failure.
-2. Unless explicitly requested, strictly forbid using rounded rectangles or rectangular cards to build hierarchy or alignment: line segments, whitespace, and font/size differences are better solutions.
-3. A single basic chart must not occupy half or more of the width; encourage laying out multiple charts or other content on one page.
-4. Unless no other layout is available, forbid evenly divided compositions; do not default to one-third splits, four-way splits, or 2×2 matrices — including three-part formulas such as "three columns + title + conclusion."
+1. **数据真实可核验**：围绕分析问题充分核实材料中的数据，通过恰当的图表与对比表完整呈现；外部引用数据须注明来源机构与统计口径，缺失数据如实标注待补或估算假设，**严禁编造数字**。
+2. **图表自包含与图内直标**：
+   - 图表须配备清晰的坐标轴、单位、系列标识、资料来源与统计口径，使图表脱离正文仍可独立读懂。
+   - 直接在图内标注关键拐点、总计大数字、缺口、增速与分位点（用箭头或细引线配一句话说明业务含义），不依赖图例框让读者自行推算；实际值与预测值用实线与虚线（或斜纹）明确区分，不截断纵轴夸大差异。
+3. **多图交叉印证与结构化框架**：
+   - 避免单张基础图表占据半幅以上宽度却缺乏深度阐释，鼓励在一页内组合多张关联图表或将图表与结构化分析框架并置。
+   - 当内容涉及因果链、对比矩阵、价值链、五力分析、三情景推演或难度×影响 `2×2` 矩阵时，优先使用原生形状与线条绘制清晰的结构图（可用预设形状见 `reference/shapes.md`），避免整页纯文字平铺。
+4. **表格规范**：表头清晰、细横线分隔行项（去粗外框、去竖线、去斑马纹），数字右对齐并保留千分位，文字左对齐，首列主体名称加粗，大型对比表旁配解读栏。
 
-## Visual References
+## 三、版面秩序与默认模式防护
 
-1. White background + single primary-color skeleton: pure white pages, with only one primary color throughout the deck (e.g., navy, ink green, or another color common in financial-consulting style) carrying the structural skeleton — title emphasis, table headers, navigation highlights, main chart series, and numbered markers — supported by a 2–3-step light-tint ladder of the same hue and neutral grays.
-2. The title is the conclusion: each page's main title is a complete judgment sentence; the heading format (kicker → main title → subtitle, or title + conclusion-sentence subtitle) is fixed throughout; in typography, bold serif titles and sans-serif body text form two clearly divided roles, with a strictly consistent hierarchy.
-3. If headers and footers exist, they must stay stable: section navigation always visible (current section highlighted; sections distinguished by navigation position, not by switching colors), a fixed "Source:" line + page number in the footer; every element keeps the same coordinates from page to page, so nothing jumps when flipping.
-4. Density rhythm: body pages are packed at high density, with charts/tables/structural diagrams as the main body and text serving the evidence; covers, section pages, and conclusion pages use whitespace as breathing points.
-5. Position discipline: conclusion → top title; evidence → charts/tables in the middle; interpretation → notes beside the chart or a sidebar; sources and measurement basis → the source line at the bottom; action recommendations → the closing page only. Every type of information sits in its own place, consistent throughout.
-6. De-default charts: reassign all series colors to the primary-color ladder + grays; remove vertical gridlines (at most keep extremely light horizontal lines); data labels mark only key points and endpoints; actual vs. forecast is distinguished by solid vs. dashed/hatched; directly below each chart, place its source + measurement-basis note.
-7. Mark key values directly on the chart: key totals with big-number callouts, inflection points/gaps/growth rates with arrows or leader lines + one-sentence annotations, ratings with Harvey balls or badges — placed right on the chart area, not piled into text paragraphs.
-8. Table conventions: dark header with white text, extremely thin horizontal separators (no vertical lines or heavy borders), numbers right-aligned and text left-aligned, subject names in the first column bolded; large tables get an interpretation panel beside them.
-9. Line and alignment discipline: all elements align to a unified left edge and invisible column lines; separation uses only extremely thin lines, emphasis uses only primary-color short bars or thick vertical bars, never thick frames; panels are square-cornered with no shadows; rounded corners are allowed only on small labels.
-10. Clean surfaces: no shadows, no gradients, no textures, no glow effects, no default colors; the texture is achieved entirely through whitespace, alignment, a single-hue color scale, and line discipline.
+1. **不使用默认圆角卡片墙**：除非用户明确要求，不用圆角矩形卡片堆砌层级，依靠细分割线、留白、对齐基准线与字阶建立秩序（功能性假设框或状态标签除外）。
+2. **不机械均分构图**：不默认套用三等分、四等分或 `2×2` 网格（内容本身确为三情景对比或命名框架时除外）。
+3. **页眉页脚与版面干净度**：若设章节导航，全套保持固定坐标（当前章节高亮，不靠频繁切换色系区分章节）；页面表面保持干净克制，不使用投影、渐变、纹理或无关装饰图标。
+
+## 四、视觉系统与字体衔接
+
+- **内置设计系统**：可调用 `ppt_themes(designSystem="consulting")` 查看六套咨询预设（`apricot-white-brief` 杏白简报、`indigo-due-diligence` 靛蓝尽调、`marine-blue-research` 海蓝行研、`moss-green-transformation` 苔绿转型、`pine-green-strategy` 松绿战略、`red-black-growth` 红黑增长），也可结合 `design_system/finance/*` 选用高密度投研主题，具体色板、字阶与页型规范以对应 `design.md` 为准。
+- **字体配对**：无衬线正文与数据标签搭配衬线或重字重无衬线判断标题，具体选型见 `reference/fonts.md`。

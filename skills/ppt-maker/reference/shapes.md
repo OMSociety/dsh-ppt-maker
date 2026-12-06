@@ -1,258 +1,228 @@
-## Parameter Value Conventions
+# 预设形状与调整参数速查
 
-* The `adjustments` parameters are described in the order and quantity defined by OOXML
-* Values generally range over [0, 100000], representing a percentage (100000 = 100%)
-* Angle parameters are in units of 1/60000 of a degree in OOXML; conversion formula: `OOXML value = degrees × 60000` (for example, `16200000` = 270°)
-* The parameter array must remain complete (intermediate values cannot be omitted), or be omitted entirely to use default values
-* `-` indicates the shape has no adjustable parameters
+本文件列出 PPTD `shape` 元素（`shapeName`）及图片裁剪轮廓（`cropShape.shapeName`）支持的所有 OOXML 预设形状及其 `adjustments` 调整参数顺序与默认值。
+
+## 一、参数数值约定
+
+- `adjustments` 数组严格按 OOXML 规范定义的顺序与个数填写。
+- 比例类参数取值范围通常为 `[0, 100000]`，表示相对形状宽或高的百分比（`100000` = `100%`）。
+- 角度类参数单位为 `1/60000` 度，换算公式为 **`OOXML 数值 = 角度 × 60000`**（例如 `16200000` = `270°`，`10800000` = `180°`）。
+- 填写 `adjustments` 时必须提供完整数组（不可跳过中间项），或整体省略以使用默认值；导出后用户在 PowerPoint 中仍可拖动黄色控制手柄微调。
+- 表中 `-` 表示该形状无调整参数。
 
 ---
 
-## Basic Shapes
+## 二、基础形状（Basic Shapes）
 
-| shapeName | Description | adjustments parameters | Default values |
-| --------- | --- | -------------- | ---- |
-| rect | Rectangle | - | - |
-| roundRect | Rounded rectangle | [corner radius] | [16667] |
-| ellipse | Ellipse | - | - |
-| triangle | Triangle | [horizontal position of apex] | [50000] |
-| rtTriangle | Right triangle | - | - |
-| parallelogram | Parallelogram | [slant offset] | [25000] |
-| trapezoid | Trapezoid | [top edge inset] | [25000] |
-| nonIsoscelesTrapezoid | Non-isosceles trapezoid | [left offset, right offset] | [25000, 25000] |
-| diamond | Diamond | - | - |
-| pentagon | Regular pentagon | [horizontal factor, vertical factor] | [105146, 110557] |
-| hexagon | Hexagon | [inset offset, vertical factor] | [25000, 115470] |
-| heptagon | Heptagon | [horizontal factor, vertical factor] | [102572, 105210] |
-| octagon | Octagon | [corner cut size] | [29289] |
-| decagon | Decagon | [vertical factor] | [105146] |
-| dodecagon | Dodecagon | - | - |
-| plus | Plus sign | [arm width ratio] | [25000] |
-| homePlate | Five-sided arrow | [arrowhead tip offset] | [50000] |
-| chevron | V-shaped arrow | [V tip offset] | [50000] |
-| pie | Pie | [start angle°, end angle°] | [0, 16200000] |
-| pieWedge | Pie wedge | - | - |
-| arc | Arc | [start angle°, end angle°] | [16200000, 0] |
-| chord | Chord | [start angle°, end angle°] | [2700000, 16200000] |
-| blockArc | Block arc | [start angle°, end angle°, thickness] | [10800000, 0, 25000] |
-| teardrop | Teardrop | [tail extension ratio] | [100000] |
-| frame | Frame | [border thickness] | [12500] |
-| halfFrame | Half frame | [horizontal thickness, vertical thickness] | [33333, 33333] |
-| corner | Corner | [horizontal thickness, vertical thickness] | [50000, 50000] |
-| diagStripe | Diagonal stripe | [stripe width] | [50000] |
-| foldedCorner | Folded corner | - | - |
-| donut | Donut | [ring width ratio] | [25000] |
-| noSmoking | Prohibition symbol | [slash width] | [18750] |
-| heart | Heart | - | - |
-| lightningBolt | Lightning bolt | - | - |
-| sun | Sun | [inner radius ratio of rays] | [25000] |
-| moon | Moon | [crescent width] | [50000] |
-| cloud | Cloud | - | - |
-| smileyFace | Smiley face | [mouth curvature] | [4653] |
-| bevel | Bevel | [bevel width] | [12500] |
-| can | Cylinder | [elliptical lid height] | [25000] |
-| cube | Cube | [perspective depth] | [25000] |
-| funnel | Funnel | - | - |
-| gear6 | Six-tooth gear | [tooth height, tooth width] | [15000, 3526] |
-| gear9 | Nine-tooth gear | [tooth height, tooth width] | [10000, 1763] |
-| plaque | Plaque | [corner radius] | [16667] |
-| doubleWave | Double wave | [wave amplitude, horizontal offset] | [6250, 0] |
-| wave | Wave | [wave amplitude, horizontal offset] | [12500, 0] |
-| lineInv | Inverse line | - | - |
+| `shapeName` | 中文说明 | `adjustments` 参数顺序 | 默认值 |
+|---|---|---|---|
+| `rect` | 矩形 | - | - |
+| `roundRect` | 圆角矩形 | `[圆角半径]` | `[16667]` |
+| `ellipse` | 椭圆 | - | - |
+| `triangle` | 等腰三角形 | `[顶点水平位置]` | `[50000]` |
+| `rtTriangle` | 直角三角形 | - | - |
+| `parallelogram` | 平行四边形 | `[倾斜偏移量]` | `[25000]` |
+| `trapezoid` | 梯形 | `[顶边内缩量]` | `[25000]` |
+| `nonIsoscelesTrapezoid` | 不等腰梯形 | `[左侧偏移量, 右侧偏移量]` | `[25000, 25000]` |
+| `diamond` | 菱形 | - | - |
+| `pentagon` | 正五边形 | `[水平比例因子, 垂直比例因子]` | `[105146, 110557]` |
+| `hexagon` | 六边形 | `[侧边内缩量, 垂直比例因子]` | `[25000, 115470]` |
+| `heptagon` | 七边形 | `[水平比例因子, 垂直比例因子]` | `[102572, 105210]` |
+| `octagon` | 八边形 | `[切角大小]` | `[29289]` |
+| `decagon` | 十边形 | `[垂直比例因子]` | `[105146]` |
+| `dodecagon` | 十二边形 | - | - |
+| `plus` | 十字形 | `[臂宽比例]` | `[25000]` |
+| `homePlate` | 五边形箭头（燕尾标） | `[箭头尖端偏移]` | `[50000]` |
+| `chevron` | V 形箭头 | `[V 形尖端偏移]` | `[50000]` |
+| `pie` | 扇形（饼形） | `[起始角度, 结束角度]` | `[0, 16200000]` |
+| `pieWedge` | 四分之一扇形 | - | - |
+| `arc` | 弧形 | `[起始角度, 结束角度]` | `[16200000, 0]` |
+| `chord` | 弦形 | `[起始角度, 结束角度]` | `[2700000, 16200000]` |
+| `blockArc` | 空心弧形 | `[起始角度, 结束角度, 环厚]` | `[10800000, 0, 25000]` |
+| `teardrop` | 泪滴形 | `[尖端延伸比例]` | `[100000]` |
+| `frame` | 矩形框 | `[边框厚度]` | `[12500]` |
+| `halfFrame` | 半框（L 形折角） | `[水平厚度, 垂直厚度]` | `[33333, 33333]` |
+| `corner` | L 形角标 | `[水平厚度, 垂直厚度]` | `[50000, 50000]` |
+| `diagStripe` | 对角斜带 | `[斜带宽度]` | `[50000]` |
+| `foldedCorner` | 折角矩形 | - | - |
+| `donut` | 同心圆环 | `[环宽比例]` | `[25000]` |
+| `noSmoking` | 禁止符号 | `[斜杠宽度]` | `[18750]` |
+| `heart` | 心形 | - | - |
+| `lightningBolt` | 闪电形 | - | - |
+| `sun` | 太阳形 | `[光芒内径比例]` | `[25000]` |
+| `moon` | 新月形 | `[月牙宽度]` | `[50000]` |
+| `cloud` | 云朵形 | - | - |
+| `smileyFace` | 笑脸 | `[嘴部弧度]` | `[4653]` |
+| `bevel` | 棱台矩形 | `[斜边宽度]` | `[12500]` |
+| `can` | 圆柱体 | `[顶面椭圆高度]` | `[25000]` |
+| `cube` | 立方体 | `[透视深度]` | `[25000]` |
+| `funnel` | 漏斗形 | - | - |
+| `gear6` | 六齿齿轮 | `[齿高, 齿宽]` | `[15000, 3526]` |
+| `gear9` | 九齿齿轮 | `[齿高, 齿宽]` | `[10000, 1763]` |
+| `plaque` | 匾额形（内凹圆角框） | `[内凹圆角半径]` | `[16667]` |
+| `doubleWave` | 双波浪形 | `[波幅, 水平偏移]` | `[6250, 0]` |
+| `wave` | 单波浪形 | `[波幅, 水平偏移]` | `[12500, 0]` |
+| `lineInv` | 反对角线 | - | - |
 
-## Rectangle Variants
+## 三、矩形变体（Rectangle Variants）
 
-| shapeName | Description | adjustments parameters | Default values |
-| --------- | --- | -------------- | ---- |
-| round1Rect | Single-rounded-corner rectangle | [corner radius] | [16667] |
-| round2DiagRect | Rectangle with two diagonally rounded corners | [corner 1 radius, corner 2 radius] | [16667, 0] |
-| round2SameRect | Rectangle with two same-side rounded corners | [top corner radius, bottom corner radius] | [16667, 0] |
-| snip1Rect | Single-cut-corner rectangle | [corner cut size] | [16667] |
-| snip2DiagRect | Rectangle with two diagonally cut corners | [corner 1 cut size, corner 2 cut size] | [0, 16667] |
-| snip2SameRect | Rectangle with two same-side cut corners | [top cut size, bottom cut size] | [16667, 0] |
-| snipRoundRect | Rectangle with one rounded and one cut corner | [corner radius, corner cut size] | [16667, 16667] |
+| `shapeName` | 中文说明 | `adjustments` 参数顺序 | 默认值 |
+|---|---|---|---|
+| `round1Rect` | 单圆角矩形 | `[圆角半径]` | `[16667]` |
+| `round2DiagRect` | 对角双圆角矩形 | `[圆角 1 半径, 圆角 2 半径]` | `[16667, 0]` |
+| `round2SameRect` | 同侧双圆角矩形 | `[顶侧圆角半径, 底侧圆角半径]` | `[16667, 0]` |
+| `snip1Rect` | 单切角矩形 | `[切角大小]` | `[16667]` |
+| `snip2DiagRect` | 对角双切角矩形 | `[切角 1 大小, 切角 2 大小]` | `[0, 16667]` |
+| `snip2SameRect` | 同侧双切角矩形 | `[顶侧切角大小, 底侧切角大小]` | `[16667, 0]` |
+| `snipRoundRect` | 一圆角一切角矩形 | `[圆角半径, 切角大小]` | `[16667, 16667]` |
 
-## Stars and Bursts
+## 四、星形与爆炸形（Stars and Bursts）
 
-| shapeName | Description | adjustments parameters | Default values |
-| --------- | --- | -------------- | ---- |
-| star4 | 4-point star | [inner radius ratio] | [12500] |
-| star5 | 5-point star | [inner radius ratio, horizontal factor, vertical factor] | [19098, 105146, 110557] |
-| star6 | 6-point star | [inner radius ratio, horizontal factor] | [28868, 115470] |
-| star7 | 7-point star | [inner radius ratio, horizontal factor, vertical factor] | [34601, 102572, 105210] |
-| star8 | 8-point star | [inner radius ratio] | [37500] |
-| star10 | 10-point star | [inner radius ratio, horizontal factor] | [42533, 105146] |
-| star12 | 12-point star | [inner radius ratio] | [37500] |
-| star16 | 16-point star | [inner radius ratio] | [37500] |
-| star24 | 24-point star | [inner radius ratio] | [37500] |
-| star32 | 32-point star | [inner radius ratio] | [37500] |
-| irregularSeal1 | Burst 1 | - | - |
-| irregularSeal2 | Burst 2 | - | - |
+| `shapeName` | 中文说明 | `adjustments` 参数顺序 | 默认值 |
+|---|---|---|---|
+| `star4` | 四角星 | `[内径比例]` | `[12500]` |
+| `star5` | 五角星 | `[内径比例, 水平比例因子, 垂直比例因子]` | `[19098, 105146, 110557]` |
+| `star6` | 六角星 | `[内径比例, 水平比例因子]` | `[28868, 115470]` |
+| `star7` | 七角星 | `[内径比例, 水平比例因子, 垂直比例因子]` | `[34601, 102572, 105210]` |
+| `star8` | 八角星 | `[内径比例]` | `[37500]` |
+| `star10` | 十角星 | `[内径比例, 水平比例因子]` | `[42533, 105146]` |
+| `star12` | 十二角星 | `[内径比例]` | `[37500]` |
+| `star16` | 十六角星 | `[内径比例]` | `[37500]` |
+| `star24` | 二十四角星 | `[内径比例]` | `[37500]` |
+| `star32` | 三十二角星 | `[内径比例]` | `[37500]` |
+| `irregularSeal1` | 爆炸星形 1 | - | - |
+| `irregularSeal2` | 爆炸星形 2 | - | - |
 
-## Arrow Shapes
+## 五、箭头形状（Arrow Shapes）
 
-| shapeName | Description | adjustments parameters | Default values |
-| --------- | --- | -------------- | ---- |
-| rightArrow | Right arrow | [shaft width, arrowhead length] | [50000, 50000] |
-| leftArrow | Left arrow | [shaft width, arrowhead length] | [50000, 50000] |
-| upArrow | Up arrow | [shaft width, arrowhead length] | [50000, 50000] |
-| downArrow | Down arrow | [shaft width, arrowhead length] | [50000, 50000] |
-| leftRightArrow | Left-right arrow | [shaft width, arrowhead length] | [50000, 50000] |
-| upDownArrow | Up-down arrow | [shaft width, up arrowhead length, shaft width, down arrowhead length] | [50000, 50000, 50000, 50000] |
-| quadArrow | Quad arrow | [shaft width, arrowhead width, arrowhead length] | [22500, 22500, 22500] |
-| leftRightUpArrow | Left-right-up arrow | [shaft width, arrowhead width, arrowhead length] | [25000, 25000, 25000] |
-| leftUpArrow | Left-up arrow | [shaft width, arrowhead width, arrowhead length] | [25000, 25000, 25000] |
-| bentArrow | Bent arrow | [shaft width, arrowhead width, arrowhead length, bend position] | [25000, 25000, 25000, 43750] |
-| bentUpArrow | Bent up arrow | [shaft width, arrowhead width, arrowhead length] | [25000, 25000, 25000] |
-| uturnArrow | U-turn arrow | [shaft width, arrowhead width, arrowhead length, bend radius, shaft length] | [25000, 25000, 25000, 43750, 75000] |
-| circularArrow | Circular arrow | [arrowhead width, start angle°, end angle°, arc angle°, arrow tip width] | [12500, 1142319, 20457681, 10800000, 12500] |
-| leftCircularArrow | Left circular arrow | [arrowhead width, start angle°, end angle°, arc angle°, arrow tip width] | [12500, -1142319, 1142319, 10800000, 12500] |
-| leftRightCircularArrow | Left-right circular arrow | [arrowhead width, start angle°, end angle°, arc angle°, arrow tip width] | [12500, 1142319, 20457681, 11942319, 12500] |
-| curvedRightArrow | Curved right arrow | [arrowhead width, curvature, arrowhead length] | [25000, 50000, 25000] |
-| curvedLeftArrow | Curved left arrow | [arrowhead width, curvature, arrowhead length] | [25000, 50000, 25000] |
-| curvedUpArrow | Curved up arrow | [arrowhead width, curvature, arrowhead length] | [25000, 50000, 25000] |
-| curvedDownArrow | Curved down arrow | [arrowhead width, curvature, arrowhead length] | [25000, 50000, 25000] |
-| stripedRightArrow | Striped right arrow | [shaft width, arrowhead length] | [50000, 50000] |
-| notchedRightArrow | Notched right arrow | [shaft width, arrowhead length] | [50000, 50000] |
-| swooshArrow | Swoosh arrow | [tail width, arrowhead length] | [25000, 16667] |
+| `shapeName` | 中文说明 | `adjustments` 参数顺序 | 默认值 |
+|---|---|---|---|
+| `rightArrow` | 右箭头 | `[箭杆宽度, 箭头长度]` | `[50000, 50000]` |
+| `leftArrow` | 左箭头 | `[箭杆宽度, 箭头长度]` | `[50000, 50000]` |
+| `upArrow` | 上箭头 | `[箭杆宽度, 箭头长度]` | `[50000, 50000]` |
+| `downArrow` | 下箭头 | `[箭杆宽度, 箭头长度]` | `[50000, 50000]` |
+| `leftRightArrow` | 左右双向箭头 | `[箭杆宽度, 箭头长度]` | `[50000, 50000]` |
+| `upDownArrow` | 上下双向箭头 | `[上箭杆宽度, 上箭头长度, 下箭杆宽度, 下箭头长度]` | `[50000, 50000, 50000, 50000]` |
+| `quadArrow` | 十字四向箭头 | `[箭杆宽度, 箭头宽度, 箭头长度]` | `[22500, 22500, 22500]` |
+| `leftRightUpArrow` | 左右上三向箭头 | `[箭杆宽度, 箭头宽度, 箭头长度]` | `[25000, 25000, 25000]` |
+| `leftUpArrow` | 左上直角双箭头 | `[箭杆宽度, 箭头宽度, 箭头长度]` | `[25000, 25000, 25000]` |
+| `bentArrow` | 直角拐弯箭头 | `[箭杆宽度, 箭头宽度, 箭头长度, 拐弯位置]` | `[25000, 25000, 25000, 43750]` |
+| `bentUpArrow` | 直角向上箭头 | `[箭杆宽度, 箭头宽度, 箭头长度]` | `[25000, 25000, 25000]` |
+| `uturnArrow` | U 形掉头箭头 | `[箭杆宽度, 箭头宽度, 箭头长度, 弯曲半径, 箭杆长度]` | `[25000, 25000, 25000, 43750, 75000]` |
+| `circularArrow` | 环形顺时针箭头 | `[箭头宽度, 起始角度, 结束角度, 弧角, 箭头尖宽]` | `[12500, 1142319, 20457681, 10800000, 12500]` |
+| `leftCircularArrow` | 环形逆时针箭头 | `[箭头宽度, 起始角度, 结束角度, 弧角, 箭头尖宽]` | `[12500, -1142319, 1142319, 10800000, 12500]` |
+| `leftRightCircularArrow` | 环形双向箭头 | `[箭头宽度, 起始角度, 结束角度, 弧角, 箭头尖宽]` | `[12500, 1142319, 20457681, 11942319, 12500]` |
+| `curvedRightArrow` | 弧形右箭头 | `[箭头宽度, 弯曲度, 箭头长度]` | `[25000, 50000, 25000]` |
+| `curvedLeftArrow` | 弧形左箭头 | `[箭头宽度, 弯曲度, 箭头长度]` | `[25000, 50000, 25000]` |
+| `curvedUpArrow` | 弧形上箭头 | `[箭头宽度, 弯曲度, 箭头长度]` | `[25000, 50000, 25000]` |
+| `curvedDownArrow` | 弧形下箭头 | `[箭头宽度, 弯曲度, 箭头长度]` | `[25000, 50000, 25000]` |
+| `stripedRightArrow` | 条纹右箭头 | `[箭杆宽度, 箭头长度]` | `[50000, 50000]` |
+| `notchedRightArrow` | 燕尾右箭头 | `[箭杆宽度, 箭头长度]` | `[50000, 50000]` |
+| `swooshArrow` | 扫掠弧形箭头 | `[尾部宽度, 箭头长度]` | `[25000, 16667]` |
 
-## Arrow Callouts
+## 六、箭头标注框（Arrow Callouts）
 
-| shapeName | Description | adjustments parameters | Default values |
-| --------- | --- | -------------- | ---- |
-| rightArrowCallout | Right arrow callout | [shaft width, arrowhead width, arrowhead length, box width] | [25000, 25000, 25000, 64977] |
-| leftArrowCallout | Left arrow callout | [shaft width, arrowhead width, arrowhead length, box width] | [25000, 25000, 25000, 64977] |
-| upArrowCallout | Up arrow callout | [shaft width, arrowhead width, arrowhead length, box height] | [25000, 25000, 25000, 64977] |
-| downArrowCallout | Down arrow callout | [shaft width, arrowhead width, arrowhead length, box height] | [25000, 25000, 25000, 64977] |
-| leftRightArrowCallout | Left-right arrow callout | [shaft width, arrowhead width, arrowhead length, box width] | [25000, 25000, 25000, 48123] |
-| upDownArrowCallout | Up-down arrow callout | [shaft width, arrowhead width, arrowhead length, box height] | [25000, 25000, 25000, 48123] |
-| quadArrowCallout | Quad arrow callout | [shaft width, arrowhead width, arrowhead length, box size] | [18515, 18515, 18515, 48123] |
+| `shapeName` | 中文说明 | `adjustments` 参数顺序 | 默认值 |
+|---|---|---|---|
+| `rightArrowCallout` | 右箭头标注框 | `[箭杆宽度, 箭头宽度, 箭头长度, 方框宽度]` | `[25000, 25000, 25000, 64977]` |
+| `leftArrowCallout` | 左箭头标注框 | `[箭杆宽度, 箭头宽度, 箭头长度, 方框宽度]` | `[25000, 25000, 25000, 64977]` |
+| `upArrowCallout` | 上箭头标注框 | `[箭杆宽度, 箭头宽度, 箭头长度, 方框高度]` | `[25000, 25000, 25000, 64977]` |
+| `downArrowCallout` | 下箭头标注框 | `[箭杆宽度, 箭头宽度, 箭头长度, 方框高度]` | `[25000, 25000, 25000, 64977]` |
+| `leftRightArrowCallout` | 左右双箭头标注框 | `[箭杆宽度, 箭头宽度, 箭头长度, 方框宽度]` | `[25000, 25000, 25000, 48123]` |
+| `upDownArrowCallout` | 上下双箭头标注框 | `[箭杆宽度, 箭头宽度, 箭头长度, 方框高度]` | `[25000, 25000, 25000, 48123]` |
+| `quadArrowCallout` | 四向箭头标注框 | `[箭杆宽度, 箭头宽度, 箭头长度, 方框尺寸]` | `[18515, 18515, 18515, 48123]` |
 
-## Callouts
+## 七、标注框（Callouts）
 
-| shapeName | Description | adjustments parameters | Default values |
-| --------- | --- | -------------- | ---- |
-| wedgeRectCallout | Rectangle callout | [tip X offset, tip Y offset] | [-20833, 62500] |
-| wedgeRoundRectCallout | Rounded rectangle callout | [tip X offset, tip Y offset, corner radius] | [-20833, 62500, 16667] |
-| wedgeEllipseCallout | Ellipse callout | [tip X offset, tip Y offset] | [-20833, 62500] |
-| cloudCallout | Cloud callout | [tip X offset, tip Y offset] | [-20833, 62500] |
-| borderCallout1 | Line callout 1 | [callout line Y1, X1, Y2, X2] | [18750, -8333, 112500, -38333] |
-| borderCallout2 | Line callout 2 | [line Y1, X1, knee point Y, X, end point Y, X] | [18750, -8333, 18750, -16667, 112500, -46667] |
-| borderCallout3 | Line callout 3 | [line Y1, X1, knee point 1 Y, X, knee point 2 Y, X, end point Y, X] | [18750, -8333, 18750, -16667, 100000, -16667, 112963, -8333] |
-| accentCallout1 | Accent line callout 1 | Same as borderCallout1 | [18750, -8333, 112500, -38333] |
-| accentCallout2 | Accent line callout 2 | Same as borderCallout2 | [18750, -8333, 18750, -16667, 112500, -46667] |
-| accentCallout3 | Accent line callout 3 | Same as borderCallout3 | [18750, -8333, 18750, -16667, 100000, -16667, 112963, -8333] |
-| accentBorderCallout1 | Bordered accent line callout 1 | Same as borderCallout1 | [18750, -8333, 112500, -38333] |
-| accentBorderCallout2 | Bordered accent line callout 2 | Same as borderCallout2 | [18750, -8333, 18750, -16667, 112500, -46667] |
-| accentBorderCallout3 | Bordered accent line callout 3 | Same as borderCallout3 | [18750, -8333, 18750, -16667, 100000, -16667, 112963, -8333] |
-| callout1 | Borderless callout 1 | Same as borderCallout1 | [18750, -8333, 112500, -38333] |
-| callout2 | Borderless callout 2 | Same as borderCallout2 | [18750, -8333, 18750, -16667, 112500, -46667] |
-| callout3 | Borderless callout 3 | Same as borderCallout3 | [18750, -8333, 18750, -16667, 100000, -16667, 112963, -8333] |
+| `shapeName` | 中文说明 | `adjustments` 参数顺序 | 默认值 |
+|---|---|---|---|
+| `wedgeRectCallout` | 矩形对话标注框 | `[尖端 X 偏移, 尖端 Y 偏移]` | `[-20833, 62500]` |
+| `wedgeRoundRectCallout` | 圆角矩形对话标注框 | `[尖端 X 偏移, 尖端 Y 偏移, 圆角半径]` | `[-20833, 62500, 16667]` |
+| `wedgeEllipseCallout` | 椭圆对话标注框 | `[尖端 X 偏移, 尖端 Y 偏移]` | `[-20833, 62500]` |
+| `cloudCallout` | 云朵对话标注框 | `[尖端 X 偏移, 尖端 Y 偏移]` | `[-20833, 62500]` |
+| `borderCallout1` | 带框单段引线标注 | `[引线起点 Y1, X1, 终点 Y2, X2]` | `[18750, -8333, 112500, -38333]` |
+| `borderCallout2` | 带框双段折线标注 | `[起点 Y1, X1, 拐点 Y, X, 终点 Y, X]` | `[18750, -8333, 18750, -16667, 112500, -46667]` |
+| `borderCallout3` | 带框三段折线标注 | `[起点 Y1, X1, 拐点 1 Y, X, 拐点 2 Y, X, 终点 Y, X]` | `[18750, -8333, 18750, -16667, 100000, -16667, 112963, -8333]` |
+| `accentCallout1` | 强调竖线单段引线标注 | 同 `borderCallout1` | `[18750, -8333, 112500, -38333]` |
+| `accentCallout2` | 强调竖线双段折线标注 | 同 `borderCallout2` | `[18750, -8333, 18750, -16667, 112500, -46667]` |
+| `accentCallout3` | 强调竖线三段折线标注 | 同 `borderCallout3` | `[18750, -8333, 18750, -16667, 100000, -16667, 112963, -8333]` |
+| `accentBorderCallout1` | 带框强调竖线单段标注 | 同 `borderCallout1` | `[18750, -8333, 112500, -38333]` |
+| `accentBorderCallout2` | 带框强调竖线双段标注 | 同 `borderCallout2` | `[18750, -8333, 18750, -16667, 112500, -46667]` |
+| `accentBorderCallout3` | 带框强调竖线三段标注 | 同 `borderCallout3` | `[18750, -8333, 18750, -16667, 100000, -16667, 112963, -8333]` |
+| `callout1` | 无框单段引线标注 | 同 `borderCallout1` | `[18750, -8333, 112500, -38333]` |
+| `callout2` | 无框双段折线标注 | 同 `borderCallout2` | `[18750, -8333, 18750, -16667, 112500, -46667]` |
+| `callout3` | 无框三段折线标注 | 同 `borderCallout3` | `[18750, -8333, 18750, -16667, 100000, -16667, 112963, -8333]` |
 
-> **Callout tip offset note**: The X/Y offset values of callout shapes use the shape center as the origin, in units of a percentage of the shape's width/height. Negative values mean the tip is on the left side/above the shape.
+> **提示**：标注框尖端或引线的 X / Y 偏移量以标注框中心为原点，单位为标注框宽或高的百分比（`100000` = `100%`）；负值表示尖端位于标注框左侧或上方。
 
-## Brackets and Braces
+## 八、括号（Brackets and Braces）
 
-| shapeName | Description | adjustments parameters | Default values |
-| --------- | --- | -------------- | ---- |
-| leftBrace | Left brace | [curvature, middle point position] | [8333, 50000] |
-| rightBrace | Right brace | [curvature, middle point position] | [8333, 50000] |
-| leftBracket | Left bracket | [curvature] | [8333] |
-| rightBracket | Right bracket | [curvature] | [8333] |
-| bracePair | Brace pair | [curvature] | [8333] |
-| bracketPair | Bracket pair | [curvature] | [16667] |
+| `shapeName` | 中文说明 | `adjustments` 参数顺序 | 默认值 |
+|---|---|---|---|
+| `leftBrace` | 左花括号 | `[弯曲弧度, 中点位置]` | `[8333, 50000]` |
+| `rightBrace` | 右花括号 | `[弯曲弧度, 中点位置]` | `[8333, 50000]` |
+| `leftBracket` | 左方括号 | `[转角弧度]` | `[8333]` |
+| `rightBracket` | 右方括号 | `[转角弧度]` | `[8333]` |
+| `bracePair` | 双花括号 | `[弯曲弧度]` | `[8333]` |
+| `bracketPair` | 双方括号 | `[转角弧度]` | `[16667]` |
 
-## Ribbons
+## 九、丝带与卷轴（Ribbons and Scrolls）
 
-| shapeName | Description | adjustments parameters | Default values |
-| --------- | --- | -------------- | ---- |
-| ribbon | Down-curved ribbon | [fold height, ribbon curvature] | [16667, 50000] |
-| ribbon2 | Up-curved ribbon | [fold height, ribbon curvature] | [16667, 50000] |
-| ellipseRibbon | Curved-surface down ribbon | [curvature, middle height, fold height] | [25000, 50000, 12500] |
-| ellipseRibbon2 | Curved-surface up ribbon | [curvature, middle height, fold height] | [25000, 50000, 12500] |
-| leftRightRibbon | Left-right ribbon | [fold height, ribbon curvature, fold width] | [50000, 50000, 16667] |
+| `shapeName` | 中文说明 | `adjustments` 参数顺序 | 默认值 |
+|---|---|---|---|
+| `ribbon` | 下弯丝带 | `[折角高度, 丝带弧度]` | `[16667, 50000]` |
+| `ribbon2` | 上弯丝带 | `[折角高度, 丝带弧度]` | `[16667, 50000]` |
+| `ellipseRibbon` | 曲面下弯丝带 | `[曲面弧度, 中段高度, 折角高度]` | `[25000, 50000, 12500]` |
+| `ellipseRibbon2` | 曲面上弯丝带 | `[曲面弧度, 中段高度, 折角高度]` | `[25000, 50000, 12500]` |
+| `leftRightRibbon` | 左右双折丝带 | `[折角高度, 丝带弧度, 折边宽度]` | `[50000, 50000, 16667]` |
+| `horizontalScroll` | 横向卷轴 | `[卷边大小]` | `[12500]` |
+| `verticalScroll` | 纵向卷轴 | `[卷边大小]` | `[12500]` |
 
-## Scrolls
+## 十、数学与图表符号（Math & Chart Shapes）
 
-| shapeName | Description | adjustments parameters | Default values |
-| --------- | --- | -------------- | ---- |
-| horizontalScroll | Horizontal scroll | [scroll size] | [12500] |
-| verticalScroll | Vertical scroll | [scroll size] | [12500] |
+| `shapeName` | 中文说明 | `adjustments` 参数顺序 | 默认值 |
+|---|---|---|---|
+| `mathPlus` | 数学加号 | `[笔画粗细]` | `[23520]` |
+| `mathMinus` | 数学减号 | `[笔画粗细]` | `[23520]` |
+| `mathMultiply` | 数学乘号 | `[笔画粗细]` | `[23520]` |
+| `mathDivide` | 数学除号 | `[笔画粗细, 圆点间距, 圆点大小]` | `[23520, 5880, 11760]` |
+| `mathEqual` | 数学等号 | `[笔画粗细, 横线间距]` | `[23520, 11760]` |
+| `mathNotEqual` | 数学不等号 | `[笔画粗细, 斜杠角度, 横线间距]` | `[23520, 6600000, 11760]` |
+| `chartPlus` | 图表十字标记 | - | - |
+| `chartStar` | 图表星形标记 | - | - |
+| `chartX` | 图表叉号标记 | - | - |
 
-## Math Symbols
+## 十一、选项卡与动作按钮（Tab Shapes & Action Buttons）
 
-| shapeName | Description | adjustments parameters | Default values |
-| --------- | --- | -------------- | ---- |
-| mathPlus | Plus sign | [line thickness] | [23520] |
-| mathMinus | Minus sign | [line thickness] | [23520] |
-| mathMultiply | Multiplication sign | [line thickness] | [23520] |
-| mathDivide | Division sign | [line thickness, dot spacing, dot size] | [23520, 5880, 11760] |
-| mathEqual | Equal sign | [line thickness, line spacing] | [23520, 11760] |
-| mathNotEqual | Not-equal sign | [line thickness, slash angle°, line spacing] | [23520, 6600000, 11760] |
+| `shapeName` | 中文说明 | `shapeName` | 中文说明 |
+|---|---|---|---|
+| `cornerTabs` | 角标选项卡 | `actionButtonDocument` | 动作按钮：文档 |
+| `squareTabs` | 方角选项卡 | `actionButtonEnd` | 动作按钮：结束 |
+| `plaqueTabs` | 匾额选项卡 | `actionButtonForwardNext` | 动作按钮：前进 / 下一页 |
+| `actionButtonBackPrevious` | 动作按钮：返回 / 上一页 | `actionButtonHelp` | 动作按钮：帮助 |
+| `actionButtonBeginning` | 动作按钮：开始 | `actionButtonHome` | 动作按钮：主页 |
+| `actionButtonBlank` | 动作按钮：空白 | `actionButtonInformation` | 动作按钮：信息 |
+| `actionButtonMovie` | 动作按钮：影片 | `actionButtonReturn` | 动作按钮：返回上层 |
+| `actionButtonSound` | 动作按钮：声音 | | |
 
-## Chart Shapes
+## 十二、流程图符号（Flowchart Shapes）
 
-| shapeName | Description |
-| --------- | --- |
-| chartPlus | Chart plus |
-| chartStar | Chart star |
-| chartX | Chart X |
+以下流程图符号均无额外 `adjustments` 参数：
 
-## Tab Shapes
-
-| shapeName | Description |
-| --------- | --- |
-| cornerTabs | Corner tabs |
-| squareTabs | Square tabs |
-| plaqueTabs | Plaque tabs |
-
-## Action Buttons
-
-| shapeName | Description |
-| --------- | --- |
-| actionButtonBackPrevious | Back/Previous button |
-| actionButtonBeginning | Beginning button |
-| actionButtonBlank | Blank button |
-| actionButtonDocument | Document button |
-| actionButtonEnd | End button |
-| actionButtonForwardNext | Forward/Next button |
-| actionButtonHelp | Help button |
-| actionButtonHome | Home button |
-| actionButtonInformation | Information button |
-| actionButtonMovie | Movie button |
-| actionButtonReturn | Return button |
-| actionButtonSound | Sound button |
-
-## Flowchart Shapes
-
-| shapeName | Description |
-| --------- | --- |
-| flowChartProcess | Flowchart: Process |
-| flowChartAlternateProcess | Flowchart: Alternate process |
-| flowChartDecision | Flowchart: Decision |
-| flowChartDocument | Flowchart: Document |
-| flowChartMultidocument | Flowchart: Multidocument |
-| flowChartInputOutput | Flowchart: Data |
-| flowChartPredefinedProcess | Flowchart: Predefined process |
-| flowChartInternalStorage | Flowchart: Internal storage |
-| flowChartManualInput | Flowchart: Manual input |
-| flowChartManualOperation | Flowchart: Manual operation |
-| flowChartPreparation | Flowchart: Preparation |
-| flowChartDelay | Flowchart: Delay |
-| flowChartTerminator | Flowchart: Terminator |
-| flowChartConnector | Flowchart: Connector |
-| flowChartOffpageConnector | Flowchart: Off-page connector |
-| flowChartPunchedCard | Flowchart: Punched card |
-| flowChartPunchedTape | Flowchart: Punched tape |
-| flowChartCollate | Flowchart: Collate |
-| flowChartSort | Flowchart: Sort |
-| flowChartExtract | Flowchart: Extract |
-| flowChartMerge | Flowchart: Merge |
-| flowChartOr | Flowchart: Or |
-| flowChartSummingJunction | Flowchart: Summing junction |
-| flowChartOnlineStorage | Flowchart: Online storage |
-| flowChartMagneticDisk | Flowchart: Magnetic disk |
-| flowChartMagneticDrum | Flowchart: Magnetic drum |
-| flowChartMagneticTape | Flowchart: Magnetic tape |
-| flowChartOfflineStorage | Flowchart: Offline storage |
-| flowChartDisplay | Flowchart: Display |
+| `shapeName` | 中文说明 | `shapeName` | 中文说明 |
+|---|---|---|---|
+| `flowChartProcess` | 流程图：处理过程 | `flowChartPunchedCard` | 流程图：穿孔卡片 |
+| `flowChartAlternateProcess` | 流程图：可选过程 | `flowChartPunchedTape` | 流程图：穿孔纸带 |
+| `flowChartDecision` | 流程图：决策判断 | `flowChartCollate` | 流程图：整理 |
+| `flowChartDocument` | 流程图：单文档 | `flowChartSort` | 流程图：排序 |
+| `flowChartMultidocument` | 流程图：多文档 | `flowChartExtract` | 流程图：摘录 |
+| `flowChartInputOutput` | 流程图：数据（输入/输出） | `flowChartMerge` | 流程图：合并 |
+| `flowChartPredefinedProcess` | 流程图：预定义过程 | `flowChartOr` | 流程图：逻辑或 |
+| `flowChartInternalStorage` | 流程图：内部存储 | `flowChartSummingJunction` | 流程图：汇总连接 |
+| `flowChartManualInput` | 流程图：手动输入 | `flowChartOnlineStorage` | 流程图：联机存储 |
+| `flowChartManualOperation` | 流程图：手动操作 | `flowChartMagneticDisk` | 流程图：磁盘 |
+| `flowChartPreparation` | 流程图：准备 | `flowChartMagneticDrum` | 流程图：磁鼓 |
+| `flowChartDelay` | 流程图：延期 | `flowChartMagneticTape` | 流程图：磁带 |
+| `flowChartTerminator` | 流程图：起止端点 | `flowChartOfflineStorage` | 流程图：脱机存储 |
+| `flowChartConnector` | 流程图：页内连接 | `flowChartDisplay` | 流程图：显示 |
+| `flowChartOffpageConnector` | 流程图：离页连接 | | |

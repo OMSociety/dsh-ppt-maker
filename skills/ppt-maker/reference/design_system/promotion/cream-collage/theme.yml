@@ -2,7 +2,7 @@
 # 未给绝对 pt，不写 fontSize。无正/负色语义（需要时红蓝仅配文字标签使用）。
 # 字体：design.md 只声明「Render with MiSans（标题 Bold）；英文标题可用 Archivo Black」，
 # 正文未给 latin 配套 → body/caption 用字符串形态 'MiSans'（不编造 latin）。
-name: Cream Collage · Promotion STYLE DESIGN SYSTEM
+name: 奶油拼贴 · 促销设计系统
 colors:
   background: '#F3E8D4'   # 奶油纸底（approx.，整页连续）
   ink: '#171717'          # 近黑：正文/标题/轴/页码（approx.）；图表第三系列

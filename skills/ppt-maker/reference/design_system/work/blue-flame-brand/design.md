@@ -1,104 +1,92 @@
-# Blue Flame Brand · Work STYLE DESIGN SYSTEM
+# 蓝焰品牌 · 工作设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-Conclusion-first business reporting, benchmarked against top-tier business reviews and project progress briefings: every page scannable in 30 seconds, every number able to withstand drill-down — status backed by evidence, deviations attributed, asks spelled out.
+- **一句话风格定位**：深夜作战指挥室质感——在近黑深蓝底版上，焰青与冰蓝分担数据与达成率双层级，琥珀色锁定异常与延迟后果，轻重混排的结论型主标题嵌入固定四角骨架，纪实摄影仅在封面出场。
+- **论证与证据纪律**：
+  - 全套按结论先行结构推进：**总体达成结论总览（首屏即给整体完成度判断与 `3–5` 项核心指标目标/实际对比，不设空洞封面）→ 核心指标对比 → 结构拆解 → 偏差定量归因（拆解项之和等于总缺口）→ 项目红黄绿状态（状态灯+进度证据+含责任人/截止日的纠偏动作）→ 成本效率 → 下期行动承诺 → 需决策与支持事项（附延迟后果，不设「谢谢」结尾页）**。
+  - 每个指标同时呈现目标、实际与达成率，并就地给出「原因 / 影响 / 下一步动作」；所有数字标明单位、周期与统计口径，预测段用虚线标注；全套每页保留固定四角骨架（左上归属 / 右上编号 / 左下出处 / 右下 `NN / 总页数` 页码），仅按顺序通读全部页面标题，应能听出完整的经营复盘主线。
+- **默认模式防护**：
+  - 不使用浅色满版背景、白色图表外框、圆角卡片墙与居中展示标题；**「已达成」语义严格使用焰青 `#1FB9D5`，绿色 `#58CA8F` 仅限状态灯与关联进度条**。
 
-Content and layout:
-1. Management structure: executive overview (one-page verdict on completion) → core metrics vs. targets → revenue/mix analysis → deviation attribution → project status (red/amber/green) → cost and efficiency → next-period actions → items needing decisions and support.
-2. Status visualization is the signature: red/amber/green status lights, target vs. actual tables, progress bars with numeric labels, variance waterfalls, milestone timelines.
-3. Medium-high density, grid discipline: pages are built from aligned status modules and tables; zero decoration; every module answers "so what" on the spot.
+## 二、调色板
 
-Visual style:
-1. Aesthetics: crisp, corporate, instrumental; the reader can audit the quarter from the pages alone.
-2. Type: a single sans-serif family throughout, hierarchy built on weight and size; numbers column-aligned; never use serif display type (except the serif pairing specified in PART B).
-3. Color: a neutral structural palette plus one accent for emphasis and current-period highlights; green/amber/red express status only, never decoration.
-4. Graphics: simple chart types (bar comparisons, line trends, waterfall attribution); fine table rules, right-aligned numbers; no 3D, no pictographs as data, no gradient fills.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 正文画布主背景 | `#06070B` | 全部正文页统一近黑深蓝底色，图表区不加独立底色 |
+| 封面 / 结尾收束底色 | `#020307` | 仅用于封面与结尾收束页（比正文更深一阶的近黑蓝） |
+| 主标题与核心断言 | `#F7F8FA` | 冷白色，用于主标题、核心断言与反白表头 |
+| 正文与注释灰阶 | `#C6CCD3` / `#969DA3` / `#6E757B` / `#414548` | `#C6CCD3` 正文；`#969DA3` 次级阐释；`#6E757B` 页脚与弱注；`#414548` 仅限装饰大引号 |
+| 主强调与达成焰青 | `#1FB9D5` | 品牌锚点——图表唯一主系列色、进度填充与「已达成」状态（**正文区不铺大色块**） |
+| 最亮数据层冰蓝 | `#B8ECF9` | 大数字、环形内数值、表格顶线、里程碑节点与决策卡边框 |
+| 引线中青与封面浅青 | `#4FA0BB` / `#88D3E8` | `#4FA0BB` 用于引线与路线连接线；`#88D3E8` 仅用于封面眉题 |
+| 异常与风险琥珀 | `#DFA93C` | **专用于警告、未达标缺口、风险与延迟后果，绝不作装饰** |
+| 状态灯绿 / 珊瑚红 | `#58CA8F` / `#D96A56` | 仅进入状态灯与关联进度条表达正常/滞后（「已达成」一律用焰青 `#1FB9D5`） |
+| 结构线与底轨色 | `#1A222C` / `#141B23` / `#214A59` / `#536780` / `#527490` | 结构线 `#1A222C`、进度底轨 `#141B23`、决策卡边框 `#214A59`、轴基线 `#536780`、阶段虚线 `#527490` |
+| 边缘裁切氛围光雾 | `#050A1E` / `#06191D` | 低不透明度深海蓝/深青绿椭圆，贴画布边缘裁切（每页至多 `1` 处，不遮挡文字与图表） |
 
-Structure and discipline:
-1. Page one is always the verdict: one sentence on overall completion + target vs. actual for 3–5 headline metrics; no filler cover fluff.
-2. Every metric shows the trio — target / actual / attainment rate; actual without target is a defect.
-3. Deviation pages attribute quantitatively: the gap decomposes into named causes that sum exactly to the total gap — no unexplained remainder.
-4. Project status comes as a trio: status light + evidence (progress %, milestones) + corrective action (with owner and date); a red item without a recovery plan is a defect.
-5. Next-period actions are commitments: each carries an owner, a deadline, and an expected quantified effect.
-6. Trend pages mark the reporting-period boundary, with inflection causes annotated inside the chart; forecast segments use dashed lines labeled as plan/estimate.
-7. Parallel modules align strictly to the grid: same row, same height, same baseline; mixed content is grouped by meaning, not scattered.
-8. Numbers must carry unit, period, and basis; estimates and modeled values follow the conventions of the underlying project materials.
-9. The deck closes on items for management decision and support — listed one by one, each with the consequence of delay; no thank-you page endings.
+## 三、版式骨架与 16:9 适配
 
-Default baseline (PART B may override): progress / attainment / red-amber-green status use one unified lightweight component, drawn one way across the deck; each page has 1 theme + 2–4 supporting points, the conclusion graspable within 5 seconds; every metric carries its "so what" — cause, impact, or next action — no bare-number piles. Density anchor: per-page minimums for evidence modules, charts, and labeling habits follow this style's density-baseline section; this baseline imposes no uniform numbers.
+- **标准画布与固定四角骨架**：在 `960×540`（16:9）画布上，左右安全边距约 `6%`，每页固定四角骨架（左上业务归属 + 右上报告编号 + 左下资料来源/口径 + 右下 `NN / 总页数` 页码）。
+- **垂直分区与阅读动线**：顶部 `3%–7%` 为页眉角标，标题带占 `16%–25%`（单行轻重混排结论主标题 + 单行口径副标题），主体区占 `27%–86%`，底部结论带占 `83%–90%`（通栏细线 + 单句闭环判断）。阅读路径固定为「标题结论 → 左栏判断/批注 → 右侧实证图表 → 底部收束句」，常用 `35:65` 或 `60:40` 双栏（横向对比页用 `23%` 总览栏 + 三列 `25%` 同构栏，极细竖线分隔），不设面包屑与侧边导航。
 
-**Title read-through test**: reading only the page titles across the deck should tell the complete story; if the read-through fails, the structure has not been established.
+## 四、字体与字阶
 
-### Global Prohibitions (AI Default Patterns · Mandatory)
+- **字体组合**：全套主力采用现代无衬线 `{latin: QuattrocentoSans, ea: MiSans}`（窄体工业仪表感数字）；**唯独诊断表格表体整体切换为衬线宋体 `{latin: Unna, ea: 思源宋体}`**，构成「无衬线标题 + 宋体表体」的标志性混排（禁用斜体、手写体与花哨展示字）。
+- **字阶比例**（`960×540` 画布下以正文 `13–14pt` 为 `1x` 基准）：
+  - 主标题（同句轻重混排）：`2.3–2.5x`（`30–34pt`，前半句 Regular 陈述 + 后半句 Bold 结论；封面两行标题轻重碰撞）
+  - KPI 大数字：`2.0–3.5x`（`26–48pt`，Bold，单位缩小至约一半同行基线对齐）
+  - 模块小标题：`约 1.2x`（`16–17pt`，Medium）
+  - 副标题与常规正文：`1x`（`13–14pt`，Regular）
+  - 底部来源与页码：`0.65–0.8x`（`9–11pt`，Regular）
 
-1. **No default cards**: strictly no rounded-rectangle cards to build hierarchy or alignment — containers serving information functions (status lights, decision cards, quote boxes) do not count as cards. Rules, whitespace, and size/weight contrast are the better solution.
-2. **No evenly split compositions**: no default three-way, four-way, or 2×2 matrix splits — even splits must be justified by content structure.
-3. **No unmotivated AI color schemes**: palettes specified in the body are exempt; what is banned is the mediocre, unjustified default — blue-purple gradients, cyan-purple neon, rainbow flares, glass cards, glowing borders.
-4. **No element that clashes with the overall style**: nothing outside the style may appear.
-5. **Transparent chart backgrounds**: transparent or the page background color, except reversed-out on dark.
-6. **Care with large empty areas**: whitespace for breathing, grouping, and rhythm is allowed; padding to fill space, or stretching thin content into a crowded page, is treated as a defect.
+## 五、图表语言与标志组件
 
-## PART B — Signature System
+### 图表语言
 
-One-line style signature: a late-night operations war room — on a near-black blue ground, flame cyan and ice blue form two tiers carrying data and attainment, amber owns anomalies and consequences, mixed-weight conclusion titles sit in a fixed four-corner skeleton, and photography stays on the cover only.
+所有标签就地直标（不设独立图例框），图表区保持画布深色底：
+1. **环形进度仪表**：粗圆环 + 暗色底轨 + 12 点钟方向短刻度线，环心大数字与指标名，下方两行目标/实际口径；焰青 `#1FB9D5` = 已达成、琥珀 `#DFA93C` = 缺口，**每页并排至多 `3` 只**。
+2. **单系列焰青柱形图**：全部柱条统一 `#1FB9D5` 配小圆角顶帽、柱顶直接标值、约 `4` 条极暗水平网格线 + 亮轴基线；竖向虚线划分阶段前后，圆圈编号事件标注贴柱并与左栏一一对应（无图例、无 y 轴标题）。
+3. **水平进度条**：暗色底轨 + 状态色填充，数值写在条右侧（**严禁压在条上**），进度用焰青、状态灯用绿/琥珀/红严格分色。
+4. **无竖线诊断矩阵表**：无底色、无竖线、无斑马纹，顶部冰蓝通栏线、底部暗线，数字右对齐，状态列用「圆点 + 二字状态词」，最右固定下钻批注列，表体用宋体且实际值列加粗。
+5. **无框对比记分卡**：左标签右数值，极细横竖线分区，无表头无图例。
+6. **三阶段路线图（收尾页）**：通栏细线 + 冰蓝空心节点，线上写阶段名、线下写里程碑与准入门槛（无时间刻度）。
+7. **同心环靶心归因图**：双环 + 多条汇聚射线将左侧因子导入核心数字（纯结构汇聚图，不编码比例）。
 
-【Color Palette】
-- Background: body pages in near-black blue #06070B (approx.), cover and closing one step deeper at #020307 (approx.); this dark family is the only one allowed, chart areas get no separate fill.
-- Main titles / key assertions: cold white #F7F8FA (approx.).
-- Body #C6CCD3 (approx.); secondary explanation #969DA3 (approx.); footer / weak annotation #6E757B (approx.); faintest atmosphere layer #414548 (approx., reserved for decorative-quote elements).
-- Flame cyan #1FB9D5 (approx.): the brand anchor — sole primary chart color, progress fills, attainment state; no large color blocks in body areas.
-- Ice blue #B8ECF9 (approx.): big numbers, in-ring values, table-top rules, milestone nodes, decision-card outlines — the brightest data tier.
-- Mid cyan #4FA0BB (approx.): leader lines, route connectors, and other structural hints; the cover eyebrow may use light cyan #88D3E8 (approx.).
-- Amber #DFA93C (approx.): reserved for warnings, misses, risks, and consequences of delay — never decoration.
-- Status green #58CA8F, coral red #D96A56 (both approx.): enter only status lights and linked progress bars, expressing on-track / delayed; "attained" never borrows green — always flame cyan.
-- Structural colors (all approx.): structural lines #1A222C, track beds #141B23, card outline dark cyan #214A59, axis baseline #536780, phase dashes #527490.
-- Decorative mist blobs: low-opacity ellipses of deep navy #050A1E and deep teal #06191D (approximate ranges), clipped by the canvas edges, never overlapping text or charts.
+### 标志组件（单页上限）
 
-【Layout Skeleton】
-Source facts: 16:9 canvas (sample images 1467×825), left/right safe margins ~6%. Header at ~3%–7% from top: business ownership at top left, report info at top right; title band at ~16%–25%: one-line conclusory title + one-line basis subtitle; body at ~27%–86%; bottom conclusion band at ~83%–90%: full-width hairline + one closing-loop judgment; footer pinned to the bottom: source/basis at lower left, "NN / total pages" page number at lower right. The reading path is fixed: "title conclusion → left-column judgment/annotation → right-side evidence chart → bottom closing sentence". Body column ratios are commonly 35:65 or 60:40; comparison types use a ~23% overview column + three isomorphic columns of ~25% each, separated by ultra-fine vertical rules. No breadcrumbs, no side navigation anywhere; modules are tiered purely by hairlines, whitespace, and weight — never by panels.
+- **固定四角骨架**：左上归属 / 右上编号 / 左下出处 / 右下 `NN / 总页数`，全套每页必备。
+- **底部收束结论带**：通栏细线 + 单句判断（或短冰蓝竖线 + 单句），每页 `1` 条无容器。
+- **边缘裁切氛围光雾**：低不透明度深海蓝/深青绿椭圆贴边裁切，每页至多 `1` 处，绝不侵入数据区。
+- **圆点 + 二字状态词**：`●` 配二字状态词就地充当状态标，不设独立图例。
+- **圆圈编号交叉引用**：`①②` 标记同步出现在左栏批注与图表内建立对应。
+- **冰蓝细线决策卡**：无阴影无发光，固定「决策编号 + 主决策句 + 构成说明 + 琥珀色延迟后果」四要素。
+- **封面三联 KPI + 超宽夜景纪实摄影**：细竖线分隔三项 KPI（数字/单位/标签同基线），配约 `4.2:1` 超宽暗调夜景摄影（右侧早裁切），**仅封面使用**。
 
-【Typography】
-Source facts: modern sans-serif dominates absolutely, with narrow numerals carrying an industrial-instrument feel; table body text may switch wholesale to a serif face in the Song/Mincho manner, pairing against the sans-serif titles — the most distinctive type signature of this style. Titles use same-sentence mixed setting of "regular-weight statement + bold conclusion", about 2.3–2.5x body size; KPI big numbers 2–3.5x, units shrunk to about half on the same baseline; subtitle/body = 1x; module subheads ~1.2x medium; notes and sources 0.65–0.8x; the two-line cover title collides light and heavy weights. Decorative quotation marks use serif in the faintest color, as atmosphere only. No italics, no script, no display lettering; numbers receive no ornamental treatment.
+## 六、禁用项
 
-【Chart Language】
-- Signature: Ring progress gauges (many pages): thick ring + dark track, one short tick at 12 o'clock reinforcing the instrument feel; big number + metric name at the ring's center, two lines of target/actual basis below; flame cyan = attained, amber = gap; at most 3 side by side per page.
-- Signature: Single-series bar chart (trend pages): all bars the same flame cyan, small rounded caps, values labeled directly per bar; ~4 ultra-dark horizontal gridlines + one brighter axis baseline; vertical dashed lines split before/after phases, circled-number event callouts hug their bars, mapping one-to-one to left-column notes; no legend, no y-axis title.
-- Signature: Horizontal progress bars (status pages): dark track + status-colored fill, the value or result written to the right of the bar, never on top of it; progress itself uses flame cyan, status lights use green/amber/red — progress and status are deliberately color-separated.
-- Signature: Vertical-line-free matrix table (diagnosis pages): no fill, no vertical lines, no zebra striping; an ice-blue full-width rule on top, a dark rule closing the bottom; number columns aligned, status column as "dot + word", a fixed drill-down note column at far right; table body in serif, the actual column bolded as a vertical anchor.
-- Invisible-table scorecard (comparison pages): labels left, values right, fine horizontal and vertical rules dividing zones; no header, no legend, no outer frame.
-- Three-phase roadmap (closing page): one full-length hairline + ice-blue hollow nodes; phase names above the nodes, milestones and entry gates below; a narrative route with no time scale.
-- Concentric-ring bullseye (attribution pages): double rings + multiple converging rays channeling left-side factors into the core number; a decorative convergence figure that encodes no proportions.
+- 禁止浅色满版背景或白色图表外框。
+- 禁止多系列彩虹图表（图表仅用焰青单色系，琥珀/绿/珊瑚红仅用于状态语义）。
+- 禁止用绿色表达「已达成」（达成率统一用焰青 `#1FB9D5`，绿色仅限状态灯）。
+- 禁止依赖图例框、坐标轴标题、显式 y 轴与复杂网格。
+- 禁止 3D、阴影、发光、高光渐变与毛玻璃（边缘裁切光雾为唯一渐变）。
+- 禁止正文页出现彩色图标、emoji、插画或摄影（摄影仅限封面）。
+- 禁止居中展示标题与「谢谢」收尾页（必须落到路线图 + 决策请求）。
+- 禁止把文字压在进度条上，禁止高亮卡片填充或投影。
 
-【Signature Components】
-- Fixed four-corner skeleton: ownership top left / report ID top right / source bottom left / "NN / total" page number bottom right — never missing anywhere in the deck.
-- Bottom conclusion strip: full-width hairline + one closing-loop judgment (or a short vertical ice-blue line + single sentence), one per body page, containerless.
-- Clipped mist blobs: low-opacity deep teal/navy ellipses entering from canvas edges, at most one per page, never intruding into data zones.
-- Status dot + word: ● plus a two-character status word, an in-place legend, never a separate legend area.
-- Circled-number cross-references: ①② markers appear both in left-column notes and inside the chart, building the narrative–evidence mapping.
-- Serif table pairing: sans-serif titles + serif table bodies, used only on diagnostic table pages.
-- Decision-card syntax: ice-blue thin-outlined cards (no shadow, no glow, fill close to the background), fixed as "decision number + main decision sentence + composition note + amber consequence of delay".
-- Cover triple KPI: separated by thin vertical rules, number/unit/label on one baseline; ultra-wide night photograph with a dim blue-cyan thin outline, one cover page only.
+## 七、典型页型与密度基线
 
-【Prohibited】
-- No light full-page backgrounds or white chart frames; the deck is dark throughout, charts get no separate fill.
-- No multi-series rainbow chart colors: charts allow the flame-cyan single-hue family only; amber/green/coral red are spent only on status semantics.
-- No green as "attained": attainment uses flame cyan; green enters status lights only.
-- No legend dependence: labels sit directly beside the data; no axis titles, no explicit y-axes, no complex grids.
-- No 3D, shadows, glows, highlight gradients, or glassmorphism; clipped mist blobs are the only permitted gradient element.
-- No colored icons, emoji, or illustrations on body pages; photography is allowed on the one cover page only.
-- No centered display titles, no thank-you-style endings; the close must land on roadmap + decisions.
-- No text overlaid on progress bars; no highlighted card fills or shadows.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 封面页 | 报告定调与核心指标速览 | 左 `50%` 标题组 + 三联 KPI；右上留暗；右下 `4.2:1` 夜景图 | 标题 + `3` KPI + `1` 图 | 冰蓝数字、细竖线、超宽夜景图 | 任何其他页复用照片 |
+| KPI 环形总览页 | 单一核心判断由三项仪表验证 | 左 `35%` 判断与状态 + 右 `65%` 三只环形仪表 | `4–6` 状态行 + `3` 环 + 底句 | `12` 点刻度环表、底部归因收束句 | 并行多主题罗列 |
+| 诊断矩阵表页 | 多指标审计与根因下钻 | `6` 列矩阵（指标列 `24%`、下钻列 `32%`、`5–8` 行） | `1` 主表 + 底部结论带 | 状态圆点列、宋体表体、实际列加粗 | 叙事散文段落 |
+| 趋势实证页 | 时间序列与拐点归因 | 左 `24%` 圆圈批注 + 右 `71%` 焰青柱图（`8–10` 柱） | `2` 事件标注 + 左下大数字 | 阶段虚线、圆圈编号交叉引用 | 多系列横向对比 |
+| 偏差归因靶心页 | 差距拆解与因素汇聚 | 左 `60%` 分组缺口列表 + 右 `40%` 同心环靶心图 | `4–6` 因子行（分两组） | 汇聚射线、底部收束句 | 精确金额瀑布图 |
+| 横向记分卡对比页 | 同口径多对象横向评分 | 左 `23%` 总览 + 三列 `25%` 同构栏（每列 `1` 指标 + `3` 键值 + `1` 诊断） | 最多 `4` 列 | 无框记分卡、状态圆点 | 超过 `4` 列硬塞 |
+| 项目状态治理页 | 红黄绿项目追踪与纠偏 | 纵向叠放 `3` 张等高横卡（内部分 `62:38`） | 每卡 `5` 字段（状态/进度/阻塞/纠偏/责任人日期） | 水平进度条、状态灯 | 超过 `3` 张横卡 |
+| 路线图与决策收尾页 | 下阶段路径与管理层拍板 | 上半屏三节点路线图 + 下半屏两张决策卡 | 每节点 `2` 行说明 + `2` 决策卡 | 冰蓝准入门槛、琥珀延迟后果 | 「谢谢」结尾页 |
 
-【Slide Types and Layouts】
-Cover | title cluster + triple KPI + ultra-wide photo | text occupies the left ~50%, upper right left dark | photo ~4.2:1, cut off early on the right | ice-blue numerals with thin vertical dividers | the only page with a photo.
-KPI overview | one judgment verified by three gauges | left 35% judgment + right 65% three rings | 4–6 status lines + 3 rings | bottom attribution closing sentence | not suited to parallel multi-topic content.
-Diagnostic table | metric audit and drill-down | 6-column matrix, metric column ~24%, drill-down column ~32% | 5–8 rows | status-dot column, serif table body, bottom conclusion strip | not suited to narrative pages.
-Trend evidence | time series and inflection attribution | left ~24% circled-number notes + right ~71% bar chart | 8–10 bars, 2 event callouts | phase dashes, big number at lower left | not suited to multi-series comparison.
-Deviation attribution | gap decomposition and reconciliation | left 60% grouped delta list + right 40% bullseye | 4–6 factor rows in two groups | converging rays, bottom sealing sentence | not suited to precise waterfalls.
-Horizontal comparison | same-basis multi-object scoring | ~23% overview + three isomorphic columns of ~25% | per column: 1 primary metric + 3 KV rows + 1 diagnostic passage | invisible tables, status dots | no more than 4 columns.
-Status governance | project red/amber/green tracking | 3 equal-height horizontal cards stacked vertically, ~62:38 inside each | five fields per card: status / progress / blocker / correction / owner and date | progress bars, status lights | no more than 3 cards.
-Roadmap-decision close | next-phase route + sign-off | upper half three-node roadmap + lower half two decision cards | 2 lines of description per node | ice-blue gates, amber consequences | no thank-you pages.
-
-【Density Baseline】
-Body pages carry 4–7 core modules and 8–26 independently readable text blocks; diagnostic table pages are densest, at ~6 columns × 5–8 rows and 30+ cell-level information groups. Each page has 1 main chart or 1 set of isomorphic gauges (at most 3); trend bars number 8–10, each directly labeled; progress-bar pages cap at 3 bars; scorecards carry 3–4 KV rows per column. Titles 1 line, subtitles 1 line, bottom closing sentence 1–2 lines; left-column note blocks run 2–3 lines each, roughly 25–60 words/characters equivalent; status cards carry ~5–7 text blocks each. Whitespace concentrates between title and body, in inter-column gutters, in the dark field at right, and at the page edges; the body area holds no large empty block, nor may it be filled to overflow.
+- **密度与留白基准**：
+  - 正文页承载 **`4–7` 个核心模块**与 `8–26` 个独立可读文本块（诊断矩阵表页最密，约 `6` 列 × `5–8` 行、`30+` 单元格信息组）；每页 `1` 张主图或至多 `3` 只同构环形仪表，趋势柱 `8–10` 根逐柱标值，进度条页 `≤3` 条，记分卡每栏 `3–4` 组键值行。
+  - 标题与副标题单行，底部收束句 `1–2` 行，左栏批注 `2–3` 行（约 `25–60` 字），状态卡每卡 `5–7` 个文本块；留白集中于标题与正文之间、分栏槽距、右侧暗场与外侧安全边距，正文区不留无故空块。

@@ -1,66 +1,84 @@
-# Paper White Courseware · Academic STYLE DESIGN SYSTEM
+# 纸白讲义 · 学术设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-Create rigorous, formally typeset academic presentations at the standard of top-tier research talks and thesis defenses (NeurIPS/CHI/SIGGRAPH main-stage quality), with clarity of argument taking precedence over decoration. The deck must read as a reproducible scientific claim, not as marketing collateral. Use academic language throughout: standard terminology for research questions, hypotheses, evidence, significance, contributions, and limitations, without marketing or business phrasing. Shift the visual emphasis by discipline: theoretical work should make equations and proof steps the dominant large-scale content; computer science and engineering should be structured around system diagrams, code, execution traces, and performance curves; experimental research should tightly organize equations, charts, and images around the same conclusion; humanities and social sciences should layer archival records, maps, manuscripts, and other textual evidence with narrative depth while preserving academic rigor.
+- **一句话风格定位**：纸质刊物感暖调学术课件，以乳白纸底与青灰长文建立温和阅读质感，森林绿构建标题与结果秩序，珊瑚橙作关键编号与分割点缀，中偏高长文密度与纸白呼吸感并存。
+- **论证与证据纪律**：
+  - 叙事结构与研究方法依学科及材料而定（详见 `reference/slides_categories/academic-research.md`），主题仅约束乳白纸面与青灰长文的视觉秩序，不强制特定实验或学科环节。
+  - 每页正文标题必须是**完整判断句**（直接陈述发现、观点或教学要点，而非空泛章节标签）；每条定量结论同页须有图表、对比表或文献出处支撑，所有数字写明单位、时间范围与统计口径。
+  - 涉及实证对比与实验评估时，主结果表宜含基线对照并标出最优值，同时列出绝对值与相对变化，交代必要的样本规模与复现条件；涉及文献引证时放在当页底部紧凑脚注行，不在正文铺设满页参考文献墙。
+  - 仅按顺序通读全部页面标题，应能听出完整的学术推理脉络。
+- **默认模式防护**：
+  - 不使用圆角矩形或矩形卡片墙构建层级（状态标签、假设框、引文框及本系统专用的浅绿/浅粉列表条除外），优先依靠短分割线、纸白留白与字阶建立秩序。
+  - 不默认均分三栏、四栏或 2×2 矩阵；图表不截断 y 轴夸大差异，文案中明确区分相关性与因果性。
 
-Content and layout:
-1. Use a fixed argument structure: research question → gap in related work → data and methods → main results → ablation/analysis → limitations → future work. A short deck may compress this sequence, but must not reorder it.
-2. Make every slide evidence-first: results tables must include baseline comparison columns; use comparison charts and architecture/process diagrams; present the core contribution as a formally typeset equation.
-3. Maintain medium information density: one claim per slide, with evidence organized around that claim. Slides should be composed, not filled—white space is a legitimate way to separate stages of the argument.
+## 二、调色板
 
-Visual style:
-1. Aesthetic: restrained, precise, and scholarly. Do not use promotional copy, decorative photography, or clip-art icons.
-2. Typography: use clear sans serif typefaces (render with Liter / Chinese: MiSans) for body text and labels; titles may use serif type when the source style does. Equations must be formally typeset (KaTeX quality), with standard equation numbering and italic variables.
-3. Color: use a two-color system for each deck—one primary structural color and one accent color, with gray carrying hierarchy; use a white or near-white background; use only one consistent warning color for negative results or ablation signals.
-4. Graphics: draw diagrams with thin, precise vector lines; use minimal horizontal rules in tables; give charts axis labels, units, and sample definitions; do not use 3D effects, shadows, or gradients as decoration.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 画布主背景 | `#FDFAF5` | 全套统一乳白纸底，保留纸张温润质感 |
+| 正文主色 | `#56687A` | 全部长文段落与说明文字（用青灰替代纯黑，降低阅读疲劳） |
+| 主题主色 | `#44712E` | 页面主标题、章节标签、句内加粗强调与深色结果条底色 |
+| 主强调色 | `#F5987E` | 仅用于标题下短粗分割线、章节编号、步骤号与关键数值 |
+| 辅助浅绿 | `#D7EBCE` | 仅用于列表条底色、表格交替行或标题面板 |
+| 辅助浅粉 | `#F9DED8` | 仅用于章节装饰圆、案例研究顶带或交替行底色 |
 
-Structure and discipline (derived from work we consider exemplary):
-1. Every content-slide title must state a claim—a finding, not a section label: “Lapses in attention can be predicted 10 seconds in advance,” not “Experimental results.” Support that claim with evidence on the same slide.
-2. Align claims with evidence: every quantitative conclusion on a slide must be supported there by a chart, table, or cited result. Never leave a number orphaned.
-3. The primary results table must include baseline comparison columns and mark the best value; show relative improvement alongside absolute values.
-4. Method slides must provide reproducibility details: dataset size, annotation protocol, inter-annotator agreement, and key hyperparameters. Show only the core idea as an equation; place derivations in appendix slides.
-5. Every figure must be self-contained: include axis labels with units, a legend or direct labels, and a caption area stating sample size and confidence convention. A figure must not rely on the legend alone.
-6. Ablations and limitations are mandatory, not optional: ablations isolate the contribution of each component; limitations candidly state scope, failure modes, and ethical/anonymization status.
-7. Every number must include its unit, time range, dataset, and statistical convention (mean ± variance, sample size). Express uncertainty with a measurable quantity or confidence interval, not vague language.
-8. Open with a problem statement and a one-sentence contribution; close with numbered conclusions—claims, not a summary—and an explicit list of open questions.
-9. Place citations as compact footnote lines at the bottom of slides where they are used; unless the genre requires it, do not create a dense full-slide wall of references.
+- **图表色映射**：固定使用 `#44712E`、`#F5987E` 及其浅色阶 `#D7EBCE`、`#F9DED8`；图表背景保持透明或与画布底色一致。
+- **正负向表达**：不单设红绿涨跌语义，统一使用 `#F5987E` 配合 `↑` / `↓` 符号与直接文字标注说明方向。
+- **单页色相上限**：每页色相不超过 2 族（森林绿 + 珊瑚橙），严禁用强调色铺满整页。
 
-Default baseline (derived from the layout skill; PART B may override): organize each slide around one evidence unit (figure/table/equation); give charts complete axis labels, units, and sample definitions; make charts honest—do not truncate the y-axis to exaggerate differences, and distinguish correlation from causation explicitly in the copy; ensure projection readability, with body text on a 960×540 canvas at ≥14pt equivalent and chart labels at ≥10pt equivalent.
+## 三、版式骨架与 16:9 适配
 
-**Title read-through test**: reading only the slide titles should tell the complete story; if the sequence does not flow, the structure is not working.
+- **标准画布与页眉页脚**：在 `960×540`（16:9）画布上，左右安全边距约 `48–56px`；左上放置判断型主标题，标题下方紧跟一条珊瑚橙 `#F5987E` 短粗分割线（宽度约为标题大写字母高度的 2 倍）；右上放置珊瑚橙章节编号，左下放置双书名号角标，右下放置「短文档名｜页码」。
+- **16:9 分栏与阅读动线**：采用约 `45:55` 不等宽双栏构图（自左向右、再向下阅读），避免将竖版单栏直接横向拉伸（原稿为 `612×792pt` 竖版）。
+- **封面 / 章节与照片导入页适配**：封面与章节页在左侧放置超大号 `#F9DED8` 浅粉圆，叠合人物或植物扁平插画，左下设置宽幅 `#D7EBCE` 浅绿标题带；照片导入页将写实人物照片作为顶部 `35%–40%` 横幅铺设。
 
-Density anchor: the specific minimum for each style—the number of evidence modules and charts per slide, and annotation conventions—is defined by the 【Density Baseline】 reverse-engineered from that style’s source deck. This baseline does not impose a single universal number.
+## 四、字体与字阶
 
-### Global Prohibitions (Mandatory · Prevent Default AI Patterns)
+- **字体组合**：`{latin: Liter, ea: MiSans}`——正文、标题、数字与页脚统一使用现代无衬线字体（西文与数字用 `Liter`，中文用 `MiSans`，标题与大数字加粗）。
+- **16:9 字阶规范**（`960×540` 画布推荐值，保留原稿比例关系）：
+  - 章节装饰大数字：`约 9x`（仅用于章节过渡页）
+  - 核心大数字：`56–72pt`（Bold，约 `3.5–4.2x`）
+  - 正文论点主标题：`34–40pt`（Bold，约 `2.2x`）
+  - 信息陈述句：`22–26pt`（Medium，约 `1.3–1.5x`）
+  - 正文段落：`16–18pt`（Regular，`1x` 基准，行高 `1.25–1.35`）
+  - 页脚与出处：`11–13pt`（Regular，约 `0.7x`）
+- **排版细节**：英文标题采用句首大写，禁用全大写；段落内仅加粗核心结论词句，直接引文使用斜体区分。
 
-1. **No cards by default**: unless the user explicitly requests them, do not use rounded rectangles or rectangular cards to create hierarchy or alignment. Containers with a genuine information function—status indicators, hypothesis boxes, quotation frames—do not count as cards. Lines, white space, font size, and weight contrast are better tools.
-2. **No equal-split compositions**: unless no other layout is viable, do not default to three equal columns, four equal columns, or a two-by-two matrix. An equal split must be justified by the content structure—three scenarios naturally support three columns; frameworks explicitly named in the content are exempt.
-3. **No unjustified AI-default color schemes**: institution-specific palettes stated in the content are exempt. Prohibited defaults are generic, moderate, and unsupported choices such as blue-purple gradients, cyan-purple neon, rainbow flares, glass cards, and glowing borders.
-4. **No elements inconsistent with the overall style**: do not introduce forms outside the visual language, such as rounded icons or rounded rectangles in a sharp-edged style.
-5. **Keep chart backgrounds transparent**: use transparency or the slide background color, except for reversed charts on dark backgrounds.
-6. **No empty regions**: do not leave an entire planned region of the content area blank. Every allocated region must contain real content; an unfilled region is the most serious form of roughness.
+## 五、图表语言与标志组件
 
-## PART B — Signature System (Distinctive Template Signature; This Section Overrides PART A in Case of Conflict)
+### 图表语言
 
-One-sentence style signature: warm courseware with a paper-editorial sensibility, grounded in creamy paper white; forest green establishes structure, coral orange provides small accents, and moderately high long-form text density coexists with generous breathing room.
+- **浅色底域图表 + 句内直标**：每张图表（少柱条形图、漏斗图、环形箭头图、单对角线关系图或对比矩阵）嵌入 `#D7EBCE` 浅绿或 `#F9DED8` 浅粉底域内，将结论直接标注在对应柱条、折线或区域旁，不设独立大号图例框。
+- **深绿量化结果条**：案例研究的量化成果统一放入 `#44712E` 深绿结果条内，采用「白色说明文字 + 大号 `#F5987E` 珊瑚橙数字」组合，正文其余部分不再设置同级强视觉重点。
+- **10 单元比例图标阵列**：仅当样本比例可直接映射为 10 个等分图标单元时偶用。
 
-【Color Palette】Background #FDFAF5: fill the full slide while retaining the warmth of paper; primary text #56687A: use for all long-form text instead of pure black; title #44712E: use for slide titles, section labels, bold emphasis, and dark result bars; primary accent #F5987E: use only for short divider rules, chapter numbers, step numbers, and key figures; supporting green #D7EBCE: use only as fills for list items, table rows, or title panels; supporting pink #F9DED8: use only for chapter circles, case-study top bands, or alternating rows. Fix the chart series to #44712E, #F5987E, and their light variants #D7EBCE and #F9DED8. Do not create a separate red/green convention for positive and negative values; use #F5987E for both, with ↑/↓ and text indicating direction. Use no more than two hue families per slide (green + coral); never flood an entire slide with the accent color.
+### 标志组件（单页上限）
 
-【Layout Skeleton】Source-deck facts: 612×792 pt portrait Letter, with a 17:22 aspect ratio and standard margins of approximately 48 pt. Most content slides place a 25 pt claim title at the upper left, followed by a coral rule approximately 50×4 pt; the coral chapter number sits at the upper right, double angle brackets at the lower left, and “Short Document Name｜Page Number” at the lower right. Content typically uses two unequal columns, read left to right and then downward. Cover/chapter slides use only a giant pale-pink circle + a person or botanical illustration + a pale-green title panel at the bottom. For 16:9 adaptation: retain the left margin, short rule, upper-right chapter number, and footer; change the columns to approximately 45:55, use a horizontal photo band across the upper 35%–40%, enlarge the chapter slide’s large circle and shift it left, and convert the pale-green title panel into a wide lower-left band rather than stretching the portrait composition.
+- **珊瑚橙短粗线**：每页标题下方至多 1 条，宽度约为标题大写高度的 2 倍。
+- **浅绿 / 浅粉列表条**：每页 `3–6` 条，仅用于并列步骤、对比条目或方法清单。
+- **扁平人物 / 植物插画**：每页至多 1 组，贴合画布边缘或留白区放置，不遮挡正文。
+- **深绿结果条**：每页至多 1 条，仅用于「结论 + 关键变化数值」。
+- **写实人物情境照片**：全套至少包含 1 张真实人物情境照片，仅用于导入页顶部全宽横幅或案例开篇独立矩形框，不用抽象渐变或纯插画替代。
 
-【Typography】Source-deck font facts: the PDF embeds the slab-serif family Community Slab (Regular/Semibold/Italic) and the sans serif family Community (Light/Semibold); however, the reference output is entirely sans-serif with extra-bold black titles — the reference image wins: body, titles, numbers, and navigation all use the sans family (render with {latin: Liter, ea: MiSans}, titles and figures bold). Body text 11.5 pt = 1x, slide titles 25 pt ≈ 2.2x, information statements 15–17 pt ≈ 1.3–1.5x, large figures 40–48 pt ≈ 3.5–4.2x, chapter numbers approximately 105 pt ≈ 9x, and footers 8 pt ≈ 0.7x. For 16:9 adaptation: on a 960×540 canvas, use 16–18 pt body text, 34–40 pt slide titles, and 56–72 pt large figures; preserve the scale ratios and the all-sans weight hierarchy. Set English titles in sentence case, never all caps; bold only the conclusion within a sentence, and italicize quotations.
+## 六、禁用项
 
-【Chart Language】Elements used in the source: bar charts with few bars, single-diagonal relationship diagrams, funnels, circular-arrow diagrams, proportional icon arrays, comparison matrices/tables, and KPI result bars. Signature: Pair each chart with a one-sentence rule on the same slide: place the chart within a pale-green or pale-pink field, and label the conclusion directly beside the relevant line, bar, or region rather than creating a separate large legend. Signature: All quantified case-study outcomes belong in a dark-green result bar: white explanatory text + a large coral figure, with body content avoiding emphasis at the same level. Signature: Use proportional icon arrays only occasionally, and only when the sample is small enough for a proportion to be read directly from 10 units.
+- 禁止将照片作为文字底图或加半透明遮罩后在照片上叠字。
+- 禁止把浅绿、浅粉列表条泛化为无明确分类功能的卡片网格。
+- 禁止在页面中散落彩色小图标（图标必须置于白色圆形底槽内或绑定列表项）。
+- 禁止让界面截图的原生杂色溢出并破坏全套绿 + 珊瑚橙色彩秩序。
+- 禁止用 `#F5987E` 珊瑚橙排布长段正文或铺设整页背景。
 
-【Signature Components】Coral short rule: use it once beneath the title, at a width approximately 2 times the title’s cap height; pale list panels: use only for parallel steps, comparison rows, or tool items, 3–6 per slide—this is a narrow exception to PART A’s prohibition on default cards; flat person/botanical illustrations: use them to turn abstract claims into situations, no more than one group per slide, positioned against the slide edge or in open space without covering body text; dark-green result bar: use only for “result + key change,” no more than one per slide. Photography is a hard requirement: include at least one real contextual photograph of a person in the deck, used only as a full-width top band or standalone rectangle on an introduction slide or at the opening of a case study. Do not replace it with an abstract gradient or an illustration-only treatment.
+## 七、典型页型与密度基线
 
-【Prohibited】Do not use a photo as a text background or add a mask with overlaid text; do not generalize pale-green/pale-pink panels into a card grid with no information function; do not scatter colored icons—icons must sit inside white circular wells or be bound to list items; do not allow the native colors of embedded interfaces/screenshots to spill into the global palette; do not use coral orange for long passages of body text or as a full-slide background.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 编辑型论点页 | 单一结论 + 阐释 + 机制图 | 标题 `15%` / 不等宽双栏 `55%` / 边缘插画或图 `30%` | `3–5` 块 | 短粗线、页脚、边缘插画 | 多指标仪表盘 |
+| 数据论断页 | 单一大数字或单张主图支撑结论 | 标题 `15%` / 主证据 `45%` / 解读 `30%` | `2–4` 块 | 大数字、浅色图表底域 | 多张小图并排 |
+| 列表 / 工具页 | `3–6` 条并列步骤、优势或方法 | 标题 `15%` / 纵向列表或矩阵 `70%` | `3–6` 条 | 浅色列表条、白圆底槽图标 | 长篇公式推导 |
+| 照片导入页 | 人物情境 + 一句话导入 | 顶部横幅图 `40%–48%` / 标题与正文 `40%` | `2–3` 块 | 全宽照片横幅、短粗线 | 高密度数据表 |
+| 案例实证页 | 问题—方法—结果链 | 浅粉顶带或图 `20%` / 双栏正文 `50%` / 结果条 `30%` | `4–6` 块 | 设备图或照片、深绿结果条 | 无量化结果的叙事 |
 
-【Slide Types and Layouts】Editorial argument slide｜one judgment + explanation + diagram｜title 15% / unequal two-column body 55% / marginal illustration or figure 30%｜3–5 blocks｜short rule, footer, marginal illustration｜not suitable for a multi-metric dashboard.
-Data-claim slide｜one large figure or one primary chart supports the conclusion｜title 15% / primary evidence 45% / explanation 30%｜2–4 blocks｜large figure, pale chart field｜not suitable for several small charts side by side.
-List/tool slide｜3–6 peer-level steps, benefits, or methods｜title 15% / vertical list or matrix 70%｜3–6 blocks｜pale list panels, icons in circular wells｜not suitable for a long derivation.
-Photo-led introduction slide｜human context + one-sentence lead-in｜photo 40%–48% / title and body 40%｜2–3 blocks｜full-width photo band, short rule｜not suitable for data-dense content.
-Case-evidence slide｜problem—method—result chain｜pale-pink top band or photo 20% / two-column body 50% / result bar 30%｜4–6 blocks｜device image or photo, dark-green result bar｜not suitable for a story without verifiable outcomes.
-
-【Density Baseline】Portrait argument slides in the source typically contain 3–5 evidence/explanation modules, list slides 3–6, and case-study slides 4–6; most slides contain 0–1 primary chart and never form a multi-chart dashboard. Label values bar by bar only in sparse bar charts with approximately 3 bars; label only the key regions and endpoints in relationship diagrams. For new 16:9 decks, use 2–4 modules per slide; keep each explanation block to roughly 40–90 characters’ worth of content, adjusted to an equivalent length in the working language. If a case study exceeds 4 blocks, split it into separate “Method” and “Results” slides. This overrides PART A’s prohibition on empty regions: continuous paper-white space is allowed beneath the title, around illustrations, and above the footer, but never reserve an empty container.
+- **密度与留白基准**：
+  - 16:9 新建页面每页放置 **`2–4` 个独立模块**，每页 `0–1` 张主图（不拼多图看板），每段文字说明控制在 **`40–90` 字**；若单个案例超过 `4` 个模块，拆分为「方法页」与「结果页」两页呈现。
+  - 仅在约 `3` 根柱子的稀疏柱形图中逐柱标值，关系图只标注关键区域与端点；允许在标题下方、插画周围与页脚上方保留连续 `#FDFAF5` 纸白留白，但严禁预留空容器框。

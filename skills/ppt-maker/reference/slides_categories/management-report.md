@@ -1,38 +1,37 @@
-# Management Reporting
+# 管理汇报场景指南
 
-## Clear and direct content; no empty talk
+**适用范围**：周期工作汇报（周报/月报/季报/年报）、经营复盘、项目进度追踪、OKR 复盘与管理层决策简报。
 
-- A manager who flips through the whole deck reading only the page titles should grasp how the period went, why, and what is being asked — the title itself states a status or conclusion, such as "Q2 revenue reached 92% of target; the shortfall comes from North-region renewals," rather than a section label like "Business Performance Report."
-- Open the first page and know how the period went overall: besides the title, the cover presents the single most critical status line of the whole deck — fulfillment rate of core metrics, a red/green/yellow traffic-light overview, or the biggest gap.
-- Information is truthful and never fabricated: user-provided numbers and facts are neither exaggerated nor selectively clipped; any baseline that exists in the material travels alongside the results, and anything not in the material is not invented on the user's behalf; use numbers, charts, and tables flexibly to present key information.
-- Professional wording that fits the user's identity: no layman's language, and no one-size-fits-all generic business-speak.
-- For live reporting, click-triggered animations may progressively present “status → cause → action,” “issue → owner → deadline,” or before-and-after changes, but core metrics, current status, and items requiring confirmation must remain directly visible.
+## 一、结论先行与结果问责结构
 
-## Visualize information with structural diagrams
+1. **翻看标题即掌握全局**：管理层翻阅整套文稿时，仅读每页主标题就应看清「本期做得怎么样、偏差出在哪里、需要拍板什么」。每页主标题必须是**完整状态或结论判断句**（例如「Q2 营收达成目标 92%，缺口集中于华北区续约延迟」），不使用「业务运行情况汇报」等空泛标签。
+2. **首屏定调、开门见山**：第一页除主标题外，直接呈现全套最关键的总体达成状态行——核心指标完成率、红黄绿项目状态总览或最大偏差缺口，不设空洞装饰封面。
+3. **标准管理汇报叙事链**：
+   - **总体达成结论总览**（首屏一句话总判断 + `3–5` 项核心指标目标与实际对比）
+   - **核心指标对比**（每项指标同时呈现「目标 / 实际 / 达成率」，并就地说明原因、影响或下一步动作）
+   - **结构拆解与偏差定量归因**（缺口拆解为具体驱动因素，各因素贡献之和与总缺口一致，不留未解释余项）
+   - **项目红黄绿状态追踪**（固定三件套：「状态灯 + 进度与里程碑证据 + 含责任人与截止日期的纠偏动作」，红灯项缺恢复计划视为缺陷）
+   - **资源与成本效率**
+   - **下期行动承诺**（每项承诺写明责任人、截止日期与预期量化效果）
+   - **需管理层决策与支持事项**（逐条列出拍板事项、备选方案与延迟后果，结尾落于决策请求，不设孤立「谢谢」结尾页）
+4. **现场汇报动画**：现场汇报可按需使用点击触发动画（见 `reference/animation-tokens.md`）分步展开「状态 → 原因 → 动作」「问题 → 责任人 → 截止日」或改造前后对比，但核心指标、当前状态与待拍板事项须保持直接可见。
 
-**Progress, data, responsibilities, risks, and dependencies are the core relationships of a management report — extract the various relationships from the content and express them with structural diagrams and frameworks.**
+## 二、实事求是与结构化呈现
 
-## Key Requirements
-1. Create a top-tier visual experience: treat every detail of typesetting, fonts, and colors with care, crafting it like a work of art.
-2. Unless the user explicitly requests it, **strictly forbid using rounded rectangles or rectangular cards** to build hierarchy or alignment: line segments, whitespace, and font/size differences are better solutions.
-3. Unless no other layout is available, forbid evenly divided compositions; do not default to one-third splits, four-way splits, or 2×2 matrices — including three-part formulas such as "three columns + title + conclusion."
+1. **信息真实、口径一致**：如实呈现用户提供的数字与事实，不夸大亮点也不选择性裁剪不利数据；材料中已有基线或历史同期数据的须与当期结果同行对比，缺失数据如实标注待补或内部估算，**严禁编造数字**。
+2. **用结构图呈现管理关系**：进度里程碑、跨部门依赖、职责分工、风险矩阵与偏差瀑布归因，优先用原生形状与线条绘制清晰的结构图（可用预设形状见 `reference/shapes.md`），避免纯文字长列表。
+3. **图表去默认化与图文分区**：
+   - 去除默认图表外框、立体阴影与冗余网格线；关键指标用大号数字直标，折线图预测段用虚线标明「计划 / 预估」并标注拐点原因。
+   - 图表与解读文字严格分区，不叠压、不交错；资料来源与统计口径统一置于页面底部固定角落。
+   - 表格保留清晰表头、细水平分割线与右对齐数字，不用高饱和色块铺满整行。
 
-## Visual References
+## 三、默认模式防护
 
-1. Fonts split into families: display type and body type have a clear division of labor (different weights of the same sans-serif family, or sans-serif titles paired with another family for body text); hierarchy is built on font-size and weight ratios; functional text such as numbering, labels, and footnotes is uniformly set small in caps / with added letter spacing; font sizes flex with content volume while the hierarchy ratios stay unchanged.
-2. Fonts and the color scheme must be matched and harmonious; reference each other when designing.
-3. Information-position discipline: conclusion/title → fixed title position; evidence (charts, numbered cards, photos) → a fixed area in the right column or lower half; measurement basis, sources, footnotes → small type in a fixed corner.
-4. De-default charts: remove axes, grids, legend boxes, and default colors; reassign all series colors to same-family shades; bars are flat and rounded, with no stroke and no shadow; data labels keep only key points or move to the text column; key metrics are marked directly with big-number callouts; charts and interpretive text are strictly zoned — no overprinting, no interleaving.
-5. Encourage using rich SmartArt to improve information efficiency and convey professionalism.
-6. Unified corner radius and texture: all rectangular components (cards, panels, photos, bar tops) share one corner-radius scale with no mixing throughout the deck; flat, no drop shadows, no 3D, no gradient text; atmospheric layers such as grain or light flares, if used, stay low-intensity, fixed in position, and beneath the content.
-7. Motifs run through the whole deck: establish 1–2 visual motifs (numbered badges, connecting dashed lines, decorative shapes, etc.) and reuse their variants across page types; when a page lacks a visual anchor, reuse a motif first instead of introducing new elements.
+1. **不使用默认圆角卡片墙**：除非用户明确要求，不用圆角矩形卡片堆砌内容，依靠对齐栅格、细分割线、留白与字阶建立秩序（信息型状态条与决策框除外）。
+2. **不机械均分构图**：不默认套用「标题 + 三等分列 + 底部总结」的固定模板，根据指标与项目数量合理安排主次比例。
+3. **克制装饰元素**：全套统一圆角尺度、线条粗细与状态语义色（状态灯仅用于表达正常/预警/滞后，不作无关装饰），不使用投影、渐变或花哨剪贴画。
 
-### Color Palette Reference
+## 四、视觉系统与字体衔接
 
-**Colors expected in spirit, unexpected in choice**:
-- Reject the most common, most mediocre formulaic palettes of each scenario (Office default blue, tech blue-purple gradients, promotion-season red-and-gold, gray-blue template colors, etc.); suggested palettes for some scenarios:
-    * Operations/finance/board reporting: off-white #F7F3E8 base + ink green #123B2F + brass #B08D3E; or light stone #E7E2D8 base + deep navy #16283C + copper orange #C0652B; or ink black #1A1A2E base + brass #B08D3E + off-white #F7F3E8.
-    * Business operations review (retail/manufacturing/consumer/supply chain): warm white #F8F5EF base + wine red #5E1F2D + beige gold #D8C3A5; or off-white #F6EFE2 base + ink green #1E3B33 + terracotta #C15F3C; or light steel #C3CCD4 base + deep blue-gray #1F3240 + signal yellow #F0A202.
-    * Internet/tech/growth monthly reports: cool white #F4F7F6 base + graphite gray #2B2D42 + pine green #4C7A5A; or mist white #EDF1F7 base + deep indigo #1C2B5A + sky azure #4E9FE6; or ink black #101418 base + celadon green #3FA68C + cool white #F4F7F6.
-    * HR/administration/government-affairs reporting: warm white #FAF6EE base + ink purple #3D2C4F + cream yellow #F2C14E; or paper white #F7F3E8 base + pine green #2F5233 + apricot yellow #E8B54A; or off-white #F6F4EF base + deep navy #1B2A4A + silver gray #AEB4BC.
-- Align background colors toward something more stable and restrained, e.g.: warm white #F7F3E8, light stone #ECEAE4, mist gray #E9E7E2; section/accent pages may use deep ink blue #16283C or ink black #1A1A2E.
+- **内置设计系统**：可调用 `ppt_themes(designSystem="work")` 查看六套工作汇报预设（`blue-flame-brand` 蓝焰品牌、`electric-violet-business` 电紫商务、`moon-white-imagery` 月白影像、`sky-blue-wayfinding` 天蓝导视、`warm-clay-works` 暖陶工坊、`warm-jade-annual-report` 暖玉年报），也可按需选用 `design_system/consulting/*` 主题。
+- **字体配对**：理性无衬线字体与列对齐数字搭配，具体字表见 `reference/fonts.md`。

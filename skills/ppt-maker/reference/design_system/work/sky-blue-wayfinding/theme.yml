@@ -1,7 +1,7 @@
 # 由 design.md（PART B）手工提炼。字号：源画布 720×405pt（body 8–9/密，sparse 11–12；标准题 ~18；关键数 12–14；
 # 脚注 ~6；章节卡 ~28），design.md 未给 960×540 等效值 → 不写 fontSize。
 # 正/负色继承 PART A（源无稳定红绿）：负值用 $navy/括号/下降条表达。featuregreen/featurepurple 仅专题页局部。
-name: Sky Blue Wayfinding · Work STYLE DESIGN SYSTEM
+name: 天蓝导视 · 工作设计系统
 colors:
   background: '#FFFFFF'   # 正文与表格主底
   panel: '#C2E6FF'        # 淡天蓝区块底：右侧解释面板/整片数据区/章节过渡（非全篇底）；图表对比系列

@@ -1,72 +1,83 @@
-# Ebony Ledger · Finance STYLE DESIGN SYSTEM
+# 乌木账本 · 金融设计系统
 
-**Full creative commitment**: apply your complete creativity and imagination, treating every page as an independent, complete design work worthy of scrutiny. Structure, composition, charts, imagery, and visual narrative must be content-driven — never fall back on default layouts.
+## 一、风格定位与核心纪律
 
-**No AI slop**: no low-judgment, templated, decoration-stacked AI default output, including unjustified card arrays, evenly split grids, gratuitous blue-purple gradients or glassmorphism, icon walls, hollow oversized type, repeated skeletons, and visual gimmicks unrelated to the content. Every page must show clear design judgment with a basis in the content.
+- **一句话风格定位**：沉稳克制的机构年报气质——纯白画布搭配黑色顶部骨架线、青绿数据视觉与陶红结论倍数组件，中高信息密度中保留刊物级呼吸感。
+- **论证与证据纪律**：
+  - 全套按论点驱动推进：交易型文稿沿「执行摘要 → 投资亮点 → 目标与市场 → 业务与财务诊断 → 估值与回报 → 风险与缓释 → 决策请求」展开；研究展望沿「核心立场 → 实证论据 → 情景分析 → 配置建议」展开，结尾必须落到明确的决策建议或配置立场（不设「谢谢」结尾页）。
+  - 正文主标题必须是**完整投资判断句**（直接陈述结论，如「产能稀缺将推动该资产估值重定价」），配一行说明覆盖范围与阅读口径的副标题；章节过渡页可用主题名作主标题、论断句降为副标题，续页可直接以图表标题起头。
+  - 所有数字必须标明单位、时间截点与统计口径，估算值须显式标注；回报率统一以情景区间（悲观/基准/乐观及驱动假设）呈现，估值结论须配敏感性分析与可比公司/先例交易/DCF 交叉锚定；每条风险须配对缓释措施与责任人。
+  - 底部固定「左侧短运行标题 + 细竖线 + 右侧页码」，并注明数据来源与统计口径；仅按顺序通读全部页面标题，应能听出完整的投研论证链。
+- **默认模式防护**：
+  - 不使用圆角矩形或默认信息卡片（功能性假设框、状态标签与引文框除外），依靠顶部粗黑线、细分割线、留白与衬线/无衬线对比建立秩序。
+  - 图表背景保持透明或与画布同色，数值直接标注在柱顶、节点与倍数箭头旁，不依赖图例框推算结论。
 
-**Landscape delivery**: the final presentation is uniformly 16:9 landscape. Portrait or non-16:9 source material serves only as style observation and must be recomposed into 16:9 landscape — the original canvas ratio must not be carried over directly.
+## 二、调色板
 
-**Layout coordination**: style.md governs the final style rules (fonts / colors / components / chart language / prohibitions); the "layout / visual task" line that 用户任务简报 gives for each page governs that page's content structure, primary anchor, and reading order — both are binding execution specs. Layout intent follows the 用户任务简报的任务行 first; final visuals follow style.md.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 画布主背景 | `#FFFFFF` | 全套统一纯白背景，不设深色满版页 |
+| 正文与骨架主色 | `#000000` | 全部主标题、正文、坐标轴基线与顶部内缩粗横线 |
+| 主强调青绿 | `#4C9F8B` | 当期数值、主基准情景与领先项，**单张图表占比不超过 `1/3`**，兼作正向语义色 |
+| 辅助深青绿 | `#1B5E5C` | 图表次系列与起始基准值 |
+| 结论倍数组件陶红 | `#A95228` | 仅用于变化倍数数字、斜向箭头与封面要点短竖线，**严禁作大色块或负向警示色** |
+| 结构历史灰 | `#CACED7` | 历史周期柱条与对照基准 |
+| 标注底板浅灰 | `#E4E4E4` | 图表旁标注底板与周期区间背景带 |
+| 负向语义暖棕 | `#C39D78` | 仅在确需正负向对比编码时与 `#4C9F8B` 配对使用 |
 
-## PART A — Category Baseline (General Minimum)
+- **单页色相上限**：每页至多使用 **2 族彩色色相**，严禁用强调色铺满页面。
 
-Institutional-grade investment research presentations, benchmarked against top-tier fund research reports, due diligence, and strategy outlooks (bulge-bracket bank and sovereign wealth fund standards). Chart-heavy, text-dense, more report-like than consulting decks: arguments are carried by Excel-style financial model tables (three-statement models, scenario analyses, sensitivity grids). Every number traceable, every assumption explicit, every conclusion actionable.
+## 三、版式骨架与 16:9 适配
 
-Content and layout:
-1. Thesis-driven structure: deal decks run "Summary → Investment highlights → Target/Market → Business plan/Financial diagnostics → Valuation and returns → Risks and mitigants → Decision request"; research outlooks run "Core stance → Evidence → Scenario analysis → Allocation recommendation". The ending must land on an explicit decision or stance.
-2. Tables are the protagonist: valuation ranges, comparable companies, three financial statements, scenario analyses, sensitivity grids, with Excel financial-model row/column discipline (assumption columns, driver rows, and check rows clearly distinguished); charts serve the numbers (football-field valuation charts, IRR bridges, waterfall attributions, scenario fan charts) and are never decorative.
-3. High but ordered density: multi-column layouts with clear information hierarchy; each page answers one investment-committee question; density comes from evidence modules, not walls of text.
+- **标准画布与顶部横线**：在 `960×540`（16:9）画布上，左右保持稳固安全边距，页面顶部内缩放置一条宽约画布 `80%` 的黑色水平粗线作为页眉锚点（不设面包屑或顶部导航栏）。
+- **16:9 区域分配与阅读动线**：标题区占顶部 `14%–17%`，主体区占约 `76%`（单栏或 `48:48` / `5:7` 双栏，窄槽距分隔），页脚占约 `5%`（左侧短运行标题 + 细竖线 + 右侧页码）；阅读顺序为「自上而下、自左向右」。
+- **封面专属构图**：顶部黑线左端内缩至画布宽约 `31%` 处，主标题采用两级衬线字阶，下半屏放置由 `#A95228` 陶红短竖线引导的核心要点列表。
 
-Visual style:
-1. Aesthetic: restrained, authoritative, compliance-clean. No lifestyle photography, no decorative icons, no marketing superlatives.
-2. Typography: use serif for titles when institutional gravitas is needed; sans serif for table body text, chart labels, and all numerals; numbers are always column-aligned.
-3. Color: a conservative institutional palette — navy/charcoal structural colors, one restrained accent (e.g., gold or signal blue) reserved for key figures and recommended actions; positive/negative signs use one consistent red-green pair, expressing financial meaning only.
-4. Graphics: thin table rules, precise vector chart lines, fine connector lines on bridge charts; no 3D, no shadows, and gradient fills are not a routine chart language.
+## 四、字体与字阶
 
-Structure and discipline (distilled from the artifacts we consider benchmarks):
-1. Every body-page title must be a complete investment assertion (e.g., "This asset will reprice on capacity scarcity" — not "Market overview"), with a one-line subtitle stating scope and how to read the page.
-2. Every number carries unit, as-of date, and basis; estimates must be labeled (illustrative / internal estimate); no bare numbers.
-3. Returns are given only as scenario ranges (bear/base/bull, with probabilities or driving assumptions) — never a single-point IRR; any valuation conclusion must be paired with a sensitivity table.
-4. Assumptions must be made explicit in boxes, placed on the page where the conclusion depends on them; hidden assumptions are treated as defects.
-5. Risks and mitigants appear in pairs (risk → probability/impact → mitigant → owner/status); a page with risks but no mitigants is a defect.
-6. Valuation pages must be anchored: comparable companies, precedent transactions, or a DCF cross-check — a multiple without a reference set is not evidence.
-7. Parallel evidence runs in 2–3 equal-width columns; numbered arguments each carry a one-line bolded claim plus one short proof sentence.
-8. Chart annotation discipline: data labels attached to marks, bridge-chart connector blocks labeled block by block, forecast segments dashed, key drivers named inside the chart; charts may not rely on legends alone.
-9. The ending must land on a decision or stance: items submitted for decision (approve / reject / conditionally approve) or an explicit allocation stance (overweight / underweight / range), with a to-do list and timeline — never close with a thank-you page.
+- **字体组合**：主标题与结论倍数字采用优雅轻字重衬线体 `{latin: Unna, ea: 思源宋体}`；正文、图例、坐标轴标签与页脚采用现代无衬线体 `{latin: Liter, ea: MiSans}`。
+- **字阶比例**（`960×540` 画布下以正文 `14–16pt` 为 `1x` 基准）：
+  - 核心结论倍数与大数字：`2.2–2.8x`（`32–44pt`，衬线体，克制字重）
+  - 页面主标题：`1.8–2.2x`（`26–34pt`，衬线体，克制字重）
+  - 模块与图表小标题：`1.1–1.25x`（`16–19pt`，衬线体）
+  - 正文与数据标签：`1x`（`14–16pt`，无衬线 Regular/Medium）
+  - 底部来源与页脚：`0.65–0.75x`（`10–12pt`，无衬线 Regular）
 
-Default baseline (内部设计沉淀; PART B may override): numbers first — key metrics (amounts / growth rates / multiples) must be set larger than body text and presented standalone, immediately adjacent to unit and basis; keep at least one class of high-density financial table (three statements / comps / sensitivity), with right-aligned numbers, thousands separators, and negative-number conventions unified deck-wide; positive/negative semantic colors fixed — up/positive and down/negative each use one fixed color that never changes across the deck; forecast and history must be visually distinguishable (dashes / light tints / hatched bands) and labeled with the basis; every page carries source, basis, and time range in small gray type at the page bottom — numbers without sources are not allowed in the main visual area; a single temperament per deck (dark navy/charcoal with metallic accents OR traditional white ground with blue-gray) — pick one per deck.
+## 五、图表语言与标志组件
 
-Density anchor: each style's specific floor (evidence modules per page, chart count, annotation habits) follows the 【Density Baseline】 reverse-engineered from that style's source material — this baseline imposes no uniform numbers.
+### 图表语言
 
-### Global Prohibitions
+- **历史灰 + 当期青绿条形 / 柱形图**：历史柱条用 `#CACED7`，当期或主情景柱条用 `#4C9F8B`，离散柱条逐柱直接标值。
+- **陶红斜箭倍数标注**：每张图表至多使用 `1` 次大号 `#A95228` 陶红变化倍数配黑色斜向箭头或括号，直观提取增减幅度。
+- **简洁折线与虚线预测**：折线图仅标注首尾端点、拐点与对比结论；预测增量使用 `#4C9F8B` 青绿虚线描边，衰退期或说明区间使用 `#E4E4E4` 浅灰垂直带。
+- **同尺度 `2×2` 小多图矩阵**：多角度交叉印证同一结论时可排布 `2×2` 小多图，每张小图保留独立三层图题。
 
-1. **No default cards**: unless the user explicitly requests it, never use rounded rectangles or rectangular cards to build hierarchy or alignment — containers that serve an information function (status lights, assumption boxes, quote frames) do not count as cards. Rules, whitespace, and differences in type size and weight are the better tools.
-2. **No evenly split compositions**: unless no other layout is truly available, do not default to three-way splits, four-way splits, or 2×2 matrices — even splits must be justified by content structure (three scenarios naturally take three columns; frameworks explicitly named by the content are exempt).
-3. **No unjustified AI color schemes**: institutional palettes specified in the content are exempt; what is banned are bland, common, unjustified default colors — blue-purple gradients, cyan-purple neon, rainbow flares, glass cards, glowing borders.
-4. **No elements that clash with the overall style**: nothing outside the style system may appear — for example, rounded icons or rounded rectangles in a sharp style.
-5. **Transparent chart backgrounds**: transparent or the page background color, except reverse-white treatments on dark grounds.
-6. **Avoid large blank areas**: keep reasonable density in the body area; padding out or diluting content into sparse pages is treated as a defect. Whitespace for breathing, grouping, and rhythm is allowed — form follows content; never stuff material in just to fill the page.
+### 标志组件（单页上限）
 
-## PART B — Signature System (this template's signature; where it conflicts with PART A, this section governs)
+1. **顶部内缩粗黑线**：每页固定 `1` 条，贴合顶部安全边距内侧。
+2. **三层图表标题组**：每张图表标配「无衬线黑色图表编号 + 衬线图表主标题 + 小号统计口径行」。
+3. **陶红结论倍数字**：提取变化幅度，每图至多 `1` 处、每页至多 `2` 处，紧贴斜箭或括号放置。
+4. **浅灰证据底板**：`#E4E4E4` 直角底板承载基准值或小结，每页 `0–2` 块，仅贴靠图表边缘。
+5. **极简页脚**：每页 `1` 组，左侧短运行标题与右侧页码分居两端。
 
-One-line style signature: a calm institutional-annual temperament — pure white ground with a black skeleton, teal-green data, and terracotta conclusions; medium-high density that retains magazine-like breathing room.
+## 六、禁用项
 
-【Color Palette】 Background #FFFFFF; primary body text and headings #000000 — black carries only text, baselines, and the top bar. Primary accent #4C9F8B for current values, main scenarios, or winning items, occupying no more than one-third of any single chart. Supporting #1B5E5C for secondary series or starting values. Conclusion color #A95228 reserved for multipliers, arrows, and short vertical ticks — never large color blocks. Structural gray #CACED7 for historical values; light gray #E4E4E4 for annotation plates and range bands. Chart series pick from #4C9F8B, #1B5E5C, #CACED7, #C39D78; when positive/negative encoding is truly needed, positive is #4C9F8B and negative is #C39D78 — #A95228 does not mean negative. At most two colored hue families per page; the iron rule is that the accent must never blanket the page.
+- 禁止使用深色满版页、深色章节页或大面积青绿色背景。
+- 禁止用藏青色或亮蓝色替代本系统的 `#4C9F8B` 青绿色。
+- 禁止使用粗重黑体（特粗无衬线）作页面主标题，须保留衬线轻字重刊物感。
+- 禁止把 `#A95228` 陶红色当成负向警示色（其角色是中性结论倍数强调）。
+- 禁止无数据语义的彩色装饰块，单图系列颜色不超过 `4` 种；慎用摄影或插画，严禁作整页背景。
 
-【Layout Skeleton】 Source facts: 612×792 US Letter portrait, 17:22; wide, stable margins on all four sides; a black horizontal rule placed inset at the top of the page, about 80% of page width. Body is single-column or 48:48 two-column with narrow, stable gutters; reading runs top-to-bottom, left-to-right. No navigation or breadcrumbs; the footer pairs a short running title at left with a thin vertical rule and page number at right. Overriding PART A: section pages may use the theme name as the main title, with the assertion demoted to a weaker subtitle; continuation pages may omit the page title and open with the chart head instead. Cover only: the top rule's left end is indented to about 31% of page width, the title uses two levels of serif, and the lower half page carries a key-point list marked by terracotta vertical ticks. 16:9 migration: unify finally to 16:9 landscape, keep the top bar, left alignment, and two columns, and recompose vertical chart groups into 5:7 or 6:6; the title area takes 14%–17%, the body area about 76%, the footer about 5%; long passages must be restructured.
+## 七、典型页型与密度基线
 
-【Typography】 Source facts: headings use the embedded serif SanomatTT-Light, with key numerals occasionally in its Medium/Semibold; body, legends, axis labels, and footers use the sans serif GuardianSansTT-Light, with labels in Medium/Regular. Page titles sit clearly above paragraph heads and chart titles but stay restrained overall; chart titles and paragraph heads are only slightly stronger than body. Key numerals may be raised to title level or slightly above when a conclusion genuinely needs focus; footnotes, axis labels, and footers recede noticeably. Conclusion numerals use serif; ordinary data labels use sans serif. Render with {latin: Unna, ea: 思源宋体} (serif titles and conclusion numerals) and {latin: Liter, ea: MiSans} (sans body/labels). In 16:9 landscape, keep the light weights and this relative hierarchy — do not carry over the source's absolute sizes or ratios.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 单栏论点 + 主图页 | 单一论点配合核心定量证据 | 上部论点 `30%` + 中部主图 `45%` + 下部阐释 `25%` | `3–4` 块 | 顶部黑线、三层图题、青绿当期值 | 四条平行并列结论 |
+| 错落双栏图文页 | 两组证据相互印证 | 约 `48:48` 双栏（允许纵向错落） | `4–6` 块 | 陶红倍数字、浅灰证据底板 | 连续长段纯文字 |
+| 多图交叉印证板 | 多维度同证单一结论 | 标题导语 `20%` + `2×2` 或一大两小图表组 | `4–6` 块（`2–4` 图） | 独立三层图题、直接标值 | 单一复杂因果链 |
+| 章节开篇页 | 开启新资产或专题章节 | 标题 `12%` + 立场背景 `28%` + 证据区 `60%` | `3–5` 块 | 顶部黑线、大号衬线标题、`1–2` 图 | 空洞口号标语 |
+| 纯论证收束页（偶用） | 总结投资立场或披露边界 | 单栏 `3–4` 段，宽约 `80%` | `2–4` 块 | 仅保留顶部黑线与极简页脚 | 高密度数字表格 |
 
-【Chart Language】 Actually used: horizontal ranking bars, standard/positive-negative/stacked columns, line charts, donut charts, big-vs-small circle comparisons, benchmark dashes, and range bands; tables are not used — when financial tables are required, inherit PART A. Signature: Historical bars are gray; current or main-scenario bars are teal-green; discrete bars carry direct value labels. Signature: Change conclusions use large terracotta multipliers with black slanted arrows or brackets — at most once per chart. Signature: Line charts label only endpoints, turning points, or comparison conclusions. Signature: Forecast increments use teal-green dashed outlines; recession periods or explanatory zones use light-gray rectangular bands. Signature: Parallel evidence may form a 2×2 small-chart matrix, each chart keeping its own chart number, serif chart title, and basis line.
-
-【Signature Components】 Thick black top bar: the header anchor, once per page, hugging the top margin only. Three-layer chart head: sans-serif medium-black chart number + serif chart title + small basis line — once per chart. Terracotta conclusion multiplier: extracts the magnitude of change, at most once per chart and twice per page, placed right next to the arrow or bracket. Light-gray evidence plate: carries benchmarks or summaries, 0–2 per page, hugging chart edges only. Minimal footer: short running title and page number at opposite ends, once per page.
-
-【Prohibited】 No dark full-bleed pages, dark section pages, or large teal-green backgrounds; no replacing teal-green with navy or bright blue; no heavy sans-serif page titles; no treating #A95228 as a negative-warning color; no colored blocks without data meaning and no more than four series colors. Use photos / illustrations cautiously, never as backgrounds.
-
-【Slide Types and Layouts】 Single-column argument + main chart ｜ one thesis with one core piece of evidence ｜ upper argument ~30%, middle main chart ~45%, lower explanation ~25% ｜ 3–4 blocks ｜ top bar, three-layer chart head, current value in teal-green ｜ not suited to four parallel conclusions.
-Staggered two-column text-image ｜ two sets of evidence explaining each other ｜ ~48:48 two columns, vertical offset allowed ｜ 4–6 blocks ｜ terracotta multipliers, light-gray evidence plates ｜ not suited to continuous long text.
-Multi-chart evidence board ｜ cross-validating one conclusion from multiple angles ｜ title and intro ~20%, body is a 2×2 or one-large-two-small chart group ｜ 4–6 blocks, 2–4 charts ｜ independent chart heads, direct value labels ｜ not suited to a single complex causal chain.
-Section opening page ｜ opening an asset or theme section ｜ title ~12%, stance and background ~28%, evidence area ~60% ｜ 3–5 blocks ｜ top bar, large serif title, 1–2 charts ｜ not suited to slogans only.
-Pure-argument closing page (occasional) ｜ summarizing a stance or disclosing boundaries ｜ single column of 3–4 paragraphs, ~80% wide ｜ 2–4 blocks ｜ top bar and footer only ｜ not suited to number-dense topics.
-
-【Density Baseline】 Source body pages carry about 230–438 English words, 3–6 evidence modules, 1–4 charts; narrative pages 300–440 words with 0–2 charts; multi-chart pages 230–350 words with 2–4 charts. For 16:9 multi-chart pages, recommend 3–5 modules, 2–4 charts, and 1–2 explanation blocks of 35–70 words/characters equivalent each; narrative pages use 2–4 text blocks of 60–100 words/characters equivalent each, with 0–1 chart. Discrete bars each carry a value label; line charts mark only key points. Place whitespace after titles, between chart groups, and above the footer. No uniform hard floor across page types.
+- **密度与留白基准**：
+  - 16:9 多图页建议配置 **`3–5` 个模块、`2–4` 张图表与 `1–2` 块说明**（每块 `35–70` 字）；纯叙事页配置 `2–4` 段文字（每段 `60–100` 字）与 `0–1` 张图表。
+  - 离散柱形图逐柱标值，折线图仅标关键点位；留白集中在主标题下方、图表组之间及页脚上方，不设全套统一硬性下限。

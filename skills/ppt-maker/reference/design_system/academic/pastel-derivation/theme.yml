@@ -1,6 +1,6 @@
 # 由 design.md（PART B）手工提炼。design.md 只给 1920×1080 源稿的绝对 pt（body 40、heading 74）
 # 与相对倍率，未给 960×540 等效值，故 textStyles 不写 fontSize。
-name: Pastel Derivation · Academic STYLE DESIGN SYSTEM
+name: 粉彩推导 · 学术设计系统
 colors:
   background: '#FFFFFF'   # 正文页底色（封面/章节页才可用低对比渐变）
   ink: '#172C34'          # 全部标题与可读文字

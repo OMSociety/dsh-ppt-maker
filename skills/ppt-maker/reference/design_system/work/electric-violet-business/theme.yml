@@ -2,7 +2,7 @@
 # 大数字 17–26/脚注 6–6.5），design.md 未给 960×540 等效值 → 不写 fontSize。
 # 单焦点紫：除中性色外每页只许一个色相；满铺紫仅章节页（正文页须有二元结构才可占 44%–56%）。
 # 正/负色继承 PART A（源无稳定 hex），不列入。
-name: Electric Violet Business · Work STYLE DESIGN SYSTEM
+name: 电紫商务 · 工作设计系统
 colors:
   background: '#FFFFFF'   # 正文页白底；兼暗底页反白标题字
   ink: '#121212'          # 白底正文与标题；兼封面/图主导页近黑底

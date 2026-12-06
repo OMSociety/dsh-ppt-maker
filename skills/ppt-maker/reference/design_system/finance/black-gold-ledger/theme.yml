@@ -2,7 +2,7 @@
 # 字号：design.md 明确给出 960×540 参考值（body 9–10pt、page titles 21pt、cover 36pt），区间取中值。
 # design.md 未给 render 字体对（仅描述「Source Han Sans 气质」），故 textStyles 不写 fontFamily，不编造。
 # 无红绿涨跌体系：金色=当期/关键值，铜棕=退出/风险，其余数据退入灰阶。
-name: Black Gold Ledger · Finance STYLE DESIGN SYSTEM
+name: 黑金账本 · 金融设计系统
 colors:
   background: '#FFFFFF'   # 白底证据页（约 3/4 页）
   darkbg: '#151515'       # 炭黑底：仅摘要/收尾行动页（约 1/4，非纯黑）

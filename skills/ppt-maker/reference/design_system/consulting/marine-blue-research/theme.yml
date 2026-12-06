@@ -1,6 +1,6 @@
 # 由 design.md（PART B）手工提炼。源画布 720×405pt 的绝对 pt（body 9–10、title 16 等）
 # 非 960×540 口径且文档未给等效换算，故 textStyles 不写 fontSize。
-name: Marine Blue Research · Consulting STYLE DESIGN SYSTEM
+name: 海蓝行研 · 咨询设计系统
 colors:
   background: '#FFFFFF'   # 内容页底色（图片页文字区也留白）
   ink: '#000000'          # 正文/轴

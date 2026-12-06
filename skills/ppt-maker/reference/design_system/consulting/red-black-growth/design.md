@@ -1,73 +1,81 @@
-# Red-Black Growth · Consulting STYLE DESIGN SYSTEM
+# 红黑增长 · 咨询设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-A professional, information-dense consulting presentation benchmarked against leading strategy firms (McKinsey/BCG), with the visual refinement of premium editorial design.
+- **一句话风格定位**：白底高密度增长咨询文稿，以近黑重字建立信息骨架、单一珊瑚红焦点锁定核心转折，用浅灰区块承载明细数据，以近黑反白结论带强力收束。
+- **论证与证据纪律**：
+  - 每页正文标题必须是**完整判断句**（占画布宽约 `90%`），其下紧跟一行范围或口径副标题；每页聚焦单一增长归因、漏斗转化或方案对比。
+  - 所有数字紧跟单位与统计口径，并在左下脚注标明来源；短篇幅报告直接从核心判断页切入，不强行增设独立封面、目录与章节页；仅按顺序通读全部页面标题，应能听出完整的增长推理主线。
+- **默认模式防护**：
+  - 全套保持纯正的无衬线现代排版与直角模块秩序（仅数据胶囊与流程单一中心红节点允许圆角），不使用深皇家蓝、衬线标题、投影、渐变、发光或 3D 效果。
+  - 柱形图与条形图直接在图形内部标注数值，不依赖独立图例框解释差距。
 
-Content and layout:
-1. Rich data visualization: Fill slides with sophisticated, precise charts (stacked columns, waterfall charts, line charts) and detailed data tables with complete rows and columns.
-2. Structured frameworks: Include strategy maps or 2×2 matrices built with fine, crisp lines.
-3. High information density: Use complex, multi-column layouts that resemble real business-analysis presentations, not cover slides dominated by empty space.
+## 二、调色板
 
-Visual style:
-1. Aesthetic: Balance technological sophistication with information density. Keep the presentation clean, clear, and authoritative.
-2. Typography: Use a bold sans serif for main titles; chart labels and numerical data use the same sans family.
-3. Color: Use a pure-white background and pure-black text; apply deep royal blue to charts and graphic elements, and distinguish hierarchy through multiple shades of gray.
-4. Graphics: Use fine borders for tables and precise vector lines for charts.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 画布主背景 | `#FFFFFF` | 全套统一纯白背景 |
+| 标题与大数字主色 | `#0F0605` | 极深黑棕，用于主标题、核心判断与大号指标数字 |
+| 正文与坐标轴 | `#454545` | 正文段落、坐标轴标签、对比柱条与流程连线（不作大面积背景） |
+| 主强调珊瑚红 | `#FF4D4D` | 核心转折点、领先项或流程中心节点，**每页至多 `1` 个大色块且面积不超过 `20%`** |
+| 证据砖浅灰底 | `#F6F6F6` | KPI 证据砖与常规模块底色，**单页占比不超过 `30%`** |
+| 细框灰 | `#DDDBDB` | 证据砖与表格的细边框 |
+| 副标题与页脚灰 | `#909090` | 副标题、图注与底部出处页码 |
+| 淡红强调底与框 | `#FFF1F1` / `#FED8D8` | 差异变化框或结果模块底色（**单页不超过 `15%`**）配 `#FED8D8` 细框 |
+| 窄结论带近黑 | `#1C0B0B` | 仅用于底部窄反白结论带或单一结果节点，**单页占比不超过 `8%`** |
 
-Structure and discipline (distilled from outputs recognized as benchmarks):
-1. Every content-slide title must be a complete assertion—a conclusion sentence—with a one-line scope/method subtitle beneath it explaining what the slide covers and how to read it.
-2. Every content slide must include a chapter breadcrumb/tab bar with the current section highlighted, so any standalone slide can be located within the overall narrative.
-3. Use one named analytical framework per slide, not a loose collage: a convergence-pressure bar, a phased timeline with a TODAY marker and stage gates, a three-scenario table (conservative/base/accelerated), a Five Forces diagram, a heat table, a difficulty × impact 2×2 with an observation zone, an upstream/midstream/downstream value chain, or a multidimensional profile matrix—select the framework to match the content.
-4. Present parallel evidence in 2–3 equal-width columns; number standalone judgments (1/2/3), each with a bold assertion line and one concise sentence of explanation.
-5. Chart annotation discipline: Put data labels directly on marks, add growth/level callouts (such as “+42% p.a.”), include a TODAY marker, use dashed lines for forecasts, and pair uncertain quantities with named monitoring indicators; never rely on a legend alone.
-6. Close most slides with a bottom synthesis strip (“How to Read This Slide” / “Profile Interpretation” / a one-sentence so-what) that converts the evidence above into a single takeaway.
-7. Fixed slide essentials: Place the source/footnote line at bottom left and the slide number at bottom right; never omit them or treat them as decoration. Generated decks must never include watermarks, confidentiality notices/stamps, copyright lines, or logo placeholders.
-8. Open with a one-slide executive summary plus a numbered, paginated contents page; close with numbered conclusions (claims, not summaries) plus an implications slide organized by reader type (for example, policymakers/operators/buyers), with each column ending in concrete actions.
-9. Every number must include its unit, time range, and measurement basis; express uncertainty through observable monitoring indicators, not hedging language.
+- **图表系列色**：固定使用 `#FF4D4D`、`#454545` 与 `#BDBDBD`（水平网格线用 `#E0E6F1`）。
+- **正负向与单页色相上限**：不设红绿正负对立色——`#FF4D4D` 仅代表战略强调与焦点，负向变化使用 `#454545` / `#BDBDBD` 配合箭头与文字说明；每页仅允许 **1 种非中性色相（珊瑚红）**，严禁用红色铺满整页。
 
-Default baseline (derived from the layout skill; PART B may override): Content slides use dense, multi-column layouts and must contain at least one complex chart or one multi-row, multi-column data table. Never use “one oversized sentence + a large empty field” as a content slide. Build framework diagrams (strategy maps/2×2/driver trees) with fine, crisp vector lines rather than stacked color blocks. Tables use fine borders without heavy fills. Limit each slide to ≤2 primary hues.
+## 三、版式骨架与 16:9 适配
 
-**Title read-through test**: Reading only the slide titles from beginning to end should reveal the complete story. If they do not read as a coherent sequence, the structure has not been established.
+- **标准画布与定位**：在 `960×540`（16:9）画布上，主标题距左 `5%`、距顶 `5%`（宽约 `90%`），副标题距顶 `11%`，正文内容区占纵向 `18%–88%`（左右安全边距各约 `5%`）。
+- **分栏与流向**：常见构图为「主证据 `60%` + 右侧解读 `40%`」或「输入 `30%` → 红色转化节点 `25%` → 结果 `30%`」的水平因果流（使用直箭头连接）。
+- **轻量导航与页脚**：不设顶部章节标签栏或面包屑，仅靠标题通读逻辑与右下两位「当前页 / 总页数」标示位置，左下固定资料来源（不加水印或保密章）。
 
-> Priority note: This section defines the minimum baseline for consulting use cases. Where the signature system below (PART B) conflicts with it, follow the signature system—especially for backgrounds, color, and typography. The typography and color guidance above applies only when the signature system is silent.
+## 四、字体与字阶
 
-### Global Prohibitions (Default AI Patterns · Mandatory)
+- **字体组合**：`{latin: Liter, ea: MiSans}`——全套统一现代无衬线字体（主标题与大数字使用 Bold/ExtraBold 特粗字重，解读文字使用 Regular）。
+- **字阶比例**（`960×540` 画布下以正文 `13–14pt` 为 `1x` 基准）：
+  - 核心论断与大指标数字：`2.4–3.5x`（`32–48pt`，Bold）
+  - 页面主标题：`约 2.8x`（`36–40pt`，Bold）
+  - 正文与节点说明：`1x`（`13–14pt`，Regular）
+  - 底部出处与页码：`约 0.88x`（`11–12pt`，Regular）
+- **排版细节**：阿拉伯数字紧跟单位不留多余空格，阶段编号统一写为两位数字 `01`、`02`，西文缩写全大写。
 
-1. **Do not default to cards**: Unless explicitly requested by the user, never use rounded rectangles or rectangular cards to create hierarchy or alignment—containers with a genuine information function (status indicators, assumption boxes, quotation frames) are not considered cards. Lines, whitespace, type size, and weight contrast are preferred.
-2. **Do not use equal-partition compositions by default**: Unless no other viable layout exists, do not default to three equal sections, four equal sections, or a two-by-two matrix. Equal partitioning must be justified by the content structure (three scenarios naturally warrant three columns; explicitly named frameworks are exempt).
-3. **Do not use unmotivated AI color schemes**: Institution-specific palettes defined in the content are exempt. What is prohibited is a generic, conventional, unsupported default palette—blue-purple gradients, cyan-purple neon, rainbow light effects, glass cards, and glowing borders.
-4. **Do not introduce elements that conflict with the overall style**: Never use out-of-style treatments, such as rounded icons or rounded rectangles in a sharp-edged design system.
-5. **Keep chart backgrounds transparent**: Use transparency or the slide background, except when reversing content out of a dark background.
-6. **Do not leave blank regions**: Leave no entire content region empty. Every planned area must be filled with real content; an unfilled region is the most serious form of visual roughness.
+## 五、图表语言与标志组件
 
-## PART B — Signature System (Distinctive Template Signature; This Section Overrides PART A in Case of Conflict)
+### 图表语言
 
-One-sentence style signature: A white-background, high-density growth-consulting deck that organizes evidence with near-black text and a single coral-red focal point, uses light gray to carry detail, and resolves the story with reversed text on near-black (based on a small 8-slide source sample).
+- **单点红聚焦簇状柱 / 条形图**：目标柱/条用 `#FF4D4D` 珊瑚红，其余对比项用 `#454545` 或 `#BDBDBD`，数值直接写入柱条内部。
+- **同尺度小多图 + 精确数值表**：对比多组对象时，上方并排同尺度小多图（一侧红灰高亮、一侧纯灰对照），下方衔接细线精确数值表。
+- **无投影淡红变化量框**：图表旁至多放置 `1` 个 `#FFF1F1` 淡红底（配 `#FED8D8` 细框）差异说明框，内含一行大号变化数字与一行简短归因。
+- **因果汇聚流与渐进阶梯图**：可用浅灰输入模块经细直箭头汇聚至单一红色转化节点再输出至淡红/近黑结果；或用四列等宽直角阶段块自左向右阶梯抬升展示四步路线图。
 
-【Color Palette】
-Background #FFFFFF: Fill the entire canvas. Primary text #454545: Use for body copy, axis labels, and connector lines, never as a large background. Title color #0F0605: Reserve for titles, assertions, and large numbers. Primary accent #FF4D4D: Use only for pivotal shifts, leading items, or central nodes; allow at most 1 large color block per slide, covering no more than approximately 20%. Secondary #F6F6F6: Use as an evidence background, limited to 30% of a slide; #909090: Use only for subtitles, annotations, and small footer text; #DDDBDB: Use only for fine borders; #FFF1F1: Use as a pale-red module background, limited to 15%; #FED8D8: Use only for pale-red borders; #1C0B0B: Use for a narrow conclusion strip or a single outcome node, limited to 8%. Chart series #FF4D4D, #454545, and #BDBDBD are for marks only; gridlines use #E0E6F1. Do not assign separate positive/negative colors: red indicates emphasis only; show negative direction with #454545 / #BDBDBD, arrows, and text. Allow only 1 non-neutral hue per slide; never flood the full slide with red.
+### 标志组件（单页上限）
 
-【Layout Skeleton】
-Source canvas: 13.333×7.5 inches, 16:9. Position the title 5% from the left and 5% from the top, at approximately 90% width; place the subtitle at 11% from the top. The content area spans 18%–88% vertically, with approximately 5% margins on both sides. Common structures are “primary evidence 60% + explanation 40%” and “input 30% + conversion 25% + outcome 30%.” Override PART A: Do not use chapter tabs/breadcrumbs. Use only read-through titles and a two-digit “current slide / total slides” indicator at bottom right for navigation; place the source at bottom left. Framework slides flow left → right with arrows. Do not create separate cover, contents, or section-divider slides for short reports; special slides in long reports inherit PART A.
+1. **珊瑚红焦点块**：承载本页唯一核心转折或主导结论，每页至多 `1` 个。
+2. **KPI 证据砖**：直角 `#F6F6F6` 底块配 `#DDDBDB` 细框，内含 `1` 个特粗数字与 `1–2` 行口径定义，每组 `2–5` 块。
+3. **反白结论带**：窄幅 `#FF4D4D` 或 `#1C0B0B` 水平横带配单句加粗白字，仅用于强力收束，每页至多 `1` 条。
+4. **数据胶囊**：浅灰底或红框短标签/比率胶囊，每页 `1–3` 个（为常规组件中唯一的圆角例外）。
+5. **细直连接箭头**：`#454545` 细直线箭头，仅用于因果与流程框架，严禁穿过文字。
 
-【Typography】
-Source-file facts: The entire deck is sans serif; all PPTX text runs use Liter, while the theme font is MiSans. The PDF primarily embeds Hiragino Sans GB W3/W6, with Arial Black for large numbers; export substitution is present. Prefer Liter; if unavailable, use MiSans or Hiragino Sans GB, overriding PART A’s serif titles. Body copy 8.5pt=1x, titles 24pt≈2.8x, major statements/numbers 20–30pt≈2.4–3.5x, footnotes 7.5pt≈0.88x. Set titles and numbers in extra-bold weight; use regular weight for explanations. Use Arabic numerals with units immediately following; format stage numbers as 01, 02, and set Latin abbreviations in uppercase.
+## 六、禁用项
 
-【Chart Language】
-Practical types: clustered column charts, clustered bar charts, and fine-rule data tables. Framework options also include arrow-based causal chains, convergence–release diagrams, stepped roadmaps, and KPI matrices. Signature: Use #FF4D4D for the target column/bar; use only #454545 or #BDBDBD for comparators; place values directly inside the columns/bars. Signature: For comparisons, use paired small multiples with the same scale, followed by a precise-value table; use red and gray on one side and gray only on the other. Signature: Place at most 1 shadow-free, pale-red delta box beside the chart, containing one line of large numerals and one line of explanation. Signature: Occasional pattern: Route light-gray inputs through straight arrows into a single red node, then into a pale-red or near-black outcome. Signature: Occasional pattern: Build a four-step roadmap from equal-width right-angled stage blocks that rise progressively, each with its own evidence box.
+- 禁止使用深皇家蓝、衬线标题、整页深色或红色满版背景、多色等权图表以及红绿涨跌编码。
+- 禁止使用圆角矩形（数据胶囊与单一中心转化节点除外）。
+- 禁止使用投影、渐变、发光与 3D 效果。
+- 无硬性要求时保持纯矢量图表与排版，慎用摄影照片或装饰插画。
 
-【Signature Components】
-Coral-red focal block: Carries the single core relationship; use at most 1 per slide. KPI evidence brick: A square-cornered #F6F6F6 background with a fine #DDDBDB border, containing one ultra-bold number and 1–2 lines defining its measurement basis; use 2–5 per group. Reversed-text conclusion strip: A narrow #FF4D4D or #1C0B0B horizontal strip with one bold white sentence. This overrides “most slides” in PART A: use it only for strong closure, at most 1 strip per slide. Data pill: A light-gray fill or red outline containing only a short label/ratio; use 1–3 per slide. This is the only standard exception permitting a rounded container. Connector arrows: Fine, straight #454545 lines used only in frameworks; never run them through text.
+## 七、典型页型与密度基线
 
-【Prohibited】
-Do not use PART A’s deep royal blue, serif titles, full-slide dark/red backgrounds, multicolor charts with equal visual weight, or green/red positive-negative encoding. Do not use rounded corners except for pills and a single central node. Do not use shadows, gradients, glows, or 3D effects. Use photographs/illustrations sparingly; without a hard requirement, keep the presentation purely vector-based.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 图表实证页 | 差异对比与定量归因 | `60%` 主图 + `40%` 解读，或双图下配数值表 | `4–6` 块 | 柱内直标值、淡红变化量框、结论带 | 纯定性机制描述 |
+| 输入—转化—结果流 | 定义迁移、因果链与资源映射 | 左 `30%` 输入 + 中 `25%` 红转化 + 右 `30%` 结果 | `7–10` 节点 | 红色焦点节点、直箭头、浅灰/淡红块 | 精确坐标数值读数 |
+| KPI 总览页 | 开篇核心立场或终局汇总 | 上 `25%` 大论断 + 下 `75%` 证据砖矩阵 | `5–8` 块 | KPI 证据砖、局部红字强调 | 冗长因果推理 |
+| 行动阶梯页 | 显式四步递进执行路径 | 四列各 `18%–20%`，自左向右阶梯抬升 | `4` 阶段 + `4` 证据框 | 两位阶段号、短箭头、底部成本带 | 无序并列分类 |
 
-【Slide Types and Layouts】
-Chart Evidence (occasional)｜Differences and explanation｜Approximately 60% chart + 40% explanation, or two charts above a table｜4–6 blocks｜Direct labels, delta box, conclusion strip｜Unsuitable for purely qualitative mechanisms.
-Input–Conversion–Outcome｜Definition migration, causality, or resource mapping｜30% input on the left, 25% red conversion in the center, 30% outcome on the right｜7–10 nodes｜Red focal point, straight arrows, light-gray/pale-red modules｜Unsuitable for precise coordinate reading.
-KPI Overview (occasional)｜Opening position or final synthesis｜Large statement in the upper approximately 25%, matrix in the lower approximately 75%｜5–8 blocks｜KPI evidence bricks, selective red text｜Unsuitable for extended causal reasoning.
-Action Staircase (occasional)｜An explicit four-step sequence｜Four columns at 18%–20% each, rising from left to right｜4 stages + 4 evidence boxes｜Two-digit stage numbers, short arrows, bottom cost strip｜Unsuitable for unordered categories.
-
-【Density Baseline】
-Do not impose a single hard minimum across the full deck. Chart slides contain 1–2 charts and 3–5 explanation/conclusion blocks; label every column/bar with its value, and reserve 1 callout for the key difference. Framework slides typically contain 7–10 nodes and 4–8 connector lines, with 15–35 words/characters equivalent per node and no more than 3 lines for the central assertion. KPI overview slides use approximately 5 KPIs plus 3 conclusions, with 20–40 words/characters equivalent per block; closing statements use 35–70 words/characters equivalent. Concentrate whitespace between the title and content, between columns, and around arrows; never leave an entire content region without information.
+- **密度与留白基准**：
+  - 图表页含 `1–2` 张图与 `3–5` 块解读/结论（逐柱标值，保留 `1` 个差异说明框）；框架流页含 `7–10` 节点与 `4–8` 条连线（每节点 `15–35` 字，核心论断不超过 `3` 行）；KPI 总览页约 `5` 项指标 + `3` 条结论（每块 `20–40` 字，收束陈述 `35–70` 字）。
+  - 留白集中于主标题与正文区之间、分栏槽距及箭头周围，正文规划区不留空块。

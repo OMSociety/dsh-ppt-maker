@@ -1,7 +1,7 @@
 # 由 design.md（PART B）手工提炼。源画布即 960×540pt（与 PPTD 一致），字号直接采用声明 pt：
 # body 10.6–11→10.8、subtitle 16、title 28、section 44、footnote 7–8→7.5。
 # design.md 声明 Arial 字族但未给中文配套渲染对，fontFamily 用字符串形态 'Arial'（不编造 ea）。
-name: Honey Orange Memo · Finance STYLE DESIGN SYSTEM
+name: 蜜橙备忘 · 金融设计系统
 colors:
   background: '#FAF8F6'   # 暖白底（approx.）
   panel: '#FFFFFF'        # 纯白：仅表格/注释区

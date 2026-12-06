@@ -1,68 +1,86 @@
-# Pastel Derivation · Academic STYLE DESIGN SYSTEM
+# 粉彩推导 · 学术设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-A rigorous, formally typeset academic presentation benchmarked against top-tier research talks and thesis defenses (main-stage NeurIPS/CHI/SIGGRAPH quality), where clarity of argument takes precedence over decoration. The deck must read as a reproducible scientific claim, not as marketing collateral. Use academic language throughout, with disciplined wording for research questions, hypotheses, evidence, significance, contributions, and limitations; do not mix in marketing or business language. Shift the visual emphasis by field: theoretical derivations should devote most of the canvas to equations and proof steps; computer science and engineering should be structured around system diagrams, code, execution traces, and performance curves; experimental research should tightly organize equations, charts, and images around a single conclusion; humanities and social sciences should add narrative texture and textual evidence—such as archives, maps, and manuscripts—without compromising academic rigor.
+- **一句话风格定位**：白底白板式理性数学与机制推导系统，以淡粉—雾蓝—薄荷绿划分章节氛围，电光蓝与洋红承担固定变量与逆操作语义，低至中密度配合逐页渐进揭示。
+- **论证与证据纪律**：
+  - 叙事结构与研究方法依学科及材料而定（详见 `reference/slides_categories/academic-research.md`），主题仅约束推导版面与色彩语义，不强制特定实验或学科环节。
+  - 每页正文标题陈述明确判断或核心命题，每条定量或形式化结论同页须有公式、图表或引用支撑；涉及实证对比时结果表宜含基线对照并标出最优值。
+  - 公式严格规范排版，变量斜体、算符与常量正体，带标准编号；不在单页内堆满多步完整推导，通过多页定底图渐进展开推理链。
+  - 仅按顺序通读全部页面标题，应能听出完整的学术推理脉络。
+- **默认模式防护**：
+  - 不使用圆角矩形或矩形卡片墙构建层级（本系统专用的浅灰定理/结论框与杏仁几何框除外），不默认均分三栏、四栏或 2×2 矩阵。
+  - 图表保持完整坐标轴、单位与样本定义，背景透明或与画布同色，不截断 y 轴夸大差异。
 
-Content and layout:
-1. Use a fixed argument structure: research question → gap in related work → data and methods → main results → ablation/analysis → limitations → future work. A short deck may compress this structure, but must not change its order.
-2. Build evidence-first slides: include result tables with baseline comparison columns, comparison charts, and architecture/process diagrams; present the core contribution as a formally typeset equation.
-3. Maintain medium information density: one claim per slide, with evidence organized around that claim. Slides must be composed, not filled—white space is a valid way to separate stages of the argument.
+## 二、调色板
 
-Visual style:
-1. Aesthetic: restrained, precise, and scholarly. Do not use promotional copy, decorative photography, or clip-art icons.
-2. Typography: use a clear sans serif (render with Liter / Chinese: MiSans) for body text and labels; headings may use a serif if the source style does. Equations must be professionally typeset (KaTeX quality), with standard equation numbering and italic variables.
-3. Color: use a two-color system for each deck—one primary structural color and one accent color—with gray establishing hierarchy. Use a white or near-white background. Use only one consistent warning color for negative or ablation signals.
-4. Graphics: use thin, precise vector lines for diagrams and minimal horizontal rules for tables. Charts must include axis labels, units, and sample definitions. Do not use 3D, shadows, or gradients as decoration.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 正文画布背景 | `#FFFFFF` | 全部正文页统一纯白背景 |
+| 标题与正文主色 | `#172C34` | 深青墨色，用于全部主标题、公式主体与说明文字 |
+| 主强调色 | `#0064E0` | 仅用于主标题内的**单个核心动作短语**，不扩散至长句 |
+| 标注蓝（正向 / 新变量） | `#0085FD` | 箭头、连线、新引入变量、图内标注及正向结论短语 |
+| 辅助洋红（逆操作 / 限制） | `#C32E8F` | 与标注蓝配对的逆操作、源项、限制条件或警示短语 |
+| 浅灰功能框底色 | `#F1F4F7` | 定理、结论或前提条件功能框底色，**单页占比不超过 `25%`** |
+| 杏仁沙盒底色 | `#FCEEDC` | 几何图形、分布与轨迹示意图底框 |
 
-Structure and discipline (distilled from work recognized as benchmark quality):
-1. Every body-slide title must state a claim—a finding, not a section label: “Distraction Can Be Predicted 10 Seconds in Advance,” not “Experimental Results.” The evidence supporting that claim must follow on the same slide.
-2. Align claims with evidence: every quantitative statement on a slide must be supported on that slide by a chart, table, or cited result. No orphan numbers.
-3. The main results table must include baseline comparison columns and identify the best value; show relative improvement alongside absolute values.
-4. Method slides must include reproducibility details: dataset scale, annotation protocol, inter-annotator agreement, and key hyperparameters. Show only the central idea in equations; move derivations to appendix slides.
-5. Every figure must be self-contained: provide axis labels with units, a legend or direct labels, and a caption area specifying sample size and confidence basis. A figure must not rely on its legend alone.
-6. Ablations and limitations are required slides, not optional ones: ablations isolate the contribution of each component; limitations accurately state scope, failure modes, and ethical/anonymization status.
-7. Every number must include its unit, time span, dataset, and statistical basis (mean ± variance, sample size). Express uncertainty through measurable quantities or confidence intervals, not vague language.
-8. Open with the problem statement and a one-sentence contribution. Close with numbered conclusions—claims, not a summary—and an explicit list of open questions.
-9. Place citations in a compact footnote line at the bottom of the relevant slide. Do not create a dense, full-slide bibliography wall unless the format requires it.
+- **封面与章节淡彩渐变**：低对比渐变仅限封面与章节过渡页使用（左上 `#FEF2E8`、右上 `#DBEDFE`、右下 `#DEF8E9`），严禁带入普通正文页。
+- **图表系列色**：常规统计图使用 `#1F77B4`、`#FF7F0E`、`#2CA02C`、`#D62728`；除多系列统计图外，每页彩色色相不超过 2 种，严禁用强调色铺满页面。
 
-Default baseline (内部设计沉淀; PART B may override): organize each slide around one evidence unit (figure/table/equation); give charts complete axis labels, units, and sample definitions; keep charts honest—do not truncate the vertical axis to exaggerate differences—and distinguish correlation from causation explicitly in the copy; ensure projection readability, with body text at ≥14pt equivalent and chart labels at ≥10pt equivalent on a 960×540 canvas.
+## 三、版式骨架与 16:9 适配
 
-**Title read-through test**: reading only the slide titles in sequence should tell the complete story. If the sequence does not flow, the structure is not working.
+- **标准画布与定位**：在 `960×540`（16:9）画布上，正文主标题锚定左上（`x ≈ 2.7%`，`y ≈ 2.8%`，占高 `9%–12%`），正文内容自 `y ≈ 15%` 展开，底部保留 `4%` 高度放置亮蓝色文献引用（不设通栏页脚）。
+- **默认阅读动线与分栏**：采用「左侧定义与起点 → 中央箭头或主公式 → 右侧几何图示与结果」的水平推导流；不适合横向展开时，采用「居中主公式 + 底部浅灰结论带」。主证据区占 `55%–70%`，辅助说明占 `25%–40%`，不使用等宽卡片。
+- **封面与章节页**：封面采用「中左大标题 + 右侧行动引导 + 底部作者/机构信息」；章节页采用略偏左的「章节编号 + 章节标题」，仅在存在真实外部入口时在右侧放置二维码。
 
-Density anchor: the specific minimum for each style—evidence modules per slide, chart count, and annotation conventions—is defined by the 【Density Baseline】 reverse-engineered from that style's source deck. This baseline does not impose one universal number.
+## 四、字体与字阶
 
-### Global Prohibitions (Mandatory · Prevent Default AI Patterns)
+- **字体组合**：`{latin: Liter, ea: MiSans}`（标题用 Medium，仅单个核心动作短语切为 Bold；正文与标注用 Regular/Bold）；数学公式使用 `STIX Two Text`（须将字体文件放入工程 `assets/fonts/`，变量斜体、算符正体）。
+- **字阶比例**（`960×540` 画布下以正文 `16–18pt` 为 `1x` 基准）：
+  - 极简机制页大公式：`约 2.8x`（`44–50pt`）
+  - 正文主标题：`约 1.85x`（`30–34pt`，句首大写，禁用全大写）
+  - 常规主公式：`1.4–1.75x`（`24–30pt`）
+  - 正文与图内标注：`1x`（`16–18pt`）
+  - 图注说明：`0.6–0.75x`（`11–13pt`）
+  - 底部文献引用：`0.5x`（`9–10pt`，亮蓝色）
+- **排版细节**：不设单独的超大 KPI 数字层级；衬线字体严格限定用于数学公式，说明正文严禁使用衬线体。
 
-1. **Do not default to cards**: unless the user explicitly requests them, do not use rounded rectangles or rectangular cards to create hierarchy or alignment. Containers with a genuine information function—such as status indicators, hypothesis boxes, or quotation boxes—do not count as cards. Lines, white space, type size, and weight differences are preferable.
-2. **Do not default to equal-split compositions**: unless no other layout is viable, do not use three equal columns, four equal columns, or a two-by-two matrix by default. Equal division must be justified by the content structure (three scenarios naturally warrant three columns; a framework explicitly named in the content is exempt).
-3. **Do not use ungrounded AI color schemes**: an institutional palette specified in the content is exempt. Prohibited choices are generic, commonplace, and unjustified defaults—blue-purple gradients, cyan-purple neon, rainbow light blobs, glass cards, and glowing borders.
-4. **Do not use any element inconsistent with the overall style**: styles from outside the system are prohibited, such as rounded icons or rounded rectangles in a sharp-edged visual language.
-5. **Keep chart backgrounds transparent**: use transparency or the slide background color, except for reversed charts on dark backgrounds.
-6. **Do not leave regions blank**: do not leave an entire planned region empty within the body content area. Every planned region must contain real content; failing to fill it is the most serious sign of an unfinished layout.
+## 五、图表语言与标志组件
 
-## PART B — Signature System (Distinctive Template Signature; PART B Takes Precedence in Conflicts with PART A)
+### 图表语言
 
-One-line style signature: approachable, rational, whiteboard-like derivations on white, with pale pink–mist blue–mint chapter colors; electric blue and magenta carry fixed variable semantics; low-to-medium density with progressive reveal.
+- **杏仁沙盒空间化图示**：在 `#FCEEDC` 杏仁底框内用等高线、点簇、细轨迹与少量样本点把抽象数学对象空间化。
+- **公式与图示色彩联动**：公式中的关键变量或算子项与示意图中对应的箭头、点位及标签使用完全一致的 `#0085FD` 或 `#C32E8F` 着色。
+- **定底图渐进构建**：在连续 `2–5` 页内保持同一底图、坐标系与视角位置完全固定，每页仅新增一条轨迹、一个条件或一项公式推导，且**只为当页新增元素着色**，既有元素退为中性色。
+- **常规性能图规范**：标准折线/柱形图不逐点堆砌数值标签，保留完整坐标轴、单位、图例与底部出处。
 
-【Color Palette】Body background: #FFFFFF. Use low-contrast gradients only on cover and chapter slides; observed corner colors are approximately #FEF2E8 at top left, #DBEDFE at top right, and #DEF8E9 at bottom right. Use #172C34 for all headings and readable text. Use the primary accent #0064E0 only on one key action phrase within a title. Use annotation blue #0085FD for arrows, links, newly introduced variables, and in-figure labels. Use supporting magenta #C32E8F only for the inverse operation, source term, or limiting phrase paired with blue. Use light gray #F1F4F7 only as a background frame for theorems, conclusions, or conditions, covering no more than 25% of a slide. Use almond #FCEEDC only as a “sandbox” for geometry, distributions, and trajectories. Chart series use #1F77B4, #FF7F0E, #2CA02C, and #D62728; use #0085FD for positive signals and #C32E8F for negative signals/caveats, with each applied to no more than a short phrase. Except in multi-series charts, use no more than two chromatic hues per slide. Pastels do not enter body-slide backgrounds, and accent colors never flood the slide.
+### 标志组件（单页上限）
 
-【Layout Skeleton】Source canvas: 1920×1080, 16:9. Anchor body-slide titles at the top left, starting at approximately x=2.7%, y=2.8%, and occupying 9%–12% of the height. Begin content at y≈15%; reserve the bottom 4% for bright-blue citations, with no full-width footer. The default reading path is “left-side definition/starting point → central arrow or main equation → right-side geometry/result.” When a horizontal flow is unsuitable, use a centered equation with a conclusion strip at the bottom. Primary evidence occupies 55%–70%; supporting explanation occupies 25%–40%. Do not use equal-weight cards. The cover alone uses a “large center-left title + right-side call to action + contributor information at the bottom” layout. Chapter slides alone use a slightly left-of-center “number + chapter title” layout, with a large QR code on the right only when a genuine external entry point exists.
+1. **浅灰定理 / 结论带**：横跨页面下半部分或紧贴相关公式，每页至多 `2` 块，仅承载定理、前提条件、结论或边界警告。
+2. **杏仁几何画布框**：配 `1–2px` 深色细描边，每页 `1–3` 块，仅用于几何、分布、轨迹与对应样本。
+3. **蓝色向下箭头 + 洋红向上箭头**：每页至多 `1` 对，专门表达互逆操作或双向映射关系。
+4. **章内三缩略图路线条**：仅用于小节过渡页，横向并排 `3` 张缩略图，当前阶段底板加 `#F1F4F7`，其余两张降至约 `40%` 不透明度。
+5. **渐进构建序列**：已建立图形坐标严格锁定，每页仅揭示一步新证据或新变换，不用于单页总结。
 
-【Typography】PDF embedding has been verified: use OptimisticDisplay-Medium for headings, with a single key phrase optionally switched to OptimisticDisplay-Bold. Use OptimisticText-Regular/Bold for body text and labels. Use STIXGeneral-Regular/Italic for equations, with italic variables and upright operators. Taking the source deck's body text size of 40 as 1x, the heading size of 74 is approximately 1.85x. There is no consistent large-numeral tier. Main equations are usually 1.4–1.75x, with occasional use of 2.8x on minimal mechanism slides; figure captions are 0.6–0.75x and citations 0.5x. Use sentence case for headings, never all caps. Serif type is reserved for mathematics. Render with {latin: Liter, ea: MiSans} (headings Medium/Bold); use STIX Two Text for equations (font file in project assets/fonts/).
+## 六、禁用项
 
-【Chart Language】The source uses single- and dual-line charts, paired bar comparisons, minimal comparison tables, sample matrices, scatter plots, vector fields, trajectory schematics, and process-node diagrams. Tables inherit PART A, with no consistent additional treatment. Signature: Almond sandbox: use contours, point clusters, fine trajectories, and a small number of samples to spatialize abstract objects. Signature: Color-linked equation and diagram: key equation terms share their color with the corresponding arrows, points, and labels in the figure. Signature: Fixed-base progression: retain the same base figure and viewpoint across 2–5 adjacent slides, adding only one trajectory, condition, or equation term per slide; only the new element receives color. Standard performance charts do not label every data point; retain axes, legend, and source.
+- 禁止在普通正文页使用淡彩渐变、杏仁色或浅灰色作整页背景。
+- 禁止用衬线体排布说明性正文。
+- 禁止把 `#F1F4F7` 浅灰框泛化为普通信息卡片，每个框体必须对应定理、条件或结论。
+- 禁止无语义地将蓝色或洋红作装饰点缀，禁止在同一渐进序列中互换二者的角色分工。
+- 禁止在单页内硬塞完整多步长推导（须拆分为多页渐进揭示），禁止正文页使用深色反白背景。
 
-【Signature Components】①Light-gray theorem/conclusion strip: spans the lower half of the slide or sits next to the relevant equation; use no more than 2 per slide, and only for a theorem, condition, conclusion, or caveat. ②Almond canvas: uses a 1–2 px dark outline; use 1–3 per slide, and only for geometry, distributions, trajectories, and corresponding samples. ③Blue downward arrow + magenta upward arrow: expresses only inverse operations or two directions of operation; use no more than 1 pair per slide. ④Within-chapter route strip: place 3 thumbnails side by side; add a #F1F4F7 backplate to the current stage and reduce the others to approximately 40% opacity. Use only on subsection transition slides. ⑤Progressive construction sequence: established graphics remain fixed in place; each new slide reveals only one new piece of evidence or transformation. Do not use this pattern for a single-slide summary.
+## 七、典型页型与密度基线
 
-【Prohibited】Do not use pastel gradients, almond, or light gray as a full-slide background for ordinary body slides. Do not use serif type for explanatory prose. Do not turn #F1F4F7 rounded frames into generic cards; every frame must serve a theorem, condition, or conclusion. Do not use blue or magenta as decoration without semantic meaning, or swap their roles within the same progressive sequence. Do not expand a complete multi-step derivation on a single slide; split it across progressive slides while keeping the base figure fixed. Do not use reversed text on a dark background for body slides.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 公式—结论页 | 定义、损失函数、定理与等价式 | 标题 `12%` + 居中主公式 `60%` + 底部结论 `20%` | `1–2` 块 | 浅灰结论带、色彩联动变量 | 照片矩阵 |
+| 示意图推导页 | 代数概念映射为几何或路径机制 | 杏仁图示 `55%–65%` + 公式与说明 `35%–45%` | `1–3` 块 | 杏仁画布框、双向箭头、渐进序列 | 密集文献列表 |
+| 对比实证页 | 方法、条件或实验结果对照 | `48:48` 双栏或横向三证据单元 | `2–4` 块 | 标题蓝色短语、浅灰结论带 | 长公式推导链 |
+| 章内导航页 | 子专题进度切换 | 水平居中并排三缩略图 | `3` 块（`1` 激活） | 章内路线条 | 新增实证数据 |
+| 文献 / 局限页 | 参考文献、开放问题与边界警告 | 竖向堆叠 `1–3` 个浅灰功能框 | `1–3` 块 | 亮蓝引用、洋红限制短语 | 主实验结果表 |
+| 命题停顿页（偶用） | 问题重构或章内转折 | 左侧 `40%` 大命题 + 右侧 `55%` 几何隐喻 | `2` 块 | 杏仁几何图 | 高密度统计数据 |
 
-【Slide Types and Layouts】
-Equation–Conclusion Slide | Definitions, losses, theorems, equivalences | Title 12% + central equation 60% + bottom conclusion 20% | 1–2 blocks | Light-gray conclusion strip, color-linked variables | Unsuitable for photo matrices.  
-Schematic Derivation Slide | Mechanisms or paths that map algebraic concepts | Almond figure 55%–65% + equation/explanation 35%–45% | 1–3 blocks | Almond canvas, paired arrows, progressive sequence | Unsuitable for dense literature.  
-Comparative Evidence Slide | Comparison of methods, conditions, or results | Two columns at 48/48 or three evidence units in a row | 2–4 blocks | Blue phrase in title, light-gray conclusion strip | Unsuitable for long equation chains.  
-Within-Chapter Navigation Slide | Subtopic progress | Three thumbnails across the horizontal middle band | 3 blocks, 1 current state | Within-chapter route strip | Does not carry new evidence.  
-References/Limitations Slide | Literature, open questions, or caveats | 1–3 light-gray functional boxes stacked vertically | 1–3 blocks | Bright-blue citations, magenta limiting phrases | Unsuitable for main results.  
-Occasional · Proposition Pause Slide | Problem reframing or within-chapter turn | Large proposition on the left 40% + geometric metaphor on the right 55% | 2 blocks | Almond geometric figure | Unsuitable for dense data.
-
-【Density Baseline】The source deck has low-to-medium density because it relies on progressive construction; no deck-wide hard minimum applies. An Equation–Conclusion Slide usually contains 1 main equation + 0–1 conclusion strip and 0–2 explanatory blocks, with a 15–50 words/characters equivalent per block. A Schematic Derivation Slide contains 1–3 figures and adds only 1 key node per slide; annotations follow variables and trajectories rather than labeling every data point. A Comparative Evidence Slide contains 2–4 modules, 0–2 quantitative charts, and optionally 1 conclusion; it uses 1–2 explanatory blocks, with a 25–60 words/characters equivalent per block. A References/Limitations Slide contains 2–3 boxes, with 3–6 lines per box. Preserve white space between the title and primary evidence, between two layers of equations, and around large figures. When content exceeds capacity, add slides for progressive reveal; do not shrink type to fill white space.
+- **密度与留白基准**：
+  - 全套以渐进构建控制单页负担，不设全套统一硬性下限：公式-结论页含 `1` 主公式 + `0–1` 结论带 + `0–2` 说明块（每块 `15–50` 字）；示意图推导页含 `1–3` 图且每页仅新增 `1` 个关键节点；对比实证页含 `2–4` 模块与 `0–2` 统计图（说明块 `25–60` 字）；文献/局限页含 `2–3` 框（每框 `3–6` 行）。
+  - 留白集中在标题与主证据之间、上下两层公式之间及大型示意图外围；内容超出容量时拆分新页渐进揭示，严禁靠缩小字号硬塞。

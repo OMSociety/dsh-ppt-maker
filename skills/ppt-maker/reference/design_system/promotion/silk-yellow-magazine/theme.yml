@@ -2,7 +2,7 @@
 # chapterred/chapterteal/chapteryellow 中选一个，故不设单一 primary/accent（页内至多一个彩色色相）。
 # 无正/负专色：正负均用 #000000 文字配 +/−（#DD5A50 不得自动读作负向）。
 # 字号：源画布 1920×1080（body 20/模块题 30/大数 50/章节题 200/脚注 12pt），design.md 未给 960×540 等效值，不写 fontSize。
-name: Silk Yellow Magazine · Promotion STYLE DESIGN SYSTEM
+name: 丝黄杂志 · 促销设计系统
 colors:
   background: '#E5E3DD'   # 暖灰底；深底页反白字也用它
   ink: '#000000'          # 正文/标题（浅底上）；兼整列反白底色块

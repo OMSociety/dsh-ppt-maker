@@ -1,65 +1,69 @@
-# 本地导出字体（以运行时实装为准）
+# 运行时实装字体映射与本机检测
 
-> 本文件是**本地导出**的字体基准：**设计选型读 `fonts.md`**（规范名、是否风格化），**本地落地命中读本文件**——`fonts.md` 的规范名表达设计意图，本地导出必须写实装名：`fontFamily` 填下表的「实际安装名」，或让导出器按下表映射（规范名 ≠ 实装名时以实装名为准）。
->
-> 下表只是常见实装名的参考：以 `scripts/check_fonts.py` 在本机的输出为准，确需长期复用时再把自己机器上的结果回写本表。
->
-> 字体未装时按 `ppt_check` 的缺字体 warning 与替代建议处理，本文件只给映射与用途。
+设计选型与跨平台回落策略见 `reference/fonts.md`；本文件记录设计规范名到常见运行时实际安装名的映射关系，以及本机缺失字体的离线检测方法。
 
-## 规范名 → 实际安装名 映射
+> **提示**：当某款字体未随工程放入 `assets/fonts/` 且规范名与操作系统注册的家族名不一致时，可参照下表替换为实际安装名，或运行 `scripts/check_fonts.py` 核对本机实际已装字体。
 
-### 中文
-| 规范名（fonts.md/设计用） | 典型实装名 | 免费商用 | 说明 |
-|---|---|---|---|
-| MiSans | `MiSans` | 命中小米官方全球免费商用 | 默认中文首选；多字重建议安装 |
-| Noto Sans SC | `Noto Sans SC` | 命中 | 别名：`思源黑体 CN`（同为 Source Han Sans） |
-| Source Han Serif / 思源宋体 | `思源宋体 CN` | 命中 | 别名：`Noto Serif SC` |
-| 阿里妈妈刀隶体 | `阿里妈妈刀隶体` | 命中阿里官方免费商用 | |
-| 阿里妈妈东方大楷 | `阿里妈妈东方大楷` | 命中 | |
-| 阿里妈妈数黑体 | `阿里妈妈数黑体` | 命中 | 常见为 Bold 字重 |
-| 站酷文艺体 | `站酷文艺体` | 命中 ZCOOL | 同类备选 `站酷高端黑`、`站酷快乐体2016修订版` |
-| 得意黑 (Smiley Sans) | `得意黑 斜体` | 命中 | 官方预设仅斜体字形（符合其设计） |
-| 飞波正点体 | `飞波正点体` | 命中（免费商用） | |
-| 霞鹜新致宋 | `霞鹜新致宋＋` | 命中 LXGW | 注：名字带「＋」 |
+## 一、规范名与实际安装名映射
 
-### 中英混排（Mixed CJK–Latin）
-| 规范名 | 典型实装名 | 免费商用 | 说明 |
-|---|---|---|---|
-| 精品点阵体 | `精品点阵体9×9…`（1.93 R/B、方格/光晕/渐层/立体/圆形版、港版） | 命中 | 用 `精品点阵体9×9 1.93 R` 作默认 |
-| LXGW Bright | `霞鹜文楷` | 命中 LXGW | 霞鹜文楷家族 |
-| ZCOOL KuaiLe | `ZCOOL KuaiLe` | 命中 ZCOOL | |
+以下映射与 `scripts/check_fonts.py` 内置映射表保持一致：
 
-### 英文
-| 规范名 | 典型实装名 | 免费商用 | 说明 |
-|---|---|---|---|
-| Liter | `Liter` | 命中 OFL | |
-| HedvigLettersSans | `Hedvig Letters Sans` | 命中 | 注意空格 |
-| Oranienbaum | `Oranienbaum` | 命中 OFL | |
-| QuattrocentoSans | `Quattrocento Sans` | 命中 OFL | 注意空格 |
-| Unna | `Unna` | 命中 OFL | |
-| Coda | `Coda` | 命中 OFL | |
-| Jersey15 | `Jersey 15` | 命中 OFL | |
-| Jersey20Charted | `Jersey 20 Charted` | 命中 OFL | |
-| SortsMillGoudy | `Sorts Mill Goudy`（注意空格） | 命中 OFL | （SortsMillGoudy-Regular/Italic.ttf） |
+### 1. 中文字体
 
-### 本地常见补充（系统预装 / 免费商用）
-| 字体 | 用途建议 |
-|---|---|
-| `Century Gothic` / `Bahnschrift` | **几何感**，适合 Bauhaus/设计标题（比 Arial 更对味） |
-| `Franklin Gothic` / `Impact` / `Rockwell` | 展示/强调标题 |
-| `Georgia` / `Cambria` / `Constantia` | 学术衬线正文 |
-| `Microsoft YaHei`（微软雅黑） | 默认中文回退 |
-| `SimHei` `SimSun` `FangSong` `KaiTi` | 系统标准中文 |
-| `更纱黑体 SC`（=Sarasa Gothic J/K） | MiSans 类似，备选中文黑体 |
+| 规范名（设计用） | 常见实际安装名 | 备注 |
+|---|---|---|
+| `MiSans` | `MiSans` | 默认中文首选，建议安装完整多字重包 |
+| `Noto Sans SC` | `Noto Sans SC` | 同源别名：`思源黑体 CN` |
+| `Source Han Serif` / `思源宋体` | `思源宋体 CN` | 同源别名：`Noto Serif SC` |
+| `阿里妈妈刀隶体` | `阿里妈妈刀隶体` | 免费商用 |
+| `阿里妈妈东方大楷` | `阿里妈妈东方大楷` | 免费商用 |
+| `阿里妈妈数黑体` | `阿里妈妈数黑体` | 常见为 Bold 字重 |
+| `站酷文艺体` | `站酷文艺体` | 同类备选：`站酷高端黑`、`站酷快乐体2016修订版` |
+| `得意黑` / `Smiley Sans` | `得意黑 斜体` | 仅含斜体字形，不支持正体 |
+| `飞波正点体` | `飞波正点体` | 免费商用 |
+| `霞鹜新致宋` | `霞鹜新致宋＋` | 注意家族名末尾带全角「＋」 |
 
-> 这一组多为 Windows 中文系统预装；其他平台按 `check_fonts.py` 的输出替换。
+### 2. 中英混排字体
 
-## 检查命令（脚本 `scripts/check_fonts.py`）
+| 规范名（设计用） | 常见实际安装名 | 备注 |
+|---|---|---|
+| `精品点阵体` | `精品点阵体9×9 1.93 R` | 亦常见 `1.93 B` 及方格、光晕等变体 |
+| `LXGW Bright` | `霞鹜文楷` | 霞鹜文楷家族 |
+| `ZCOOL KuaiLe` | `ZCOOL KuaiLe` | 免费商用 |
 
-按「规范名 → 实装名」映射翻译后，对照本机已装字体，输出 `已装 / 缺失 / 本地可用替代`：
+### 3. 西文字体
+
+| 规范名（设计用） | 常见实际安装名 | 备注 |
+|---|---|---|
+| `Liter` | `Liter` | 屏幕无衬线首选 |
+| `HedvigLettersSans` | `Hedvig Letters Sans` | 实装名含空格 |
+| `Oranienbaum` | `Oranienbaum` | 高对比几何衬线 |
+| `QuattrocentoSans` | `Quattrocento Sans` | 实装名含空格 |
+| `Unna` | `Unna` | 新古典衬线 |
+| `Coda` | `Coda` | 圆润无衬线 |
+| `Jersey15` | `Jersey 15` | 实装名含空格，仅西文与数字 |
+| `Jersey20Charted` | `Jersey 20 Charted` | 实装名含空格，仅西文与数字 |
+| `SortsMillGoudy` | `Sorts Mill Goudy` | 实装名含空格 |
+
+### 4. 常见系统预装回退字体
+
+| 平台 | 常见系统字体 | 适用角色 |
+|---|---|---|
+| Windows | `Microsoft YaHei`（微软雅黑）、`SimHei`、`SimSun`、`FangSong`、`KaiTi`、`Century Gothic`、`Bahnschrift`、`Georgia` | 中文默认回退、几何无衬线标题与学术衬线正文 |
+| macOS | `PingFang SC`、`Hiragino Sans GB`、`Songti SC`、`Kaiti SC`、`Helvetica Neue`、`Georgia` | 苹果系统原生中英无衬线与衬线回退 |
+| Linux | `Noto Sans CJK SC`、`Noto Serif CJK SC`、`WenQuanYi Zen Hei`、`DejaVu Sans`、`Liberation Serif` | 服务器与容器环境通用开源回退 |
+
+## 二、本机字体离线检测命令
+
+使用随包脚本 `scripts/check_fonts.py` 检查工程或指定字体的本机安装状态（Windows 使用 `python`，macOS 与 Linux 使用 `python3`）：
 
 ```bash
-python scripts/check_fonts.py <deck.pptd>                  # 从 .pptd 的 theme.textStyles + 页面内联 fontFamily 收集字体
-python scripts/check_fonts.py --fonts "MiSans" "Georgia"   # 直接给字体名检查
-python scripts/check_fonts.py <deck.pptd> --list-missing   # 只列出缺失（供用户安装）
+# 扫描工程 deck.pptd 与全部页面引用的字体
+python scripts/check_fonts.py <dir>/deck.pptd
+
+# 直接检查指定字体列表
+python scripts/check_fonts.py --fonts "MiSans" "Georgia"
+
+# 仅输出本机缺失的字体清单
+python scripts/check_fonts.py <dir>/deck.pptd --list-missing
 ```

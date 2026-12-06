@@ -1,136 +1,52 @@
-# Academic Research
+# 学术研究场景指南
 
-**Benchmark references**: presentation templates from universities such as MIT, ETH Zürich, Tsinghua University, and Peking University; LaTeX Beamer themes such as Metropolis, Focus, Blei, and Auriga; research figure plates from journals such as Nature, Science, Cell, and NEJM; and presentations at top academic conferences.
+**适用范围**：研究生课题汇报、学位论文开题/中期/毕业答辩、学术会议报告（NeurIPS/CHI/SIGGRAPH 等）、期刊论文配图汇报与组会进展汇报。
 
-## Goals
+## 一、叙事脊柱与进度可见性
 
-### Narrative: capture the value in the first minute; keep progress visible at all times
-Follow the narrative logic of research background, evidence gap, research question, experimental hypotheses, core evidence, conclusion, and contribution — letting the committee/advisor grasp the value within the first minute.
+1. **按学科与材料组织论证脊柱**：
+   - 实证与实验类研究通常沿**「研究背景 → 既有研究缺口 → 研究问题 → 研究假设 / 方法 → 核心证据 → 结论 → 局限与展望」**推进；短篇幅汇报可压缩合并，但因果与论证顺序不颠倒。
+   - 理论推导、人文文本与课堂讲义按各自学科的推理顺序组织（例如「命题 → 推导 / 证明 → 边界条件」、「史料 / 文本问题 → 语境与版本考证 → 阐释」或「教学目标 → 概念界定 → 例证 → 小结」），不硬套实验报告结构。
+2. **开篇一分钟定调**：开篇页直接交代核心研究问题与一句话核心贡献，让评委、导师或听众在第一分钟抓住研究价值。
+3. **全程进度可见**：通过章节过渡页与固定位置的小型进度导航（保持全套坐标一致，当前章节高亮），让听众随时知道论证所处阶段。
 
-Through proper section planning, adding transition pages at key positions, building navigation bars into the body skeleton, and similar methods, keep the committee/advisor aware of the presentation's progress at all times.
+## 二、循证与排印纪律
 
-### Visuals: simple but not cheap
-Presentations in academic scenarios are often plain, but simplicity does not mean simplistic, much less cheap. Use appropriate, refined colors that are expected in spirit yet unexpected in choice, paired with meticulous layouts to build a premium feel.
-1. **Keep a minimal style**: decorative elements and decorative images may only be used in areas such as the cover, section transition pages, closing pages, and page background images; strictly forbid using decorative images to fill body areas. Icons are not a cure-all for filling whitespace either — use them only when adding an icon brings a clear benefit.
-2. **A premium feel is achieved through meticulous detail design**: a unified page skeleton, footnote markers for data sources and references, captions for figures and tables, proper page numbering, exquisitely designed font-size hierarchy and typefaces...
-3. **Colors expected in spirit, unexpected in choice**:
-  - When the user precisely mentions a school/institution/organization/conference name/journal name, you may download the official logo, use the logo's primary color as the primary color, and insert the logo at reasonable positions. If you cannot obtain the logo, do not use the logo's primary color, to avoid deviation.
-  - Reject the most common palettes of this scenario:
-      * Medical research does not use hospital blue/medical green; turn instead to the hematoxylin purple #684765 and eosin pink #C9828B of pathology slides.
-      * Climate and earth sciences do not use environmental green and ocean blue; adopt rock-strata gray #334047, mineral ochre #B66A3C, and sulfur yellow #C2A33A instead.
-  - Unless the user explicitly requests it, do not use crude, simplistic black, white, or light-blue backgrounds; align toward more refined backgrounds, such as titanium gray #E7E8E5, archival paper #F1E9DA, or ivory paper #F7F3E8.
-4. **High density at large font sizes**
-  - Academic presentations should maintain high density at appropriate font sizes while retaining some breathing room. Unlike the small font sizes and single line spacing of industry research and finance, academic-research body text should use larger font sizes (above 10) and suitable line spacing (around 1.2), unless the deliverable is a reading-type artifact such as an academic poster. At the same time, it should have the "fullness" of industry research and finance: leave some breathing room between regions, but keep the inside of each region full.
-  - Strictly forbid a region planned for 100px that ends up holding only 70px of content.
+1. **每页正文标题必须是完整判断句**：直接陈述研究发现、核心命题或教学结论（例如「注意力衰减可在发生前 10 秒被准确预测」），不使用「实验结果」「数据分析」等空泛章节标签。
+2. **论断与证据同页闭环**：每条核心论断必须在同一页配有支撑依据（图表、三线表、公式推导、档案原文或文献出处），不出现孤立无据的数字；仅按顺序通读全部页面标题，应能听出完整的学术推理链。
+3. **分研究类型的证据口径**：
+   - **实验与模型评估类研究**：主结果表须包含基线对比列并标出最优值，同时给出绝对数值与相对提升幅度；方法页写明数据集规模、标注协议、标注者一致性与关键超参数（繁琐推导移入附录）；有组件贡献拆解需求时再配消融实验，并客观说明局限性与失效边界。
+   - **理论与数学推导类研究**：给出完整的前提假设、符号定义、定理/命题编号与关键证明步，明确结论成立的适用条件与反例边界。
+   - **人文、社科与讲义类研究**：交代一手文本、档案、田野/访谈口径或核心概念定义与例证出处，不强行编造实验步骤、超参数或量化评分。
+   - **通用数值纪律**：所有定量数字须附带单位、时间范围与统计口径（如均值 ± 方差、样本量 `n`、置信区间），不确定性用可度量的区间或检验结果表达，避免模糊措辞。
+4. **图表自包含与克制引用**：
+   - 每张统计图须包含带单位的坐标轴标签、图内直接标注或图例，以及注明样本量与统计口径的图题；仅当数据本身包含方差、标准误或置信区间时绘制误差棒，不截断纵轴夸大差异，文案中明确区分相关性与因果性。
+   - 文献引用放在当页底部紧凑脚注行（或在文末设独立参考文献页按学术规范分栏排布），不在正文页铺设满页参考文献墙。
+5. **排印密而不挤**：
+   - 正文保持清晰易读的字阶（`960×540` 投屏画布下正文通常 `≥14pt`、图内标签 `≥10pt`），留白用于分隔不同论证阶段；规划区域内须填入实质内容，不留大块空洞。
+   - 若用户明确指定高校或研究机构，可规范放置校徽并提取机构主色作克制点缀（普通正文页占小面积，章节页可作底色）；不凭记忆硬猜校色，也不把徽标放大成半透明水印。
 
-### Start from the research field; consider the visual focus
-Academic presentations in different research fields have different emphases: think about what truly matters in that field, and decide what each page should focus on.
-- Basic research and theoretical derivation: formulas, definitions, propositions, and proof steps are the focus; the rigorous, complete reasoning process occupies large areas.
-- Computer science and engineering: system diagrams, code, run traces, ablation experiments, and performance curves form the page skeleton.
-- Experimental research: research charts, images, and tables are the focus. Formulas, charts, tables, and images belonging to the same research conclusion should be as compact as possible.
-- Empirical analysis: essentially also experimental research, but social-science work should be more narrative-driven than science-and-engineering work.
-- Humanities/architecture/arts: archives, maps, manuscripts, image details, chronological threads, and textual evidence... Beyond academic rigor, there should also be brand-level refinement — go read `brand-creative.md` again.
-- Use shapes, lines, and arrows as annotations to emphasize or explain chart and image content.
-- When needed, click-triggered animations may progressively present formula derivations, experimental workflows, mechanism explanations, and image annotations.
+## 三、按学科调整视觉重心
 
-## Prohibitions
+不同学科的学术汇报应围绕该领域最核心的证据形态组织版面：
 
-1. **No cards by default**: unless the user explicitly requests it, strictly forbid using rounded rectangles or rectangular cards to build hierarchy or alignment: line segments, whitespace, and font/size differences are better solutions.
-2. **No evenly divided compositions**: unless no other layout is available, do not default to one-third splits, four-way splits, or 2×2 matrices — including three-part formulas such as "three columns + title + conclusion."
-3. **No mediocre, common, or AI-typical color schemes**: strictly forbid any blue-and-white pairing, blue-purple gradients, cyan-purple neon, rainbow flares, glassmorphism cards, or glowing borders — unless the user explicitly requests them.
-4. **No overly small font sizes**: unless the user requests it or the deliverable is a reading-type artifact (posters, etc.), body text must not use small font sizes.
-5. **No whitespace inside regions**: strictly forbid any case where the content cannot fill its planned region. It is not enough for the text box to be full — the actual text content, as seen in a screenshot, must fill the region. Failure to fill is the most serious kind of crudeness; it feels like no care went into the layout at all.
+| 学科方向 | 核心证据形态 | 版面组织重点 |
+|---|---|---|
+| 基础理论与数学推导 | 公式、定义、命题与完整证明步骤 | 规范排印公式编号、前提条件与符号说明，完整推理过程占主视觉区 |
+| 计算机科学与工程 | 系统架构图、关键代码片段、运行轨迹、消融实验与性能曲线 | 架构图与实验曲线构成页面骨架，代码仅摘录支撑核心机制的最小片段 |
+| 实验科学（生医/物理/地学等） | 统计图表、显微/遥感图像与对比三线表 | 围绕单一研究结论紧凑排布，图像保留原始比例尺与观测标注 |
+| 实证社会科学 | 识别策略图、回归结果三线表与机制路径图 | 在定量严谨基础上强化叙事递进，明确变量定义、样本筛选与稳健性检验 |
+| 人文、建筑与艺术 | 档案扫描件、历史地图、手稿、器物细节、时间线与文本证据 | 保留纸边、印章与馆藏编号；档案图须标作者、题名、年代、馆藏机构与编号，访谈摘录标受访者编号、时间与地点；长引文只摘核心片段并配释义 |
 
-## Visual References
+- **图形与动画克制使用**：优先用细线条矢量图、箭头与编号标注解析图表和图像细节；现场答辩可按需使用点击触发动画（见 `reference/animation-tokens.md`）分步展开公式推导、实验流程或图像批注，书面阅读材料默认不加动画。
 
-### ETH Swiss Lab Posters
+## 四、默认模式防护
 
-**Reference objects**: ETH Zürich official PowerPoint and LaTeX templates, Metropolis.
+1. **不使用默认圆角卡片墙**：除非用户明确要求，不用圆角矩形卡片堆砌层级，优先用三线表、细分割线、留白与字阶建立秩序。
+2. **不机械均分版面**：不默认套用三等分、四等分或 `2×2` 网格，根据证据主次采用非对称分栏（如左结论阐释 + 右主图）。
+3. **克制装饰元素**：装饰性图形仅限封面、章节过渡页与收尾页，严禁用无意义的卡通图标或商业图库照片填充正文空白。
 
-**Core visual**: like a set of Swiss research posters pinned to a lab wall. A strict grid, giant conclusions, large solid-color swatches, and full-bleed research images form strong proportions; the pages are quiet but not conservative.
+## 五、视觉系统与字体衔接
 
-**Type and grid**:
-- Use a neutral sans-serif typeface; cover titles 64–88 pt, page titles 36–48 pt, body text 16–19 pt, sources 9–11 pt.
-- Use clearly asymmetric proportions, commonly 3:9, 4:8, or a full-page main image.
-
-**Research figures**:
-- The main figure occupies 60%–75% of the page, with axes, error bars, legend, and source fully preserved.
-- Photography, micrographs, and remote-sensing images may be laid out full-bleed; titles sit inside opaque color blocks rather than directly over complex imagery.
-- Highlight only one result per page.
-
-**Page grammar**:
-1. Cover: a full-bleed image of the research setting or subject, paired with solid swatches of the primary color to build an asymmetric character.
-2. Content pages: the flow advances horizontally along a twelve-column grid; **cards are strictly forbidden**.
-3. Results pages: giant conclusion on the left, complete main figure on the right; on the next page, swap left and right.
-4. Limitations page: a thick colored line cuts apart "proven" and "not yet certain."
-5. Closing page: return to the cover's color-swatch proportions and answer the research questions one by one.
-
-**Recurring motif**: asymmetric solid-color swatches, section numbers, page numbers, notes, reference footnote markers, and thin tick lines along the page edges.
-
-**Prohibitions**: rounded cards, centered titles, soft shadows, blue-and-white business style, multi-colored charts, and enlarging the institution's emblem into a giant watermark.
-
-### Tsinghua / MIT-Style Elite-University Defense
-
-**Reference objects**: the official visual identity systems of Tsinghua University, MIT, and similar institutions; department defense templates; course handouts and research reports.
-
-**Core visual**: the whole deck carries the orderliness of formal departmental defense materials. Identity is established through the school color, school name, or department emblem; everything else recedes behind the content. Pages are stable, precise, restrained; formulas, figures, and arguments always hold the visual center.
-
-**Palette**:
-- When the user explicitly mentions a school or institution, extract one primary color from the official emblem — never hard-code a color value from memory. On ordinary body pages, keep the school color within 3%–8% of the area; section pages may use the school color across the entire page.
-- Keep scientific color schemes on figures when they carry clear semantics; when they do not, use the school color, light and dark grays, and one necessary contrast color — do not add colors just to enrich the picture.
-
-**Type and grid**:
-- Chinese uses a neutral hei (sans-serif) typeface; English and formulas may pair with an academic serif or math typeface. Cover titles 48–64 pt, page titles 32–40 pt, body text 17–21 pt, captions and sources 9–11 pt.
-- Titles, body text, figure captions, and footnotes each keep their own fixed baselines.
-- Body pages may set an extremely thin header or footer rule, with a short title, section name, and page number fixed in place — or a section navigation.
-
-**Research content**:
-- Formulas keep their numbering, conditions, and symbol explanations; each page must form a complete local argument.
-- Tables preferably adopt the three-line table structure from papers, highlighting only the rows and columns directly relevant to the conclusion.
-
-**Page grammar**:
-1. Cover: small school or department emblem, title, author, advisor, department, and date; establish identity with a thin line in the school color — no giant watermarks.
-2. Section pages: a full page of school color or a refined background color, holding only the section number, the title, and one research question. Pair with a decorative subtle-pattern background image to enrich the visual effect.
-3. Summary page: answer item by item by research question, marking the corresponding evidence or section number after each item.
-4. References page: use a font size slightly smaller than body text but larger than footnotes, and place the references in the official citation format, in columns or a single column.
-5. Closing page: keep the school color, department emblem, and contact information, presenting only "Questions" or one final conclusion.
-
-**Recurring motif**: the short school-color line, fixed title baseline, section name, page numbers, figure captions, and reference footnote markers.
-
-**Prohibitions**: faking the school color from memory, enlarging the emblem to fill whitespace, semi-transparent emblem watermarks, blue gradient headers, repeating large color bands on every page, rounded info cards, figures without captions, and squeezing body text and figures for the sake of tradition.
-
-### Humanities & Social Sciences Archival Special Issue
-
-**Reference objects**: humanities and social-science academic monographs from university presses, twentieth-century academic journals, archival catalogues, and the vintage-print paper, layout, and image treatments in `brand-creative.md`. Absorb only the parts that serve the presentation of evidence.
-
-**Core visual**: the whole deck reads like an archival research special issue typeset with contemporary layout. Warm paper tones, serif type, marginal annotations, document numbers, and thin separator lines form a stable skeleton; archives, maps, manuscripts, interviews, and statistical materials appear as evidence, not as decoration filling the picture.
-
-**Palette**:
-- Background: archival paper #F1E9DA; text: ink black #27231F; auxiliary information: old-paper gray #9B9489.
-- Choose one accent color by theme: annotation vermilion #8C3B36 or binding ink green #355C52. Pick only one for the whole presentation, and keep it within 3%–8% of the area on ordinary pages.
-- Original archives and artworks may keep their original colors; figures, annotations, and navigation still obey the unified palette.
-
-**Type and grid**:
-- Chinese titles and body text preferably use a modern Song (serif) typeface or another clear serif; numbers, numbering, sources, and archival reference numbers may use sans-serif or monospaced fonts.
-- Cover titles 48–68 pt, page titles 34–44 pt, body text 17–20 pt, long quotations 21–28 pt, figure notes and footnotes 9–11 pt; body line spacing 1.3–1.45.
-- Commonly use unequal-width layouts of 4:8 or 5:7, reserving a narrow margin for dates, keywords, document numbers, or annotations. Rely on whitespace and thin lines to organize content — no vintage lace borders and no cards.
-
-**Archives, quotations, and data**:
-- Archive scans should preserve paper edges, page numbers, seals, and collection or accession numbers; when emphasis is needed, point out the evidence with thin boxes, leader lines, and magnified details.
-- Label every archival image with author, title, date, holding institution, and reference number; label every interview excerpt with respondent number, time, and place.
-- Statistical charts stay modern and clearly drawn, with no aged textures overlaid. Use the accent color only to highlight data series directly relevant to the argument.
-- Long quotations excerpt only the passages that support the argument, with explanation and provenance beside them; avoid piling full-page stacks of original text.
-
-**Page grammar**:
-1. Cover: the title styled like the title page of an academic monograph, paired with an archive, map, or artwork detail occupying 35%–50% of the picture; also place author, institution, date, and volume/issue-style metadata.
-2. Research-question page: use a three-to-five-line abstract-style lead-in, with locations, dates, subjects, and material scope listed in the margin.
-3. Literature-review page: organize the literature along time or divergences of opinion, connecting scholars, arguments, and response or engagement relationships with thin lines — do not build walls of author cards.
-4. Archival-evidence page: a large original on the left; transcription, translation, interpretation, and provenance in order on the right; use the same numbers to connect original and analysis.
-5. Empirical-analysis page: the main figure or table occupies two-thirds; the other side holds conclusions, variable descriptions, and limitations; quantitative material also follows the special-issue skeleton.
-6. Map-and-time page: use one main map or one main timeline; the accent color marks only the places and events relevant to the argument.
-7. Argument page: a clear judgment sentence at the top, with textual evidence, visual evidence, and the researcher's interpretation laid out in order below.
-8. Conclusion page: answer the research questions with consecutively numbered short paragraphs, each attaching the corresponding archive number, figure number, or section number.
-
-**Recurring motif**: book-page-style page numbers, thin footnote rules, running heads, archival reference numbers, section tabs, and a unified figure-caption format.
-
-**Prohibitions**: casually tilted clip art, low-contrast body text, treating archival material as background texture, and historical photos without sources.
+- **内置设计系统**：可调用 `ppt_themes(designSystem="academic")` 查看六套学术预设（`blue-line-courseware` 蓝线课件、`deep-blue-atlas` 深蓝图谱、`paper-white-courseware` 纸白讲义、`pastel-derivation` 粉彩推导、`teal-green-academic-defense` 青绿答辩、`wine-red-data` 酒红数据），具体色板、字阶与页型规范以对应 `design.md` 为准；也可依据学科或机构特征自定视觉方案。
+- **字体配对**：中文学术正文常用无衬线黑体（如 `MiSans`）或人文衬线宋体（如 `思源宋体`），西文与数字配对见 `reference/fonts.md`。

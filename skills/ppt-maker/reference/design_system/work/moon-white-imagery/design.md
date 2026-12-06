@@ -1,62 +1,81 @@
-# Moon-White Imagery · Work STYLE DESIGN SYSTEM
+# 月白影像 · 工作设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-A conclusion-first business performance report benchmarked against top-tier operating review meetings and project progress briefings. Every slide in this deck must be scannable in 30 seconds, and every number must withstand drill-down questioning: status is backed by evidence, variances are attributed, and requests are stated clearly.
+- **一句话风格定位**：月白纯底搭配深森林绿结构骨架，用春绿色点亮当期核心主体，结合大幅纪实摄影与充足呼吸留白，形成沉静克制的中低密度叙事节奏。
+- **论证与证据纪律**：
+  - 全套按结论先行结构推进：**总体达成结论总览（首屏即给整体完成度判断与 `3–5` 项核心指标目标/实际对比，不设空洞封面）→ 核心指标对比 → 结构拆解 → 偏差定量归因 → 项目红黄绿状态（状态灯+证据+含责任人/截止日的纠偏动作）→ 成本效率 → 下期行动承诺 → 需决策与支持事项（附延迟后果，不设「谢谢」结尾页）**。
+  - 每个指标同时呈现目标、实际与达成率，并就地给出「原因 / 影响 / 下一步动作」；所有数字标明单位、周期与统计口径，预测段用虚线标注。
+  - 仅按顺序通读全部页面标题，应能听出完整的经营复盘主线。
+- **默认模式防护**：
+  - 允许在标题与下方证据之间保留占画布高度 `20%–30%` 的战略呼吸留白带（不得用卡片墙填充该呼吸区）；不逐柱、逐点堆砌数值标签，仅标记当期主体、端点与异常拐点。
 
-Content and layout:
-1. Executive structure: executive overview (a one-slide verdict on completion) → core metrics vs. targets → revenue/mix analysis → variance attribution → project status (red/amber/green traffic lights) → cost and efficiency → next-period actions → decisions and support required.
-2. Status visualization is the signature: red/amber/green status lights, target vs. actual tables, progress bars with numeric labels, variance waterfalls, and milestone timelines.
-3. Medium-to-high density with strict grid discipline: slides are built from aligned status modules and tables; zero decoration; every module answers “So what?” in place.
+## 二、调色板
 
-Visual style:
-1. Aesthetic: crisp, corporate, and utilitarian; the reader should be able to audit the entire period from the slides alone.
-2. Typography: use a single sans-serif family throughout the deck; establish hierarchy through weight and size, never decorative type; always align numbers in columns, and never set numbers in a serif display face.
-3. Color: use a neutral structural palette (deep slate/graphite + gray); reserve status colors strictly for meaning—green/amber/red indicate status only, while one accent color (as defined by the style) marks priorities and current-period highlights; never use status colors as decoration.
-4. Graphics: use simple chart types (comparative bars, trend lines, variance waterfalls); use fine rules in tables and right-align numbers; no 3D, no pictograms as data, and no gradient fills.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 画布主背景 | `#FFFFFF` | 常规白底正文页中占 `70%–95%` 面积 |
+| 偶用结尾页纯黑底 | `#141414` | 全套至多 `1` 页（仅限最后收束页偶用） |
+| 标题与深结构色 | `#002A12` | 极深森林绿，用于页面主标题、关键标签与深色主数据系列 |
+| 主强调与正向春绿 | `#1ECF77` | 仅用于点亮当期主体、核心大数字或主系列，**单页占比小于 `10%`**，兼作正向语义色 |
+| 正文灰绿 | `#99AAA0` | 常规解释性正文段落（弱化注释可用 `#D6DDD9`，但核心结论严禁使用浅灰绿） |
+| 指标对比浅底 | `#F2F4EF` / `#FDF8E0` | 浅绿与暖白底块，仅用于底部指标对比带 |
+| 中性大数字灰 | `#474F58` | 指标对比带中的常规基线大数字 |
+| 灰绿图表序列阶梯 | `#3D5D48` / `#7D9385` / `#A2B2A7` / `#B9C8BE` | 对照组与历史参考系列（当期主体由 `#1ECF77` 覆盖） |
+| 负向警示红 | `#F3001C` | 仅在确需负向风险锚点时极低频使用 |
 
-Structure and discipline (derived from work we recognize as best-in-class):
-1. The first slide is always the verdict: one sentence on overall completion + target vs. actual values for 3–5 headline metrics; never pad the deck with an empty cover.
-2. Every metric must show all three: target, actual, and achievement rate; a metric with an actual but no target is defective.
-3. Variance slides must quantify attribution: break the gap into named causes whose amounts sum to the total gap; no unexplained remainder is allowed.
-4. The project-status triad: status light + evidence (progress %, milestone) + corrective action (with owner and date); a red item without a recovery plan is defective.
-5. Next-period actions are commitments, not wishes: every action includes an owner, timing, and expected quantified impact.
-6. On trend slides, mark the reporting-period boundary and annotate the cause of each inflection point within the chart; use dashed lines for forecast segments and label them as plan/estimate.
-7. Align parallel modules strictly to the grid: modules in the same row share height and baseline; group mixed content by meaning rather than scattering it.
-8. Every number must include its unit, period, and measurement basis (GMV or revenue, order volume or sales value); label estimates as internal illustrative assumptions.
-9. The deck must end with items requiring management decisions and support—list each one with the consequence of delay; never end with a thank-you slide.
+- **单页色相上限**：每页色相不超过 **2 族**，铁律是 `#1ECF77` 春绿色绝不铺满页面或作无意义装饰。
 
-Default baseline (derived from the layout skill; PART B may override): use one unified lightweight component for progress/achievement rate/red-amber-green status throughout the deck; each slide has 1 topic + 2–4 supporting points, with the conclusion clear within 5 seconds; every metric must include a “So what?”—a cause, impact, or next action, never a pile of bare numbers.
+## 三、版式骨架与 16:9 适配
 
-**Title read-through test**: Read only the slide titles from beginning to end; they should tell the complete story. If the sequence does not flow, the structure has not been established.
+- **标准画布与无横线三段页眉**：在 `960×540`（16:9）画布上，四周保留约 `2%` 外边距；顶部约 `4%` 高度处设无横线三段页眉（最左文档角色、约 `15%` 处当前章节名、最右页码）。
+- **标题区、呼吸带与分栏**：主标题通常自左 `2%`、距顶 `20%` 处起排（占宽 `30%–39%`），标题与下方证据之间保留 `20%–30%` 高度呼吸带；主体常用 `38:62` 或 `42:58` 双栏，阅读路径为「左上结论 → 左下阐释与指标 → 右侧主图或图表」。
+- **封面 / 章节过渡页**：保留约 `2%` 白色外框内嵌大圆角满版摄影，左下放置标题、右下放置序号（若按结论先行规则不设独立封面，则将此构图直接用于首屏总览页）。
 
-Density anchor: The specific minimum for each style—the number of evidence modules and charts per slide, plus annotation conventions—is defined by the 【Density Baseline】 reverse-engineered from that style’s source deck; this baseline does not impose a single universal number.
+## 四、字体与字阶
 
-### Global Prohibitions (Default AI Patterns · Mandatory)
+- **字体组合**：`{latin: Liter, ea: MiSans}`——全套采用中性、无多余装饰的现代无衬线字体（以 Regular 与 Medium 字重为主，靠深森林绿 `#002A12` 色彩对比而非粗黑体建立强调）。
+- **字阶比例**（`960×540` 画布下以正文 `14–16pt` 为 `1x` 基准）：
+  - 核心指标超大数字：`4.0–7.0x`（`56–96pt`，Regular/Medium）
+  - 章节过渡大标题：`4.5–5.5x`（`64–84pt`，Medium）
+  - 标准正文主标题：`2.3–2.6x`（`34–40pt`，Medium，句首大写，禁用全大写）
+  - 正文段落：`1x`（`14–16pt`，Regular）
+  - 页眉与底部出处：`0.65–0.75x`（`10–12pt`，Regular）
+- **排版细节**：百分号与单位缩放至数字字号的 `0.55–0.7` 倍并与基线对齐。
 
-1. **Do not use cards by default**: Unless the user explicitly requests them, never use rounded rectangles or rectangular cards to create hierarchy or alignment—functional containers (status lights, assumption boxes, quotation frames) do not count as cards. Lines, whitespace, type size, and weight contrast are better tools.
-2. **Do not use equal-split compositions**: Unless no other layout is viable, do not default to three equal columns, four equal columns, or a two-by-two matrix—an equal split must be justified by the content structure (three scenarios naturally warrant three columns; frameworks explicitly named in the brief are exempt).
-3. **Do not use arbitrary AI color schemes**: Institution-specific palettes stated in the brief are exempt; prohibited treatments are moderate, generic, and unjustified defaults—blue-purple gradients, cyan-purple neon, rainbow flares, glass cards, and glowing borders.
-4. **Do not introduce elements that clash with the overall style**: Never use styling outside the established visual language, such as rounded icons or rounded rectangles in a sharp-edged style.
-5. **Keep chart backgrounds transparent**: Use transparency or the slide background color, except for reversed charts on dark backgrounds.
-6. **Do not leave regions empty**: Do not leave large blank areas within the main content zone; every planned region must be filled with real content. An unfilled region is the most serious form of roughness.
+## 五、图表语言与标志组件
 
-## PART B — Signature System (Distinctive Signature of This Template; Overrides PART A in Case of Conflict)
+### 图表语言
 
-One-sentence style signature: A calm, documentary character built on a moon-white background and a deep forest-green framework, with spring green illuminating key subjects; large-scale photography and generous whitespace create a low-to-medium-density rhythm.
+- **春绿高亮当期 + 灰绿阶梯对照**：柱线组合、折线、水平/堆叠条形图中，用 `#1ECF77` 春绿突出当期或目标主体，其余参考项退入 `#3D5D48` 至 `#B9C8BE` 灰绿同色阶。
+- **极淡坐标与稀疏精准标注**：图表多置于右下或下半屏（上部留给标题与阐释）；坐标轴与网格线保持极淡，仅标注系列名、首尾端点、当期值与少量关键刻度。
+- **三色阶并行 KPI 组**：可用浅绿 `#F2F4EF`、暖白 `#FDF8E0` 与深森林绿 `#002A12` 并排呈现三档指标，每页至多 `1` 组（`2–5` 项）。
 
-【Color Palette】Background #FFFFFF, covering 70%–95% of white-background content slides; an occasional solid-color closing slide may use #141414, limited to one slide in the entire deck. Primary body text #99AAA0 for explanatory copy; noncritical notes may use the lighter #D6DDD9. Titles #002A12, reserved for titles, key labels, and dark data series. Primary accent #1ECF77, used only to illuminate the current subject, a core number, or one primary series, occupying less than 10% of the slide. Supporting fills #F2F4EF and #FDF8E0 are used only for pale-green/warm-white zones that compare metrics; large neutral numbers may use #474F58. Chart series colors, in order, are #3D5D48, #7D9385, #A2B2A7, and #B9C8BE, with the primary subject overridden by #1ECF77. Positive status color #1ECF77; negative semantics inherit PART A, with #F3001C used only sparingly when this deck requires a specific anchor. Use no more than two hue families on a slide; the iron rule is that spring green never fills the slide and is never used as meaningless decoration.
+### 标志组件（单页上限）
 
-【Layout Skeleton】Source canvas 21.986×12.368 inches, aspect ratio 1.77765, equivalent to 16:9. Keep approximately 2% outer margins on content slides; place the header at roughly 4% of the slide height, with the document role on the left, the current section at approximately 15% across the width, and the page number right-aligned, with no horizontal rule. The main title usually begins 2% from the left and 20% from the top, spanning 30%–39% of the width; common two-column proportions are 38:62 or 42:58, with the reading path moving from the upper-left conclusion → lower-left explanation/metrics → primary visual on the right. This overrides PART A’s “do not leave large blank areas within the main content zone”: a breathing zone equal to 20%–30% of the slide height may remain between the title and the evidence below, but it must not be an unfilled content slot. Cover/section slides are special-use slides only: place a rounded, near-full-bleed photograph inside an approximately 2% white border, with the title at bottom left and the sequence number at bottom right; if PART A does not permit a standalone cover, use this treatment as the visual foundation of the first-slide verdict rather than adding an empty cover.
+1. **纪实摄影（硬性视觉要素）**：约六成页面使用 **1 张**人物或现场纪实摄影作为主证据（占半屏以上，采用约画布宽 `1%–1.5%` 的微圆角并贴合右/左/底边缘）；严禁用插画、图标拼贴或图库摆拍替代，纯数据页直接留白。
+2. **无横线三段页眉**：正文页标配，不加装饰底条或分割线。
+3. **底部等高指标带**：每页至多 `1` 条，内含 `2–5` 个等高指标模块（可配 `1–3` 个单色圆形细线图标）。
+4. **照片底部半透明说明带（可选）**：仅用于标注摄影出处或简短背景说明。
 
-【Typography】Verified source fact: text in the PPTX has been converted to images or outlines, and the PDF contains no embedded fonts, so the family name cannot be verified; only a neutral, minimally embellished sans-serif style—primarily in regular and medium weights—can be confirmed (render with {latin: Liter, ea: MiSans}). Body text 1x, standard titles approximately 2.3–2.6x, large numbers approximately 4–7x, and headers/footnotes approximately 0.65–0.75x; section titles may reach 4.5–5.5x. Set titles in sentence case, never all caps; scale percentage signs and units to 0.55–0.7 of the numeral size and align them to the baseline; emphasize key phrases with the dark color rather than bold weight.
+## 六、禁用项
 
-【Chart Language】Types used in the source include bar-line combinations, line charts, horizontal bars/stacked bars, KPI bands, two-subject comparisons, sparse matrices/tables without vertical rules, and relationship network diagrams. Signature: Use #1ECF77 for the primary subject and recede reference subjects through the same gray-green family; this is suited to “current-period/target subject vs. overall” comparison, not rainbow charts. Signature: Charts often sit in the lower-right or lower half, leaving titles and explanations in the upper half. Signature: Keep axes and gridlines extremely faint; label only series, endpoints, current values, and a few key ticks rather than every point. Signature: A KPI group may place pale green, warm white, and deep green side by side at three value levels, but use no more than one group with 2–5 items per slide.
+- 禁止多图缩略拼贴（每页至多 `1` 张主摄影，主体剪影仅作对比证据偶用）。
+- 禁止在白底正文页的照片上直接叠放文字（仅满版暗化或柔化背景的观点大图页允许叠排反白文字）。
+- 禁止让纯黑 `#000000` 主导标题或正文（纯黑仅限微页眉、坐标轴与偶用黑底结尾页）。
+- 禁止逐柱、逐点或逐格堆砌数值标签。
+- 禁止用低对比度的浅灰绿 `#99AAA0` 排布核心结论、目标值、偏差归因或行动承诺（审计关键信息必须使用 `#002A12` 或 `#1ECF77`）。
 
-【Signature Components】Photography is a hard constraint: approximately 23/38 slides use a single documentary photograph as the primary evidence across at least half the slide; never replace it with illustrations, icon collages, or decorative stock imagery, and prefer whitespace on data-only slides. Use a corner radius equal to approximately 1%–1.5% of the canvas width for content photographs, fixed flush to the right, left, or bottom edge. The borderless three-segment header is for content slides only. Use no more than one bottom metric band per slide, containing 2–5 equal-height modules; circular monochrome icons appear only with metrics or further reading, limited to 1–3 per slide. A translucent caption band along the bottom of a photograph is optional and used only for sourcing/explanation.
+## 七、典型页型与密度基线
 
-【Prohibited】Do not use multi-thumbnail collages: allow only one primary photograph per slide; subject silhouettes may appear only as comparative evidence. Do not place text over photographs on standard white-background slides; text may overlay only full-bleed image statement slides, and the image must be darkened or diffused. Do not let pure black dominate titles or body text; reserve #000000 for micro headers, axes, or special dark slides. Do not label every bar, point, or table cell with a number. Do not use low-contrast pale gray-green for conclusions, targets, variances, or actions; these audit-critical elements must use #002A12 or #1ECF77.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 图文分栏页 | 单一判断配现场实拍佐证 | 文字 `35%–42%` + 单张主摄影 `58%–65%` | `2–4` 块 | 微圆角贴边主图、三段页眉、可选指标带 | 多系列复杂数据 |
+| 结论上置证据页 | 核心判断配 KPI 或对比组 | 上 `45%` 判断与简述 + 下 `45%–50%` `2–5` 项证据 | `3–6` 块 | 底部指标带、主体剪影 | 长篇大段文字 |
+| 图表阐释页 | 趋势或结构对比 | 左/上 `30%–40%` 阐释 + 右/下 `55%–65%` 单张主图 | `2–4` 块 | 灰绿序列 + 春绿高亮、稀疏标注 | 多张等权图表 |
+| 暗化大图观点页 | 空间、流程或技术关系配少量指标 | 满版暗化图像 + 左上结论 + 底部指标带 | `3–7` 块 | 反白文字、底部指标带 | 冗长审计明细表 |
+| 稀疏矩阵 / 长文页（偶用） | 跨主体认证或必须保留的政策说明 | 无竖线单表，或 `2–3` 文栏 + 右下小图 | `1` 主表或 `3–5` 块 | 细水平线、右下小图 | 高频重复使用 |
 
-【Slide Types and Layouts】Split text–image slide｜Best for one judgment supported by contextual evidence｜Text 35%–42%, single photograph 58%–65%｜2–4 independent blocks｜Rounded primary image, header, optional metric band｜Not suitable for multi-series data. Conclusion-above-evidence slide｜Best for a conclusion with KPI/comparison evidence｜Upper 45% for the judgment and brief explanation, lower 45%–50% for 2–5 evidence items｜3–6 blocks｜Metric band, subject silhouette｜Not suitable for long passages. Chart-explanation slide｜Best for trend or structural comparison｜Explanation on the left/top 30%–40%, one primary chart on the right/bottom 55%–65%｜2–4 blocks｜Green-gray series, sparse annotation｜Not suitable for multiple equally weighted charts. Dark image-overlay slide｜Best for spatial, process, or technical relationships with a small set of metrics｜Full-bleed image/graphic background, conclusion at upper left, metric band at the bottom｜3–7 blocks｜Reversed text, bottom metric band｜Not suitable for long audit tables. Sparse matrix/long-form slide (occasional)｜Best for cross-subject certification or policy explanations that must be retained｜One table without vertical rules, or 2–3 text columns plus one small image｜1 primary table or 3–5 blocks｜Fine horizontal rules, small image at lower right｜Not suitable for frequent reuse.
-
-【Density Baseline】White-background text–image slides typically contain 1 title, 1–3 explanatory blocks, and 1 primary image, with 1–2 metrics added when needed; each explanatory block is 45–110 words/characters equivalent. Chart slides retain 1 primary chart or table with 1–2 explanatory blocks; label only the current subject, endpoints, anomalies, and units. Dark image-overlay slides may contain 2–5 numbers in the bottom band, with no more than 2 body-content blocks. Section/point-of-view slides contain only a title and an optional short note, with no mandatory minimum for evidence blocks. Long-form slides are occasional only and may use 2–3 columns, each approximately 160–260 words/characters equivalent. Whitespace belongs below the title, above the chart, and outside the photograph; never fill a breathing zone with cards.
+- **密度与留白基准**：
+  - 白底图文页含 `1` 标题 + `1–3` 阐释块（每块 `45–110` 字）+ `1` 主图（必要时加 `1–2` 指标）；图表页含 `1` 主图/表 + `1–2` 阐释块；暗化大图页底部指标带含 `2–5` 个数字、正文不超过 `2` 块；偶用长文页 `2–3` 栏（每栏 `160–260` 字）。
+  - 留白集中于标题下方呼吸带、图表上方及摄影外缘，严禁用卡片填充呼吸区。

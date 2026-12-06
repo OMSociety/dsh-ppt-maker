@@ -1,94 +1,96 @@
-# Black Gold Ledger · Finance STYLE DESIGN SYSTEM
+# 黑金账本 · 金融设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-Institutional-grade investment research presentations, benchmarked against top-tier fund research reports, due diligence, and strategy outlooks. Chart-heavy, text on the dense side, more report than consulting: Excel-style financial model tables carry the argument; every number is traceable, every assumption made explicit, every conclusion executable.
+- **一句话风格定位**：黑、白、灰三色构建的财经期刊级秩序——白底分析页以无纵轴图表与极细横线表格承载可核验数据，炭黑深色页仅放阶段判断与决策请求，单一金色锁定当期数值与关键阈值，全套不出现任何杂色。
+- **论证与证据纪律**：
+  - 全套按论点驱动推进：交易型文稿沿「执行摘要 → 投资亮点 → 目标与市场 → 财务诊断 → 估值与回报 → 风险与缓释 → 决策请求」展开；研究展望沿「核心立场 → 实证论据 → 情景分析 → 配置建议」展开，结尾必须落到明确的决策建议或配置立场（不设「谢谢」结尾页）。
+  - 每页正文主标题必须是**完整投资判断句**（配一行范围与口径副标题），每个页面回应投委会的一个核心问题；所有数字标明单位、时间截点与统计口径，估算值显式标注。
+  - 回报率统一以情景区间（悲观/基准/乐观及驱动假设）呈现，估值结论须配敏感性表与可比公司/先例交易/DCF 交叉锚定；风险与缓释措施成对出现；每页底部固定「左侧来源与口径 + 右侧 `n / N` 页码」，仅按顺序通读全部页面标题，应能听出完整的投研逻辑链。
+- **默认模式防护**：
+  - 不使用红绿涨跌对立色、多色图表系列、纵轴 y 轴、图表网格线、圆角卡片墙与居中展示标题；全套所有文字与图表左对齐、非对称分栏。
 
-Content and layout:
-1. Thesis-driven structure: deal decks run "summary → highlights → target → financial diagnosis → valuation & returns → risk mitigation → decision ask"; research decks run "stance → evidence → scenarios → allocation advice". The ending must land on an explicit decision or stance.
-2. Tables are the protagonist: valuation ranges, comparable companies, the three financial statements, scenario modeling, sensitivity grids — all under strict row/column discipline (assumption columns, driver rows, check rows); charts serve the numbers, never decorate.
-3. High but ordered density: multi-column layouts with clear hierarchy; each page answers one investment-committee question; density comes from evidence modules, not walls of text.
+## 二、调色板
 
-Visual style: restrained, authoritative, compliance-clean; no lifestyle photography, decorative icons, or marketing superlatives. Serif is allowed for titles when gravitas is needed; table body text, chart labels, and all figures use sans-serif, with numbers column-aligned. A conservative institutional palette: deep structural colors plus one restrained accent, reserved for key figures and recommended actions; positive/negative semantic colors fixed, expressing financial meaning only. Fine table rules, precise vector chart lines; no 3D or shadows; gradients are not part of the standard chart language.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 白底分析页背景 | `#FFFFFF` | 约 `3/4` 页面使用纯白背景，承载可核验数据与明细表格 |
+| 炭黑深色页背景 | `#151515` | 非纯黑炭灰，**仅用于摘要页与行动收尾页，约占全套 `1/4`** |
+| 墨黑主结构色 | `#0A0A0A` | 白底页主标题、顶部 `~2pt` 粗横线、主折线与特殊页底部通栏黑带 |
+| 暖深灰主正文 | `#3D3C3A` | 正文段落、主系列柱条、表内重点数值与内嵌进度条 |
+| 次级与辅助灰阶 | `#606060` / `#A7A7A7` / `#B6B6B6` | `#606060` 标口径副标题与单位；`#A7A7A7` 标次系列与深色页辅助字；`#B6B6B6` 标底部来源与页码 |
+| 浅灰与轨道灰 | `#D6D6D6` / `#F0F0F0` / `#F3F3F3` | `#D6D6D6` 用于历史系列与表细线；`#F0F0F0` 用于超大水印、结论带与深色页浅色卡片；`#F3F3F3` 用于进度条底轨 |
+| 主强调金色 | `#D6A000` | 全套唯一强强调色——KPI 大数字、折线当期端点、阈值胶囊、封面短金线与重点横向条，**单页占比低于 `3%` 且每页仅设 1 处金色焦点，不设深浅双金** |
+| 辅助语义铜棕 | `#A86038` | 全套唯一低频辅助色，**专用于退出或风险相关金额** |
+| 分割细线阶梯 | `#0A0A0A` / `#D6D6D6` / `#E9E9E9` / `#302F2D` | 白底页级边界用 `#0A0A0A`，行与模块分隔用 `#D6D6D6`/`#E9E9E9`，深色页分割线用 `#302F2D` |
 
-Structure and discipline: every body-page title must be a complete investment assertion, with a one-line subtitle stating scope and how to read it; every number must carry unit, as-of date, and measurement basis — estimates must be flagged, no bare numbers; returns are given only as scenario ranges (bear/base/bull, with probabilities or assumptions), never a single-point IRR, and every valuation conclusion ships with a sensitivity table; assumptions are boxed and made explicit, placed on the page whose conclusion depends on them; risks and mitigations appear in pairs (risk → probability/impact → mitigation → owner); every valuation page must have an anchor (comparable companies, precedent transactions, or DCF cross-check); parallel evidence runs in 2–3 equal-width columns, numbered arguments carrying one bolded claim line plus one proving sentence; chart labels sit on the marks, forecast segments use dashed lines, key drivers are named inside the chart — never rely on the legend alone; the deck closes on a decision or stance, with next actions and a timeline — never end on a thank-you page.
+- **正负向语义**：取消红绿涨跌对立色——金色 `#D6A000` 标当期与关键值，铜棕 `#A86038` 标退出/风险金额，其余全部数据退入中性灰阶。
 
-Default baseline (PART B may override): key metrics are set in a size larger than body text, adjacent to their units and basis; at least one class of high-density financial table is kept, with right-aligned numbers, thousands separators, and a unified negative-number convention; positive/negative semantic colors fixed across the deck; forecast vs. historical visually distinguishable and labeled by basis; each page carries source, basis, and time range in small gray footer text; a single temperament per deck — choose one. Title read-through test: reading only the page titles across the deck should tell the complete story. Density anchor: per-page minimums for evidence modules and charts follow the PART B density baseline.
+## 三、版式骨架与 16:9 适配
 
-Global prohibitions (mandatory): no default cards (information containers such as status lights, assumption boxes, and verdict bands do not count as cards); no unearned even splits (three/four-way splits and 2×2 grids must be justified by content); no unmotivated AI color schemes (blue-purple gradients, cyan-purple neon, glass cards, glowing borders); no elements that clash with the overall style; chart backgrounds transparent or same as the page background (except reversed-out on dark); no large empty blocks in the body area — planned regions must be filled with real content.
+- **标准画布与非对称栅格**：在 `960×540`（16:9）画布上，左右边距约 `5.5%`（`52pt`），内容宽约 `89%`；基于 `12` 栏栅格按内容组合成三分、`2:1`、`1:1` 或五列表（整体非对称）；不设 Logo 与面包屑，仅封面左上英文刊头建立出版级身份。
+- **白底分析页序列**：顶部约 `5%` 处 `~2pt` 细黑横线 → 结论型主标题 → 灰色口径副标题 → 浅灰分割线 → 主体区（自画布高约 `1/5` 处展开）→ 底部左侧资料来源/口径 + 右侧 `n / N` 页码。
+- **炭黑深色页序列**：宽字距小号英文眉题 → 白色结论型主标题 → `1–2` 行说明 → 编号判断列表或通栏浅灰卡片 → 底部总判断或决策请求线。
+- **封面 / 封底序列**：左上刊头与右上日期 → 短金线 → 两行大标题 → 摘要 → 三个 KPI 大数字横排 → 右侧超大号浅灰水印字 → 底部通栏黑色披露信息带。
 
-## PART B — Signature System
+## 四、字体与字阶
 
-One-line style signature: financial-periodical order in black, white, and gray — white evidence pages carry verifiable numbers via axis-free charts and hairline tables, dark pages hold only judgments and decisions, a single gold anchors current values and key thresholds, and no stray hues appear anywhere in the deck.
+- **字体组合**：`{latin: Liter, ea: MiSans}`——现代无衬线字体（标题字重 700–800，小节 600–700，正文 400，脚注更轻；数字加粗且紧贴正负号与单位）。
+- **字阶比例**（`960×540` 画布下以正文 `9–10pt` 为 `1x` 基准）：
+  - 封面主标题：`约 3.6x`（`36pt`，Bold）
+  - KPI 大数字：`2.8–3.5x`（`28–35pt`，Bold——单位缩小至 `50%–70%` 同行基线对齐，下一行写口径）
+  - 正文结论主标题：`2.1–2.4x`（`21pt`，Bold）
+  - 小节标题：`1.3–1.5x`（`13–15pt`，SemiBold）
+  - 正文段落与表体：`1x`（`9–10pt`，Regular）
+  - 图表数据标签：`0.8–0.9x`（`8–9pt`，Regular）
+  - 底部来源与页码：`0.7x`（`7pt`，Regular）
+- **排版细节**：封面刊头与深色页眉题使用全大写轻字重无衬线、字距 `0.20–0.28em`。
 
-【Color Palette】
-All values below are approximations sampled from the reference images; a single gold anchor, grayscale steps carrying data, and two background depths with distinct duties.
-- White background #FFFFFF (approx.): about 3/4 of pages, carrying verifiable data and detail.
-- Dark background #151515 (approx.): charcoal, not pure black; used only for summary and closing-action pages, about 1/4.
-- Ink black #0A0A0A (approx.): titles on white pages, top rule, line series, black full-width bands, and the strongest text.
-- Warm dark gray #3D3C3A (approx.): body text, primary-series bars, key in-table figures.
-- Secondary gray #606060 (approx.): subtitle basis line, chart captions, units.
-- Supporting gray #A7A7A7 (approx.): secondary series, column labels, auxiliary text on dark.
-- Footnote gray #B6B6B6 (approx.): sources, page numbers, and other weakest-tier information.
-- Light gray #D6D6D6 (approx.): historical/background series, table hairlines, caption text on dark.
-- Panel gray #F0F0F0 (approx.): watermark-sized type, conclusion bands, light reversed cards on dark.
-- Track gray #F3F3F3 (approx.): pale track beds for progress and composition bars.
-- Primary gold #D6A000 (approx.): the single strong accent anchor — KPI big numbers, current endpoints, threshold capsules, the short gold cover line, key horizontal bars; under 3% of any single page's area, one gold focus per page, no light/dark double gold.
-- Copper brown #A86038 (approx.): the only auxiliary semantic color, reserved for exit/risk-related amounts, low frequency.
-- Structural lines: on white pages #0A0A0A (approx.) sets page-level boundaries, #D6D6D6 / #E9E9E9 (approx.) separate rows and modules; on dark pages the divider is #302F2D (approx.).
-- No red/green up-down system (overrides the PART A baseline): gold marks current and key values, copper brown marks exits/risk, and all other data recedes into neutral gray steps.
+## 五、图表语言与标志组件
 
-【Layout Skeleton】
-Source facts: 16:9 canvas (source images 1467×825 px, generated at 960×540 pt); left/right margins about 5.5% of canvas width (~52 pt), content span about 89%. The grid resolves to 12 columns, combined per content into thirds, roughly 2:1, roughly 1:1, or five-column tables, overall asymmetric; no logo, no breadcrumbs — the English masthead on the cover carries the publication identity.
-- White analysis pages: thin black top rule (about 5% from the top) → conclusory title → gray basis subtitle → light-gray divider → body (starting around 1/5 of page height) → footer with basis/source at left and "n / N" page number at right.
-- Dark pages: letterspaced small English label → white conclusory title → one to two lines of explanation → numbered judgments or full-width light cards → bottom judgment/decision line.
-- Cover/closing: masthead and date at top left and right → short gold line → two-line large title → abstract → KPI big-number row → oversized watermark at right → black basis band across the bottom.
-- Reading path: title assertion → main chart/evidence area → explanation column or KPIs → bottom judgment and basis line; the gold focus closes the attention loop last.
+### 图表语言
 
-【Typography】
-Modern sans-serif for both CJK and Latin (Source Han Sans temperament). Title weight 700–800, section titles 600–700, body 400, footnotes lighter. Taking body text as 1x: standard page titles about 2.1–2.4x, cover title about 3x, KPI big numbers about 2.8–3.5x, chart labels about 0.8–0.9x, footnotes about 0.7x (reference at 960×540: body 9–10 pt, page titles 21 pt, cover 36 pt). Big numbers share the line with their units, units shrunk to 50%–70%, basis on the next line; numbers bolded, tight against sign and unit. Small English labels in all caps, light weight, tracking 0.20–0.28em — a financial-periodical header signature, used only on the cover and dark pages.
+所有数值均就地直接标注（柱顶 / 条端 / 节点旁），绝不依赖图例框推算结论，图表背景与当前页面底色一致：
+1. **柱线组合图**：历史柱条用浅灰、当期柱条用暖深灰 `#3D3C3A`、数量折线用墨黑；柱顶标值、节点上方标值，关键变动用全圆角金色胶囊标出。
+2. **通栏时间序列折线**：墨黑 `~2pt` 折线配小圆点，当期终点放大并切换为金色 `#D6A000`；仅保留 `~1px` 底部基线，**无 y 轴、无网格线、无外框**。
+3. **横向分组排名条形图**：焦点项用暖深灰（关键系列可整组用金色），其余项与历史项用中/浅灰，条端直接标值，多组条形图共享行基线。
+4. **灰度 `100%` 构成条**：深 → 中 → 浅灰段内嵌反白百分比，下方两行标注名称与金额。
+5. **对齐点图与阶梯进度条（低频）**：对齐点图与横向条共享行基线，焦点行圆点用金色或暖深灰；阶梯进度条按浅→中→深递增，预期区间值用金色标出。
+6. **表内嵌进度条 & KPI 大数字栏**：无竖线表格中在 `#F3F3F3` 底轨上绘 `#3D3C3A` 横条表达结构占比；右侧竖栏或封面横排放置 KPI 大数字，仅 `1–2` 个最关键数字用金色。
 
-【Chart Language】
-- Signature: Bar–line combo (amount bars + count line): historical bars light gray, current-period bars dark charcoal, the line in ink black; bar values on top, point values above nodes; key changes called out with gold capsules.
-- Signature: Full-width time-series line: ink-black ~2 pt line with circular nodes, the current endpoint enlarged and switched to gold; only a ~1 px baseline remains — no y-axis, grid, or frame.
-- Signature: Horizontal bar groups (ranking/comparison): dark charcoal for the focus item, mid/light grays for the rest and for history; a key series may run entirely in gold; values labeled directly at bar ends, multiple bar groups sharing row baselines.
-- Signature: Grayscale composition bar (100% segments): dark → mid → light segments, reversed-white percentages inside, name and amount annotated in two lines below.
-- Dot plot (aligned comparison, low frequency): shares row baselines with horizontal bars; focus-row dots in gold or dark charcoal.
-- Step bars (staged progression, select cases): light → mid → dark progression, expected range values flagged in gold.
-- In-table progress bars: dark charcoal bars on pale gray tracks embedded in vertical-line-free tables, expressing structural share.
-- KPI big-number column: right-hand vertical rail or horizontal row on the cover; gold goes only to the one or two most critical numbers.
-- Universal discipline: all data labels placed directly (bar tops / bar ends / beside nodes), never legend-dependent; tables are ruled primarily by horizontal lines — no zebra striping, no dense vertical lines; chart backgrounds match the page.
+### 标志组件（单页上限）
 
-【Signature Components】
-- Thin black top rule: fixed header fixture of white analysis pages, ~2 pt full width, the identity line of evidence pages.
-- Short thick gold line: about 46×4 pt, set above the cover/closing main title, one per special page only.
-- Letterspaced small English label (eyebrow): all caps, tracking 0.20–0.28em, reserved for the cover masthead and dark-page headers.
-- Gold capsule: fully rounded gold chip with ink text, carrying only key changes, time cross-sections, or trigger thresholds — at most one per page.
-- Right-hand KPI rail: a vertical line sets it off from the main area, big numbers alternating with gray captions; gold/white on dark pages, gold/ink on white pages.
-- Oversized light-gray watermark type: panel gray, more than ten times body size, holding a year or institution initials at the right of cover/closing pages, low frequency.
-- Bottom black basis band: full-width black bar at the foot of special white pages, small white text carrying fund information and risk disclosures.
-- Light-gray verdict band: full-width panel-gray strip at the foot of white pages, closing the page with one bolded judgment.
-- Large light-gray numerals: dark key-point pages only, numbered from 01, paired with bolded white assertions.
-- Footer "basis + page number" pair: small gray basis/source at left, n / N at right — present on every page of the deck; legends use small squares only, data points small circles only, never decorative.
+- **白底页顶部 `~2pt` 细黑线**：白底分析页固定页眉锚点，每页 `1` 条。
+- **短粗金线**：约 `46×4pt`，置于封面/封底主标题上方，每特殊页仅 `1` 条。
+- **宽字距小号英文眉题**：全大写、字距 `0.20–0.28em`，仅用于封面刊头与深色页顶部。
+- **全圆角金色胶囊**：金色底配墨黑文字，仅承载关键变动、时间截面或触发阈值，**每页至多 `1` 枚**。
+- **右侧 KPI 竖栏**：以细竖线与主区分隔，大数字与灰色说明交替排布（深色页金/白、白底页金/墨黑）。
+- **超大浅灰水印字**：`#F0F0F0` 面板灰（字号超正文 `10` 倍以上），置于封面/封底右侧放年份或机构缩写（低频）。
+- **底部黑色披露带 & 浅灰结论带**：特殊白底页底部通栏黑带放基金与风险披露；常规白底页底部通栏 `#F0F0F0` 结论带以单句加粗判断收尾。
+- **大号浅灰序号 & 底部「口径 + 页码」对**：深色要点页用 `01` 起大号浅灰序号配白字断言；全套每页底部固定「左侧来源/口径 + 右侧 `n / N` 页码」（图例仅用小方块、数据点仅用小圆点）。
 
-【Prohibited】
-- No colored chart series or second accent: apart from gold (and low-frequency copper brown), all data series run in gray steps.
-- No red/green up-down pairs: positive/negative semantics are not carried by red and green (overrides the PART A baseline).
-- No pies, donuts, radars, stacked areas, 3D, shadows, gradients, glows, or default Office chart styles.
-- No y-axes, gridlines, or chart frames — axes keep only the baseline; no chart that can only be read via its legend.
-- No complex data grids on dark pages: dark pages carry only stage judgments, executive summaries, and decision asks.
-- No sprinkling dark backgrounds across analysis pages: dark pages are about 1/4, fixed at the summary and closing-action pages.
-- No photos, illustrations, colored icons, large textures, or logo dependence.
-- No rounded-card walls or evenly split card grids: the light full-width card exists only as the dark action-page form.
-- No centered layouts or symmetric display titles: everything left-aligned, asymmetric columns.
-- No large-area gold fills or full pages of gold type (<3% per page, one focus per page).
+## 六、禁用项
 
-【Slide Types and Layouts】
-Cover snapshot | the deck's single white front page | left ~58% holds the masthead, short gold line, two-line large title, two-line abstract, and three KPIs; oversized watermark at right; black basis band at bottom | ~6 information blocks, the most whitespace in the deck | not suited to detailed data.
-Dark key-points page | executive summary or next-quarter action list | small label + white conclusory title + caption line; left ~2/3 numbered judgments, right ~1/3 KPI rail; or three full-width light cards organized as "observation — gold-capsule threshold — trigger action" | 3 judgments + 3–4 KPIs, or 3 threshold cards plus default actions | full-width overall judgment / decision ask at bottom | not suited to complex charts and grids.
-Trend data page | time series of totals, revenue, etc. | one main chart in the upper half (bar–line combo or full-width line), lower half in three equal explanation columns or a dual module of "composition bar + step bars" | 1 main chart + 2–4 explanation blocks | gold marks only the current bar, current endpoint, and key capsules | not suited to parallel multi-topic content.
-Table matrix page | segment/portfolio breakdown | five-column, four-row vertical-line-free table: name, amount big number, embedded progress bar, representative items, through-line; light-gray hairlines between rows, ink line before the last row, total row + meaning row at bottom | highest density in the deck (~20 information units), noise-reduced via generous row height and gray steps | not suited to long-form narrative.
-Comparison ranking page | region/project/approach comparison | horizontal bar groups occupy the left ~2/3, a KPI quick view or dot plot the right 1/3, sharing row baselines; two same-scale bar groups may sit side by side below, closed by a light-gray verdict band | 3–5 bar rows + ~3 KPIs | dual emphasis in gold or dark charcoal goes only to the leader | not suited to time-series narrative.
+- 禁止彩色图表系列或第二强调色（除金色与低频铜棕外，所有数据系列统一走中性灰阶）。
+- 禁止红绿涨跌对立色。
+- 禁止饼图、环形图、雷达图、堆叠面积图、3D、投影、渐变、发光与默认办公软件图表样式。
+- 禁止纵轴 y 轴、网格线与图表外框（仅留底部基线）；禁止依赖图例才能读懂的图表。
+- 禁止在深色页放复杂数据网格（深色页仅放阶段判断、执行摘要与决策请求）。
+- 禁止在白底分析页间零星穿插深色背景（深色页固定占约 `1/4` 且集中于摘要与行动收尾页）。
+- 禁止照片、插画、彩色图标、大面积纹理与 Logo 依赖；禁止圆角卡片墙与均分卡片网格（浅灰通栏卡片仅限深色行动页）。
+- 禁止居中版式与对称展示标题（全部左对齐、非对称分栏）；禁止大面积金色填充（每页 `<3%` 且仅 `1` 处金色焦点）。
 
-【Density Baseline】
-Body pages carry 3–7 information blocks; the standard combination is "one main chart + 2–4 explanation or KPI blocks"; text blocks run 1–2 lines, roughly 20–55 words/characters equivalent, footnotes a single line. Charts directly label 3–8 data points — small samples fully labeled, long series labeled only at first/last and key points; table pages allow ~20 information units, noise-reduced with generous row height, hairlines, and gray steps. Whitespace concentrates in chart backgrounds, inter-column gutters, and the title-to-body transition band — never spread evenly. Dark pages carry fewer blocks, building authority through reversed contrast rather than volume. One gold focus per page; dark pages ~1/4 of the deck; the deck-wide rhythm is "white cover — dark summary — a run of white evidence — dark action close".
+## 七、典型页型与密度基线
+
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 封面快照页 | 全套唯一白底封面 | 左 `58%` 刊头+短金线+两行标题+摘要+三 KPI；右超大水印；底黑披露带 | 约 `6` 块（全套最疏朗） | 短金线、三联 KPI、水印、黑披露带 | 明细业务数据 |
+| 炭黑要点 / 行动页 | 执行摘要或下季行动清单 | 小眉题+白标题+口径行；左 `2/3` 编号判断 + 右 `1/3` KPI 竖栏，或三张通栏浅灰卡 | `3` 判断 + `3–4` KPI，或 `3` 阈值卡 | 大号浅灰序号、金色阈值胶囊 | 复杂图表与数据网格 |
+| 趋势数据页 | 总额、营收等时间序列 | 上半屏主图（柱线组合或通栏折线）+ 下半屏三栏解读或「构成条+阶梯条」 | `1` 主图 + `2–4` 解读块 | 当期金色端点/柱、金色胶囊 | 并行多主题罗列 |
+| 矩阵明细表页 | 业务线或资产组合拆解 | 五列四行无竖线表（名称/大数字/内嵌进度条/代表项/主线）+ 合计与意义行 | 约 `20` 信息单元（充裕行高降噪） | 表内嵌进度条、底墨黑线 | 长篇连续叙事 |
+| 对比排名页 | 区域、项目或方案横向排名 | 左 `2/3` 横向分组条形图 + 右 `1/3` KPI 速览或对齐点图 + 底浅灰结论带 | `3–5` 条行 + 约 `3` KPI | 共享行基线、领先项金/深灰高亮 | 时间序列叙事 |
+
+- **密度与留白基准**：
+  - 正文页承载 **`3–7` 个信息模块**，标配组合为「`1` 张主图 + `2–4` 块阐释或 KPI」；文本块控制在 `1–2` 行（约 `20–55` 字），底部脚注单行。
+  - 图表直接标注 `3–8` 个数据点（小样本全标，长序列仅标首尾与关键拐点）；矩阵表页约 `20` 个信息单元靠充裕行高、细横线与灰阶降噪；深色页信息更精简。
+  - 每页严格保持 **1 处金色焦点**，深色页占约 `1/4`，全套节奏固定为「白底封面 → 炭黑摘要 → 一组白底实证页 → 炭黑行动收尾」；留白集中于图表背景、栏间槽距与标题到正文的过渡带。

@@ -1,77 +1,83 @@
-# Warm Jade Annual Report · Work STYLE DESIGN SYSTEM
+# 暖玉年报 · 工作设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-Lead with the conclusion in an operational performance report benchmarked against top-tier business reviews and project progress briefings. Every page in this deck must be scannable within 30 seconds, and every number must withstand drill-down scrutiny: status must be evidenced, variances attributed, and requests stated clearly.
+- **一句话风格定位**：暖象牙白纸底搭配炭黑排印与衬线长文正文，以蜜琥珀色点亮当期指标与结论条，通过极细竖线分栏与高密度财务/业务表格构建可审计的年度报告质感，摄影仅在章节开篇与关键叙事节点大面积出场。
+- **论证与证据纪律**：
+  - 全套按结论先行结构推进：**总体达成结论总览（首屏即给整体完成度判断与 `3–5` 项核心指标目标/实际对比，不设空洞封面）→ 核心指标对比 → 结构拆解 → 偏差定量归因 → 项目状态（状态词与符号+进度证据+含责任人/截止日的纠偏动作）→ 成本效率 → 下期行动承诺 → 需决策与支持事项（附延迟后果，不设「谢谢」结尾页）**。
+  - 每个指标同时呈现目标、实际与达成率；所有数字标明单位、周期与统计口径，并在底部标明资料来源与口径定义；仅按顺序通读全部页面标题，应能听出完整的年度经营主线。
+- **默认模式防护**：
+  - 保留「**无衬线标题/数字标签 + 衬线长文正文**」的经典刊物双字体对比，不使用圆角卡片、投影、斑马纹表格或红绿涨跌对立色。
 
-Content and layout:
-1. Executive structure: conclusion overview (a one-page verdict on overall attainment) → core metrics vs targets → revenue/mix analysis → variance attribution → project status (red/amber/green) → cost and efficiency → next-period actions → decisions and support required.
-2. Status visualization is the signature: red/amber/green status indicators, target vs actual tables, progress bars with numeric labels, variance waterfalls, and milestone timelines.
-3. Medium-high density with strict grid discipline: pages are built from aligned status modules and tables; zero decoration; every module answers “So what?” in place.
+## 二、调色板
 
-Visual style:
-1. Aesthetic: crisp, corporate, and utilitarian; readers should be able to audit the quarter from the pages alone.
-2. Typography: use one sans-serif family throughout; establish hierarchy through weight and size, not decorative type; always align numbers in columns, and never use serif display type for numerals.
-3. Color: a neutral structural palette (deep slate/graphite + gray), with status colors reserved strictly for meaning—green/amber/red indicate status only, while one accent color (defined by the style) marks priorities and the current period; never use status colors decoratively.
-4. Graphics: simple chart types (comparative bars, trend lines, variance waterfalls); fine table rules and right-aligned numbers; no 3D, no pictograms as data, and no gradient fills.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 画布主背景 | `#FBF9EE` | 绝大多数正文页统一暖象牙白底色 |
+| 专章纯白背景 | `#FFFFFF` | 仅用于 ESG 与高密度财务数据表专章，且须连续应用于整章 |
+| 正文与标题炭黑 | `#181716` | 常规正文、标题、坐标轴与图表深黑系列（在摄影或深色背景上反白为 `#FBF9EE`） |
+| 主强调蜜琥珀 | `#FDC356` | 最新一期柱条/扇区、核心大数字、结论条或小指标背景，**单块面积不超过正文区的 `15%`** |
+| 辅助浅灰 | `#A09B93` | 历史浅灰柱条，以及财务表中**当前周期列与合计列的整列填充** |
+| 辅助深灰 | `#6B625D` | 图表深灰系列与次级说明文字 |
+| 分割细线灰 | `#CCC5BE` | 栏间 `1px` 竖线与表格水平分组细线 |
 
-Structure and discipline (distilled from benchmark-quality deliverables):
-1. The first page is always the verdict: one sentence on overall attainment + target vs actual values for 3–5 headline metrics; never pad it with generic cover-page language.
-2. Every metric must show target, actual, and attainment rate together; a metric with an actual but no target is defective.
-3. Variance pages must quantify attribution: break the gap into named causes whose values sum to the total gap; unexplained residuals are not allowed.
-4. The three-part project status unit: status indicator + evidence (progress %, milestone) + corrective action (with owner and date); a red item without a recovery plan is defective.
-5. Next-period actions are commitments, not aspirations: every item includes an owner, timing, and expected quantified impact.
-6. Trend pages must mark the reporting-period boundary and annotate the reasons for inflection points within the chart; use dashed lines for forecast segments and label them as planned/estimated.
-7. Align parallel modules rigorously to the grid: modules in the same row share height and baseline; group mixed content by meaning rather than scattering it.
-8. Every number must include unit, period, and definition (GMV or revenue, order volume or sales value); label estimated values as internally defined examples.
-9. End with decisions and support required from management—list each item separately with the consequence of delay; never close with a thank-you page.
+- **图表系列与正负向**：图表系列固定按「蜜琥珀 `#FDC356` + 炭黑 `#181716` + 深灰 `#6B625D` + 浅灰 `#A09B93`」依数据语义分配；不引入红绿涨跌色，正负向统一用 `＋` / `－` 符号、箭头与黑白灰阶表达，仅在必要强调时点缀 `#FDC356`。
+- **单页色相上限**：每页控制为 `3–4` 种色相，严禁用蜜琥珀色铺满常规正文页。
 
-Default baseline (内部设计沉淀; PART B may override): use one consistent lightweight component language for progress, attainment, and red/amber/green status throughout the deck; each page carries 1 topic + 2–4 supporting points, with the conclusion clear within 5 seconds; every metric must be accompanied by a “So what?”—the reason, impact, or next action—rather than left as a bare number.
+## 三、版式骨架与 16:9 适配
 
-**Title read-through test**: Read only the slide titles from beginning to end; they should tell the complete story. If they do not flow, the structure has not been established.
+- **标准画布与顶底微导航**：在 `960×540`（16:9）画布上，正文页顶部固定微导航条：左上三条极细水平线菜单标 + 距左约 `36px` 处章节标签 + 居中报告名称；底部左下放小号页码、右下放组织/报告短名称（预留区域严禁被正文侵占）。
+- **标题区、分栏与阅读动线**：主标题默认左对齐置于左上标题带（总览页如「年度一瞥」可采用大号居中标题）；主体区常用 `3–4` 栏（栏间以约 `1px` `#CCC5BE` 竖线分隔），表格以水平细线分组而非外框包裹；阅读路径为「标题结论 → 左侧指标与图表 → 右侧阐释 → 底部脚注」。
+- **封面与章节过渡页**：章节过渡页采用「左侧 `40%–45%` 暖白大标题与下划线目录 + 右侧 `55%–60%` 全高摄影」或「满版摄影叠反白目录」；封面仅放全幅摄影与居中白色主标题。
 
-Density anchor: the specific minimum for each style (evidence modules per page, chart count, annotation conventions) follows the 【Density Baseline】 reverse-engineered from that style’s source deck—this baseline imposes no universal number.
+## 四、字体与字阶
 
-### Global Prohibitions (Default AI Patterns · Mandatory)
+- **字体组合**：打破单一无衬线惯例，采用「**无衬线标题/数字 + 衬线长文正文**」——标题、导航、数字标签与表头用 `{latin: QuattrocentoSans, ea: MiSans}`；长段正文用优雅衬线 `{latin: Unna, ea: 思源宋体}`。
+- **字阶比例**（`960×540` 画布下以衬线正文 `13–14pt` 为 `1x` 基准）：
+  - 封面超大标题：`约 8.5x`（`96–112pt`，Bold，仅限封面）
+  - 标准正文主标题：`4.5–5.0x`（`54–64pt`，Bold，句首大写）
+  - 核心大数字与百分比：`3.0–3.5x`（`38–46pt`，Bold）
+  - 模块小标题：`1.1–1.4x`（`14–18pt`，Bold）
+  - 衬线正文段落：`1x`（`13–14pt`，Regular）
+  - 底部脚注与微导航：`约 0.75x`（`10pt`，Regular）
+- **排版细节**：年份、百分号与单位紧贴数值，表格数字按列严格右对齐。
 
-1. **Do not default to cards**: Unless explicitly requested by the user, rounded-rectangle or rectangular cards must not be used to create hierarchy or alignment—functional containers such as status indicators, assumption boxes, and quotation frames do not count as cards. Rules, whitespace, type size, and weight differences are the preferred tools.
-2. **Do not default to equal-split compositions**: Unless no other layout is viable, do not default to three equal columns, four equal columns, or a two-by-two matrix—equal division must be justified by the content structure (three scenarios naturally warrant three columns; frameworks named explicitly in the brief are exempt).
-3. **Do not use unmotivated AI color palettes**: Institution-specific palettes defined in the brief are exempt; prohibited choices are bland, common, and unjustified defaults—blue-purple gradients, cyan-purple neon, rainbow flares, glassmorphism cards, and glowing borders.
-4. **Do not use any element that conflicts with the overall style**: Out-of-style treatments are forbidden, such as rounded icons or rounded rectangles in a sharp-edged visual system.
-5. **Keep chart backgrounds transparent**: Use transparency or the page background, except for reversed charts on dark backgrounds.
-6. **Do not leave planned regions empty**: The main content area must not contain large blank regions; every planned zone must be filled with real content. Failure to fill it is the most serious form of roughness.
+## 五、图表语言与标志组件
 
-## PART B — Signature System (Template-Specific Signature; Overrides PART A in Case of Conflict)
+### 图表语言
 
-One-sentence style signature: a warm ivory ground, charcoal-black type with serif body copy, and honey-amber accents, shaped into an auditable editorial annual report through fine column rules and high-density tables; photography occupies large areas only on section openers and at key narrative moments.
+- **双环形占比对比图**：左右并排两只环形图，用 `#FDC356` 蜜琥珀突出核心主份额，其余份额分配炭黑、深灰与浅灰，标签置于环外并用细引线连接。
+- **双期构成堆叠柱形图**：并排展示两个时期或年份的堆叠柱，各段内部直接写入数值，下方配紧凑图例，专用于区域/渠道/品类结构对比。
+- **浅灰整列锚定财务表**：当前周期列或合计列整列填充 `#A09B93` 浅灰底（配白字或加粗黑字），分组标题与小计行用水平细线与加粗字重区分（不用斑马条纹）。
+- **断轴目标对比图（偶用）**：当实际值与远期目标量级悬殊时，在柱条间设置断轴标记，远期目标柱采用浅色斜纹填充。
 
-【Color Palette】Use warm ivory close to `#FBF9EE` across most content pages; ESG/data-table sections use a continuous white ground of `#FFFFFF`, confined to those sections. Primary text is `#181716`; titles use the same color and reverse to `#FBF9EE` on photography or dark backgrounds. Body and table text never use fully saturated colors. The primary accent is `#FDC356`, reserved for the latest period, core figures, conclusion bars, or a small metric background; any single block should occupy no more than approximately 15% of the content area. Supporting colors are `#A09B93` (light-gray bars and current/total column fills) and `#6B625D` (dark-gray series and secondary text); separator rules may use a tone close to `#CCC5BE`. Chart series are fixed to amber + black `#181716` + dark gray `#6B625D` + light gray `#A09B93`, assigned by meaning within each chart rather than varied as a rainbow. Do not introduce separate red/green colors for positive and negative values: express them with signs, arrows, and black/gray scales, using only `#FDC356` when emphasis is necessary. A page typically uses no more than 3–4 hues; amber never floods an ordinary content page.
+### 标志组件（单页上限）
 
-【Layout Skeleton】Source-deck fact: the canvas is 13.333×7.5 inches, 16:9. Content pages use a fixed micro-navigation strip at the top: three fine horizontal lines at top left, a section label beginning around 0.5 inches from the edge, and the report name centered; a small page number sits at bottom left, with small organization/report text at bottom right. Main titles are left-aligned by default, placed in a title band approximately 0.5 inches from the left edge and 0.7–1.1 inches from the top; overview pages such as “At a glance” instead use a large centered title. The content area generally uses 3–4 columns divided by approximately 1 px vertical rules; tables are grouped with horizontal rules, not enclosed in containers. The reading path is title conclusion → left-side metric/chart → right-side explanation → bottom footnote. Section openers use a dedicated structure: the left 40–45% contains a warm off-white large title and an underlined table of contents, while the right 55–60% is full-height photography; another section-page type uses a full-bleed photograph with a white-text table of contents overlaid. The cover uses only full-page photography and a centered white title, without the content-page grid.
+1. **左上三细线菜单标 + 顶底微导航**：全套正文页标配固定位置。
+2. **`1px` 细竖线分栏与表格水平分组线**：贯穿多栏正文与财务表格的节奏骨架。
+3. **蜜琥珀结论条 / 大数字块**：承载单一决定性指标，每页至多 `1` 块，严禁扩充为卡片墙。
+4. **纪实摄影（硬性视觉要素）**：封面与章节过渡页必须保留全幅或右半屏全高生活/产品实拍摄影，里程碑事件页常在每栏底部配 `1` 张实拍图；**严禁用渐变、抽象色块或图标替代摄影区**。
+5. **圆形细线微图标（低频）**：风险或 ESG 指标前可偶用细线圆形图标，每枚图标仅对应解释 `1` 项指标。
 
-【Typography】Source-deck fact: titles, navigation, numeric labels, and table headers primarily use the sans-serif Tahoma; long-form body copy explicitly uses the serif Cambria, creating a “sans-serif heading + serif body” pairing that overrides PART A’s single-sans-serif default. Render with {latin: QuattrocentoSans, ea: MiSans} (sans titles/labels) and {latin: Unna, ea: 思源宋体} (serif body). Cambria body text at 8 pt is defined as 1x; module headings use Tahoma at 8–12 pt; standard page titles use Tahoma at 36–40 pt, approximately 4.5–5x; large figures/percentages are 24–28 pt, approximately 3–3.5x; footnotes are 6 pt, approximately 0.75x; cover titles are approximately 75 pt and reserved for special pages. Use sentence case for titles, with all caps permitted for short labels; keep years, percentages, and units adjacent to their values, and right-align table numbers by column. When adapting to other languages, preserve these weight and scale relationships, prioritizing the readability of 8 pt body copy in a 960×540 preview.
+## 六、禁用项
 
-【Chart Language】Chart types actually used include donut-share charts, multi-year trends combining gray bars with a black line, horizontal or vertical stacked bars, multi-year financial tables with grouping rules, two-column side-by-side data tables, and a small number of ESG charts with broken axes/hatched target bars.
-Signature: Donut chart (recurring): place two donuts side by side, use amber to highlight one primary share, and assign black/dark gray/light gray to the remaining shares; place labels outside the rings and connect them with fine leader lines. Use only for conclusions about composition/breakdown.
-Signature: Composite bars (recurring): show one stacked bar for each of two periods or years, write values directly within each segment, and place a compact color legend below; use for comparing regional, category, or channel mix.
-Signature: Financial tables (high frequency): fill the entire current-period or total column with `#A09B93`, using white text or bold type; distinguish group headings and subtotals with horizontal rules and bold weight, not zebra striping. Use for statements and notes.
-Signature: Target comparison chart (occasional): place an axis break between the actual bar and the long-range target bar, with the target bar rendered in a light hatched fill; use only when the scale difference is excessive, and do not extend it into a deck-wide chart convention.
+- 禁止全套仅用无衬线字体（必须保留衬线正文阅读层）。
+- 禁止把蜜琥珀 `#FDC356` 铺作整页背景或连续多页主背景。
+- 禁止在正文图表中引入红绿涨跌警示色或霓虹色。
+- 禁止用圆角卡片或带阴影容器替代细竖线与表格水平规则。
+- 禁止把章节开篇摄影裁成小贴图或缩成角落图标（每张章节过渡页至少保留一处全高摄影区）。
+- 仅在章节概念页慎用三色大概念面板，严禁带入常规正文页。
 
-【Signature Components】The three-fine-line menu mark is fixed at the top left, appears no more than once per page, and serves only as a navigation anchor. The top section label, centered report name, bottom-left page number, and bottom-right small organization text form a micro header/footer system whose reserved positions must not be occupied by content. Multi-column body layouts repeatedly use approximately 1 px vertical separators, while tables use fine horizontal rules in the same color to establish rhythm between groups. An amber conclusion bar/large-number block carries only one decisive metric and is limited to 1 block per page; it must never become a wall of cards. Photography is a hard constraint: retain full-frame or right-half lifestyle/product photography on covers and section openers, and commonly place one image at the bottom of a column on event pages; never replace these image zones with gradients, abstract color blocks, or icons. Thin-line circular icons may appear sparingly before risk/ESG metrics, with each icon explaining only one metric.
+## 七、典型页型与密度基线
 
-【Prohibited】
-1. Do not use only sans-serif type throughout the deck; body paragraphs must retain a Cambria-style serif reading layer, with Tahoma reserved for titles, labels, and numbers.
-2. Do not expand amber into a full-page background or the primary background across consecutive pages; ordinary pages permit it only in a small metric band, the latest-period bar, or one conclusion block.
-3. Do not introduce red/green warning colors or neon hues into body charts; communicate positive and negative values using signs + grayscale/amber semantics.
-4. Do not replace column separators and table rules with rounded cards or shadowed containers; hierarchy in this deck comes from type weight, rules, and whitespace.
-5. Do not crop section-opener photography into small pasted-on images or shrink it into a decorative corner mark; retain at least one full-height photographic zone on every section page.
-6. Use large three-color conceptual panels cautiously and only on section concept pages; do not carry them over as a standard content-page template.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 结论 / 指标总览页 | 首屏总判断与经营亮点 | 居中大标题 + 下方三栏（左小趋势图、中主环形图/大数字、右指标列） | `4–7` 块 | 双环形图、蜜琥珀大数字 | 长篇段落阐释 |
+| 多栏叙事页 | 战略复盘、年度回顾与 ESG 说明 | 左侧标题导语 + 右侧 `3–4` 栏（细竖线分隔，末栏可放结论条） | `6–12` 文本块 | 细竖线分隔、单块结论条 | 超宽明细数据表 |
+| 事件 / 里程碑页 | 按季度或阶段回顾大事记 | `4–5` 列等宽竖栏（每栏：时期+大标题+`1–2`段说明+底部摄影） | `4–5` 独立故事 | 琥珀时期标、栏底摄影、竖线 | 高密度财务明细 |
+| 区域 / 业务单元表现 | 对比不同地区或事业部表现 | 左 KPI 与堆叠柱 + 中 `1–2` 阐释栏 + 右补充指标/小表 | `5–9` 块 | 复合堆叠柱、右上实拍图 | 纯观点散文 |
+| 财务报表与附注页 | 多年期财务数据与会计口径 | 左上标题 + 主体宽表（当期/合计列灰底）+ 下方 `1–3` 脚注块 | `1` 主表（或双表）+ `1–3` 块 | 浅灰当期列、分组水平细线 | 摄影主导版面 |
 
-【Slide Types and Layouts】
-Conclusion/metric overview｜Best for a one-page verdict and operating highlights｜Large centered title with 3 columns below: small chart/trend on the left, primary donut or headline figure in the center, metric column on the right｜4–7 independent blocks｜Donut chart, large amber figure｜Not suitable for long-form explanation.
-Multi-column narrative｜Best for strategy, retrospectives, and ESG explanation｜Title and introduction on the left; 3–4 body columns on the right with vertical rules between them; the final column may carry a conclusion bar｜6–12 text blocks｜Vertical separators, one metric block｜Not suitable for wide tables.
-Event/milestone page｜Best for describing events by quarter or phase｜4–5 equal-width vertical columns, each containing “period + large title + 1–2 explanatory paragraphs + bottom photograph”｜4–5 independent stories｜Amber period labels, bottom photography, vertical rules｜Not suitable for detailed financial data.
-Regional/segment performance｜Best for comparing geographies or business units｜KPIs and stacked bars on the left, 1–2 explanatory columns in the center, supplementary metrics/small table on the right｜5–9 independent blocks｜Stacked bars, top-right product/subject photograph｜Not suitable for a pure opinion essay.
-Financial statement/notes｜Best for multi-year data and accounting explanation｜Title at top left, wide table spanning the main body, with 1–3 explanatory or footnote blocks below; gray fill for the current/total column｜1 primary table or 2 side-by-side tables + 1–3 text blocks｜Gray current column, horizontal rules between groups｜Not suitable for photography-led pages.
-
-【Density Baseline】Narrative content pages typically use 3–4 columns with 2–4 paragraphs per column; when adapting across languages, each paragraph should contain approximately 80–180 words/characters equivalent, with a blank line between paragraphs instead of splitting them into cards. Metric pages typically contain 4–7 evidence modules and 1–3 charts per page, with values labeled directly on bar segments, donut segments, or table columns; chart notes remain 1–2 lines. Event pages use a fixed 4–5 independent story blocks, each with 1 title, 1–2 short paragraphs, and 1 image; imagery commonly occupies the lower 30–45% of each column. Financial pages center on 1 wide table, split into upper/lower sections or two side-by-side tables when necessary, with 1–3 footnote/definition blocks below; gray fills on the current-period and total columns create vertical anchors. Whitespace belongs mainly in the top title band, on either side of fine column rules, around charts, and in the bottom footnote zone; do not leave large content-free areas in the body.
+- **密度与留白基准**：
+  - 多栏叙事页采用 `3–4` 栏（每栏 `2–4` 段，每段 `80–180` 字，段间空行不套卡片）；指标总览页含 `4–7` 个证据模块与 `1–3` 张图（柱段、扇区与表格列直接标值，图注 `1–2` 行）；事件里程碑页固定 `4–5` 栏（每栏底部图像占高 `30%–45%`）；财务页以 `1` 张宽表为核心配底部 `1–3` 条口径脚注。
+  - 留白集中于顶部标题带、细竖线两侧、图表外围与底部脚注区，正文区不留大块空白。

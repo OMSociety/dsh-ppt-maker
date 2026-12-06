@@ -1,6 +1,6 @@
 # 由 design.md（PART B 签名系统）手工提炼的机器可读主题；色值与字号均取自 design.md，未编造。
 # 字号为 design.md「16:9 adaptation」声明值（区间取中值）：body 18–22→20、titles 42–54→48、section titles 72–84→78。
-name: Blue-Line Courseware · Academic STYLE DESIGN SYSTEM
+name: 蓝线课件 · 学术设计系统
 colors:
   background: '#FFFFFF'   # 页面底色
   ink: '#202124'          # 正文与线稿；negative/unaffected 状态也用它（文档明确不另设红色）

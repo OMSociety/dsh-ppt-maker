@@ -1,75 +1,81 @@
-# Silk Yellow Magazine · Promotion STYLE DESIGN SYSTEM
+# 丝黄杂志 · 促销设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-An emotion-led, audit-ready brand presentation benchmarked against top-tier agency annual reports, campaign retrospectives, and destination/product launch decks. Every slide must land one memorable creative idea, while every claim remains verifiable—form can be expansive; numbers stay disciplined.
+- **一句话风格定位**：粗粝先锋的编辑杂志质感——暖灰与黑白筑底，每章启用单一高饱和章节色作强强调，在密集长文剖析与满幅纪实摄影之间交替推进。
+- **论证与证据纪律**：
+  - 全套按创意驱动结构推进：**年度/活动核心主张 → 受众与市场依据 → 大创意演进（波次/章节）→ 渠道与内容体系 → 量化成果（区分传播产出与实质成效，实效优先）→ 下一年度方向**（结尾必须落到下年主题、总预算分配与评估框架，不设「谢谢」结尾页）。
+  - 每页聚焦一个核心主张或章节信息；所有传播数据须注明平台、时间周期与样本范围，案例深潜固定按「背景 → 行动 → 量化证据 → 启示」四字段展开，内部估算值显式标注；仅按顺序通读全部页面标题，应能听出完整的创意传播主线。
+- **默认模式防护**：
+  - 不使用渐变、透明毛玻璃、投影、发光与圆角卡片墙（所有载字面板保持纯平不透明直角，圆角仅限左上出血胶囊页签与真实竖屏媒体框）；不堆砌常规柱/线/饼图，优先用占栏大字数据宣言句与案例影响面板表达量化实效。
 
-Content & Layout:
-1. Idea-driven structure: one annual/campaign proposition → audience and market evidence → big-idea development (waves/chapters) → channel and content system → results with measurement context → direction for next year.
-2. Make big numbers the protagonists: give a small set of headline metrics full-bleed or oversized emphasis; arrange supporting evidence in compact modules around them.
-3. Medium density with pacing: alternate evidence-dense slides with breathing-room statement slides; the deck should rise and fall like a story, not fill every inch like a report.
+## 二、调色板
 
-Visual Style:
-1. Aesthetic: confident, contemporary, brand-first; use photographic or illustrative texture only when it is genuinely present in the source style—never pad with stock assets.
-2. Type: one expressive display face handles major propositions (as defined by the style signature), and one highly readable workhorse face handles body copy and data; use the display face for big numbers; keep capitalization and tracking rules consistent across the deck.
-3. Color: one brand-color family per deck (one primary color with lighter and darker steps), plus one contrasting accent reserved for CTAs and highlighted data; background tone follows the style signature; no rainbow charts.
-4. Graphics: simplify charts into a story line (few series, direct labels); timelines, funnels, and audience bars are signature graphic forms; icons use only the style's established line/filled language—no multicolor clip art.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 画布主背景 | `#E5E3DD` | 全套默认暖灰纸质底色 |
+| 整栏反白深色底 | `#000000` | 全黑反白主栏与主文字色（深色底上文字用 `#E5E3DD` 或 `#FFFFFF`） |
+| 照片之上阅读面板 | `#FFFFFF` | 仅用于叠加在照片之上的纯平不透明直角证据面板 |
+| 分章单一强调色 | `#E2FDBE`（荧光嫩绿）/ `#F9B3A7`（珊瑚粉）/ `#6E8EBE`（灰雾蓝）/ `#DD5A50`（朱砂红）/ `#99BBBD`（青灰绿）/ `#FFD200`（丝绸亮黄） | **每章仅择一启用**，可满版铺设章节过渡页或单条主栏，浅底主标题保持 `#000000`、章节展示大标题用当前章节色 |
+| 偶用图表色板 | `#000000` + 当前章节色（`#E5E3DD` 作基线） | 仅在确需添加统计图时使用 |
 
-Structure & Discipline (distilled from outputs we recognize as benchmarks):
-1. One big idea per slide: the slide title is the campaign proposition or chapter message, and every module on the slide serves that one idea.
-2. Campaign evidence must carry complete measurement context: impressions, completion rate, engagement rate, conversions—always include platform, time period, and sample scope; a vanity number without context is a defect.
-3. Timeline slides are first-class citizens: waves, seasons, or phases each have named beats and phase metrics; a campaign deck without a pacing slide is incomplete.
-4. Use funnels, tiers, or audience bars on audience slides—demographics must be tied to behavior and value; never show bare percentages alone.
-5. Separate outputs (impressions, content volume) from outcomes (search lift, new-customer share, sell-through rate) on results slides; outcomes must outrank outputs visually.
-6. Use fixed fields for case deep dives: context → action → numerical evidence → takeaway; parallel cases must use identical, comparable fields.
-7. Cite real scale for social/UGC evidence and show representative content structure; always redraw third-party platform screenshots instead of using them directly.
-8. The ending must point forward: next year's theme, total budget and allocation, and measurement framework—a closing slide that only says thank you is a defect.
-9. Every number must carry a unit, time point, and source context; label estimates as internal example assumptions.
-10. Image and shape expression: when the style signature permits, actively use image search to obtain real supporting visuals and replace ordinary rectangular blocks with a creative shape language (torn edges, collage, irregular crops, signature shapes); flat rectangles are a last resort, not the default.
+- **正负向与单页色相上限**：不设红绿正负对立色（统一用 `#000000` 文本配 `＋` / `－` 号，切勿将 `#DD5A50` 误读为负向色）；每页至多 `1` 种彩色色相（摄影原生色彩除外，且不从照片中吸取第二种强调色）。
 
-Default baseline (内部设计沉淀, overridable by PART B): one proposition per screen, one core message per slide, no more than 3 lines of continuous body copy on content slides; at least one explicit source of visual tension (large negative space / high contrast / a large field of brand primary color / a full-bleed product or people image), applied consistently across the deck; no piled-up tables, prioritize big numbers, a single visual, and comparison bars; use one decorative language throughout, without mixing more than two decorative systems.
+## 三、版式骨架与 16:9 适配
 
-**Title read-through test**: reading only the slide titles in sequence should let you hear the whole story; if the sequence does not flow, the structure has not worked.
+- **标准画布与 `12` 栏主栅格**：在 `960×540`（16:9）画布上，基于 `12` 栏栅格最常拆分为**三等宽 `4/4/4` 主栏**（本系统明确允许三等宽主栏），或 `4/8`、`8/4` 图文对分；图文严格对齐三分线或 `12` 栏栅格线，阅读路径为「自左向右、每栏内自上而下」。
+- **四边杂志微家具**：顶部置三条 `12pt` 微元数据，左上边缘溢出枚圆角胶囊页签承载页面副题，左右两侧边缘设镜像竖排章节/层级导视，右下固定极小页码。
+- **封面与章节过渡页专用构图**：封面采用满版多色半调拼贴配左中超大白字；章节页采用当前章节色底 + 黑白半调摄影 + 左侧三行超大标题（严禁带入常规正文页）。
 
-Density anchor: each style's specific minimums (evidence modules per slide, chart count, labeling habits) follow the 【Density Baseline】 reverse-engineered from that style's source deck—this baseline does not impose one uniform number.
+## 四、字体与字阶
 
-### Global Prohibitions (AI Defaults · Mandatory)
+- **字体组合**：全套采用现代无衬线字体（**禁用衬线、手写与花哨展示字**）——正文段落、标签与常规模块使用 `{latin: Liter, ea: MiSans}`（Regular / Bold）；超大章节展示字与主标题可用超重黑体（可在工程目录 `assets/fonts/` 放入 `Archivo Black`，或使用 `MiSans` Bold，参见 `reference/fonts.md`）。
+- **字阶比例**（`960×540` 画布下以正文 `14–16pt` 为 `1x` 基准）：
+  - 章节展示超大标题：`8.0–10.0x`（`110–150pt`，Bold，仅限章节页）
+  - 核心大数字：`2.5x`（`36–40pt`，Bold）
+  - 模块标题与数据宣言句：`1.5x`（`22–24pt`，Bold）
+  - 大型抽拉引文：`1.35x`（`19–22pt`，Bold）
+  - 正文段落：`1x`（`14–16pt`，Regular，句首大写）
+  - 左上胶囊页签：`0.95x`（Bold 全大写，靠字重而非放大建层级）
+  - 脚注、页码与边缘导视：`0.6x`（`9–10pt`，Regular）
+- **排版细节**：人物/项目角色名与出处用 Bold 加粗，核心出处可加直线下划线，全套不超过两族字体。
 
-1. **Do not default to cards**: unless the user explicitly asks for them, never use rounded rectangles or rectangular cards to build hierarchy or alignment—information-bearing containers (status lights, assumption boxes, quote frames) do not count as cards. Lines, whitespace, type size, and weight differences are the better solution.
-2. **Do not default to evenly split compositions**: unless no other usable layout exists, do not default to thirds, quarters, or a two-by-two matrix—even splits must be justified by the content structure (three scenarios naturally make three columns; frameworks named in the body are exempt).
-3. **No ungrounded AI color schemes**: institution palettes explicitly specified in the body are exempt; what is banned is bland, common, unsupported default color—blue-purple gradients, cyan-purple neon, rainbow light flares, glass cards, glowing borders.
-4. **No element that clashes with the overall style**: do not introduce styles outside the system, such as rounded icons or rounded rectangles in a sharp-edged style.
-5. **Chart backgrounds must be transparent**: use transparency or the page background, except for reversed white on a dark background.
-6. **No blank regions**: never leave a solid block of empty space in the body-content area; every planned region must be filled with real content, and failure to fill it is the most serious form of roughness.
+## 五、图表语言与标志组件
 
-## PART B — Signature System (Template Signature; this section overrides PART A in case of conflict)
+### 图表语言
 
-One-line style signature: a rough-edged editorial-magazine character, grounded in warm gray and black-and-white, with one highly saturated chapter color as the accent, advancing through alternating dense long-form copy and full-bleed real imagery.
+本系统默认不画常规柱/线/饼图与数据表，以以下三类编辑化模块表达数据与判断：
+1. **占栏大字数据宣言句**：将核心数据直接排成占一栏宽度的 `1.5–2.5x` 大号判断句，紧贴下方用加粗/下划线小字注明出处。
+2. **案例「行动 + 影响」双段面板**：面板上部为带下划线的加粗标题与行动描述，底部紧接一条当前章节色浅底带承载量化影响或引文。
+3. **双不对称收束要点板**：章节收尾在半调背景上并排放置两块不对称的纯黑与暖灰要点板（无坐标轴与图例）。
 
-【Color Palette】
-The default background is warm gray #E5E3DD, with #000000 as a full-column inverse background and #FFFFFF reserved for reading panels over photos. Primary text is #000000; reverse type on dark backgrounds uses #E5E3DD or #FFFFFF; titles remain #000000 on light backgrounds, while chapter display titles use the chapter color. For each chapter, select only one primary accent from #E2FDBE, #F9B3A7, #6E8EBE, #DD5A50, #99BBBD, #FFD200; it may fill a chapter page or one macro column. Supporting colors are limited to the neutral layers #E5E3DD / #FFFFFF. If a chart must be added, its series use only #000000＋the chapter color, with #E5E3DD as the baseline. The source deck has no dedicated positive/negative colors: use #000000 text for both, paired with +/−; do not automatically read #DD5A50 as negative. A slide may contain at most one chromatic hue; a photo's inherent color is exempt, but do not sample a second accent from the photo.
+### 标志组件（单页上限）
 
-【Layout Skeleton】
-The source canvas is 1920×1080, 16:9. Use a 12-column base, most often resolving into three equal-width 4/4/4 macro columns, or 4/8 and 8/4 text-image splits; this is the template's explicit override of PART A's “do not split evenly unless necessary.” The top of the page carries three 12pt micro-metadata items; a capsule tab overflowing the upper-left edge carries the page title; mirrored vertical chapter/level navigation sits on both side edges, with a fixed micro page number at bottom right. The default reading path is left→right, then top→bottom within each column; images and text must align to thirds or the 12-column grid lines. Covers use a dedicated full-bleed multicolor halftone collage with a white oversized title at left-center; chapter pages use the chapter color, black-and-white halftone imagery, and a three-line oversized title on the left, and these treatments do not carry over to ordinary body pages.
+1. **左上出血胶囊页签**：标识页面副题，每页至多 `1` 枚，仅占左上角边缘。
+2. **左右镜像边缘竖排导视**：同步显示章节与页级，贴合左右外缘且严禁遮挡正文。
+3. **双色半调影像**：作背景、主视觉或分栏分隔，每页仅选一种裁切逻辑（满幅、有机边缘、圆/半圆或硬矩形），保持单一主导秩序。
+4. **直角不透明证据面板**：隔离高纹理照片与长文，常规正文页至多 `2` 块，严格对齐栅格且无投影。
+5. **纪实摄影（硬性视觉要素）**：案例页必须包含真实纪实照片或视频帧（占 `1/3`、`2/3` 或满幅）；若无实拍素材，可对现有证据图作半调处理，**严禁用通用图库摆拍与普通 AI 插画替代**。
 
-【Typography】
-Source fact: the PDF embeds only the sans-serif fonts FranklinGothicATF-Regular and FranklinGothicATF-Heavy. Body 20pt=1x; large pull quotes 27pt≈1.35x; module titles and data statements 30pt≈1.5x; headline numbers 50pt≈2.5x; chapter display titles 200pt≈10x; footnotes, page numbers, and sidebars 12pt≈0.6x. Tab titles are approximately 0.95x, establishing hierarchy through Heavy and all caps rather than enlargement. Use sentence case for body copy; set people/project role names and sources in Heavy; key sources may receive a straight underline; do not introduce a third font. Render with {latin: Liter, ea: MiSans}; titles and chapter display titles use Archivo Black (font file in project assets/fonts/) or MiSans Bold.
+## 六、禁用项
 
-【Chart Language】
-Types actually used are: large-number text lists, two-column numbered key-point boards, case-study “action＋impact” lists, and occasional six-cell chapter indexes; no bar, line, or pie charts, and no data tables. Signature: Do not draw data as charts; set it as a 1.5–2.5x sentence occupying one column, with the source immediately below in bold/underlined type. Signature: The upper part of a case panel is an underlined Heavy title and body copy; the bottom uses a light band in the chapter color for the impact or pull quote. Signature: Chapter closes use two asymmetrical black/warm-gray key-point boards over a halftone background, with no axes or legends.
+- 禁止单页混用两种章节强调色。
+- 禁止使用渐变、透明毛玻璃、投影与发光效果（所有载字面板保持纯平不透明）。
+- 禁止在细节复杂的照片上直接排布长段正文。
+- 圆角仅限左上胶囊页签与真实竖屏媒体画框（证据面板一律直角）。
+- 禁止添加衬线、手写与装饰展示字体；慎用常规统计图表与数据表。
 
-【Signature Components】
-1）Top-left bleed capsule tab: identifies the page subhead; at most 1 per page, occupying only the upper-left area. 2）Mirrored edge navigation: shows chapter and page level together, hugging only the left and right page edges without covering body copy. 3）Two-tone halftone imagery: serves as background, hero visual, or column divider; choose exactly one crop treatment per page from full bleed, organic edge, circle/semicircle, or hard rectangle, with one dominant logic. 4）Square-corner opaque evidence panel: isolates busy photos from long copy; ordinary pages use no more than 2, aligned to the grid, with no shadow. 5）Photography is a hard constraint: case pages must include a real documentary photo or video frame, occupying 1/3, 2/3, or full bleed; without real assets, existing evidence graphics may be halftoned, but stock images and generic AI illustrations are prohibited.
+## 七、典型页型与密度基线
 
-【Prohibited】
-Do not mix two chapter colors on one page; prohibit gradients, transparent glass, shadows, and glow, and keep every text-bearing surface flat and opaque; long-form copy must not sit directly on a high-detail photo. Rounded corners are reserved for the upper-left tab and frames around genuine vertical media; evidence panels always use square corners. Do not add serif, handwritten, or decorative display type. Use conventional charts and tables sparingly; no stable examples of them were observed in the source deck.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 文字主导分析页 | 整合多源证据与深度论点 | 双文栏 + 一半调主视觉，或三栏并列 | `2–3` 块 | 出血胶囊页签、边缘导视、半调影像 | 单一主导案例特写 |
+| 单案例主角页 | 阐释单次核心行动与成效 | `1/3` 文 + `2/3` 摄影，或中 `1/3` 摄影配两侧文与引文 | `1–2` 块 | 真实纪实摄影、直角证据面板 | 三项等权对象罗列 |
+| 双案例画廊页 | 横向对比两项同口径案例 | 左右各半幅摄影叠压同字段面板 | `2` 块 | 章节色浅底影响/引文带 | 字段不对等的案例 |
+| 引文 / 要点收束页 | 面向双受众收束立场与建议 | 满幅半调背景 + 两块不对称黑/暖灰大字块 | `2` 块 | 黑/暖灰双板对置 | 证据链未完的新结论 |
+| 六格章节索引页（偶用） | 单屏预览全套六章结构 | `3×2` 六等色块阵列 | `6` 块 | 六色章节轮换色板 | 常规正文分析内容 |
 
-【Slide Types and Layouts】
-Text-led analysis｜integrate multi-source evidence｜two text columns＋one halftone hero visual, or three columns side by side｜2–3 blocks｜tab, edge navigation, halftone imagery｜not suited to a single dominant case.  
-Single-case hero｜explain one action and its outcome｜1/3 text＋2/3 photo, or a center 1/3 photo with explanation and pull quote on both sides｜1–2 blocks｜real photo, square-corner evidence panel｜not suited to three co-equal objects.  
-Dual-case gallery｜contrast two like-for-like examples｜photos fill the left and right halves, with two same-field panels overlaid on the images｜2 blocks｜light impact/pull-quote bands｜not suited to cases without comparable fields.  
-Quote/key-point close｜synthesize a position or recommendation for two audiences｜full-page halftone background＋two large asymmetrical text blocks｜2 blocks｜black/warm-gray opposition｜not suited to a new conclusion whose evidence chain is incomplete.  
-Occasional chapter index｜preview the full-deck structure on one screen｜six equal color blocks in a 3×2 arrangement｜6 blocks｜six-color chapter palette｜not suited to arbitrary body content.
-
-【Density Baseline】
-Chapter display-title pages contain only 1 title and image, with no evidence minimum. Text-led pages usually contain 2–3 evidence modules; in new work, each long-form block is recommended at 180–320 words/characters equivalent, paired with 1 pull quote or data sentence of 60–120 words/characters equivalent. Case pages usually contain 1–2 cases; each case includes 1 hero image, 1 description of 100–220 words/characters equivalent, and 1 impact/pull-quote band of 40–90 words/characters equivalent. Quote/key-point close pages are fixed at 2 blocks, each 80–180 words/characters equivalent. The source deck's conventional chart count is 0; when a new topic truly requires one, use no more than 1 chart per page, label key values directly, and do not label every bar/point. Negative space is concentrated in the 12-column gutters, the inner padding of text blocks, and the outer edges of organic crops; the remaining open areas are carried by photos, halftone, or chapter solid color.
+- **密度与留白基准**：
+  - 章节展示页仅含 `1` 标题 + `1` 图（无证据下限）；文字主导页含 `2–3` 个证据模块（每段长文建议 **`180–320` 字**，配 `1` 句 **`60–120` 字**抽拉引文或数据宣言）。
+  - 案例页含 `1–2` 个案例（每案例 `1` 主图 + **`100–220` 字**描述 + **`40–90` 字**影响/引文带）；收束页固定 `2` 块（每块 **`80–180` 字**）；常规图表数默认 `0`（确需加图时每页 `≤1` 张且仅标关键值）。
+  - 留白集中于 `12` 栏槽距、文本框内边距以及有机裁切外缘，其余空间由摄影、半调纹理或章节纯色承载。

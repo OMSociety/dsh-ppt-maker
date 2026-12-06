@@ -1,78 +1,82 @@
-# Cream Collage · Promotion STYLE DESIGN SYSTEM
+# 奶油拼贴 · 促销设计系统
 
-## PART A — Category Baseline (General Minimum)
+## 一、风格定位与核心纪律
 
-A brand presentation that leads with emotion while keeping every piece of evidence auditable, benchmarked against top-tier agency annual reports, campaign retrospectives, and destination or product launch decks. Every slide must land one memorable creative idea while keeping every claim verifiable—bold in form, disciplined with numbers.
+- **一句话风格定位**：奶油纸底上的番茄红与钴蓝硬边拼贴色块，荧光黄绿仅点亮行动号召，大号标题与数字营造开阔张力。
+- **论证与证据纪律**：
+  - 全套按创意驱动结构推进：**年度/活动核心主张 → 受众与市场依据 → 大创意演进（波次/章节）→ 渠道与内容体系 → 量化成果（区分传播产出与实质成效，实效优先）→ 下一年度方向**（结尾必须落到下年主题、总预算分配与评估框架，不设「谢谢」结尾页）。
+  - 每页聚焦一个核心主张或章节信息；所有传播数据须注明平台、时间周期与样本范围（避免无口径虚荣指标），案例深潜固定按「背景 → 行动 → 量化证据 → 启示」四字段展开，内部估算值显式标注；仅按顺序通读全部页面标题，应能听出完整的创意传播主线。
+- **默认模式防护**：
+  - 不使用圆角矩形卡片墙、投影、渐变、毛玻璃或描边容器（所有色块保持纯平硬边直角）；不堆砌数据表格，优先用大号数字、单线时间轴与短比例条表达量化证据。
 
-Content and layout:
-1. Creative-led structure: a single annual/campaign proposition → audience and market evidence → development of the big idea (waves/chapters) → channel and content system → results with full measurement context → direction for the following year.
-2. Make headline metrics the protagonists: give a small number of key figures full-slide or oversized-type emphasis; arrange supporting evidence around them in compact modules.
-3. Use medium density to create rhythm: alternate evidence-dense slides with spacious statement slides; the deck should rise and fall like a story, not fill every space like a report.
+## 二、调色板
 
-Visual style:
-1. Aesthetic: confident, contemporary, and brand-first; use photography or illustration only when the source style genuinely calls for it—never use stock assets merely to fill space.
-2. Typography: one expressive display typeface carries the major propositions, as defined by the style signature; one highly legible workhorse typeface handles body copy and data. Set large numbers in the display typeface. Apply capitalization and tracking rules consistently across the deck.
-3. Color: one brand color family per deck—one primary color plus lighter and darker tonal steps—with a single contrasting accent reserved for CTAs and highlighted data; the background follows the style signature. No rainbow charts.
-4. Graphics: reduce charts to the story essentials, using few series and direct labels. Timelines, funnels, and audience bars are signature chart forms. Icons must follow the established line or fill language of the style; no multicolor clip art.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 画布主背景 | `#F3E8D4` | 全套常规页面统一奶油纸质底色 |
+| 正文、标题与轴线墨黑 | `#171717` | 主标题、正文段落、坐标轴基线、页码与行动结尾页满版底色 |
+| 主强调番茄红 | `#F05A39` | 斜向锚点色块、核心大数字与时间轴重点节点，**常规正文页占比不超过 `1/3`** |
+| 次级强调钴蓝 | `#2657D7` | 次一级内容、三路径并行面板与区间数字 |
+| 封面与结尾专色 | `#E9A7B3`（柔粉）/ `#D9F04A`（荧光黄绿） | **仅限封面几何点缀或结尾页行动按钮使用，严禁扩散到正文页** |
+| 图表系列色 | `#F05A39` / `#2657D7` / `#171717` | 透明底色上仅用番茄红、钴蓝与墨黑三色 |
 
-Structure and discipline (derived from the work we recognize as benchmark quality):
-1. One big idea per slide: the slide title states the campaign proposition or chapter message, and every module on the slide serves that single idea.
-2. Campaign evidence must include complete measurement context: impressions, completion rate, engagement rate, and conversion must always specify platform, period, and sample scope. Vanity metrics without context are a defect.
-3. Timeline slides are first-class citizens: every wave, season, or phase has a named beat and phase-specific metric. A campaign deck without a pacing slide is incomplete.
-4. Audience slides use funnels, tiers, or audience bars—demographics must be tied to behavior and value; never show bare percentages alone.
-5. Results slides distinguish outputs, such as impressions and content volume, from outcomes, such as search lift, share of new customers, and sell-through rate. Outcomes take visual priority over outputs.
-6. Deep-dive case studies use fixed fields: context → action → numerical evidence → implication. Parallel cases must use consistent, comparable fields.
-7. Social/UGC evidence cites authentic scale and shows representative content structures. Always redraw screenshots from third-party platforms.
-8. The ending must provide direction: next year's theme, total budget and allocation, and measurement framework. A closing slide that only says thank you is a defect.
-9. Every number must include a unit, time reference, and source/methodology context; label estimates as internal illustrative assumptions.
-10. Imagery and shape language: when permitted by the style signature, proactively source authentic imagery and use expressive shapes—torn edges, collage, irregular crops, and signature forms—instead of generic rectangular blocks. Flat rectangles are the last resort, not the default.
+- **正负向与单页色相上限**：不单设红绿正负语义（确需区分增减时红蓝须配文字标签）；常规正文页仅用「奶油底 `#F3E8D4` + 墨黑 `#171717` + 番茄红/钴蓝其中一至二色」，严禁用高饱和强调色铺满正文页。
 
-Default baseline (derived from the layout skill; PART B may override): one screen, one proposition; each slide communicates only one core message; continuous body copy on a content slide must not exceed 3 lines. Visual tension must come from at least one clearly defined source—expansive negative space, strong contrast, a large field of the brand color, or full-bleed product/people imagery—and remain consistent throughout the deck. Do not stack tables; prioritize oversized figures, a single chart, or comparison bars for data. Use one decorative language across the deck; never mix two or more decorative systems.
+## 三、版式骨架与 16:9 适配
 
-**Title read-through test**: read only the slide titles from beginning to end; they should tell the complete story. If the sequence does not read coherently, the structure has failed.
+- **标准画布与安全边距**：在 `960×540`（16:9）画布上，四周保留约 `80px`（`8%`）安全边距；主标题自左上起排，下一行配浅灰副说明，右下固定页码；使用硬边色块或单条水平细线分区（不设顶部导航栏）；阅读路径为「左上标题 → 中央主结构 → 底部结论句」。
+- **封面与行动结尾页专用构图**：
+  - **封面**：左侧番茄红斜切色块（占约 `1/3`）+ 右上粉色方块 + 右下荧光绿菱形（仅限封面使用）。
+  - **行动结尾页**：近黑 `#171717` 满版底 + 双栏行动清单 + 底部居中荧光绿行动按钮（仅限最后一页使用）。
+- **正文常见结构**：横向四方块总览矩阵、三栏窄间距并行路径，或「左/中大数字阵列 + 右上短比例条」非对称网格。
 
-Density anchor: the specific minimum for each style—the number of evidence modules and charts per slide, plus annotation conventions—must follow the 【Density Baseline】 reverse-engineered from that style's source deck. This baseline does not impose one universal numeric target.
+## 四、字体与字阶
 
-### Global Prohibitions (Default AI Patterns · Mandatory)
+- **字体组合**：全套采用现代无衬线字体（**禁用衬线与手写体**）——正文、常规标题与数值标签使用 `{latin: Liter, ea: MiSans}`（标题 Bold，正文 Regular/Medium）；英文展示大标题可选超重黑体（可在工程目录 `assets/fonts/` 放入 `Archivo Black`，参见 `reference/fonts.md`）。
+- **字阶比例**（`960×540` 画布下以正文 `14–16pt` 为 `1x` 基准）：
+  - 核心指标大数字：`3.8–4.5x`（`54–70pt`，Bold）
+  - 页面主标题：`2.2–2.8x`（`32–42pt`，Bold，左对齐）
+  - 模块小标题：`1.15–1.3x`（`16–20pt`，Bold）
+  - 正文段落：`1x`（`14–16pt`，Regular/Medium）
+  - 脚注与页码：`0.65–0.75x`（`10–12pt`，Regular）
+- **排版细节**：文字与阿拉伯数字统一左对齐；日期用连字符（如 `2026-09-01`），数值区间用短破折号 `–`，千分位用逗号分隔。
 
-1. **Do not use cards by default**: unless the user explicitly requests them, never use rounded rectangles or rectangular cards to create hierarchy or alignment. Functional containers, such as status indicators, assumption boxes, and quotation frames, are not considered cards. Lines, negative space, type scale, and weight contrast are better tools.
-2. **Do not use equal-split compositions**: unless no viable alternative exists, do not default to three equal columns, four equal columns, or a 2×2 matrix. An equal split must be justified by the content structure—three scenarios naturally warrant three columns, and frameworks explicitly named in the brief are exempt.
-3. **Do not use ungrounded AI color schemes**: an institutional palette specified in the content is exempt. The prohibition applies to generic, overfamiliar, and unjustified defaults—blue-purple gradients, cyan-purple neon, rainbow flares, glass cards, and glowing borders.
-4. **Do not introduce elements that conflict with the overall style**: never use forms outside the established visual language, such as rounded icons or rounded rectangles in a sharp-edged style.
-5. **Keep chart backgrounds transparent**: use transparency or the slide background color, except when reversing to light graphics on a dark background.
-6. **Do not leave planned regions empty**: no content region may contain a large blank area. Every planned region must be filled with real content; failure to fill it is the most severe form of roughness.
+## 五、图表语言与标志组件
 
-## PART B — Signature System (Template-Specific Signature; Overrides PART A in Case of Conflict)
+### 图表语言
 
-Based on a small 6-slide source sample.
+本系统不设传统数据表格与复杂坐标网格，仅使用以下三类极简数据图形：
+1. **单线时间轴**：一条黑色水平基线配等距圆形节点，线上写日期、线下写阶段标签，仅用番茄红或钴蓝点亮少量关键节点（避免复杂多轨甘特图）。
+2. **双系列水平堆叠比例条**：仅保留 `1` 根短比例条，将具体含义与数值直接写在条旁（不逐段密密麻麻打标签）。
+3. **无卡片 KPI 数字阵列**：以 `4` 个大号数字为核心证据，配右上角 `1` 根短比例条与紧贴数字的短说明。
 
-One-line style signature: a cream paper ground with hard-edged collage shapes in tomato red and cobalt blue; fluorescent yellow-green appears only on actions; titles and numbers are large and spacious.
+### 标志组件（单页上限）
 
-【Color Palette】
-Use an approximately #F3E8D4 background continuously across the full slide. Use approximately #171717 for primary text and titles, body copy, axes, and page numbers. Use approximately #F05A39 as the primary accent for diagonal anchors, key figures, and nodes, covering no more than about one-third of a standard slide. Use approximately #2657D7 as the secondary accent for second-priority content, pathway panels, and range figures. Reserve pink #E9A7B3 and fluorescent green #D9F04A for geometric cover accents or the closing CTA only; do not propagate either color elsewhere. Limit chart series to red #F05A39, blue #2657D7, and ink #171717 on transparent backgrounds. The source deck defines no positive/negative color semantics; when a distinction is required, red and blue may be used only with text labels. A slide should normally use only the cream background, ink, and one or two of red/blue; never flood the slide with accent colors.
+1. **斜切番茄红锚点块**：出血贴合画布边缘，常规正文页至多 `1` 块。
+2. **硬边红 / 蓝纯色面板**：直角无描边，用于承载并行结构内容，每页 `3–4` 块。
+3. **低对比超大序号 `01 / 02 / 03`**：仅用于三栏并行路径页，每栏 `1` 枚。
+4. **底部黑色总结横带**：仅用于四方块总览矩阵页底端，每页 `1` 条。
+5. **底部居中荧光绿行动按钮**：`#D9F04A` 纯平矩形配 `#171717` 墨黑文字，**仅限行动结尾页底端居中放置 `1` 枚**。
+6. **粉色方块与绿色菱形**：**仅限封面右侧使用**，且必须紧贴画布外缘。
 
-【Layout Skeleton】
-Source facts: 960×540, 16:9; approximately 80 px (8%) safe margins. Place the title from the upper left, with a light-gray descriptor on the following line and a fixed page number at the lower right. Separate sections with hard-edged color fields or a single horizontal rule; do not use navigation. The default reading path is upper-left title → central structure → concluding statement at the bottom. The cover uses a red diagonal panel on the left, a pink square at the upper right, and a green diamond at the lower right; reserve this composition for special slides. The closing slide uses an almost-black background, a two-column list, and a centered green button at the bottom; use it only for the final slide. Content slides commonly use four horizontal blocks, three parallel columns, or an asymmetric grid with figures on the left/center and a proportion bar on the right.
+## 六、禁用项
 
-【Typography】
-Source typography facts: the typeface family cannot be verified from the page images. Only the use of sans-serif Chinese type is confirmed, with heavy titles, regular/medium body copy, and prominent oversized figures in a matching sans-serif. Visual scale ratios are 1x for body copy, approximately 2.2–2.8x for titles, approximately 3.8–4.5x for large figures, and approximately 0.65–0.75x for footnotes/page numbers. Left-align text and Arabic numerals. Use hyphens for dates, en dashes for ranges, and commas as thousands separators. Do not mix in serif or handwritten typefaces. Render with MiSans (titles Bold); English titles may use Archivo Black (font file in project assets/fonts/).
+- 禁止使用渐变、毛玻璃、投影、描边、圆角卡片与胶囊标签（所有色块保持纯平硬边直角）。
+- 禁止在常规正文页用番茄红或钴蓝铺满整页背景；三蓝面板全套与近黑满版底严格锁定各自专用页型。
+- 禁止在常规正文页引入第四种高饱和彩色（柔粉与荧光黄绿仅限封面与结尾专页）。
+- 禁止滥用摄影、纸纹背景与贴纸插画，绝不拿素材填充空白。
 
-【Chart Language】
-Observed chart types: single-line timelines, two-series horizontal stacked bars, and card-free KPI number arrays; no tables or coordinate grids appear. Signature treatment: timelines use a black baseline with evenly spaced circular nodes, dates above, and labels below; red/blue identify only a few selected nodes. Proportion bars retain only one short bar, with the meaning written beside it. KPI slides use four large figures as evidence, plus a small proportion bar at the upper right. Place annotations as adjacent text rather than labeling every bar densely. All other rules inherit from PART A.
+## 七、典型页型与密度基线
 
-【Signature Components】
-Diagonal red block: an upper-slide/cover anchor that bleeds to the edge; use no more than 1 on a standard slide. Hard-edged red/blue panels: hold parallel content with square corners and no outlines; use 3–4 per slide. Low-contrast oversized sequence numbers 01/02/03: use only for a three-column pathway, 1 per column. Small lower-right page number: 1 per slide. Solid fluorescent-green action bar: use only at the bottom center of the closing slide, no more than 1, with ink-colored text. Pink squares and green diamonds are occasional cover decorations only and must touch a slide edge.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 封面页（专用） | 提出年度或活动核心主张 | 左侧番茄红斜切块 `1/3` + 右侧两几何形 | `4–5` 块 | 斜切红块、粉方块、绿菱形 | 复杂证据矩阵 |
+| 总览矩阵页 | 总量指标与四大板块拆解 | 四只方形色块横排 + 底部黑色横带 | `4+1` 块 | 反白大数字、底部黑带 | 长篇连续段落 |
+| 三路径入口页（偶用） | 三条并行策略或渠道路径 | 三只钴蓝直角面板（窄间距） | `3` 块 | 低对比超大序号 `01–03` | 超过三条路径 |
+| 单线时间轴页（偶用） | 活动波次与阶段节奏 | 单条水平黑线 `7` 节点（上下标签）+ 底总结句 | `7` 节点 + `1` 底句 | 番茄红/钴蓝重点节点 | 复杂多轨甘特图 |
+| KPI 阵列页（偶用） | 目标、规模与区间速览 | 左/中 `2×2` 大数字 + 右上短比例条 | `4+1` 块 | 红、蓝、墨黑大数字 | 长篇机制阐释 |
+| 行动收尾页（专用） | 下步清单与行动号召 | 近黑满版底 + 双栏清单 + 底部居中绿按钮 | `2` 栏 + `1` 按钮 | 反白标题、荧光绿行动条 | 新增背景长叙事 |
 
-【Prohibited】
-Do not use gradients, glass effects, shadows, outlines, rounded cards, or pill labels; keep color fields solid and hard-edged. Do not expand red/blue into full-slide backgrounds for ordinary content slides. Reserve a complete set of three blue panels and the almost-black background for their dedicated slide types. Do not introduce a fourth highly saturated color on a content slide; pink and green remain accents only. Use photography, textures, and sticker illustrations sparingly; never use assets merely to fill space.
-
-【Slide Types and Layouts】
-Cover (special) | Introduce the proposition | Red diagonal panel covering approximately one-third on the left, two geometric shapes on the right | 4–5 blocks | Geometric accents | No evidence matrix.
-Overview matrix | Total + categories | Four square blocks in a row, black band at the bottom | 4+1 blocks | Large white figures | No long paragraphs.
-Three-path entry (occasional) | Parallel pathways | Three blue panels with narrow gaps | 3 blocks | Oversized sequence numbers | No more than three pathways.
-Single-line timeline (occasional) | Phase pacing | One horizontal line, 7 nodes, labels above and below | 7 nodes + concluding statement | Colored nodes | No complex Gantt chart.
-KPI array (occasional) | Target/scale/range | 2×2 large figures at left/center, short bar at upper right | 4+1 blocks | Red, blue, and ink figures | No long explanations.
-Action close (special) | Checklist + CTA | Almost-black background, two columns, button at bottom | 2 columns + 1 button | Reversed white title/green bar | No new background narrative.
-
-【Density Baseline】
-Content slides usually contain 3–5 independent modules, but follow the designated slide type: overview, 4 blocks + black band; pathway, 3 blocks, each with a title + two short descriptions; timeline, 7 nodes; KPI, 4 figures + 1 bar; action slide, 3–4 items in each of 2 columns + 1 button. Use 0–1 chart per slide and 0–2 explanatory blocks, each approximately 8–24 words/characters equivalent. Concentrate negative space below titles, between modules, and to the right of KPIs; preserve breathing room around figures.
+- **密度与留白基准**：
+  - 常规正文页通常配置 **`3–5` 个独立模块**（按页型锁定：总览页 `4` 方块 + 黑带；路径页 `3` 块，每块含标题 + 两句短说明；时间轴 `7` 节点；KPI 页 `4` 数字 + `1` 短比例条；行动收尾页每栏 `3–4` 项 + `1` 按钮）。
+  - 每页 `0–1` 张比例条/时间轴，`0–2` 段短阐释（每段控制在 **`8–24` 字**）；留白集中于主标题下方、模块间隙以及 KPI 阵列右侧。

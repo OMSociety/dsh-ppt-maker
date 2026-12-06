@@ -1,73 +1,85 @@
-# Aqua Charity Report · Promotion STYLE DESIGN SYSTEM
+# 水蓝公益年报 · 促销设计系统
 
-**Create at Full Strength**: Bring your full creativity and imagination to the work. Treat every slide as an independent, complete design artifact worthy of close consideration; structure, composition, charts, imagery, and visual narrative must all be driven by the content rather than a default layout.
+## 一、风格定位与核心纪律
 
-**No AI Slop**: Do not produce low-judgment, formulaic, decoration-heavy AI defaults, including arbitrary card arrays, evenly divided grids, unmotivated blue-purple gradients or glassmorphism, icon walls, hollow oversized text, repetitive skeletons, or visual gimmicks unrelated to the content. Every slide must reflect a clear design decision grounded in the material.
+- **一句话风格定位**：人文纪实年报质感，以暖白与奶油底色搭配水蓝与明黄双主强调色，在冷蓝数据页、纪实图文页与全幅实拍摄影页之间交替推进。
+- **论证与证据纪律**：
+  - 全套按创意驱动结构推进：**年度/项目核心主张 → 受众与现实依据 → 核心理念演进章节 → 渠道与行动体系 → 量化成果（区分传播产出与实质社会成效，实效优先）→ 下一阶段方向**（结尾须落到下一步预算、主题与评估框架，不设「谢谢」结尾页）。
+  - 每页聚焦一个核心主张，所有数字标明单位、时间截点与统计口径，内部假设显式标注；案例深潜按固定四字段「背景 → 行动 → 量化证据 → 启示」展开；仅按顺序通读全部页面标题，应能听出完整的行动叙事主线。
+- **默认模式防护**：
+  - 不使用圆角卡片墙、多色图表或独立图例框（地图与构成图全部就地直标）；**三种分区底色（暖米白、奶油黄、冷浅蓝）各自整区使用，严禁在同一版块内混拼**。
 
-**Landscape Delivery**: The final presentation must use a 16:9 landscape format throughout. Portrait or non-16:9 source material may be used only for style reference; it must be recomposed for 16:9 landscape and must not retain the source canvas ratio directly.
+## 二、调色板
 
-**Layout Coordination**: style.md is the final authority for style (typography/color palette/components/chart language/prohibited elements); the “Layout/Visual Task” line for each slide in 用户任务简报 governs that slide’s content structure, primary anchor, and reading order—both are execution specifications. Follow the task line in 用户任务简报 for layout intent, while style.md remains the final authority for visual treatment.
+| 角色 | 色值 | 用途与占比约束 |
+|---|---|---|
+| 画布外装裱白框 | `#FFFFFF` | 除封面外，每页四周保留稳定的白色画廊装裱边框 |
+| 标准暖米白底色 | `#FAF7F0` | 常规图文与叙述区域整区底色 |
+| 静态数据奶油底 | `#F8EED3` | 构成数据与统计区域整区底色 |
+| 地图冷浅蓝底 | `#DDE9F6` | 地理分布地图整区底色（地图基底陆地/轮廓用 `#CCDFF2`） |
+| 正文与标题主色 | `#222520` | 深炭墨绿，用于常规标题、正文段落与正负向文字标注 |
+| 主强调明黄色 | `#FFC907` | 可铺满特殊章节页或侧栏，但**常规正文页仅限短横线、关键词与空心描边大数字** |
+| 辅助水蓝色 | `#5493D3` | 高亮地理重点区域与图表主系列 |
+| 图表黄 / 蓝色阶 | 黄色阶 `#FFC907` / `#FFD951` / `#FFE99C`；蓝色阶 `#5493D3` / `#76A9DC` / `#98BEE5` / `#A7CDF2` / `#CCDFF2` | 专用于饼图与 `100%` 堆叠柱分段配色 |
+| 暗化摄影文字带 | `#1A1A1A` | 满版摄影页左侧遮罩区底色，文字仅用 `#FFFFFF` 与 `#FFC907` |
 
-## PART A — Category Baseline (General Minimum)
+- **正负向与单页色相上限**：不单设红绿涨跌色（直接用 `#222520` 符号与文字判断）；每页除中性底色与摄影原生色彩外仅用「明黄 + 水蓝」双色，明黄仅限特殊页满版填充。
 
-An emotion-led yet fully auditable brand presentation, benchmarked against top-tier agency annual reports, campaign retrospectives, and destination/product launch decks. Every slide must land one memorable creative idea while keeping every claim verifiable—expressive in form, disciplined with numbers.
+## 三、版式骨架与 16:9 适配
 
-Content and Layout:
-1. Creative-driven structure: a single annual/campaign proposition → audience and market evidence → development of the big idea (waves/chapters) → channel and content system → results with full measurement context → direction for the following year.
-2. Make major metrics the protagonists: give a small number of headline metrics full-slide or oversized typographic emphasis; arrange supporting evidence around them in compact modules.
-3. Build rhythm at medium density: alternate evidence-dense slides with spacious statement slides; the deck should rise and fall like a story rather than filling every surface like a report.
+- **标准画布与白色画廊装裱框**：在 `960×540`（16:9）画布上，除封面外每页四周保留稳定的**白色画廊装裱边框（Gallery-Mat Border）**；主标题置于左上，下方紧跟一条明黄色全大写抽拉引文；无顶栏、无导航栏、无面包屑，左下固定小号页码；阅读路径为「左上标题 → 分栏或主摄影 → 下方阐释」。
+- **16:9 分屏比例适配**：将图文分屏页调整为**「左侧文字 `36%–42%` + 右侧纪实摄影 `58%–64%`」**（避免直接横向拉伸三栏布局），利用更宽横向画布为地图留出充足直接标注空间。
+- **封面与章节过渡页**：封面采用「左侧约 `61%` 摄影 + 右侧明黄标题块」，由一道超大圆弧收束并竖排年份；章节过渡页为明黄内框 + 居中短宣言 + 上下裁切的超大号空心描边章节词。
 
-Visual Style:
-1. Aesthetic: confident, contemporary, and brand-first. Use photographic or illustrative texture only when it is genuinely present in the source style—never use stock assets as filler.
-2. Typography: one expressive display face carries the major propositions according to the style signature, while one highly legible workhorse face handles body copy and data. Use the display face for large numbers; apply capitalization and letter-spacing rules consistently throughout the deck.
-3. Color: use one brand color family per deck (one primary color plus lighter and darker steps), with one contrasting accent reserved for CTAs and highlighted data. Background colors follow the style signature. No rainbow charts.
-4. Graphics: reduce charts to the story line (few series, direct labels). Timelines, funnels, and audience bars are signature graphic forms. Icons must follow the established line or filled language of the style; multicolored clip art is prohibited.
+## 四、字体与字阶
 
-Structure and Discipline (Derived from Outputs We Recognize as Best-in-Class):
-1. One big idea per slide: the slide title states the campaign proposition or chapter message, and every module on the slide serves that single idea.
-2. Campaign evidence must include complete measurement context: impressions, completion rate, engagement rate, and conversion must always specify platform, period, and sample scope. Vanity numbers without context are a defect.
-3. Timeline slides are first-class citizens: every wave, season, or phase has a named cadence and phase-specific metrics. A campaign deck without a rhythm slide is incomplete.
-4. Audience slides use funnels, tiers, or audience bars—demographics must be tied to behavior and value; never show bare percentages alone.
-5. Results slides distinguish outputs (impressions, content volume) from outcomes (search lift, share of new customers, sell-through rate). Outcomes must rank above outputs visually.
-6. Case-study deep dives use fixed fields: Context → Action → Numerical Evidence → Implication. Parallel cases must use consistent, comparable fields.
-7. Social/UGC evidence must cite realistic scale and show representative content structures. Always redraw third-party platform screenshots rather than reproducing them directly.
-8. The ending must set direction: next year’s theme, total budget and allocation, and the measurement framework. A closing slide that only says thank you is a defect.
-9. Every number must include a unit, point in time, and source/methodology context. Label estimates as internal illustrative assumptions.
-10. Imagery and Shape Expression: when permitted by the style signature, actively source authentic imagery and use a creative shape language (torn edges, collage, irregular crops, signature shapes) instead of ordinary rectangular blocks. Flat rectangles are a last resort, not the default.
+- **字体组合**：
+  - 展示衬线宣言：`{latin: Oranienbaum, ea: 思源宋体}`——**仅限封面与章节过渡页大宣言**（禁止用于密集正文与图内标签）。
+  - 现代无衬线主力：`{latin: Liter, ea: MiSans}`——用于全部内页主标题、抽拉引文、正文段落、数字与图注。
+- **16:9 字阶规范**（`960×540` 画布下以正文 `14–16pt` 为 `1x` 基准）：
+  - 摄影主指标空心大数字：`3.5–4.5x`（`52–68pt`，仅限摄影大字页，禁用于常规正文）
+  - 封面与章节衬线宣言：`2.6–3.4x`（`38–52pt`）
+  - 内页无衬线主标题：`1.6–2.0x`（`24–30pt`，词首大写）
+  - 抽拉引文与模块小标题：`1.05–1.15x`（`15–18pt`，Bold 全大写加宽字距）
+  - 正文段落：`1x`（`14–16pt`，Regular）
+  - 底部脚注与页码：`0.65–0.75x`（`10–12pt`，Regular）
 
-Default Baseline (Derived from the layout skill; PART B may override): one proposition per screen; each slide communicates only one core message; continuous body copy on content slides must not exceed 3 lines; visual tension must have a clear source (large whitespace/strong contrast/large fields of the primary brand color/full-bleed product or portrait imagery), with at least one applied consistently throughout the deck; no table-heavy layouts—prioritize big numbers, single charts, and comparison bars; use one decorative language throughout the deck and never mix more than two decorative systems.
+## 五、图表语言与标志组件
 
-Density Anchor: the specific minimum for each style (number of evidence modules per slide, chart count, and labeling conventions) follows the 【Density Baseline】 reverse-engineered from that style’s source material—this baseline does not impose a universal number.
+### 图表语言
 
-### Global Prohibitions
+本系统列表仅用列对齐与单条细竖线分组（不用传统边框表格），统计图以以下三类为核心且全部就地直标、不设独立图例框：
+1. **直接标注分级地图**：`#DDE9F6` 冷浅蓝底域 + `#CCDFF2` 基底 + `#5493D3` 饱和水蓝重点区域，用圆点配直角折线引出「区域名称 + 两行指标」。
+2. **主饼图 + 右侧明黄堆叠侧栏（偶用）**：左侧大号饼图配右侧窄明黄侧栏内嵌 `100%` 堆叠柱，每块扇区与柱段直接标注，最大项用明黄 `#FFC907`，其余用浅黄或蓝色阶。
+3. **摄影叠加空心黄字指标**：在暗化摄影上直接排布明黄空心描边大数字、短横线与全大写单位（无坐标轴）。
 
-1. **Do Not Use Cards by Default**: Unless the user explicitly requests them, never use rounded-rectangle or rectangular cards to create hierarchy or alignment—functional containers such as status indicators, assumption boxes, and quote boxes do not count as cards. Lines, whitespace, font-size contrast, and font-weight contrast are preferred.
-2. **Do Not Default to Equal-Division Layouts**: Unless no other layout is viable, do not default to three equal columns, four equal columns, or a two-by-two matrix. Equal division must be justified by the content structure (three scenarios naturally support three columns; frameworks explicitly named in the body copy are exempt).
-3. **Do Not Use Unmotivated AI Color Schemes**: Institution-specific palettes defined in the content are exempt. What is prohibited is a safe, familiar, unsupported default palette—blue-purple gradients, cyan-purple neon, rainbow light flares, glass cards, and glowing borders.
-4. **Do Not Introduce Elements That Conflict with the Overall Style**: Never use styling outside the design language, such as rounded icons or rounded rectangles within a sharp-edged visual system.
-5. **Keep Chart Backgrounds Transparent**: Use transparency or the slide background color, except when reversing content out of a dark background.
-6. **Use Large Areas of Whitespace Deliberately**: Maintain appropriate density in the main content area. Diluting content merely to reach a target count, or forcing content into a crowded slide, is a defect. Whitespace used for breathing room, grouping, and rhythm is permitted; form must follow content, and nothing should be forced in simply to fill the canvas.
+### 标志组件（单页上限）
 
-## PART B — Signature System (Distinctive Template Signature; This Section Overrides PART A in Case of Conflict)
+- **白色画廊装裱边框**：除封面外每页四边对齐 `1` 组。
+- **超大单圆弧图像裁切**：每页至多 `1` 处，仅置于分屏或封面角落。
+- **明黄短横线**：紧跟模块标题或引文下方，常规页至多 `3` 条、三栏页至多 `6` 条，**严禁跨栏边界**。
+- **纪实摄影（硬性约束）**：图文与全幅页必须使用真实人物或现场环境的纪实摄影，占半屏或全屏，严禁用图标、插画或样机替代。
+- **暗化图像左侧文字带**：满版摄影页左侧铺设 `45%–65%` 宽的 `#1A1A1A` 暗化带，文字仅用 `#FFFFFF` 与 `#FFC907`。
+- **超大号空心描边字**：仅限封面年份、章节呼应词与摄影主指标，每页至多 `1` 组，不遮挡正文。
 
-One-Sentence Style Signature: a humanistic documentary annual-report character + warm-white and cream grounds + aqua and yellow as primary accents, alternating cool-blue data slides with evidence slides and full-bleed photography.
+## 六、禁用项
 
-【Color Palette】 Backgrounds: outer frame #FFFFFF; standard surface #FAF7F0, static-data surface #F8EED3, and map surface #DDE9F6. Use each across a complete region; do not intermix them within one field. Primary body text and titles #222520; reversed text over dark imagery #FFFFFF. Primary accent #FFC907: it may fill special slides or sidebars, but on standard slides it is limited to short rules, keywords, and outlined numbers. Supporting #5493D3 highlights priority regions; #CCDFF2 forms the map base. Charts use only the yellow scale #FFC907 / #FFD951 / #FFE99C and the blue scale #5493D3 / #76A9DC / #98BEE5 / #A7CDF2 / #CCDFF2. Positive/negative color: no dedicated red or green appears; write symbols directly in #222520, and do not use #FFC907 to encode increase or decrease. Use only yellow and blue as chromatic colors on each slide; yellow may fill the canvas only on special slides.
+- 禁止用衬线体排布密集正文或图表标签。
+- 禁止使用一组中等大小的圆角照片卡（摄影仅限小方缩略图、半屏大图或单圆弧裁切）。
+- 禁止直接在明暗复杂的照片纹理上叠放正文（须先建立 `#1A1A1A` 暗化文字带）。
+- 禁止给地图或构成图添加独立图例框。
+- 禁止在常规正文页居中排布长段文字（居中仅限章节宣言页）。
 
-【Layout Skeleton】 Source facts: canvas 792×612, approximately 22:17. Except on the cover, an inset composition creates a stable white gallery-mat border. Titles sit at the upper left, with a yellow all-caps pull quote beneath the large serif heading; there is no top bar, navigation, or breadcrumb, and a small page number sits at the lower left. The reading path runs upper left → columns or primary image → explanatory content below. Split-screen slides allocate approximately 48% to text and 52% to photography. Cover only: approximately 61% photography on the left and a yellow title block on the right, closed by one giant arc with a vertically set year overlaid. Section divider only: a yellow inner field, a short centered statement, and cropped outlined section words visible at the top and bottom. 16:9 adaptation: standardize the final output to 16:9 landscape while preserving the stable gallery-mat border, upper-left title, single arc, and lower-left page number. Adjust split-screen slides to 36%–42% text and 58%–64% photography; use the added map width for direct labels, and do not stretch three-column layouts.
+## 七、典型页型与密度基线
 
-【Typography】 Verified source fonts: Kazimir Text Book is the display serif, with Semibold used occasionally; Proxima Nova Regular / Bold / Light is the workhorse sans serif. Family names were verified in the PDF. Body copy supports sustained reading; display serif headings are reserved for cover and section-opener statements (render with {latin: Oranienbaum, ea: 思源宋体}), while interior titles and body use the sans workhorse (render with {latin: Liter, ea: MiSans}); large numbers become a dominant focal point only on photographic headline-metric slides; footnotes, page numbers, and methodology notes recede visibly. Set headings in Book and Title Case. Set pull quotes, module headings, and data notes in bold all-caps sans serif with expanded letter spacing. Do not use outlined numerals in regular body copy. In the 16:9 landscape adaptation, preserve the role relationship of “serif display, sans serif workhorse” without carrying over the source’s absolute font sizes or scale ratios.
+| 页型 | 适用场景 | 推荐分栏与比例 | 模块数量 | 标志元素 | 避免混入 |
+|---|---|---|---|---|---|
+| 纪实分屏页 | 理念阐释、原则与名录 | 文字 `36%–42%` + 纪实摄影 `58%–64%` | `3–5` 块 | 超大单圆弧、明黄短横线 | 超过 `6` 项的并行证据 |
+| 三栏六模块页 | 平行事实与多维举措 | 三栏等宽、每栏上下叠放两组模块 | `6` 块 | 短横线；摄影版每块配 `1` 张方图 | 线性时间流程 |
+| 直接标注地图页 | 地域覆盖与区域成果分布 | 地图 `70%–80%`，或地图 `60%` + 排名 `40%` | `6–14` 标注组 | 冷浅蓝底、圆点直角引线 | 多期时间趋势折线 |
+| 全幅摄影宣言 / 指标页 | 单一核心判断、`1–2` 指标或 `2–3` 短段 | 满版摄影 `100%` + 左侧 `45%–65%` 暗化区 | `2–4` 块 | 空心黄字大数字、短横线 | 高密度复杂论证 |
+| 构成拆解页（偶用） | 结构占比与资金/受众构成 | 左主饼图 `70%` + 右明黄堆叠侧栏 `30%` | `2` 图 + `8–12` 直标 | 黄蓝色阶、引线直标 | 数值接近或跨期趋势 |
 
-【Chart Language】 Practical chart types: choropleth maps, maps paired with rankings, pie charts, 100% stacked columns, and metrics over photography; tables appear only as borderless lists. Signature: Direct-Labeled Maps: pale-blue base, saturated-blue priority areas, dots with right-angle leader lines, and a name plus two lines of metrics placed against each line; no legend. Signature: Occasional Composition Breakdown: an oversized pie chart paired with a narrow yellow sidebar containing a stacked column; label every segment directly, using yellow for the largest item and pale yellows or the blue scale for the rest. Signature: Photographic Metric Slides: yellow outlined numerals, short rules, and all-caps units, with no axes. Lists use column alignment and one fine vertical rule for grouping.
-
-【Signature Components】 White gallery-mat border: once on every slide except the cover, aligned to all four edges. Giant single-arc image crop: no more than one per slide, placed only at a split-screen or cover corner. Short yellow rule: immediately follows a module heading or pull quote; no more than 3 on a standard slide and up to 6 on a three-column slide; never crosses a column boundary. Photography is mandatory: photographic slides must use documentary images of real people or on-site environments, shown at half-slide or full-slide scale; do not replace them with icons, illustrations, or mockups. Dark image text zone: use #1A1A1A to form a quiet band covering 45%–65% of the left side, with text limited to #FFFFFF and #FFC907. Oversized outlined type: reserved for the cover year, section echoes, and headline metrics; one group per slide, which may be cropped but must not overlap body copy.
-
-【Prohibited】 Do not use serif type for dense body copy or chart labels. Do not use a set of medium-sized rounded photo cards; photography may appear only as small square thumbnails, a large half-slide image, or one giant-arc crop. Do not place body copy directly over visually complex light-and-dark photography; first establish a solid dark field. Do not add separate legends to maps or composition charts. Do not center long passages on ordinary content slides; centered alignment belongs only to section statement slides.
-
-【Slide Types and Layouts】 Documentary Split Screen｜Narrative, principles, name lists｜text 36%–48% + photography 52%–64%｜3–5 blocks｜giant arc, short rules｜not suitable for more than six parallel evidence items.
-Three-Column, Six-Module Layout｜Parallel facts｜two groups stacked in each column｜6 blocks｜short rules; one square image per block in the photographic version｜not suitable for processes.
-Direct-Labeled Map｜Geographic distribution｜map 70%–80%, or map 60% + ranking 40%｜6–14 label groups｜cool-blue ground, dot-and-elbow leader lines｜not suitable for time trends.
-Full-Bleed Photographic Statement/Metric｜A single judgment, 1–2 metrics, or 2–3 short passages｜photography 100%, dark left zone 45%–65%｜2–4 blocks｜outlined numerals, short rules｜not suitable for dense argumentation.
-Occasional Composition Breakdown｜Composition data｜main chart 70% + right yellow sidebar 30%｜2 charts, 8–12 direct labels｜yellow and blue scales, leader lines｜not suitable for near-equal values or multi-period trends.
-
-【Density Baseline】 Spacious slides: 1–3 blocks; split screens: 3–5 blocks; three-column layouts: 6 blocks; maps: 6–14 direct-label groups, optionally with a ranking; charts: 1–2. Do not impose one universal minimum on new work: photographic slides should contain 2–3 explanatory blocks, each approximately 40–90 words/characters equivalent; each three-column block should contain approximately 60–120 words/characters equivalent. Label every priority region on maps and every pie segment/column segment in composition charts. The source contains no time series, so do not extrapolate a “label every point” rule. Reserve whitespace for the gallery-mat border, the gap between title and main content, the space in front of a subject’s gaze, and the outside of chart labels; do not leave functionless empty cells within the body grid.
+- **密度与留白基准**：
+  - 疏朗宣言页含 `1–3` 块；分屏图文页含 `3–5` 块（每段说明 `40–90` 字）；三栏六模块页固定 `6` 块（每块 `60–120` 字）；地图页含 `6–14` 组直接标注（可选配排名）；图表 `1–2` 张。
+  - 地图重点区与饼图/堆叠柱每一段均须直接标注（本系统不包含时间序列折线图，不套用折线标注规则）；留白集中于四周白色画廊装裱框、标题与主体之间、人物视线前方留白以及图表标注外围，网格内不留无功能空单元格。
