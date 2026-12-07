@@ -23,6 +23,12 @@ need('docs/pptd-spec.md', 'PPTD 全量规格')
 need('scripts/prepare-vendor-env.mjs', 'SVG 建环境脚本')
 need('skills/ppt-maker/vendor/requirements.txt', '建环境脚本读取的依赖')
 need('skills/ppt-maker/vendor/compile_svg_page.py', 'SVG 页编译驱动')
+need('scripts/host-bundle-policy.mjs', '资源定位改写源码')
+need('tsup.config.ts', '宿主构建配置')
+need('third_party/host-bundle/manifest.json', '内联依赖许可清单')
+need('third_party/host-bundle/SOURCE.md', '对应源码获取说明')
+const licenseManifest = JSON.parse(readFileSync('third_party/host-bundle/manifest.json', 'utf8'))
+for (const artifact of licenseManifest.artifacts) need(`third_party/host-bundle/${artifact.path}`, '许可或对应源码')
 
 function checkExports(target) {
   if (typeof target === 'string' && target.startsWith('./')) {

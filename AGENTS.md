@@ -35,7 +35,7 @@ DSH（DeepSeek Harness）插件 + 随包技能，做 PPT 的生成、编辑、�
 | 类型检查（两个 tsconfig） | `npm run typecheck` |
 | 挂载面静态核对 | `npm run check:mounts` |
 | 构建产物漂移核对 | `npm run check:build`（须在 build 之后） |
-| 发布物清单核对 | `npm run check:pack` |
+| 发布物清单与许可核对 | `npm run check:pack`（内联依赖版本、许可／源码哈希及 npm 包成员） |
 
 测试要大堆并串行跑：堆不足时会在跑到一半报 `FATAL ERROR: invalid table size`；并行跑则可能用例全过后仍以 exit 1 收尾，报 `[vitest-worker]: Timeout calling "onTaskUpdate"`。旗标要直接交给 vitest——`npm test -- <旗标>` 会被 npm 12 当成自己的配置，报 `Unknown cli flag: --file-parallelism`：
 
@@ -186,5 +186,7 @@ Python 测试须全部通过且无跳过；缺少 SVG→PNG 渲染器会使自�
 本文件写的是约定与边界，发现与代码不符时先判断哪边过时：约定过时改本文件，代码违规改代码。
 
 ## 待办（有触发条件）
+
+- **字体依赖临时内联**：跟踪 [DSH Discussion #15098](https://github.com/deepseek-ai/deepseek-harness/discussions/15098)。上游发布修复后，在拟支持的宿主版本上验证标准 CLI／市场安装、版本更新、连续重载，以及字体解析、子集化和渲染。全部通过后，移除临时内联与资源定位改写，恢复普通依赖加载，并同步构建规则、测试和第三方声明。仍支持的宿主版本若可复现该故障，则保留此措施。
 
 - **移除旧宿主兼容分支**：DSH 0.2.3 发布 rc 版后，删除 `src/index.ts` 的 `requestRejection` 传参与类型、`plugin/host/routes.mjs` 的 `requestRejection` 分支，以及 `tests/` 中依赖 `requestRejection` 的用例（改传 owner Peer）；CHANGELOG 在 Removed 章节记录。

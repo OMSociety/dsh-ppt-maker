@@ -10,6 +10,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.1] - 2026-12-08
+
+### 修复
+
+- 宿主入口临时内联字体解析依赖及其调用链，支持依赖缓存清理后的重复激活；Worker、CLI 和字体资源保持安装包定位。跟踪 [DSH Discussion #15098](https://github.com/deepseek-ai/deepseek-harness/discussions/15098)。
+
+### 新增
+
+- 发布包提供内联依赖的许可、版权声明，以及 libreoffice-kit 0.1.2 的对应源码和资源定位改写脚本。
+- 构建校验覆盖资源锚点、内联依赖和外置子集化资源；回归测试验证连续五轮依赖缓存清理后的工具注册与主题读取。
+
+### Fixed
+
+- The host entry temporarily bundles font-parsing dependencies and their callers to support repeated activation after dependency-cache eviction. Workers, CLI entry points, and font assets retain their installed package locations. Tracked in [DSH Discussion #15098](https://github.com/deepseek-ai/deepseek-harness/discussions/15098).
+
+### Added
+
+- The package includes licenses and copyright notices for bundled dependencies, plus the corresponding libreoffice-kit 0.1.2 source and resource-location transformation script.
+- Build checks cover resource anchors, bundled dependencies, and external subsetting assets. Regression tests verify tool registration and theme discovery across five dependency-cache eviction cycles.
+
 ## [2.2.0] - 2026-12-08
 
 ### 移除

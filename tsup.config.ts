@@ -1,17 +1,19 @@
 import { defineConfig } from 'tsup'
+import { hostBundlePolicy, hostExternalPackages, hostInlinePackages } from './scripts/host-bundle-policy.mjs'
 
 /**
  * Single-file ESM build → lib/index.js (committed with the package;
  * plugin/index.mjs is a thin shell re-exporting it).
  *
- * Host-provided deps stay external (peer/runtime), our small deps get inlined
- * so the published file is self-contained.
+ * Font decoding and preview JavaScript share one module generation. Engine
+ * workers, fonts and native resources remain in their installed packages.
  */
 export default defineConfig({
   entry: { index: 'src/index.ts' },
   format: ['esm'],
   platform: 'node',
-  target: 'node18',
+  target: 'node22.19',
+  splitting: false,
   outDir: 'lib',
   // 产物是固定单文件 index.js，clean 没有收益；client.js 由 build-client.mjs
   // 写入同一目录，clean: true 会让「只跑 tsup」把浏览器半侧产物一起抹掉。
@@ -28,5 +30,7 @@ export default defineConfig({
       '// dsh-ppt-maker — built artifact (tsup). Do not edit; edit src/ and run `npm run build`.'
     ].join('\n')
   },
-  noExternal: ['yaml', 'fflate', '@xmldom/xmldom']
+  noExternal: hostInlinePackages,
+  external: hostExternalPackages,
+  esbuildPlugins: [hostBundlePolicy()]
 })

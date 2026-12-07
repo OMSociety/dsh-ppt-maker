@@ -176,10 +176,7 @@ let fontkitCache: FontkitModule | null = null
 
 async function loadFontkit(): Promise<FontkitModule> {
   if (fontkitCache) return fontkitCache
-  const { createRequire } = await import('node:module')
-  const req = createRequire(import.meta.url)
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  fontkitCache = req('fontkit') as FontkitModule
+  fontkitCache = await import('fontkit') as FontkitModule
   return fontkitCache as FontkitModule
 }
 

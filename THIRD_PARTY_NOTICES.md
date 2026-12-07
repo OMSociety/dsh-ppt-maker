@@ -3,7 +3,35 @@
 `lib/index.js` 是把 `src/` 与部分运行时依赖一起打包成的单文件，随包分发（`dsh plugin add` 只安装不构建）。
 下面列出被**内联进该产物**的第三方代码及其许可；其余依赖作为普通 npm 依赖安装，各自带许可文件，不在本文件重复。
 
-## 内联进 lib/index.js
+## 宿主 bundle 的许可与源码
+
+内联范围由 [host bundle policy](scripts/host-bundle-policy.mjs) 定义。完整许可文本、版权声明、版本与校验值见 [host-bundle manifest](third_party/host-bundle/manifest.json) 和 [许可目录](third_party/host-bundle/licenses/)。
+
+| 包 | 版本 | 许可 |
+|---|---|---|
+| yaml | 2.9.1 | ISC |
+| fflate | 0.8.3 | MIT |
+| @xmldom/xmldom | 0.9.12 | MIT |
+| @deepseek-ai/libreoffice-kit | 0.1.2 | MPL-2.0，另保留上游 NOTICE |
+| @office-kit/pptx-preview | 0.23.0 | MIT |
+| fontkit | 2.0.4 | MIT，含 base64-arraybuffer 署名 |
+| @swc/helpers | 0.5.23 | Apache-2.0 |
+| base64-js | 1.5.1 | MIT |
+| brotli | 1.3.3 | MIT；Google decoder 文件为 Apache-2.0 |
+| clone | 2.1.2 | MIT |
+| dfa | 1.2.0 | MIT |
+| fast-deep-equal | 3.1.3 | MIT |
+| restructure | 3.0.2 | MIT |
+| tiny-inflate | 1.0.3 | MIT |
+| tslib | 2.8.1 | 0BSD |
+| unicode-properties | 1.4.1 | MIT |
+| unicode-trie | 2.0.0 | MIT |
+
+LibreOffice Kit 的 MPL-2.0 源码以[对应上游源归档](third_party/host-bundle/libreoffice-kit-0.1.2-source.tar.gz)随包提供；源码版本、构建方法、修改内容及在线获取方式见 [SOURCE.md](third_party/host-bundle/SOURCE.md)。资源定位修改的可编辑源码由随包的 [host-bundle-policy.mjs](scripts/host-bundle-policy.mjs) 提供。源码与修改保留 MPL-2.0 权利，项目自有代码采用 MIT；第三方代码适用各自许可。
+
+`brotli` 的 Google 版权及 Apache 头见 [decoder 声明](third_party/host-bundle/licenses/brotli-Apache-NOTICE.txt)，Apache 完整条款见 [Apache-2.0 文本](third_party/host-bundle/licenses/swc-helpers-LICENSE)。LibreOffice adapter 的 [NOTICE](third_party/host-bundle/licenses/deepseek-ai-libreoffice-kit-NOTICE) 保留 DeepSeek MIT 内容及 LibreOffice/ASF 字体名称数据来源。
+
+## 基础内联组件声明
 
 ### yaml
 
@@ -56,8 +84,10 @@ SOFTWARE.
 
 ## 作为普通依赖安装（未内联）
 
-`@office-kit/pptx`（MIT）、`@office-kit/pptx-preview`、`@deepseek-ai/libreoffice-kit`（MPL-2.0）、
-`@deepseek-ai/dsh-native-command`、`fontkit`（MIT）、`subset-font`（BSD-3-Clause）。
+`@office-kit/pptx`、`@resvg/resvg-js`、`image-size`、`subset-font` 与宿主提供的
+`@deepseek-ai/dsh-native-command` 保持外部模块加载，各自许可随其包提供。
+
+LibreOffice Kit 和 preview 的资源仍使用其完整安装包：worker、原生引擎、引擎源码材料及声明保留原包布局；preview 字体的 OFL-1.1 / Apache-2.0 文本由其 `fonts/LICENSES.md` 提供。它们的 JavaScript 内联范围与声明见上表。
 
 ## Vendored：ppt-master SVG → DrawingML 转换器
 
