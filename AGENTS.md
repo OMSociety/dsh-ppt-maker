@@ -126,9 +126,9 @@ npm run check:pack
 NODE_OPTIONS=--max-old-space-size=12288 npx vitest run --no-file-parallelism
 ```
 
-全量测试约 2 分钟。CI 在 windows-latest 与 ubuntu-latest 上跑全量：ubuntu 先装 `fonts-noto-cjk fonts-wqy-zenhei fonts-dejavu-core`，两端都先执行 `node scripts/prepare-vendor-env.mjs` 备好 SVG 转换器环境；依赖真实字体或 Python 环境的用例在缺件时按 `tests/__fixtures__/venv.ts` 与字体候选表跳过并打印缺项。`npm run check:build` 按内容比对 `lib/index.js`、`lib/client.js` 与 HEAD 的哈希（构建是确定性的）。`npm ci` 要能用默认配置直接跑通——锁文件里出现非 `registry.npmjs.org` 的解析地址时，安装会失败。
+全量测试约 2 分钟。CI 在 windows-latest 与 ubuntu-latest 上跑全量：ubuntu 使用 runner 自带的 DejaVu TTF 验证字体嵌入；系统中文族名及 TTC 真件由具备候选字体的 Windows／本机环境验证，两端都先执行 `node scripts/prepare-vendor-env.mjs` 备好 SVG 转换器环境；依赖真实字体或 Python 环境的用例在缺件时按 `tests/__fixtures__/venv.ts` 与字体候选表跳过并打印缺项。`npm run check:build` 按内容比对 `lib/index.js`、`lib/client.js` 与 HEAD 的哈希（构建是确定性的）。`npm ci` 要能用默认配置直接跑通——锁文件里出现非 `registry.npmjs.org` 的解析地址时，安装会失败。
 
-Python 技能脚本测试使用运行测试的同一解释器安装依赖：PyYAML 读取 PPTD，Pillow 验证图片，python-pptx 与 lxml 写出和检查 PPTX，CairoSVG 渲染自定义裁切遮罩。CI 使用 Python 3.12，ubuntu 安装 `libcairo2` 提供 Cairo 原生运行库；本地也须保证 CairoSVG 可导入。验收时执行：
+Python 技能脚本测试使用运行测试的同一解释器安装依赖：PyYAML 读取 PPTD，Pillow 验证图片，python-pptx 与 lxml 写出和检查 PPTX，CairoSVG 渲染自定义裁切遮罩。CI 使用 Python 3.12，ubuntu 使用 runner 自带的 Cairo 原生运行库，并通过 `import cairosvg` 核验；本地也须保证 CairoSVG 可导入。验收时执行：
 
 ```bash
 python -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple PyYAML Pillow python-pptx lxml CairoSVG
