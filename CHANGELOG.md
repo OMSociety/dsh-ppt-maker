@@ -10,14 +10,11 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
 ## [2.2.0] - 2026-12-08
 
-### Removed
+### 移除
 
 - 移除工程级 `title` 字段及 `ppt_create` / `ppt_import` 的同名参数。工程目录末级名称是唯一工程名；包含该字段的工程报告格式错误，不自动迁移。幻灯片和图表标题保持独立。
-- Removed the project-level `title` field and the matching `ppt_create` / `ppt_import` parameters. The final directory name is the sole project name. Projects containing this field report a schema error without automatic migration; slide and chart titles remain independent.
 
 ### 修复
 
@@ -31,18 +28,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 图片可在保留原始素材和等比取景的同时使用自定义路径裁形。质检指出缺省字体和可能拉伸的 `fill` 图片，并逐条列出阻断项。
 - 渲染和导出可在工作台查看对应工程的成品 PNG；工具区分已请求打开和已确认显示。
 
-### Fixed
-
-- Quality checks exclude ancestor–descendant overlap pairs and inspect text backgrounds in paint order. Gradients use a conservative contrast lower bound; complex backgrounds request visual review.
-- Workbench line and area charts honor explicit line colors and widths while preserving independent area fills.
-- Panel export filenames use the build snapshot's history position as “第 N 版”; export records include both the display version and concurrency revision.
-- Image failures identify the page, element, and project-relative media path, distinguishing missing files, HTTP access, network, and decoding errors.
-- Combination charts preserve each column, line, and area series type, including explicit line colors and widths for line and area series.
-- The workbench toolbar and history panel display the current history position as “第 n 版”. Undo, redo, and restore update both labels while concurrency checks use a separate revision counter.
-- Text runs and theme font schemes carry explicit Latin and East Asian typefaces.
-- Pictures support editable custom crop paths and proportional framing. Quality checks identify missing font declarations and stretched fills, and report individual blockers.
-- The workbench exposes rendered PNGs for the corresponding project. Tools distinguish open requests from confirmed display.
-
 ### 变更
 
 - 工作台支持单击选中、双击改字与属性编辑；选中时保持成品预览，修改内容后显示当前编辑结果。
@@ -53,6 +38,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 宿主路由测试使用真实 HTTP 传输，覆盖请求超时、响应中断及错误清理。
 
 - **开发依赖**：`@types/node` 升到 26.6.11、`vitest` 升到 5.1.2；`react`、`react-dom`、`@types/react` 固定在 18.x，与宿主随包提供的 React 18 运行期保持一致。`dependabot.yml` 对这三者的 semver-major 更新加入 ignore，并把它们移出 dev-tooling 分组，避免分组按 patterns 命中就绕过 ignore 的更新类型限制。
+
+### Removed
+
+- Removed the project-level `title` field and the matching `ppt_create` / `ppt_import` parameters. The final directory name is the sole project name. Projects containing this field report a schema error without automatic migration; slide and chart titles remain independent.
+
+### Fixed
+
+- Quality checks exclude ancestor–descendant overlap pairs and inspect text backgrounds in paint order. Gradients use a conservative contrast lower bound; complex backgrounds request visual review.
+- Workbench line and area charts honor explicit line colors and widths while preserving independent area fills.
+- Panel export filenames use the build snapshot's history position as “第 N 版”; export records include both the display version and concurrency revision.
+- Image failures identify the page, element, and project-relative media path, distinguishing missing files, HTTP access, network, and decoding errors.
+- Combination charts preserve each column, line, and area series type, including explicit line colors and widths for line and area series.
+- The workbench toolbar and history panel display the current history position as “第 n 版”. Undo, redo, and restore update both labels while concurrency checks use a separate revision counter.
+- Text without a specified font carries explicit Latin and East Asian typefaces; theme heading and body fonts also have explicit defaults.
+- Pictures support custom crop paths while retaining the original media and proportional framing. Quality checks identify defaulted fonts and potentially stretched `fill` pictures, and list each blocker.
+- After rendering or export, the workbench displays the corresponding project's final PNGs. Tools distinguish open requests from confirmed display.
 
 ### Changed
 
