@@ -14,7 +14,8 @@
  * 用 vitest（沿用 tests/ 口径）；core 直接用 src/core 的真实实现，没有替身。
  */
 import { createServer, request, type Server } from 'node:http'
-import { mkdtemp, rm, mkdir, writeFile, readFile } from 'node:fs/promises'
+import { mkdtemp, rm, mkdir, writeFile, readFile, readdir } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -506,6 +507,29 @@ describe('host 路由', () => {
     const proj = await apiJson(`${API_PREFIX}/project?sessionId=${SESSION}&key=${key}`)
     const manifest = proj.json!.manifest as Record<string, unknown>
     expect(manifest.exportReport).toMatchObject({ revision: 1, historyCursor: 1, kind: 'panel-export' })
+  })
+
+  it('/export：同一历史版再次导出覆盖原文件，不产生副本', async () => {
+    await startServer()
+    const { key, dir } = await seedProject()
+    setHistoryPolicy({ limit: DEFAULT_HISTORY_LIMIT, mergeWindowMs: 60_000 })
+    await editProject(cwd, { dir, baseRevision: 0, sessionId: SESSION,
+      ops: [{ op: 'add_page', page: 'pages/01.page', content: { elements: [], notes: 'first export' } }] })
+    const request = { method: 'POST', body: { sessionId: SESSION, key, save: true } }
+    const first = await apiJson(`${API_PREFIX}/export`, request)
+    expect(first.status).toBe(200)
+    const output = String(first.json!.absolutePath)
+    const before = await readFile(output)
+
+    await editProject(cwd, { dir, baseRevision: 1, sessionId: SESSION,
+      ops: [{ op: 'update_page', page: 'pages/01.page', patch: { notes: 'second export with changed content' } }] })
+    const second = await apiJson(`${API_PREFIX}/export`, request)
+    expect(second.status).toBe(200)
+    expect(second.json).toMatchObject({ absolutePath: output, filename: 'proj-第1版.pptx', revision: 2, historyCursor: 1 })
+    const after = await readFile(output)
+    expect(after.equals(before)).toBe(false)
+    expect(createHash('sha256').update(after).digest('hex')).toBe(second.json!.sha256)
+    expect(await readdir(path.dirname(output))).toEqual(['proj-第1版.pptx'])
   })
 
   it('/export：初始锚点按 historyCursor 0 命名为第0版', async () => {
