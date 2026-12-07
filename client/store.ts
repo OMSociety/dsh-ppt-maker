@@ -57,6 +57,8 @@ export interface PptState {
   currentPageRevision: number
   /** 活动工程 revision：轮询看见它变了，就得决定静默重载 / 亮提示（见 applyPoll）。 */
   lastSeenRevision: number
+  /** 当前内容所在的历史版本；与并发控制修订计数分开。 */
+  historyCursor: number | null
   /** 每页 AST 缓存（DOM 直渲用）：pageIndex → {page, revision}。缩略图条也要逐页渲染。 */
   pagesAst: Record<number, { page: unknown; revision: number }>
   /** 屏上正在看的那一页（ThumbStrip 点选后填）。 */
@@ -94,6 +96,7 @@ function initialState(sessionId: string): PptState {
     currentPageData: null,
     currentPageRevision: -1,
     lastSeenRevision: -1,
+    historyCursor: null,
     pagesAst: {},
     currentPage: 0,
     selection: null,
@@ -314,6 +317,7 @@ export function createPptStore(sessionId: string) {
         activeKey: key,
         projects: state.projects.some(p => p.key === key) ? state.projects : [...state.projects, { key, dir: res.dir, preview: null }],
         manifest: res.manifest,
+        historyCursor: res.manifest.historyCursor,
         deck: res.deck,
         deckPages: Array.isArray(res.deck?.pages) ? res.deck.pages : [],
         currentPageData: null,
@@ -421,6 +425,7 @@ export function createPptStore(sessionId: string) {
       patch({
         ...patchBase,
         lastSeenRevision: nextRevision,
+        historyCursor: st.manifest!.historyCursor,
         currentPageData: null,
         currentPageRevision: -1,
         pagesAst: {},
@@ -433,7 +438,7 @@ export function createPptStore(sessionId: string) {
     }
 
     if (!state.draft && !state.saving && fingerprint) lastFingerprint = fingerprint
-    patch(patchBase)
+    patch({ ...patchBase, ...(st.manifest && !state.externalChange && !state.conflict ? { historyCursor: st.manifest.historyCursor } : {}) })
   }
 
   /**
@@ -478,6 +483,7 @@ export function createPptStore(sessionId: string) {
         saving: false,
         projects: preview ? state.projects.map(p => p.key === key ? { ...p, preview: null } : p) : state.projects,
         lastSeenRevision: res.revision,
+        historyCursor: res.historyCursor,
         // 残余（在飞期间新 stage 的 op）换到新基线继续挂着；没有残余才清空草稿。
         draft: rest.length ? { baseRevision: res.revision, ops: rest } : null,
         conflict: null,
@@ -810,6 +816,7 @@ export function createPptStore(sessionId: string) {
         lastFingerprint = undefined
         patch({
           lastSeenRevision: res.revision,
+          historyCursor: res.historyCursor,
           conflict: null,
           externalChange: null,
           currentPageData: null,
@@ -844,6 +851,7 @@ export function createPptStore(sessionId: string) {
         lastFingerprint = undefined
         patch({
           lastSeenRevision: res.revision,
+          historyCursor: res.historyCursor,
           conflict: null,
           externalChange: null,
           currentPageData: null,
@@ -881,6 +889,7 @@ export function createPptStore(sessionId: string) {
         lastFingerprint = undefined
         patch({
           lastSeenRevision: res.revision,
+          historyCursor: res.historyCursor,
           conflict: null,
           externalChange: null,
           currentPageData: null,
@@ -893,7 +902,7 @@ export function createPptStore(sessionId: string) {
         void actions.ensurePageLoaded()
         void actions.syncProjectPages()
         void refreshState()
-        toast(`已恢复到 r${revision}`, 'info')
+        toast(`已恢复到第 ${res.historyCursor} 版`, 'info')
         return true
       } catch (error) {
         if (error instanceof ConflictError) {

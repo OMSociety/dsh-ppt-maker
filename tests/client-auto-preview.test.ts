@@ -13,7 +13,7 @@ const preview = (revision = 1, page = 1, fingerprint = 'fp'): ProjectPreview => 
 })
 const payload = (revision = 1, fingerprint = 'fp', image: ProjectPreview | null = null) => ({
   ok: true as const, cwd: 'C:/ws', projects: [{ key: 'k', dir: 'deck', preview: image }], activeKey: 'k',
-  openRequests: [], manifest: { revision, fingerprint, canUndo: true, canRedo: true },
+  openRequests: [], manifest: { revision, historyCursor: revision, fingerprint, canUndo: true, canRedo: true },
 })
 function deferred<T>() {
   let resolve!: (value: T) => void
@@ -27,12 +27,12 @@ let container: HTMLDivElement | undefined
 beforeEach(() => {
   vi.useFakeTimers()
   vi.spyOn(api, 'state').mockResolvedValue(payload())
-  vi.spyOn(api, 'project').mockImplementation(async (_s, key) => ({ ok: true, key, dir: 'deck', revision: 1, manifest: {}, deck, pages: [] }))
+  vi.spyOn(api, 'project').mockImplementation(async (_s, key) => ({ ok: true, key, dir: 'deck', revision: 1, manifest: { historyCursor: 1 }, deck, pages: [] }))
   vi.spyOn(api, 'page').mockResolvedValue({ ok: true, revision: 1, path: deck.pages[0], page: { elements: [] } })
-  vi.spyOn(api, 'edit').mockResolvedValue({ ok: true, revision: 1, appliedOps: ['update_element'], merged: true })
-  vi.spyOn(api, 'undo').mockResolvedValue({ ok: true, revision: 2, undoneOps: [] })
-  vi.spyOn(api, 'redo').mockResolvedValue({ ok: true, revision: 3, undoneOps: [] })
-  vi.spyOn(api, 'restoreHistory').mockResolvedValue({ revision: 4, undoneOps: [], warnings: [] })
+  vi.spyOn(api, 'edit').mockResolvedValue({ ok: true, revision: 1, historyCursor: 1, appliedOps: ['update_element'], merged: true })
+  vi.spyOn(api, 'undo').mockResolvedValue({ ok: true, revision: 2, historyCursor: 0, undoneOps: [] })
+  vi.spyOn(api, 'redo').mockResolvedValue({ ok: true, revision: 3, historyCursor: 1, undoneOps: [] })
+  vi.spyOn(api, 'restoreHistory').mockResolvedValue({ revision: 4, historyCursor: 0, undoneOps: [], warnings: [] })
   vi.spyOn(api, 'renderPreview').mockImplementation(async (_s, _k, page, revision) => ({ ok: true, revision, preview: preview(revision, page), warnings: [] }))
   store = createPptStore('s')
 })
@@ -150,7 +150,7 @@ describe('current-page auto preview', () => {
     await vi.advanceTimersByTimeAsync(400)
     await store.actions.applyPoll(payload(1, 'saved'))
     expect(store.getSnapshot().externalChange).toBeNull()
-    save.resolve({ ok: true, revision: 1, appliedOps: [], merged: true })
+    save.resolve({ ok: true, revision: 1, historyCursor: 1, appliedOps: [], merged: true })
     await vi.advanceTimersByTimeAsync(0)
     const generation = store.getSnapshot().contentGeneration
     await store.actions.applyPoll(payload(1, 'saved'))

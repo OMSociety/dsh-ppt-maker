@@ -41,6 +41,7 @@ function captureFixture(projectDir) {
   if (manifest.exportReport) manifest.exportReport.out = `${path.basename(projectDir)}.pptx`
   const key = 'preview'
   const revision = Number(manifest.revision || 0)
+  manifest.historyCursor = manifest.historyCursor === undefined ? revision : manifest.historyCursor
   const pages = {}
   const media = {}
 
@@ -58,6 +59,7 @@ function captureFixture(projectDir) {
 
   const outline = {
     revision,
+    historyCursor: manifest.historyCursor,
     title: deck.title,
     designSystem: manifest.designSystem ?? null,
     theme: manifest.theme ?? null,

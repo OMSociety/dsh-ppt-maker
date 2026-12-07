@@ -368,6 +368,7 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
               const loaded = await loadProject(cwd, hit.dir)
               manifest = {
                 revision: loaded.manifest.revision,
+                historyCursor: loaded.manifest.historyCursor,
                 fingerprint: await core.computeProjectFingerprint(cwd, hit.dir),
                 title: loaded.deck.title ?? null,
                 designSystem: loaded.manifest.designSystem ?? null,
@@ -570,6 +571,7 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
         return json(res, 200, {
           ok: true,
           revision: result.revision,
+          historyCursor: result.historyCursor,
           appliedOps: result.appliedOps,
           warnings: result.warnings,
           merged: result.merged,
@@ -585,7 +587,7 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
         const fn = route === 'POST /undo' ? undoProject : redoProject
         const result = await fn(cwd, dir, steps, { baseRevision })
         ss.markSeenRevision(sessionId, key, result.revision)
-        return json(res, 200, { ok: true, revision: result.revision, undoneOps: result.undoneOps, warnings: result.warnings })
+        return json(res, 200, { ok: true, revision: result.revision, historyCursor: result.historyCursor, undoneOps: result.undoneOps, warnings: result.warnings })
       }
 
       if (route === 'POST /media/upload') {
@@ -678,7 +680,7 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
         if (!Number.isInteger(revision) || revision < 0) return fail(res, 400, 'revision 必须是 ≥0 的整数')
         const result = await restoreProject(cwd, dir, revision, { baseRevision })
         ss.markSeenRevision(sessionId, key, result.revision)
-        return json(res, 200, { ok: true, revision: result.revision, undoneOps: result.undoneOps, warnings: result.warnings })
+        return json(res, 200, { ok: true, revision: result.revision, historyCursor: result.historyCursor, undoneOps: result.undoneOps, warnings: result.warnings })
       }
 
       if (route === 'POST /active') {

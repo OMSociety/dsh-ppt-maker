@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import path from 'node:path'
 import { tmpdir } from 'node:os'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { createProject, editProject, loadProject, putSvgSource, redoProject, undoProject } from '../src/core/project/store.js'
+import { createProject, editProject, loadProject, putSvgSource, redoProject, restoreProject, undoProject } from '../src/core/project/store.js'
 
 const failure = vi.hoisted(() => ({ armed: false }))
 vi.mock('node:fs/promises', async (original) => {
@@ -46,15 +46,19 @@ it('打开工程只读；首次编辑记录游标并保留快照与撤销重做'
   delete manifest.historyCursor
   await writeFile(at('manifest.json'), JSON.stringify(manifest))
   const initial = await tree(at(''))
-  expect((await loadProject(cwd, dir)).manifest.revision).toBe(1)
+  expect((await loadProject(cwd, dir)).manifest).toMatchObject({ revision: 1, historyCursor: 1 })
   expect(await tree(at(''))).toEqual(initial)
   const result = await editProject(cwd, { dir, sessionId: 'editor-b', baseRevision: 1, ops: [{ op: 'add_page' }] })
-  expect(result.revision).toBe(2)
+  expect(result).toMatchObject({ revision: 2, historyCursor: 2 })
   expect((await loadProject(cwd, dir)).manifest.historyCursor).toBe(2)
   const after = await tree(at(''))
   for (const key of Object.keys(initial).filter(k => k.startsWith('.history/'))) expect(after[key]).toBe(initial[key])
-  expect((await undoProject(cwd, dir, 1, { baseRevision: 2 })).revision).toBe(3)
-  expect((await redoProject(cwd, dir, 1, { baseRevision: 3 })).revision).toBe(4)
+  expect(await undoProject(cwd, dir, 1, { baseRevision: 2 })).toMatchObject({ revision: 3, historyCursor: 1 })
+  expect(await redoProject(cwd, dir, 1, { baseRevision: 3 })).toMatchObject({ revision: 4, historyCursor: 2 })
+  expect(await redoProject(cwd, dir, 1, { baseRevision: 4 })).toMatchObject({ revision: 4, historyCursor: 2, undoneOps: [] })
+  expect(await restoreProject(cwd, dir, 2, { baseRevision: 4 })).toMatchObject({ revision: 4, historyCursor: 2, undoneOps: [] })
+  expect(await restoreProject(cwd, dir, 0, { baseRevision: 4 })).toMatchObject({ revision: 5, historyCursor: 0 })
+  expect(await undoProject(cwd, dir, 1, { baseRevision: 5 })).toMatchObject({ revision: 5, historyCursor: 0, undoneOps: [] })
 })
 it('并发编辑共享基线时一次成功；按返回基线续编仍可成组撤销', async () => {
   await createProject(cwd, { dir })
@@ -63,13 +67,13 @@ it('并发编辑共享基线时一次成功；按返回基线续编仍可成组�
   const pair = await Promise.allSettled([save(1), save(1)])
   expect(pair.filter(r => r.status === 'fulfilled')).toHaveLength(1)
   expect(pair.find(r => r.status === 'rejected')).toMatchObject({ reason: { code: 'RevisionMismatch', detail: { expected: 2 } } })
-  expect(await save(2)).toMatchObject({ merged: true, revision: 3 })
+  expect(await save(2)).toMatchObject({ merged: true, revision: 3, historyCursor: 1 })
   await undoProject(cwd, dir, 1, { baseRevision: 3 })
   expect((await loadProject(cwd, dir)).deck.pages).toEqual([])
 })
 it('普通页不接收 SVG 挂页，源、页及历史保持一致', async () => {
   await createProject(cwd, { dir })
-  await putSvgSource(cwd, dir, 'cover.svg', '<svg/>', undefined, 0, 'writer')
+  expect(await putSvgSource(cwd, dir, 'cover.svg', '<svg/>', undefined, 0, 'writer')).toMatchObject({ revision: 1, historyCursor: 1 })
   await editProject(cwd, { dir, baseRevision: 1, ops: [{ op: 'add_page' }] })
   const before = await tree(at(''))
   await expect(putSvgSource(cwd, dir, 'cover.svg', '<svg><rect/></svg>', 'pages/01.page', 2, 'writer')).rejects.toMatchObject({ code: 'SvgSourceInvalid' })

@@ -35,7 +35,7 @@ const STATE_R1 = {
   projects: [{ key: 'k1', dir: 'a/deck.pptd', preview: null }],
   activeKey: 'k1',
   openRequests: [],
-  manifest: { revision: 1, title: 'T', pageCount: 3 },
+  manifest: { revision: 1, historyCursor: 1, title: 'T', pageCount: 3 },
 }
 
 const DECK = {
@@ -49,7 +49,7 @@ const PROJECT_R1 = {
   key: 'k1',
   dir: 'a/deck.pptd',
   revision: 1,
-  manifest: { revision: 1, title: 'T' },
+  manifest: { revision: 1, historyCursor: 1, title: 'T' },
   deck: DECK,
   pages: DECK.pages.map((path) => ({ path })),
 }
@@ -64,9 +64,9 @@ function seedStore(): PptStore {
   mockApi.tabOpened.mockResolvedValue({ ok: true })
   mockApi.setActive.mockResolvedValue({ ok: true, key: 'k1' })
   mockApi.page.mockResolvedValue({ ok: true, path: 'pages/01.page', page: PAGE_1, revision: 1 })
-  mockApi.edit.mockResolvedValue({ ok: true, revision: 2, appliedOps: [], warnings: [] })
-  mockApi.undo.mockResolvedValue({ ok: true, revision: 3, undoneOps: [] })
-  mockApi.redo.mockResolvedValue({ ok: true, revision: 2, undoneOps: [] })
+  mockApi.edit.mockResolvedValue({ ok: true, revision: 2, historyCursor: 2, appliedOps: [], warnings: [] })
+  mockApi.undo.mockResolvedValue({ ok: true, revision: 3, historyCursor: 1, undoneOps: [] })
+  mockApi.redo.mockResolvedValue({ ok: true, revision: 4, historyCursor: 2, undoneOps: [] })
   mockApi.uploadMedia.mockResolvedValue({ ok: true, src: 'media/x.png', bytes: 1 })
   return createPptStore('s1')
 }
@@ -90,6 +90,76 @@ describe('PptStore 状态纪律', () => {
     expect(snap.activeKey).toBe('k1')
     expect(snap.lastSeenRevision).toBe(1)
     expect(mockApi.state).toHaveBeenCalledWith('s1')
+    store.dispose()
+  })
+
+  it('历史展示游标随撤销、重做和恢复移动，写请求使用单调修订基线', async () => {
+    const store = seedStore()
+    mockApi.state.mockResolvedValue({ ...STATE_R1, manifest: { revision: 13, historyCursor: 4, canUndo: true, canRedo: false } })
+    mockApi.project.mockResolvedValue({ ...PROJECT_R1, revision: 13, manifest: { historyCursor: 4 } })
+    mockApi.undo.mockResolvedValueOnce({ ok: true, revision: 14, historyCursor: 3, undoneOps: ['edit'] })
+    mockApi.redo.mockResolvedValueOnce({ ok: true, revision: 15, historyCursor: 4, undoneOps: ['edit'] })
+    mockApi.restoreHistory.mockResolvedValueOnce({ revision: 16, historyCursor: 1, undoneOps: ['edit'], warnings: [] })
+    await store.actions.init()
+    expect(store.getSnapshot()).toMatchObject({ lastSeenRevision: 13, historyCursor: 4 })
+    await store.actions.undo()
+    expect(mockApi.undo).toHaveBeenCalledWith('s1', 'k1', 13)
+    expect(store.getSnapshot()).toMatchObject({ lastSeenRevision: 14, historyCursor: 3 })
+    await store.actions.redo()
+    expect(mockApi.redo).toHaveBeenCalledWith('s1', 'k1', 14)
+    expect(store.getSnapshot()).toMatchObject({ lastSeenRevision: 15, historyCursor: 4 })
+    expect(await store.actions.restoreRevision(1)).toBe(true)
+    expect(mockApi.restoreHistory).toHaveBeenCalledWith('s1', 'k1', 1, 15)
+    expect(store.getSnapshot()).toMatchObject({ lastSeenRevision: 16, historyCursor: 1 })
+    expect(store.getSnapshot().toast?.text).toBe('已恢复到第 1 版')
+    expect(mockApi.state).toHaveBeenCalledTimes(4)
+    store.dispose()
+  })
+
+  it('撤销后的 state 刷新接收更近的修订及其展示游标', async () => {
+    const store = seedStore()
+    mockApi.state
+      .mockResolvedValueOnce({ ...STATE_R1, manifest: { revision: 13, historyCursor: 4, canUndo: true } })
+      .mockResolvedValueOnce({ ...STATE_R1, manifest: { revision: 15, historyCursor: 2, canUndo: true, canRedo: true } })
+    mockApi.project.mockResolvedValue({ ...PROJECT_R1, revision: 13, manifest: { historyCursor: 4 } })
+    mockApi.undo.mockResolvedValueOnce({ ok: true, revision: 14, historyCursor: 3, undoneOps: ['edit'] })
+    await store.actions.init()
+    await store.actions.undo()
+    await Promise.resolve()
+    expect(mockApi.state).toHaveBeenCalledTimes(2)
+    expect(store.getSnapshot()).toMatchObject({ lastSeenRevision: 15, historyCursor: 2, canUndo: true, canRedo: true })
+    store.dispose()
+  })
+
+  it('合并编辑保持展示游标并逐次推进后续保存的修订基线', async () => {
+    const store = seedStore()
+    mockApi.state.mockResolvedValue({ ...STATE_R1, manifest: { revision: 13, historyCursor: 4 } })
+    mockApi.project.mockResolvedValue({ ...PROJECT_R1, revision: 13, manifest: { historyCursor: 4 } })
+    mockApi.edit
+      .mockResolvedValueOnce({ ok: true, revision: 14, historyCursor: 4, appliedOps: ['update_element'], merged: true })
+      .mockResolvedValueOnce({ ok: true, revision: 15, historyCursor: 4, appliedOps: ['update_element'], merged: true })
+    await store.actions.init()
+    await store.actions.updateElement('el-1', { content: { text: 'one' } })
+    expect(await store.actions.applyDraft()).toBe(true)
+    expect(store.getSnapshot()).toMatchObject({ lastSeenRevision: 14, historyCursor: 4 })
+    await store.actions.updateElement('el-1', { content: { text: 'two' } })
+    expect(await store.actions.applyDraft()).toBe(true)
+    expect(store.getSnapshot()).toMatchObject({ lastSeenRevision: 15, historyCursor: 4 })
+    expect(mockApi.edit.mock.calls.map(call => call[2])).toEqual([13, 14])
+    store.dispose()
+  })
+
+  it('state 轮询与 project 打开分别同步展示游标，迟到轮询保持当前版本', async () => {
+    const store = seedStore()
+    await store.actions.init()
+    expect(store.getSnapshot()).toMatchObject({ lastSeenRevision: 1, historyCursor: 1 })
+    await store.actions.applyPoll({ ...STATE_R1, manifest: { revision: 13, historyCursor: 4 } })
+    expect(store.getSnapshot()).toMatchObject({ lastSeenRevision: 13, historyCursor: 4 })
+    await store.actions.applyPoll({ ...STATE_R1, manifest: { revision: 12, historyCursor: 3 } })
+    expect(store.getSnapshot()).toMatchObject({ lastSeenRevision: 13, historyCursor: 4 })
+    mockApi.project.mockResolvedValueOnce({ ...PROJECT_R1, key: 'k2', revision: 20, manifest: { historyCursor: 2 } })
+    await store.actions.openProject('k2')
+    expect(store.getSnapshot()).toMatchObject({ activeKey: 'k2', lastSeenRevision: 20, historyCursor: 2 })
     store.dispose()
   })
 
@@ -206,7 +276,7 @@ describe('PptStore 状态纪律', () => {
   it('flush 在飞时轮询等待保存响应推进基线，保存结束后草稿才清', async () => {
     const store = seedStore()
     await store.actions.init()
-    let resolvePending: ((v: { ok: true; revision: number; applied: number }) => void) | undefined
+    let resolvePending: ((v: { ok: true; revision: number; historyCursor: number; appliedOps: string[] }) => void) | undefined
     mockApi.edit.mockImplementationOnce(
       () =>
         new Promise((resolve) => {
@@ -224,7 +294,7 @@ describe('PptStore 状态纪律', () => {
     expect(store.getSnapshot().externalChange).toBeNull()
     expect(store.getSnapshot().lastSeenRevision).toBe(1)
     // flush 成功：draft 清掉、conflict/externalChange 也一并收走（flush 成功补丁里显式清了）
-    resolvePending?.({ ok: true, revision: 2, applied: 1 })
+    resolvePending?.({ ok: true, revision: 2, historyCursor: 2, appliedOps: ['update_page'] })
     await vi.runAllTimersAsync()
     expect(store.getSnapshot().saving).toBe(false)
     expect(store.getSnapshot().draft).toBeNull()
@@ -303,7 +373,7 @@ describe('PptStore 状态纪律', () => {
   it('restoreRevision：成功推游标并清选择；409 挂 conflict 横幅', async () => {
     const store = seedStore()
     await store.actions.init()
-    mockApi.restoreHistory.mockResolvedValueOnce({ revision: 2, undoneOps: ['add_page'], warnings: [] })
+    mockApi.restoreHistory.mockResolvedValueOnce({ revision: 2, historyCursor: 0, undoneOps: ['add_page'], warnings: [] })
     const ok = await store.actions.restoreRevision(0)
     expect(ok).toBe(true)
     expect(mockApi.restoreHistory).toHaveBeenCalledWith('s1', 'k1', 0, 1)
@@ -386,7 +456,7 @@ describe('PptStore 状态纪律', () => {
     await store.actions.init()
     await store.actions.ensurePageLoaded()
     expect(store.getSnapshot().currentPageRevision).toBe(1)
-    mockApi.edit.mockResolvedValueOnce({ ok: true, revision: 2, appliedOps: [], warnings: [] })
+    mockApi.edit.mockResolvedValueOnce({ ok: true, revision: 2, historyCursor: 2, appliedOps: [], warnings: [] })
     mockApi.page.mockResolvedValue({
       ok: true,
       path: 'pages/01.page',
@@ -434,7 +504,7 @@ describe('PptStore 状态纪律', () => {
     mockApi.page.mockResolvedValueOnce({ ok: true, path: 'pages/01.page', page: { elements: [{ elementId: 'e1' }] }, revision: 2 })
     await store.actions.ensurePageAst(0)
     expect(store.getSnapshot().pagesAst[0]).toBeTruthy()
-    mockApi.undo.mockResolvedValueOnce({ ok: true, revision: 3, undoneOps: ['u1'] })
+    mockApi.undo.mockResolvedValueOnce({ ok: true, revision: 3, historyCursor: 1, undoneOps: ['u1'] })
     mockApi.page.mockResolvedValueOnce({ ok: true, path: 'pages/01.page', page: { elements: [] }, revision: 3 })
     await store.actions.undo()
     expect(store.getSnapshot().lastSeenRevision).toBe(3)
@@ -470,7 +540,7 @@ describe('PptStore 横幅动作与导出基线', () => {
     mockApi.edit.mockRejectedValueOnce(new ConflictError(5, 'revision 冲突'))
     await vi.runAllTimersAsync()
     expect(store.getSnapshot().conflict).toEqual({ revision: 5 })
-    mockApi.project.mockResolvedValueOnce({ ...PROJECT_R1, revision: 5, manifest: { revision: 5, title: 'T' } })
+    mockApi.project.mockResolvedValueOnce({ ...PROJECT_R1, revision: 5, manifest: { revision: 5, historyCursor: 2, title: 'T' } })
     await store.actions.resolveConflictTheirs()
     const snap = store.getSnapshot()
     expect(mockApi.project).toHaveBeenCalledWith('s1', 'k1')

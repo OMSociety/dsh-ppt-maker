@@ -257,7 +257,7 @@ export async function loadProject(cwd: string, dir: string): Promise<LoadedProje
       message: '磁盘内容与 manifest.checksum 不一致（工程被工具层之外修改过）'
     })
   }
-  return { dir: abs, deck: parsed.deck, pages: parsed.pages, manifest, issues, checksumMismatch }
+  return { dir: abs, deck: parsed.deck, pages: parsed.pages, manifest: { ...manifest, historyCursor: cursorOf(manifest) }, issues, checksumMismatch }
 }
 
 /* ------------------------------------------------------------------ *
@@ -580,6 +580,7 @@ export interface EditOptions {
 
 export interface EditResult {
   revision: number
+  historyCursor: number
   appliedOps: string[]
   warnings: string[]
   issues: Issue[]
@@ -627,7 +628,7 @@ async function commitSvgEdit(abs: string, loaded: LoadedProject, model: ProjectM
       await rename(path.join(stage, rel), target)
       entry.replaced = true
     }
-    return { revision, merged: appended.merged }
+    return { revision, historyCursor, merged: appended.merged }
   } catch (err) {
     try {
       for (const entry of installed.reverse()) {
@@ -726,7 +727,7 @@ async function applyEdit(cwd: string, options: EditOptions, asset?: { ref: strin
     await pruneAbove(abs, appended.snapshot.revision)
 
     const warnings = issues.map((issue) => `[${issue.level}/${issue.code}] ${issue.path ?? ''} ${issue.message}`.trim())
-    return { revision, appliedOps, warnings, issues, merged: appended.merged }
+    return { revision, historyCursor: cursorOf(manifest), appliedOps, warnings, issues, merged: appended.merged }
   })
 }
 
@@ -736,6 +737,7 @@ async function applyEdit(cwd: string, options: EditOptions, asset?: { ref: strin
 
 export interface UndoRedoResult {
   revision: number
+  historyCursor: number
   undoneOps: string[]
   warnings: string[]
 }
@@ -775,9 +777,9 @@ async function moveCursor(cwd: string, dir: string, plan: CursorPlan, options: C
     const snapshots = await listSnapshots(abs)
     const maxRevision = snapshots.length > 0 ? snapshots[snapshots.length - 1].revision : 0
     const decided = plan(current, maxRevision)
-    if ('noop' in decided) return { revision: version, undoneOps: [], warnings: [decided.noop] }
+    if ('noop' in decided) return { revision: version, historyCursor: current, undoneOps: [], warnings: [decided.noop] }
     const { target, label } = decided
-    if (target === current) return { revision: version, undoneOps: [], warnings: [`没有可${label === 'undo' ? '撤销' : '重做'}的步骤`] }
+    if (target === current) return { revision: version, historyCursor: current, undoneOps: [], warnings: [`没有可${label === 'undo' ? '撤销' : '重做'}的步骤`] }
 
     const between =
       label === 'undo'
@@ -812,7 +814,7 @@ async function moveCursor(cwd: string, dir: string, plan: CursorPlan, options: C
       checksum: checksumOf(state.deck, state.pages)
     }
     await writeManifest(abs, manifest)
-    return { revision: manifest.revision, undoneOps: movedOps, warnings }
+    return { revision: manifest.revision, historyCursor: target, undoneOps: movedOps, warnings }
   })
 }
 

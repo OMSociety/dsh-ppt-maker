@@ -74,6 +74,7 @@ export interface OpenRequest {
 /** /state 回包里的 manifest 轮廓（宿主只挑这几栏快速返回）。 */
 export interface ManifestOutline {
   revision: number
+  historyCursor: number
   fingerprint?: string
   title?: string | null
   designSystem?: string | null
@@ -99,7 +100,7 @@ export interface ProjectPayload {
   key: string
   dir: string
   revision: number
-  manifest: unknown
+  manifest: { historyCursor: number; [key: string]: unknown }
   /** 整棵 deck；细节由 PPTD 规格兜底（面板只用其中的 size 与 pages[]）。 */
   deck: {
     profile?: string
@@ -122,6 +123,7 @@ export interface PagePayload {
 
 export interface EditResult {
   revision: number
+  historyCursor: number
   appliedOps: string[]
   warnings?: string[]
   merged?: boolean
@@ -129,6 +131,7 @@ export interface EditResult {
 
 export interface UndoRedoResult {
   revision: number
+  historyCursor: number
   undoneOps: string[]
   warnings?: string[]
 }
@@ -152,7 +155,7 @@ export interface HistoryEntry {
 }
 
 export interface HistoryListPayload {
-  /** manifest.revision——游标当前位置。 */
+  /** 历史快照游标；独立于并发控制修订计数。 */
   revision: number
   entries: HistoryEntry[]
 }
@@ -405,7 +408,7 @@ export const api = {
     key: string,
     revision: number,
     baseRevision: number,
-  ): Promise<{ revision: number; undoneOps: string[]; warnings: string[] }> {
+  ): Promise<{ revision: number; historyCursor: number; undoneOps: string[]; warnings: string[] }> {
     return call(`/history/restore`, {
       method: 'POST',
       body: JSON.stringify({ sessionId, key, revision, baseRevision }),

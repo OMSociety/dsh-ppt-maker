@@ -12,6 +12,7 @@
     "openRequests": [],
     "manifest": {
       "revision": 22,
+      "historyCursor": 22,
       "title": "构成主义 · 功能演示",
       "designSystem": "work",
       "theme": "blue-flame-brand",
@@ -29,6 +30,7 @@
     "revision": 22,
     "manifest": {
       "revision": 22,
+      "historyCursor": 22,
       "createdAt": "2026-11-17T21:10:27.804Z",
       "updatedAt": "2026-11-23T13:08:19.598Z",
       "designSystem": "work",

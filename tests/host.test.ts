@@ -954,6 +954,51 @@ describe('版本历史路由', () => {
     expect(badRev.status).toBe(400)
   })
 
+  it('写入与游标移动响应区分编辑修订和展示版本，读取与历史列表对齐', async () => {
+    await startServer()
+    const { key } = await seedHistoryProject()
+    sessionStore.setActive(SESSION, key)
+    const move = (route: string, baseRevision: number, extra = {}) => apiJson(`${API_PREFIX}/${route}`, {
+      method: 'POST', body: { sessionId: SESSION, key, baseRevision, ...extra },
+    })
+    const checkRead = async (revision: number, historyCursor: number) => {
+      const state = await apiJson(`${API_PREFIX}/state?sessionId=${SESSION}`)
+      expect(state.json!.manifest).toMatchObject({ revision, historyCursor })
+      const project = await apiJson(`${API_PREFIX}/project?sessionId=${SESSION}&key=${key}`)
+      expect(project.json!.revision).toBe(revision)
+      expect(project.json!.manifest).toMatchObject({ revision, historyCursor })
+      const history = await apiJson(`${API_PREFIX}/history?sessionId=${SESSION}&key=${key}`)
+      expect(history.json!.revision).toBe(historyCursor)
+    }
+    await checkRead(2, 2)
+    expect((await move('undo', 2)).json).toMatchObject({ ok: true, revision: 3, historyCursor: 1 })
+    await checkRead(3, 1)
+    expect((await move('redo', 3)).json).toMatchObject({ ok: true, revision: 4, historyCursor: 2 })
+    expect((await move('redo', 4)).json).toMatchObject({ ok: true, revision: 4, historyCursor: 2, undoneOps: [] })
+    expect((await move('history/restore', 4, { revision: 0 })).json).toMatchObject({ ok: true, revision: 5, historyCursor: 0 })
+    expect((await move('history/restore', 5, { revision: 0 })).json).toMatchObject({ ok: true, revision: 5, historyCursor: 0, undoneOps: [] })
+    expect((await move('undo', 5)).json).toMatchObject({ ok: true, revision: 5, historyCursor: 0, undoneOps: [] })
+    await checkRead(5, 0)
+    expect((await move('edit', 5, { ops: [{ op: 'add_page' }] })).json).toMatchObject({ ok: true, revision: 6, historyCursor: 1 })
+    await checkRead(6, 1)
+  })
+
+  it('GET 读取以现有游标契约投影缺失字段且保持工程文件原样', async () => {
+    await startServer()
+    const { key, dir } = await seedHistoryProject()
+    sessionStore.setActive(SESSION, key)
+    const file = path.join(cwd, dir, 'manifest.json')
+    const manifest = JSON.parse(await readFile(file, 'utf8'))
+    delete manifest.historyCursor
+    const text = JSON.stringify(manifest)
+    await writeFile(file, text)
+    const state = await apiJson(`${API_PREFIX}/state?sessionId=${SESSION}`)
+    expect(state.json!.manifest).toMatchObject({ revision: 2, historyCursor: 2 })
+    const project = await apiJson(`${API_PREFIX}/project?sessionId=${SESSION}&key=${key}`)
+    expect(project.json!.manifest).toMatchObject({ revision: 2, historyCursor: 2 })
+    expect(await readFile(file, 'utf8')).toBe(text)
+  })
+
   it('POST /history/restore 恢复旧版本，baseRevision 过期给 409', async () => {
     await startServer()
     const { key, dir } = await seedHistoryProject()

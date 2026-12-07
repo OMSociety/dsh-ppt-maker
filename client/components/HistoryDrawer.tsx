@@ -32,13 +32,13 @@ function opsSummary(entry: HistoryEntry): string {
 export function HistoryDrawer({ store, onClose }: { store: PptStore; onClose: () => void }) {
   const state = React.useSyncExternalStore(store.subscribe, store.getSnapshot)
   const [entries, setEntries] = React.useState<HistoryEntry[] | null>(null)
-  const [cursor, setCursor] = React.useState(0)
+  const cursor = state.historyCursor
   const [selected, setSelected] = React.useState<number | null>(null)
   const [preview, setPreview] = React.useState<PreviewState | null>(null)
   const [previewPage, setPreviewPage] = React.useState(0)
   const [busy, setBusy] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
-  // 预览请求序号：连点多个版本时只认最后一次，画面与「恢复到 rN」始终是同一版本。
+  // 预览请求序号：连点多个版本时只认最后一次，画面与恢复操作始终对应同一版本。
   const previewSeq = React.useRef(0)
   const rootRef = React.useRef<HTMLDivElement | null>(null)
 
@@ -52,7 +52,6 @@ export function HistoryDrawer({ store, onClose }: { store: PptStore; onClose: ()
       .listHistory(sessionId, key)
       .then((res) => {
         if (cancelled) return
-        setCursor(res.revision)
         setEntries([...res.entries].sort((a, b) => b.revision - a.revision))
       })
       .catch((err: unknown) => {
@@ -61,7 +60,7 @@ export function HistoryDrawer({ store, onClose }: { store: PptStore; onClose: ()
     return () => {
       cancelled = true
     }
-  }, [key, sessionId])
+  }, [key, sessionId, state.lastSeenRevision])
 
   React.useEffect(() => {
     // 打开即把焦点移进抽屉，关闭时还给触发它的按钮。
@@ -123,7 +122,7 @@ export function HistoryDrawer({ store, onClose }: { store: PptStore; onClose: ()
     >
       <div className="ppt-history-head">
         <strong>版本历史</strong>
-        <span className="ppt-history-head-meta">当前 r{cursor}</span>
+        <span className="ppt-history-head-meta">{cursor === null ? '读取版本中…' : `当前第 ${cursor} 版`}</span>
         <span className="ppt-spacer" />
         <button
           type="button"
@@ -142,7 +141,7 @@ export function HistoryDrawer({ store, onClose }: { store: PptStore; onClose: ()
         <div className="ppt-history-preview">
           {preview && preview.revision === selected ? (
             <>
-              <div className="ppt-history-preview-label">正在预览 r{preview.revision}</div>
+              <div className="ppt-history-preview-label">正在预览第 {preview.revision} 版</div>
               <PptdView
                 page={preview.pages[previewPage] ?? null}
                 size={preview.size}
@@ -179,7 +178,7 @@ export function HistoryDrawer({ store, onClose }: { store: PptStore; onClose: ()
               ) : null}
             </>
           ) : (
-            <div className="ppt-history-loading">正在读取 r{selected}…</div>
+            <div className="ppt-history-loading">正在读取第 {selected} 版…</div>
           )}
           <div className="ppt-history-actions">
             <button
@@ -189,7 +188,7 @@ export function HistoryDrawer({ store, onClose }: { store: PptStore; onClose: ()
               onClick={() => void restore()}
               title={selected === cursor ? '当前版本' : '恢复到这个版本'}
             >
-              {busy ? '恢复中…' : `恢复到此版本（r${selected}）`}
+              {busy ? '恢复中…' : `恢复到第 ${selected} 版`}
             </button>
           </div>
         </div>
@@ -209,7 +208,7 @@ export function HistoryDrawer({ store, onClose }: { store: PptStore; onClose: ()
               onClick={() => pick(entry.revision)}
             >
               <span className="ppt-history-rev">
-                r{entry.revision}
+                第 {entry.revision} 版
                 {entry.anchor ? <em className="ppt-history-tag">锚点</em> : null}
                 {entry.revision === cursor ? <em className="ppt-history-tag ppt-history-tag-on">当前</em> : null}
               </span>

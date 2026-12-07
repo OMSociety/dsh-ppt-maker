@@ -35,7 +35,7 @@ export function Toolbar({
           <span className="ppt-toolbar-project">
             <strong>{(state.deck as { title?: string } | null)?.title ?? state.activeKey}</strong>
             {state.deckPages.length ? <span className="ppt-toolbar-meta">{state.deckPages.length} 页</span> : null}
-            <span className="ppt-toolbar-meta">第 {state.lastSeenRevision} 版</span>
+            {state.historyCursor !== null ? <span className="ppt-toolbar-meta">第 {state.historyCursor} 版</span> : null}
             {previewStale ? <span className="ppt-toolbar-meta ppt-preview-stale">有未渲染更改</span> : null}
             {state.draft?.ops.length ? <span className="ppt-toolbar-meta">草稿 {state.draft.ops.length}</span> : null}
           </span>
@@ -79,8 +79,7 @@ export function Toolbar({
       </div>
       {state.conflict ? (
         <div className="ppt-banner" data-kind="error">
-          和服务端冲突了
-          {typeof state.conflict.revision === 'number' ? `（服务端已改到 rev ${state.conflict.revision}）` : ''}。
+          和服务端冲突了。
           采用服务端版本会丢弃本地草稿。
           <button type="button" className="ppt-btn ppt-btn-primary" onClick={() => void store.actions.resolveConflictTheirs()}>
             采用服务端版本
@@ -89,7 +88,7 @@ export function Toolbar({
       ) : null}
       {state.externalChange ? (
         <div className="ppt-banner">
-          外部已修改（rev {state.externalChange.revision}）。
+          工程已被外部修改。
           <button type="button" className="ppt-btn" onClick={() => void store.actions.acceptExternal()}>
             拉取服务端版本（丢弃本地草稿）
           </button>

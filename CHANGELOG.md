@@ -14,12 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 修复
 
+- 工作台顶栏与历史面板统一显示“第 n 版”，编号对应当前历史位置；撤销、重做和恢复同步更新展示编号，并发控制使用独立修订计数。
 - 未指定字体的文本写入西文与东亚字体，主题的标题、正文字体也有显式默认值。
 - 图片可在保留原始素材和等比取景的同时使用自定义路径裁形。质检指出缺省字体和可能拉伸的 `fill` 图片，并逐条列出阻断项。
 - 渲染和导出可在工作台查看对应工程的成品 PNG；工具区分已请求打开和已确认显示。
 
 ### Fixed
 
+- The workbench toolbar and history panel display the current history position as “第 n 版”. Undo, redo, and restore update both labels while concurrency checks use a separate revision counter.
 - Text runs and theme font schemes carry explicit Latin and East Asian typefaces.
 - Pictures support editable custom crop paths and proportional framing. Quality checks identify missing font declarations and stretched fills, and report individual blockers.
 - The workbench exposes rendered PNGs for the corresponding project. Tools distinguish open requests from confirmed display.
