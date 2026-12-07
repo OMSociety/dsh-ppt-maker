@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-08
+
 ### Removed
 
 - 移除工程级 `title` 字段及 `ppt_create` / `ppt_import` 的同名参数。工程目录末级名称是唯一工程名；包含该字段的工程报告格式错误，不自动迁移。幻灯片和图表标题保持独立。
