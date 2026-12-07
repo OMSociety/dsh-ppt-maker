@@ -20,7 +20,7 @@ afterEach(async () => {
 
 async function fixture(pageCount: number) {
   cwd = await mkdtemp(path.join(tmpdir(), 'ppt-auto-preview-real-'))
-  await createProject(cwd, { dir: 'deck', title: 'Anonymous preview geometry', size: [960, 540] })
+  await createProject(cwd, { dir: 'deck', size: [960, 540] })
   const result = await editProject(cwd, {
     dir: 'deck', baseRevision: 0,
     ops: Array.from({ length: pageCount }, (_, index) => ({

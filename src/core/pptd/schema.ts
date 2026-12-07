@@ -430,7 +430,6 @@ export interface Presentation {
   profile?: Profile
   /** Spec §2.0 — protocol version; the tool layer refuses decks without `schema: 2`. */
   schema?: number
-  title?: string
   size: [number, number]
   theme?: Theme
   export?: ExportConfig

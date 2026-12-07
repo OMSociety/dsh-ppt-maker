@@ -68,7 +68,6 @@ describe('字体嵌入 e2e：导出管线完整跑通', () => {
         const deckText = [
           'schema: 2',
           'profile: generate',
- 'title: 端到端字体嵌入',
           'size: [960, 540]',
           'theme:',
           '  textStyles:',

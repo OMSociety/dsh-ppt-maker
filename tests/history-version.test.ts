@@ -8,8 +8,10 @@ import { createPptStore, type PptStore } from '../client/store'
 import { Toolbar } from '../client/components/Toolbar'
 // @ts-expect-error 根 tsconfig 不启用 JSX；组件由 tsconfig.client.json 完整校验。
 import { HistoryDrawer } from '../client/components/HistoryDrawer'
+// @ts-expect-error 根 tsconfig 不启用 JSX；组件由 tsconfig.client.json 完整校验。
+import { ProjectList } from '../client/components/ProjectList'
 
-const deck = { title: '示例工程', size: [960, 540] as [number, number], pages: ['pages/01.page'] }
+const deck = { size: [960, 540] as [number, number], pages: ['pages/01.page'] }
 const entries: HistoryEntry[] = [0, 1, 3, 4].map(revision => ({
   revision, parentRevision: Math.max(0, revision - 1), createdAt: '2026-12-07T00:00:00Z',
   windowStartedAt: '2026-12-07T00:00:00Z', sessionId: 's', ops: ['update_page'],
@@ -62,6 +64,27 @@ function row(revision: number): HTMLButtonElement {
   expect(result).toBeDefined()
   return result!
 }
+
+describe('工程目录名称', () => {
+  it.each(['示例工程', '演示/示例工程/', 'C:\\演示\\示例工程\\'])('列表与顶栏从 %s 显示同一 basename，保持工程 key', async (dir) => {
+    await act(async () => {
+      await store.actions.applyPoll({
+        cwd: 'C:/ws', projects: [{ key: 'k', dir, preview: null }], activeKey: 'k', openRequests: [],
+        manifest: { revision: 13, historyCursor: 4, canUndo: true, canRedo: false },
+      })
+      root.render(createElement(Fragment, null,
+        createElement(Toolbar, { store, previewStale: false }),
+        createElement(ProjectList, { store }),
+      ))
+    })
+    expect(textOf('.ppt-toolbar-project strong')).toBe('示例工程')
+    expect(textOf('.ppt-projrow-title')).toBe('示例工程')
+    expect(textOf('.ppt-projrow-meta')).toBe('key k')
+    const openProject = vi.spyOn(store.actions, 'openProject').mockResolvedValue()
+    await act(async () => container.querySelector<HTMLButtonElement>('.ppt-projrow')!.click())
+    expect(openProject).toHaveBeenCalledWith('k')
+  })
+})
 
 describe('历史展示版本', () => {
   it('顶栏与抽屉使用同一游标，列表、预览与恢复按钮显示第 N 版', async () => {

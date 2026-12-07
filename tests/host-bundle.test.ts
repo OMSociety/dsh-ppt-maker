@@ -97,7 +97,7 @@ describe('lib/index.js 随包宿主 bundle 的接线行为', () => {
     await vi.waitFor(() => expect(routeHandler).toBeTypeOf('function'))
 
     const exec = { agent: { session: { id: 's-bundle' } } }
-    const created = await tools.get('ppt_create')!.execute({ dir: 'deck', title: 'bundle', open: false }, exec)
+    const created = await tools.get('ppt_create')!.execute({ dir: 'deck', open: false }, exec)
     expect(created.ok).toBe(true)
     const edited = await tools.get('ppt_edit')!.execute({ dir: 'deck', baseRevision: 0, ops: [{ op: 'add_page' }] }, exec)
     expect(edited).toMatchObject({ ok: true, revision: 1 })

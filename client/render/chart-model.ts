@@ -47,6 +47,8 @@ export interface ChartSeriesModel {
   kind: string
   name: string
   color: string
+  lineColor?: string
+  lineWidth?: number
   pattern?: ChartPatternModel
   categories: string[]
   points: ChartPoint[]
@@ -153,6 +155,10 @@ export function chartModelOf(content: Record<string, unknown>, theme?: ThemeLike
     const categories = rows.map((row) => String(row[categoryIndex] ?? ''))
     const fills = Array.isArray(spec.fill) ? spec.fill : undefined
     const paint = paintOf(spec.fill, seriesIndex, theme)
+    const hasLine = spec.type === 'line' || spec.type === 'area'
+    const lineColor = hasLine ? resolveColor(spec.lineColor, theme) : undefined
+    const lineWidth = hasLine && typeof spec.width === 'number' && Number.isFinite(spec.width) && spec.width > 0
+      ? spec.width : undefined
     const points = rows.flatMap((row, rowIndex) => {
       const rawValue = row[valueIndex]
       if (rawValue === null || rawValue === undefined || (typeof rawValue === 'string' && rawValue.trim() === '')) return []
@@ -174,6 +180,8 @@ export function chartModelOf(content: Record<string, unknown>, theme?: ThemeLike
       kind: typeof spec.type === 'string' ? spec.type : 'bar',
       name: typeof spec.name === 'string' ? spec.name : `系列 ${seriesIndex + 1}`,
       color: paint.color,
+      ...(lineColor ? { lineColor } : {}),
+      ...(lineWidth !== undefined ? { lineWidth } : {}),
       ...(paint.pattern ? { pattern: paint.pattern } : {}),
       categories,
       points,

@@ -290,8 +290,8 @@ function CartesianChart({
                 opacity={0.25}
               />
             )}
-            <path d={path} fill="none" stroke={series.color} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
-            {valid.map((point, index) => <circle key={index} cx={point[0]} cy={point[1]} r={3} fill={series.color} />)}
+            <path d={path} fill="none" stroke={series.lineColor ?? series.color} strokeWidth={series.lineWidth ?? 2.5} strokeLinejoin="round" strokeLinecap="round" />
+            {valid.map((point, index) => <circle key={index} cx={point[0]} cy={point[1]} r={3} fill={series.lineColor ?? series.color} />)}
           </g>
         )
       })}

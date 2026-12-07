@@ -35,11 +35,10 @@ const STATE_R1 = {
   projects: [{ key: 'k1', dir: 'a/deck.pptd', preview: null }],
   activeKey: 'k1',
   openRequests: [],
-  manifest: { revision: 1, historyCursor: 1, title: 'T', pageCount: 3 },
+  manifest: { revision: 1, historyCursor: 1, pageCount: 3 },
 }
 
 const DECK = {
-  title: 'T',
   size: [960, 540] as [number, number],
   pages: ['pages/01.page', 'pages/02.page'],
 }
@@ -49,7 +48,7 @@ const PROJECT_R1 = {
   key: 'k1',
   dir: 'a/deck.pptd',
   revision: 1,
-  manifest: { revision: 1, historyCursor: 1, title: 'T' },
+  manifest: { revision: 1, historyCursor: 1 },
   deck: DECK,
   pages: DECK.pages.map((path) => ({ path })),
 }
@@ -540,7 +539,7 @@ describe('PptStore 横幅动作与导出基线', () => {
     mockApi.edit.mockRejectedValueOnce(new ConflictError(5, 'revision 冲突'))
     await vi.runAllTimersAsync()
     expect(store.getSnapshot().conflict).toEqual({ revision: 5 })
-    mockApi.project.mockResolvedValueOnce({ ...PROJECT_R1, revision: 5, manifest: { revision: 5, historyCursor: 2, title: 'T' } })
+    mockApi.project.mockResolvedValueOnce({ ...PROJECT_R1, revision: 5, manifest: { revision: 5, historyCursor: 2 } })
     await store.actions.resolveConflictTheirs()
     const snap = store.getSnapshot()
     expect(mockApi.project).toHaveBeenCalledWith('s1', 'k1')

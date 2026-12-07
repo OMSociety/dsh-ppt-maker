@@ -79,6 +79,35 @@ describe('ChartView · PPTD data/series 契约', () => {
     expect(model[0].color).toBe('#c8102e')
   })
 
+  it('经典折线消费显式线色与线宽，并同步点标记颜色', () => {
+    const markup = chartSvg({
+      data: { cols: ['x', 'y'], rows: [['A', 4], ['B', 10]] },
+      series: [{ type: 'line', encode: { x: 'x', y: 'y' }, lineColor: '#DC6844', width: 3 }],
+    })
+    expect(markup).toMatch(/<path[^>]*stroke="#DC6844"[^>]*stroke-width="3"/)
+    expect(markup.match(/<circle[^>]*fill="#DC6844"/g)).toHaveLength(2)
+  })
+
+  it('经典面积图保留填充色并独立解析主题线色与线宽', () => {
+    const content = {
+      data: { cols: ['x', 'y'], rows: [['A', 4]] },
+      series: [{ type: 'area', encode: { x: 'x', y: 'y' }, fill: '#32645D', lineColor: '$accent', width: 4 }],
+    }
+    const markup = renderToStaticMarkup(createElement(ChartView, { content, theme: { colors: { accent: '#DC6844' } } }))
+    expect(markup).toMatch(/<path[^>]*fill="#32645D"[^>]*opacity="0.25"/)
+    expect(markup).toMatch(/<path[^>]*stroke="#DC6844"[^>]*stroke-width="4"/)
+  })
+
+  it('经典线条未配置样式时保留配色与默认线宽，非法宽度不进入 SVG', () => {
+    for (const width of [undefined, 0, -1, NaN, Infinity]) {
+      const markup = chartSvg({
+        data: { cols: ['x', 'y'], rows: [['A', 4]] },
+        series: [{ type: 'line', encode: { x: 'x', y: 'y' }, width }],
+      })
+      expect(markup).toMatch(/<path[^>]*stroke="#2456c4"[^>]*stroke-width="2.5"/)
+    }
+  })
+
   it('yAxis.category 横向取 x 数值/y 类目，null 不转为零', () => {
     const model = chartModelOf(horizontalBars)
     expect(model).toHaveLength(3)
@@ -445,7 +474,7 @@ describe('PptdView · custom 图片裁形', () => {
     expect(markup.match(/transform="scale\(0.005 0.01\)"/g)).toHaveLength(2)
     expect(markup.match(/object-fit:fill/g)).toHaveLength(2)
     expect(markup.match(/transform:rotate\(12deg\) scaleX\(-1\)/g)).toHaveLength(2)
-    expect(markup).toContain('src="/resolved/media/stage.png"')
-    expect(markup).toContain('src="/resolved/media/thumb.png"')
+    expect(markup.match(/class="pptd-image"/g)).toHaveLength(2)
+    expect(markup).not.toContain('src="/resolved/')
   })
 })

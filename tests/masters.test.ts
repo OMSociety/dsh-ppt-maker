@@ -28,13 +28,11 @@ async function seed(dir: string, masters: unknown, layoutRefName?: string): Prom
   made.push(dir)
   await createProject(process.cwd(), {
     dir,
-    title: 'masters-test',
     size: [960, 540]
   })
   const deckText = stringifyDeck({
     schema: 2,
     profile: 'generate',
-    title: 'masters-test',
     size: [960, 540],
     masters,
     pages: ['pages/01.page']
@@ -108,7 +106,6 @@ describe('deck.masters（spec §3.4）', () => {
     const deck = {
       schema: 2,
       profile: 'generate',
-      title: 'x',
       size: [960, 540],
       masters: [{ name: 'm', layouts: [{ name: 'A' }] }],
       pages: ['pages/01.page']
@@ -129,7 +126,6 @@ describe('deck.masters（spec §3.4）', () => {
     const deck = {
       schema: 2,
       profile: 'reverse',
-      title: 'x',
       size: [960, 540],
       masters: [{ name: 'm', layouts: [{ name: 'A' }] }],
       pages: []
@@ -143,7 +139,6 @@ describe('deck.masters（spec §3.4）', () => {
     const deck = {
       schema: 2,
       profile: 'generate',
-      title: 'x',
       size: [960, 540],
       masters: [
         { name: 'm1', layouts: [{ name: 'A' }] },

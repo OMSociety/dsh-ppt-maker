@@ -10,7 +10,7 @@
  *   POST /edit        → {ok, revision, appliedOps, warnings, merged}；409 → ConflictError（带 conflict.revision）
  *   POST /undo|redo   → {ok, revision, undoneOps}；须带 baseRevision，过期 → ConflictError
  *   POST /media/upload → {ok, src, path, bytes}
- *   POST /export      → {relativePath, absolutePath, filename, revision, bytes}（save:true 落盘；
+ *   POST /export      → {relativePath, absolutePath, filename, revision, historyCursor, bytes}（save:true 落盘；
  *                       不走 call()——二进制/JSON 两种回包与 409 的判法不同，见 failExport）
  *   POST /active      → {ok, key}
  *   POST /tab-opened  → {ok}
@@ -76,7 +76,6 @@ export interface ManifestOutline {
   revision: number
   historyCursor: number
   fingerprint?: string
-  title?: string | null
   designSystem?: string | null
   theme?: string | null
   pageCount?: number
@@ -104,7 +103,6 @@ export interface ProjectPayload {
   /** 整棵 deck；细节由 PPTD 规格兜底（面板只用其中的 size 与 pages[]）。 */
   deck: {
     profile?: string
-    title?: string
     size: [number, number]
     pages: string[]
     source?: unknown
@@ -162,7 +160,7 @@ export interface HistoryListPayload {
 
 export interface HistorySnapshotPayload {
   revision: number
-  deck: { size: [number, number]; title?: string } | null
+  deck: { size: [number, number] } | null
   pages: Array<{ path: string; page: unknown }>
   warnings: string[]
 }
@@ -332,7 +330,7 @@ export const api = {
   async exportPptxToProject(
     sessionId: string,
     key: string,
-  ): Promise<{ relativePath: string; absolutePath: string; filename: string; revision: number; bytes: number }> {
+  ): Promise<{ relativePath: string; absolutePath: string; filename: string; revision: number; historyCursor: number; bytes: number }> {
     let res: Response
     try {
       res = await fetch(`${PREFIX}/export`, {
@@ -351,6 +349,7 @@ export const api = {
       absolutePath?: string
       filename?: string
       revision?: number
+      historyCursor?: number
       bytes?: number
     }
     return {
@@ -358,6 +357,7 @@ export const api = {
       absolutePath: String(payload?.absolutePath || ''),
       filename: String(payload?.filename || 'deck.pptx'),
       revision: Number(payload?.revision || 0),
+      historyCursor: Number(payload?.historyCursor),
       bytes: Number(payload?.bytes || 0),
     }
   },

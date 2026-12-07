@@ -120,6 +120,7 @@ export function ThumbStrip({ store, headerAction }: { store: PptStore; headerAct
                   {ast ? (
                     <PptdView
                       page={ast.page as PptdPage}
+                      pageNumber={pageNo}
                       size={size}
                       theme={theme}
                       resolveMedia={(src) => store.actions.mediaUrl(src)}

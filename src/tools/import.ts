@@ -6,7 +6,7 @@
  * path is ppt_patch on a raw .pptx.
  *
  * Frozen contract:
- *  - input: source（相对 cwd 的 .pptx 路径）、targetDir、title、open；
+ *  - input: source（相对 cwd 的 .pptx 路径）、targetDir、open；
  *  - mode: 'full'（默认，走逆向）| 'surgical'（不建目录、不写任何文件，只返回
  *    指向 ppt_patch 的 guidance）；
  *  - output: { ok, projectDir, pageCount, mediaCount, revision, dropped,
@@ -45,7 +45,6 @@ export function registerImportTool(ctx: PluginToolCtx): (() => void) | undefined
           minLength: 1,
           description: '目标工程目录（相对 cwd）；缺省取源文件名去扩展名'
         },
-        title: { type: 'string', description: '工程标题；缺省沿用源文件名' },
         open: {
           type: 'boolean',
           description: 'true = 写完请求工作台打开该工程（默认 true）'
@@ -79,6 +78,9 @@ export function registerImportTool(ctx: PluginToolCtx): (() => void) | undefined
     },
     execute: async (args, exec) => {
       try {
+        if (Object.hasOwn(args, 'title')) {
+          throw new ProjectError('InvalidArgument', '工程名由工程目录 basename 唯一确定', { status: 400 })
+        }
         const cwd = resolveSessionCwd(exec, ctx.sessions)
         const source = typeof args.source === 'string' ? args.source : ''
         const mode = (args.mode as 'full' | 'surgical' | undefined) ?? 'full'
@@ -106,14 +108,12 @@ export function registerImportTool(ctx: PluginToolCtx): (() => void) | undefined
           typeof args.targetDir === 'string' && args.targetDir !== ''
             ? args.targetDir
             : path.basename(source, path.extname(source))
-        const title = typeof args.title === 'string' ? args.title : path.basename(source, path.extname(source))
         const open = args.open !== false
 
         const result = await reverseImport({
           cwd,
           source: sourceAbs,
           targetDir,
-          title,
           sessionId: sessionIdOf(exec)
         })
 

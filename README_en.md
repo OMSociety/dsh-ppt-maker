@@ -81,13 +81,14 @@ The "PPT 工作台" tab in the right sidebar is a three-pane editor: page thumbn
 - **Direct editing**: double-click to edit text in place, drag pages to reorder them, duplicate, delete, or add pages, replace images, and set exact position and size in the properties panel.
 - **Undo and history**: undo and redo are always at hand; the "历史" (History) drawer previews any version and restores it with one click.
 - **No overwrites**: content writes, undo, and redo check `manifest.revision`, which increases after each successful change. `historyCursor` separately identifies the current undo group, so grouped edits can be undone together. Opening a 2.0.4 project is read-only; the first successful change records the cursor. When the model changes the same project elsewhere, the workbench shows a conflict notice instead of overwriting your edits.
-- **Export**: "导出 .pptx" runs a full-deck quality check first, then saves the result under the project's `export/` folder as `<project name>-r<version>.pptx`.
+- **Project name**: the final directory name is the project name, including Chinese and other Unicode names. The workbench and default exports use that same name; slide titles remain page content.
+- **Export**: "导出 .pptx" runs a full-deck quality check first, then saves the result under the project's `export/` folder as `<project name>-第N版.pptx`. N is the history version (`historyCursor`) of the exported content, matching the History drawer; the initial anchor is version 0.
 
 ## Model tools
 
 | Tool | Purpose | Key parameters |
 |---|---|---|
-| `ppt_create` | Create a project and write the chosen design system into the theme table | `dir` · `title` · `size` · `designSystem` · `theme` |
+| `ppt_create` | Create a project and write the chosen design system into the theme table | `dir` · `size` · `designSystem` · `theme` |
 | `ppt_themes` | List the built-in design systems | `designSystem` (optional) |
 | `ppt_edit` | Atomic batch edits to pages and elements; if any operation fails, nothing is saved | `dir` · `ops` · `baseRevision` |
 | `ppt_undo` / `ppt_redo` | Undo / redo | `dir` · `baseRevision` · `steps` |

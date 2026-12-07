@@ -206,7 +206,7 @@ function missingKeyError(key) {
 
 /**
  * 工程目录名 → 安全文件名主干：挡掉路径分隔符与 Windows 保留字符，空串回落到 `deck`。
- * 面板导出落盘为 `<工程名>-r<修订>.pptx`，避免怪字符把路径带出 export/ 之外。
+ * 面板导出落盘为 `<工程名>-第N版.pptx`，避免怪字符把路径带出 export/ 之外。
  */
 function safeFileStem(name) {
   const stem = String(name || '')
@@ -370,7 +370,6 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
                 revision: loaded.manifest.revision,
                 historyCursor: loaded.manifest.historyCursor,
                 fingerprint: await core.computeProjectFingerprint(cwd, hit.dir),
-                title: loaded.deck.title ?? null,
                 designSystem: loaded.manifest.designSystem ?? null,
                 theme: loaded.manifest.theme ?? null,
                 pageCount: loaded.deck.pages.length,
@@ -474,9 +473,9 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
         const norm = src.replace(/\\/g, '/')
         const absPath = path.resolve(abs, norm)
         const rel = path.relative(abs, absPath)
-        if (rel === '' || rel.startsWith('..') || path.isAbsolute(rel)) return fail(res, 400, `越界：${src}`)
+        if (rel === '' || rel.startsWith('..') || path.isAbsolute(rel)) return fail(res, 400, '素材路径越界')
         const ext = path.extname(norm).toLowerCase()
-        if (!norm.startsWith('media/')) return fail(res, 400, `素材必须在 media/ 下：${src}`)
+        if (!norm.startsWith('media/')) return fail(res, 400, '素材必须在 media/ 下')
         if (!['.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.svg'].includes(ext)) {
           return fail(res, 400, `扩展名不在白名单：${ext || '(无)'}`)
         }
@@ -486,12 +485,14 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
           const file = await fsp.realpath(absPath)
           const relative = path.relative(root, file)
           if (!relative || relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
-            return fail(res, 400, `素材不在工程目录内：${src}`)
+            return fail(res, 400, '素材不在工程目录内')
           }
-          if (!(await fsp.stat(file)).isFile()) return fail(res, 404, `素材须为普通文件：${src}`)
+          if (!(await fsp.stat(file)).isFile()) return fail(res, 400, '素材须为普通文件')
           bytes = await fsp.readFile(file)
-        } catch {
-          return fail(res, 404, `素材不可读：${src}`)
+        } catch (error) {
+          if (error?.code === 'ENOENT' || error?.code === 'ENOTDIR') return fail(res, 404, '素材文件不存在')
+          if (error?.code === 'EACCES' || error?.code === 'EPERM') return fail(res, 403, '素材文件访问被拒绝')
+          return fail(res, 500, '素材文件读取失败')
         }
         const mime = sessionStore.mimeFor(norm) || 'application/octet-stream'
         // SVG 素材可携带脚本：CSP sandbox 让直接导航到该 URL 时不以 DSH Web 源执行任何内容，
@@ -622,7 +623,7 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
         if (saveToProject) {
           // 面板导出（body.save）落到工程目录 export/ 并回相对路径：桌面外壳的下载没有
           // 可回读的落点，磁盘上的文件 + 可见路径才是「点了就有反应」的确定性口径。
-          const filename = `${safeFileStem(path.basename(abs))}-r${rel.revision}.pptx`
+          const filename = `${safeFileStem(path.basename(abs))}-第${rel.historyCursor}版.pptx`
           const outDir = path.join(abs, 'export')
           await fsp.mkdir(outDir, { recursive: true })
           const absolutePath = path.join(outDir, filename)
@@ -633,6 +634,7 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
             relativePath: path.posix.join(String(dir).replace(/\\/g, '/'), 'export', filename),
             absolutePath,
             revision: rel.revision,
+            historyCursor: rel.historyCursor,
             bytes: buffer.length,
             sha256: rel.sha256,
             postflight: rel.postflight,

@@ -56,7 +56,6 @@ function safeFileStem(stem: string): string {
 export interface WriteProjectOptions {
   cwd: string
   dir: string
-  title?: string
   sessionId?: string | null
 }
 
@@ -64,13 +63,15 @@ export async function writeReverseProject(
   mapped: ReverseMapResult,
   options: WriteProjectOptions
 ): Promise<ReverseWriteResult> {
+  if (Object.hasOwn(options, 'title') || Object.hasOwn(mapped.deck, 'title')) {
+    throw new ProjectError('InvalidArgument', '工程名由工程目录 basename 唯一确定', { status: 400 })
+  }
   const absDir = resolveProjectDir(options.cwd, options.dir)
 
   // 1. create the project shell via the single-writer path. This gives us
   //    manifest.json + .history/r0000 + media/ for free.
   const created = await createProject(options.cwd, {
     dir: options.dir,
-    title: options.title ?? (mapped.deck.title as string | undefined),
     size: mapped.deck.size,
     designSystem: null,
     theme: null,

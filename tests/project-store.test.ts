@@ -1,10 +1,11 @@
-import { access, mkdtemp, readFile, rm } from 'node:fs/promises'
+import { access, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import {
   createProject,
   editProject,
+  loadProject,
   OpError,
   ProjectError,
   redoProject,
@@ -36,14 +37,51 @@ async function exists(rel: string): Promise<boolean> {
 
 describe('project store（工程层）', () => {
   it('createProject：manifest revision 0 + 目录骨架 + r0000 锚点', async () => {
-    const { manifest } = await createProject(cwd, { dir: 'proj', title: '测试', sessionId: 's1' })
+    const { manifest } = await createProject(cwd, { dir: 'proj', sessionId: 's1' })
     expect(manifest.revision).toBe(0)
     expect(await exists('proj/deck.pptd')).toBe(true)
     expect(await exists('proj/manifest.json')).toBe(true)
     expect(await exists('proj/.history/r0000/meta.json')).toBe(true)
     const deck = await readFile(path.join(cwd, 'proj', 'deck.pptd'), 'utf8')
     expect(deck).toContain('profile: generate')
-    expect(deck).toContain('title: 测试')
+    expect(deck).not.toMatch(/^title:/m)
+    expect(manifest).not.toHaveProperty('title')
+    expect(manifest).not.toHaveProperty('name')
+  })
+
+  it.each(['独立名称', '', null, undefined])('创建参数含 title=%s：写盘前拒绝', async (title) => {
+    const options = { dir: 'proj', title }
+    await expect(createProject(cwd, options)).rejects.toMatchObject({ code: 'InvalidArgument', status: 400 })
+    expect(await exists('proj')).toBe(false)
+  })
+
+  it('含 deck.title 的工程可读回问题，编辑拒绝且磁盘保持原样', async () => {
+    await createProject(cwd, { dir: 'proj' })
+    const deckPath = path.join(cwd, 'proj/deck.pptd')
+    const deckText = `${await readFile(deckPath, 'utf8')}title: 独立名称\n`
+    await writeFile(deckPath, deckText)
+    const manifestText = await readFile(path.join(cwd, 'proj/manifest.json'), 'utf8')
+    const loaded = await loadProject(cwd, 'proj')
+    expect(loaded.issues).toContainEqual(expect.objectContaining({ code: 'SchemaError', path: 'deck.pptd#title', level: 'blocker' }))
+    await expect(editProject(cwd, { dir: 'proj', baseRevision: 0, ops: [{ op: 'add_page' }] }))
+      .rejects.toMatchObject({ code: 'ValidationBlockers', status: 409 })
+    expect(await readFile(deckPath, 'utf8')).toBe(deckText)
+    expect(await readFile(path.join(cwd, 'proj/manifest.json'), 'utf8')).toBe(manifestText)
+  })
+
+  it('历史快照含 deck.title：拒绝物化并保持快照与现工程原字节', async () => {
+    await createProject(cwd, { dir: 'proj' })
+    await editProject(cwd, { dir: 'proj', baseRevision: 0, ops: [{ op: 'add_page' }] })
+    const snapshotPath = path.join(cwd, 'proj/.history/r0000/deck.pptd')
+    const snapshotText = `${await readFile(snapshotPath, 'utf8')}title: 独立名称\n`
+    await writeFile(snapshotPath, snapshotText)
+    const deckPath = path.join(cwd, 'proj/deck.pptd')
+    const deckText = await readFile(deckPath, 'utf8')
+    const manifestText = await readFile(path.join(cwd, 'proj/manifest.json'), 'utf8')
+    await expect(undoProject(cwd, 'proj')).rejects.toMatchObject({ code: 'ValidationBlockers', status: 409 })
+    expect(await readFile(snapshotPath, 'utf8')).toBe(snapshotText)
+    expect(await readFile(deckPath, 'utf8')).toBe(deckText)
+    expect(await readFile(path.join(cwd, 'proj/manifest.json'), 'utf8')).toBe(manifestText)
   })
 
   it('重复创建 → ProjectAlreadyExists 409', async () => {

@@ -37,6 +37,7 @@ export interface PostflightResult {
 export interface ReleaseResult {
   dir: string
   revision: number
+  historyCursor: number
   bytes: Uint8Array
   preview: { performed: true; images: Awaited<ReturnType<typeof renderProjectPreviews>>['images']; missingFonts: string[] } | { performed: false; reason: string }
   /** out 落盘后的 cwd 相对路径（未落盘为 null）。 */
@@ -63,6 +64,8 @@ async function postflight(bytes: Uint8Array): Promise<PostflightResult> {
 export async function releaseProject(cwd: string, dir: string, options: ReleaseOptions = {}): Promise<ReleaseResult> {
   const pipeline: PipelineResult = await buildProjectDeck(cwd, dir)
   const fingerprint = pipeline.fingerprint
+  // loadProject projects a validated historyCursor into the build snapshot.
+  const historyCursor = pipeline.manifest.historyCursor!
 
   let check: ReleaseResult['check']
   if (options.skipCheck === true) {
@@ -139,6 +142,7 @@ export async function releaseProject(cwd: string, dir: string, options: ReleaseO
 
   const report = {
     revision: pipeline.revision,
+    historyCursor,
     exportedAt: new Date().toISOString(),
     out: outRel,
     ...(pdf ? { pdf } : {}),
@@ -176,6 +180,7 @@ export async function releaseProject(cwd: string, dir: string, options: ReleaseO
   return {
     dir: pipeline.dir,
     revision: pipeline.revision,
+    historyCursor,
     bytes: saved.bytes,
     preview,
     out: outRel,

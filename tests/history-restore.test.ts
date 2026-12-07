@@ -26,7 +26,7 @@ afterEach(async () => {
 
 describe('restoreProject', () => {
   it('no-op / 非法输入 / 快照缺失 三个边界都给确定答复', async () => {
-    await createProject(cwd, { dir: 'deck', title: '恢复测试', sessionId: 's1' })
+    await createProject(cwd, { dir: 'deck', sessionId: 's1' })
 
     // 非法输入
     await expect(restoreProject(cwd, 'deck', 1.5)).rejects.toMatchObject({ code: 'InvalidRevision', status: 400 })
@@ -48,7 +48,7 @@ describe('restoreProject', () => {
   })
 
   it('恢复到旧版本后工程内容与快照一致，且可前向恢复', async () => {
-    await createProject(cwd, { dir: 'deck', title: '恢复测试', sessionId: 's1' })
+    await createProject(cwd, { dir: 'deck', sessionId: 's1' })
     await editProject(cwd, {
       dir: 'deck',
       baseRevision: 0,

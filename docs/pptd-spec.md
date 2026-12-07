@@ -263,11 +263,12 @@ interface Presentation {
 
 ### 3.1 Presentation
 
+工程名取工程目录的末级名称，支持中文和其他 Unicode 字符。工作台和默认导出文件名使用同一工程名；幻灯片正文标题与图表标题属于页面内容。
+
 ```ts
 interface Presentation {
   schema: number;              // 必填；整数；支持集 {2}；见 §2.0
   profile?: Profile;           // 默认 "generate"；见 §2
-  title?: string;              // 默认无标题
   size: [number, number];      // 必填，[宽, 高]；推荐值见 §1.2
   theme?: Theme;               // 生成方言推荐；逆向方言可省；见 §3.3
   export?: ExportConfig;       // 默认全取缺省值；见 §3.2
@@ -291,7 +292,6 @@ interface DeckSource {
 ```yaml
 schema: 2
 profile: generate
-title: 年度工作总结
 size: [960, 540]
 theme:
   colors:
@@ -324,7 +324,6 @@ pages:
 ```yaml
 schema: 2
 profile: reverse
-title: 第三章 研究方法（导入）
 size: [960, 540]
 source:
   path: "D:/inbox/thesis-defense.pptx"
@@ -2292,7 +2291,7 @@ interface Issue {
 
 | 错误码 | 级别 | 触发条件 |
 |---|---|---|
-| `SchemaError` | blocker | 通用结构错误：`size` 非两个正数、`title` 非字符串、`pages` 非相对路径数组、页路径为绝对路径或含 `..`、`elementId` 缺失/空串/重复、`elementType` 越域、`trigger` 越域、svg 页契约违反（§4.2）等 |
+| `SchemaError` | blocker | 通用结构错误：`size` 非两个正数、主入口含未声明字段、`pages` 非相对路径数组、页路径为绝对路径或含 `..`、`elementId` 缺失/空串/重复、`elementType` 越域、`trigger` 越域、svg 页契约违反（§4.2）等 |
 | `ExportFieldValueError` | blocker | `export` 不是对象，或 `fontEmbed` / `transition` / `animations` 取值越域（未知字段只记 warning 并忽略） |
 | `UnknownThemeKeyError` | blocker | `$key` 引用不在 `theme` 对应表中 |
 

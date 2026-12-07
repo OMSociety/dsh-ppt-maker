@@ -8,6 +8,7 @@
 import * as React from 'react'
 import type { PptStore } from '../store'
 import { ExportGlyph, HistoryGlyph, RedoGlyph, UndoGlyph } from '../icons'
+import { projectName } from '../project-name'
 
 export function Toolbar({
   store,
@@ -21,6 +22,7 @@ export function Toolbar({
   previewStale: boolean
 }) {
   const state = React.useSyncExternalStore(store.subscribe, store.getSnapshot)
+  const activeProject = state.projects.find(project => project.key === state.activeKey)
   const disabled = !state.activeKey || state.saving
   const inConflict = Boolean(state.conflict || state.externalChange)
 
@@ -33,7 +35,7 @@ export function Toolbar({
       <div className="ppt-toolbar">
         {state.activeKey ? (
           <span className="ppt-toolbar-project">
-            <strong>{(state.deck as { title?: string } | null)?.title ?? state.activeKey}</strong>
+            <strong>{activeProject ? projectName(activeProject.dir) : ''}</strong>
             {state.deckPages.length ? <span className="ppt-toolbar-meta">{state.deckPages.length} 页</span> : null}
             {state.historyCursor !== null ? <span className="ppt-toolbar-meta">第 {state.historyCursor} 版</span> : null}
             {previewStale ? <span className="ppt-toolbar-meta ppt-preview-stale">有未渲染更改</span> : null}

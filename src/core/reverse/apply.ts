@@ -12,6 +12,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
+import { ProjectError } from '../project/store.js'
 import { expandSmartArt } from './smartart.js'
 import { loadReverseModel } from './read.js'
 import { mapReverseModel } from './map.js'
@@ -24,7 +25,6 @@ export interface ImportOptions {
   source: Uint8Array | string
   /** Target project directory, relative to cwd. */
   targetDir: string
-  title?: string
   sessionId?: string | null
 }
 
@@ -56,6 +56,9 @@ async function sourceBytes(cwd: string, source: Uint8Array | string): Promise<{ 
 }
 
 export async function reverseImport(options: ImportOptions): Promise<ReverseWriteResult> {
+  if (Object.hasOwn(options, 'title')) {
+    throw new ProjectError('InvalidArgument', '工程名由工程目录 basename 唯一确定', { status: 400 })
+  }
   const { bytes, path: sourceAbs } = await sourceBytes(options.cwd, options.source)
   const sha1 = createHash('sha1').update(bytes).digest('hex')
 
@@ -91,7 +94,6 @@ export async function reverseImport(options: ImportOptions): Promise<ReverseWrit
   return writeReverseProject(mapped, {
     cwd: options.cwd,
     dir: options.targetDir,
-    title: options.title,
     sessionId: options.sessionId ?? null
   })
 }

@@ -240,7 +240,7 @@ describe('ppt_* 工具全链（e2e stub）', () => {
     expect((filtered.themes as Array<{ designSystem: string }>).every((t) => t.designSystem === family)).toBe(true)
 
     // create
-    const created = await call('ppt_create', { dir: 'deck', title: 'E2E 演示', designSystem: family })
+    const created = await call('ppt_create', { dir: 'deck', designSystem: family })
     expect(created.ok).toBe(true)
     expect((created.manifest as { revision: number }).revision).toBe(0)
     expect(await fileExists('deck/deck.pptd')).toBe(true)

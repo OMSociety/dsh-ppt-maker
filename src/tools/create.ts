@@ -5,7 +5,7 @@
  * palette/font tables are written into `deck.theme` up front, so `$key`
  * references resolve from the first page.
  */
-import { createProject, DEFAULT_SIZE } from '../core/project/store.js'
+import { createProject, DEFAULT_SIZE, ProjectError } from '../core/project/store.js'
 import { loadThemeYaml } from '../core/theme.js'
 import { PACKAGE_ROOT } from '../root.js'
 import { panelResultProperties, renderSummary, resultSchema, resolveSessionCwd, sessionIdOf, toolError, type PluginToolCtx } from './shared.js'
@@ -23,7 +23,6 @@ export function registerCreateTool(ctx: PluginToolCtx): (() => void) | undefined
       required: ['dir'],
       properties: {
         dir: { type: 'string', minLength: 1, description: '工程目录（相对于会话 cwd）' },
-        title: { type: 'string', description: '演示文稿标题' },
         size: {
           type: 'array',
           items: { type: 'number' },
@@ -45,6 +44,9 @@ export function registerCreateTool(ctx: PluginToolCtx): (() => void) | undefined
     },
     execute: async (args, exec) => {
       try {
+        if (Object.hasOwn(args, 'title')) {
+          throw new ProjectError('InvalidArgument', '工程名由工程目录 basename 唯一确定', { status: 400 })
+        }
         const cwd = resolveSessionCwd(exec, ctx.sessions)
         const size = args.size as [number, number] | undefined
         const designSystem = (args.designSystem as string | undefined) ?? null
@@ -55,7 +57,6 @@ export function registerCreateTool(ctx: PluginToolCtx): (() => void) | undefined
           designSystem && theme ? ((await loadThemeYaml(PACKAGE_ROOT, designSystem, theme)) as Record<string, unknown> | null) : null
         const { manifest } = await createProject(cwd, {
           dir: args.dir as string,
-          title: args.title as string | undefined,
           size,
           designSystem,
           theme,

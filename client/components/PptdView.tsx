@@ -16,6 +16,7 @@
  */
 import * as React from 'react'
 import { canvasMediaUrl } from '../render/media'
+import { acquireImage, imageFailureText, invalidateDecodedImage, type ImageFailure, type ImageResource } from '../render/image-resource'
 import { backgroundToCss, borderToCss, fillToCss, resolveColor, resolveTextStyle, shadowToCss, type ThemeLike } from '../render/resolve'
 import { pathFromPoints } from '../render/points'
 import { fitCanvas, type CanvasFit } from '../render/canvas-fit'
@@ -50,6 +51,7 @@ export interface PptdPage {
 
 interface PptdViewProps {
   page: PptdPage | null
+  pageNumber?: number
   /** deck.size，逻辑画布 [宽, 高]（pt）。 */
   size: [number, number]
   theme?: ThemeLike | null
@@ -61,7 +63,7 @@ interface PptdViewProps {
   className?: string
 }
 
-export function PptdView({ page, size, theme, resolveMedia, overlay, className }: PptdViewProps) {
+export function PptdView({ page, pageNumber, size, theme, resolveMedia, overlay, className }: PptdViewProps) {
   const wrapRef = React.useRef<HTMLDivElement | null>(null)
   const [fit, setFit] = React.useState<CanvasFit>({ scale: 1, x: 0, y: 0 })
   const scale = fit.scale
@@ -105,7 +107,7 @@ export function PptdView({ page, size, theme, resolveMedia, overlay, className }
       >
         {isSvgPage ? (
           svgUrl ? (
-            <SvgPageView src={svgUrl} width={w} height={h} />
+            <SvgPageView src={svgUrl} raw={svgRef} pageNumber={pageNumber} width={w} height={h} />
           ) : (
             <div style={{ position: 'absolute', inset: 0, ...placeholderBox() }}>
               <span style={placeholderLabel()}>SVG 页：缺少 svgSource.ref</span>
@@ -113,7 +115,7 @@ export function PptdView({ page, size, theme, resolveMedia, overlay, className }
           )
         ) : (
           elements.map((el, i) => (
-            <ElementView key={el.elementId ?? i} el={el} theme={theme} resolveMedia={resolveMedia} />
+            <ElementView key={el.elementId ?? i} el={el} pageNumber={pageNumber} theme={theme} resolveMedia={resolveMedia} />
           ))
         )}
         {overlay}
@@ -122,61 +124,54 @@ export function PptdView({ page, size, theme, resolveMedia, overlay, className }
   )
 }
 
-/** SVG 页预览：显式用 image/svg+xml 构造 Blob，避免宿主 MIME 推断影响 <img> 解码。 */
-function SvgPageView({ src, width, height }: { src: string; width: number; height: number }) {
-  const [objectUrl, setObjectUrl] = React.useState<string | null>(null)
-  const [failed, setFailed] = React.useState(false)
-
+function useImageResource(src: string, svg = false) {
+  const [loaded, setLoaded] = React.useState<{ src: string; value: ImageResource } | null>(null)
   React.useEffect(() => {
-    const controller = new AbortController()
-    let url: string | null = null
-    setObjectUrl(null)
-    setFailed(false)
-    void fetch(src, { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        return res.arrayBuffer()
-      })
-      .then((bytes) => {
-        if (controller.signal.aborted) return
-        url = URL.createObjectURL(new Blob([bytes], { type: 'image/svg+xml' }))
-        setObjectUrl(url)
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setFailed(true)
-      })
-    return () => {
-      controller.abort()
-      if (url) URL.revokeObjectURL(url)
-    }
-  }, [src])
+    if (!src) return
+    let active = true
+    const resource = acquireImage(src, svg)
+    void resource.result.then(value => { if (active) setLoaded({ src, value }) })
+    return () => { active = false; resource.release() }
+  }, [src, svg])
+  const resource = loaded?.src === src ? loaded.value : null
+  return { resource, decodeFailed: () => {
+    if (resource?.url) invalidateDecodedImage(src, svg, resource.url)
+    setLoaded({ src, value: { failure: { kind: 'decode' } } })
+  } }
+}
 
-  if (failed) {
-    return (
-      <div style={{ position: 'absolute', inset: 0, ...placeholderBox() }}>
-        <span style={placeholderLabel()}>SVG 页加载失败</span>
-      </div>
-    )
-  }
-  return objectUrl ? (
-    <img
-      src={objectUrl}
-      alt=""
-      draggable={false}
-      style={{ position: 'absolute', inset: 0, width, height, display: 'block' }}
-      className="pptd-svg-page"
-      onError={() => setFailed(true)}
-    />
-  ) : null
+function ImageFailureView({ failure, raw, pageNumber, elementId, style }: {
+  failure: ImageFailure; raw: unknown; pageNumber?: number; elementId?: string; style: React.CSSProperties
+}) {
+  const relative = canvasMediaUrl(raw, path => path)
+  const details = `${imageFailureText(failure)}\n页面：${pageNumber ?? '未标注'} · elementId：${elementId ?? '（整页 SVG）'}\nsrc：${relative || '（无有效工程相对路径）'}`
+  return <div style={{ ...style, ...placeholderBox() }} role="img" aria-label={details} title={details}
+    data-image-error={failure.kind} data-element-id={elementId}>
+    <span style={{ ...placeholderLabel(), whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{details}</span>
+  </div>
+}
+
+/** SVG 页通过 Blob 的 image/svg+xml MIME 交给浏览器解码。 */
+function SvgPageView({ src, raw, pageNumber, width, height }: {
+  src: string; raw: unknown; pageNumber?: number; width: number; height: number
+}) {
+  const { resource, decodeFailed } = useImageResource(src, true)
+  if (resource?.failure) return <ImageFailureView failure={resource.failure} raw={raw} pageNumber={pageNumber}
+    style={{ position: 'absolute', inset: 0 }} />
+  return resource?.url ? <img src={resource.url} alt="" draggable={false}
+    style={{ position: 'absolute', inset: 0, width, height, display: 'block' }}
+    className="pptd-svg-page" onError={decodeFailed} /> : null
 }
 
 /** 单个元素：绝对定位 + 旋转 + 不透明度，再按 elementType 分发渲染内容。 */
 function ElementView({
   el,
+  pageNumber,
   theme,
   resolveMedia,
 }: {
   el: PptdElement
+  pageNumber?: number
   theme?: ThemeLike | null
   resolveMedia?: (src: string) => string
 }) {
@@ -214,6 +209,7 @@ function ElementView({
       return (
         <ImageView
           el={el}
+          pageNumber={pageNumber}
           style={style}
           resolveMedia={resolveMedia}
           fit={el.fit === 'fill' || el.fit === 'contain' ? el.fit : 'cover'}
@@ -470,6 +466,7 @@ export function croppedImageLayout(iw: number, ih: number, w: number, h: number,
  */
 function ImageView({
   el,
+  pageNumber,
   style,
   resolveMedia,
   fit = 'cover',
@@ -478,27 +475,21 @@ function ImageView({
   style: React.CSSProperties
   resolveMedia?: (src: string) => string
   fit?: 'cover' | 'fill' | 'contain'
+  pageNumber?: number
 }) {
   const raw = (el.src ?? (el.content?.src as string)) as string | undefined
   const src = canvasMediaUrl(raw, resolveMedia)
   const cropShape = el.cropShape as PptdElement | undefined
   const custom = cropShape?.shapeName === 'custom' ? customGeometryOf(cropShape) : null
   const clipId = `pptd-image-clip-${React.useId().replace(/[^A-Za-z0-9_-]/g, '')}`
-  // 记「哪一个 src 失败」而不是布尔值：换图后 src 一变，失败标记自动失效。
-  const [failedSrc, setFailedSrc] = React.useState<string | null>(null)
+  const { resource, decodeFailed } = useImageResource(src, typeof raw === 'string' && raw.toLowerCase().endsWith('.svg'))
   const [size, setSize] = React.useState<{ src: string; w: number; h: number } | null>(null)
   const crop = el.crop as SourceCrop | undefined
   const layout = crop && size && size.src === src ? croppedImageLayout(size.w, size.h, Number(style.width), Number(style.height), crop, fit) : null
   const shapeName = String(cropShape?.shapeName ?? 'rect')
   const mask = custom ? `url(#${clipId})` : shapeName === 'ellipse' ? 'ellipse(50% 50% at 50% 50%)' : PRESET_POLYGONS[shapeName]
-  const failed = Boolean(src) && failedSrc === src
-  if (!src || failed) {
-    return (
-      <div style={{ ...style, ...placeholderBox() }}>
-        <span style={placeholderLabel()}>{failed ? '图片加载失败' : '图片'}</span>
-      </div>
-    )
-  }
+  if (!src || resource?.failure) return <ImageFailureView failure={resource?.failure ?? { kind: 'source' }}
+    raw={raw} pageNumber={pageNumber} elementId={el.elementId ?? '（未标注）'} style={style} />
   return (
     <>
       {custom ? (
@@ -510,11 +501,11 @@ function ImageView({
       ) : null}
       <div style={{ ...style, overflow: 'hidden', clipPath: mask }}>
         <div style={{ position: 'absolute', overflow: 'hidden', ...(layout?.viewport ?? { inset: 0 }) }}>
-          <img src={src} alt="" draggable={false} className="pptd-image"
+          <img src={resource?.url} alt="" draggable={false} className="pptd-image"
             style={{ position: 'absolute', display: 'block', maxWidth: 'none', visibility: crop && !layout ? 'hidden' : undefined,
               ...(layout ? layout.image : { width: '100%', height: '100%', objectFit: fit }) }}
             onLoad={e => setSize({ src, w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
-            onError={() => setFailedSrc(src)} />
+            onError={resource?.url ? decodeFailed : undefined} />
         </div>
       </div>
     </>

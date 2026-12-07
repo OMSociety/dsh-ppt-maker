@@ -32,7 +32,7 @@ description: 设计、生成、重做与导出逐元素可编辑的 PPT 演示�
 
 ### 2. 创建或定位工程
 
-- 新建工程调用 `ppt_create`（传入空目录或新目录 `dir`、`title`，选用内置主题时同时传入 `designSystem` 与 `theme`）。若返回 `409 ProjectAlreadyExists`，更换新目录以保护已有文件。
+- 新建工程调用 `ppt_create`（传入空目录或新目录 `dir`，目录末级名称就是工程名，支持中文，选用内置主题时同时传入 `designSystem` 与 `theme`）。若返回 `409 ProjectAlreadyExists`，更换新目录以保护已有文件。
 - 续改工程直接读取 `<dir>/manifest.json`，以其中的 `revision` 作为后续编辑基线。
 
 ### 3. 定视觉方向并建代表页
@@ -89,14 +89,14 @@ description: 设计、生成、重做与导出逐元素可编辑的 PPT 演示�
 | 工具名 | 核心职责 | 关键参数与返回字段 |
 |---|---|---|
 | `ppt_themes` | 列出内置五族 30 套设计系统主题 | 可选 `designSystem`；返回 `themes[{ designSystem, theme, name, path, executable }]` |
-| `ppt_create` | 在新目录或空目录初始化 PPTD 工程 | 必填 `dir`；可选 `title`、`size`、`designSystem`、`theme`、`open`；返回 `manifest`（`revision: 0`） |
+| `ppt_create` | 在新目录或空目录初始化 PPTD 工程 | 必填 `dir`；可选 `size`、`designSystem`、`theme`、`open`；返回 `manifest`（`revision: 0`） |
 | `ppt_edit` | 对工程执行原子批量编辑（任一 op 失败整批回滚） | 必填 `dir`、`baseRevision`、`ops[]`（`add_page`/`remove_page`/`move_page`/`update_page`/`page_duplicate`/`add_element`/`update_element`/`remove_element`/`update_svg_source`）；返回 `revision`、`warnings` |
 | `ppt_undo` / `ppt_redo` | 沿历史快照游标撤销或重做 | 必填 `dir`、`baseRevision`；可选 `steps`；返回 `revision`、`undoneOps`/`redoneOps` |
 | `ppt_svg` | 写入 SVG 页源并挂接页面，或立即编译早检 | `action: "put"`（带 `baseRevision`、`name`、`svg`、可选 `page`）或 `"compile"`（带 `ref`）；返回 `ref`、`revision`、`compiled` |
 | `ppt_render` | 构建最终 `.pptx` 字节并光栅化为每页 PNG | 必填 `dir`；可选 `pages`、`dpi`（默认 `96`）；返回 `images[{ page, path, absolutePath }]` |
 | `ppt_check` | 运行规则质检（可选附加 AI 视觉建议） | 必填 `dir`；可选 `pages`、`ai`；返回 `pass`、`issues[]`、`warnings[]` |
 | `ppt_export` | 校对 QA 指纹、嵌入字体并导出 `.pptx`（可同步导出 `.pdf`） | 必填 `dir`、`out`；可选 `pdf`、`skipCheck`；返回 `path`、`pdf`、`sha256`、`fontsUsed`、`warnings` |
-| `ppt_import` | 将既有 `.pptx` 全量逆向为可编辑 PPTD 工程 | 必填 `source`；可选 `targetDir`、`title`、`mode`（`"full"`/`"surgical"`）；返回 `projectDir`、`revision`、`droppedList`、`degradedList` |
+| `ppt_import` | 将既有 `.pptx` 全量逆向为可编辑 PPTD 工程 | 必填 `source`；可选 `targetDir`、`mode`（`"full"`/`"surgical"`）；返回 `projectDir`、`revision`、`droppedList`、`degradedList` |
 | `ppt_patch` | 对 `.pptx` 做外科手术式轻改并另存 | 必填 `source`、`ops[]`（`set_text`/`replace_image`/`move_page`）；可选 `out`；返回 `out`、`lostParts`、`appliedOps` |
 | `ppt_open` | 请求右侧栏工作台定位到指定 PPTD 工程 | 必填 `dir`；返回 `panelState`、`panelOpened` |
 

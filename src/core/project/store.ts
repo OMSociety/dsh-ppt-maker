@@ -307,7 +307,6 @@ async function writeModel(projectDir: string, model: ProjectModel): Promise<void
 
 export interface CreateProjectOptions {
   dir: string
-  title?: string
   size?: [number, number]
   designSystem?: string | null
   theme?: string | null
@@ -319,6 +318,9 @@ export interface CreateProjectOptions {
 export const DEFAULT_SIZE: [number, number] = [960, 540]
 
 export async function createProject(cwd: string, options: CreateProjectOptions): Promise<{ manifest: Manifest; dir: string }> {
+  if (Object.hasOwn(options, 'title')) {
+    throw new ProjectError('InvalidArgument', '工程名由工程目录 basename 唯一确定', { status: 400 })
+  }
   const abs = resolveProjectDir(cwd, options.dir)
   return withProjectLock(abs, async () => {
     await mkdir(abs, { recursive: true })
@@ -332,7 +334,6 @@ export async function createProject(cwd: string, options: CreateProjectOptions):
     const deck: Presentation = {
       profile: 'generate',
       schema: SCHEMA_VERSION,
-      ...(options.title !== undefined ? { title: options.title } : {}),
       size: options.size ?? DEFAULT_SIZE,
       ...(options.deckTheme !== undefined ? { theme: options.deckTheme } : {}),
       export: { fontEmbed: 'subset', transition: 'morph', animations: 'auto' },
@@ -792,6 +793,15 @@ async function moveCursor(cwd: string, dir: string, plan: CursorPlan, options: C
       throw new ProjectError('SnapshotUnavailable', `快照 r${String(target).padStart(4, '0')} 不存在，无法${label === 'undo' ? '撤销' : '重做'}到修订 ${target}`, {
         status: 409,
         detail: { target, current }
+      })
+    }
+
+    const snapshotDeck = parseDeckText(state.deck)
+    const nameIssues = snapshotDeck.issues.filter((issue) => issue.path === `${DECK_FILE}#title`)
+    if (nameIssues.length > 0) {
+      throw new ProjectError('ValidationBlockers', '工程名由工程目录 basename 唯一确定；目标快照含无效 deck.title 字段', {
+        status: 409,
+        detail: nameIssues
       })
     }
 

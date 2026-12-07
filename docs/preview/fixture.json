@@ -5,7 +5,7 @@
     "projects": [
       {
         "key": "preview",
-        "dir": "demo-deck"
+        "dir": "构成主义 · 功能演示"
       }
     ],
     "activeKey": "preview",
@@ -13,7 +13,6 @@
     "manifest": {
       "revision": 22,
       "historyCursor": 22,
-      "title": "构成主义 · 功能演示",
       "designSystem": "work",
       "theme": "blue-flame-brand",
       "pageCount": 3,
@@ -26,7 +25,7 @@
   },
   "project": {
     "key": "preview",
-    "dir": "demo-deck",
+    "dir": "构成主义 · 功能演示",
     "revision": 22,
     "manifest": {
       "revision": 22,
@@ -664,7 +663,6 @@
     "deck": {
       "profile": "generate",
       "schema": 2,
-      "title": "构成主义 · 功能演示",
       "size": [
         960,
         540

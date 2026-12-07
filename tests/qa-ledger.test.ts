@@ -91,7 +91,7 @@ describe('质检落账 manifest.qaReport', () => {
     apply(ctx)
     revealTools(fire)
 
-    const created = await call('ppt_create', { dir: 'deck', title: 'QA 落账' })
+    const created = await call('ppt_create', { dir: 'deck' })
     expect(created.ok).toBe(true)
 
     // 加一个出界元素（右缘 1100 > 960 → 出界 blocker）
@@ -179,7 +179,7 @@ describe('质检落账 manifest.qaReport', () => {
     apply(ctx)
     revealTools(fire)
 
-    await call('ppt_create', { dir: 'deck', title: '覆盖门禁' })
+    await call('ppt_create', { dir: 'deck' })
     // 两页、元素都在画布内（规则层无 blocker）
     const edit = await call('ppt_edit', {
       dir: 'deck',

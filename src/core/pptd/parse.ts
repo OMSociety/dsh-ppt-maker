@@ -161,6 +161,9 @@ function stringifyDocument(value: unknown): string {
 }
 
 export function stringifyDeck(deck: Presentation): string {
+  if (Object.hasOwn(deck, 'title')) {
+    throw new TypeError('deck.title 字段无效：工程名由工程目录 basename 唯一确定')
+  }
   return stringifyDocument(deck)
 }
 
@@ -205,8 +208,8 @@ export function validateDeckShape(deck: Record<string, unknown>, path: string): 
     issues.push(blocker(ERROR_CODES.SchemaError, 'size 的宽高必须 > 0', `${path}#size`, { actual: deck.size }))
   }
 
-  if (deck.title !== undefined && typeof deck.title !== 'string') {
-    issues.push(blocker(ERROR_CODES.SchemaError, 'title 必须是字符串', `${path}#title`))
+  if (Object.hasOwn(deck, 'title')) {
+    issues.push(blocker(ERROR_CODES.SchemaError, '工程名由工程目录 basename 唯一确定', `${path}#title`))
   }
 
   if (deck.customFonts !== undefined) {

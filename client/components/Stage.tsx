@@ -47,7 +47,7 @@ export function Stage({ store, previewUrl }: { store: PptStore; previewUrl: stri
   }, [active, store])
 
   return <div ref={stage} className="ppt-stage" data-page={state.currentPage + 1}>
-    <PptdView page={page} size={state.deck?.size ?? [960, 540]} theme={deckTheme(state.deck)}
+    <PptdView page={page} pageNumber={state.currentPage + 1} size={state.deck?.size ?? [960, 540]} theme={deckTheme(state.deck)}
       resolveMedia={src => store.actions.mediaUrl(src)} className="ppt-stage-pptd" overlay={<>
         {page && previewUrl && !state.draft && !state.saving && !state.conflict && !state.externalChange &&
           <PreviewImage key={`${state.activeKey}:${state.currentPage}:${state.contentGeneration}`} src={previewUrl}

@@ -60,7 +60,6 @@ function captureFixture(projectDir) {
   const outline = {
     revision,
     historyCursor: manifest.historyCursor,
-    title: deck.title,
     designSystem: manifest.designSystem ?? null,
     theme: manifest.theme ?? null,
     pageCount: deck.pages.length,
@@ -72,7 +71,7 @@ function captureFixture(projectDir) {
     key,
     state: {
       cwd: path.basename(projectDir),
-      projects: [{ key, dir: 'demo-deck' }],
+      projects: [{ key, dir: path.basename(projectDir) }],
       activeKey: key,
       openRequests: [],
       manifest: outline,
@@ -81,7 +80,7 @@ function captureFixture(projectDir) {
     },
     project: {
       key,
-      dir: 'demo-deck',
+      dir: path.basename(projectDir),
       revision,
       manifest,
       deck,

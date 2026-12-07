@@ -49,6 +49,11 @@ afterEach(async () => {
 })
 
 describe('reverse engine（PPTX → PPTD 逆向）', () => {
+  it.each(['独立名称', '', null, undefined])('导入参数含 title=%s：读取源文件前拒绝', async (title) => {
+    const options = { cwd, source: 'missing.pptx', targetDir: 'proj', title }
+    await expect(reverseImport(options)).rejects.toMatchObject({ code: 'InvalidArgument', status: 400 })
+  })
+
   it('round-trip：fixture pptx 反向导入后字段完整', async () => {
     const bytes = await buildFixturePptx()
     const result = await reverseImport({
@@ -75,6 +80,9 @@ describe('reverse engine（PPTX → PPTD 逆向）', () => {
 
     // Re-load through the project store to prove the project is well-formed.
     const loaded = await loadProject(cwd, 'proj')
+    expect(loaded.deck).not.toHaveProperty('title')
+    expect(loaded.deck).not.toHaveProperty('name')
+    expect(path.basename(loaded.dir)).toBe('proj')
     expect(loaded.deck.profile).toBe('reverse')
     expect(loaded.deck.source?.slideCount).toBe(1)
     // 16:9 slide is 12192000×6858000 EMU = 960×540 px

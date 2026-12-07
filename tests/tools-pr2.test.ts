@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createProject } from '../src/core/project/store.js'
+import { registerCreateTool } from '../src/tools/create.js'
 import { registerImportTool } from '../src/tools/import.js'
 import { registerOpenTool, type PptMakerHostBridge } from '../src/tools/open.js'
 import { registerPatchTool } from '../src/tools/patch.js'
@@ -30,6 +31,7 @@ import {
 } from '@office-kit/pptx'
 
 interface CapturedTool {
+  parameters?: { properties?: Record<string, unknown>; additionalProperties?: boolean }
   name: string
   execute: (args: Record<string, unknown>, exec: unknown) => Promise<unknown>
 }
@@ -38,7 +40,7 @@ function toolsStub(): { tools: { register(d: { name: string; execute: CapturedTo
   const lastRef: { current: CapturedTool | null } = { current: null }
   const tools = {
     register(def: { name: string; execute: CapturedTool['execute'] }): () => void {
-      lastRef.current = { name: def.name, execute: def.execute }
+      lastRef.current = def
       return () => {}
     }
   }
@@ -65,9 +67,26 @@ afterEach(async () => {
 })
 
 async function makeSeedProject(): Promise<string> {
-  await createProject(cwd, { dir: 'seed', title: 'seed', sessionId: SESSION_ID })
+  await createProject(cwd, { dir: 'seed', sessionId: SESSION_ID })
   return 'seed'
 }
+
+describe('工程命名工具契约', () => {
+  it.each([registerCreateTool, registerImportTool])('schema 与直接执行均拒绝独立 title', async (register) => {
+    const { tools, lastRef } = toolsStub()
+    register({ tools, sessions: sessionsStub(cwd, SESSION_ID) })
+    const tool = lastRef.current!
+    expect(tool.parameters?.properties).not.toHaveProperty('title')
+    expect(tool.parameters?.additionalProperties).toBe(false)
+    for (const title of ['独立名称', '', null, undefined]) {
+      const result = await tool.execute(
+        { dir: 'proj', source: 'missing.pptx', title, open: false },
+        { agent: { session: { id: SESSION_ID } } }
+      )
+      expect(result).toMatchObject({ ok: false, error: { code: 'InvalidArgument', status: 400 } })
+    }
+  })
+})
 
 describe('ppt_import', () => {
   it('surgical 模式：早退，不动工程目录，只给提示', async () => {

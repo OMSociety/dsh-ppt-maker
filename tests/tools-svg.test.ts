@@ -76,7 +76,7 @@ const venvReady = probeVenv().ready
 
 describe.skipIf(!venvReady)('ppt_svg（需要 SVG 编译器环境）', () => {
   it('put 写源 + 挂 svg 页；compile 早检通过', async () => {
-    await call('ppt_create', { dir: 'proj-svg', title: 'SVG' })
+    await call('ppt_create', { dir: 'proj-svg' })
     const add = await call('ppt_edit', {
       dir: 'proj-svg',
       baseRevision: 0,
@@ -97,7 +97,7 @@ describe.skipIf(!venvReady)('ppt_svg（需要 SVG 编译器环境）', () => {
 
 describe('ppt_svg（不依赖编译器环境）', () => {
   it('put 挂到非 svg 页 → 409', async () => {
-    await call('ppt_create', { dir: 'proj-svg2', title: 'SVG2' })
+    await call('ppt_create', { dir: 'proj-svg2' })
     await call('ppt_edit', {
       dir: 'proj-svg2',
       baseRevision: 0,

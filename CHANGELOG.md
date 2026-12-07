@@ -12,8 +12,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- 移除工程级 `title` 字段及 `ppt_create` / `ppt_import` 的同名参数。工程目录末级名称是唯一工程名；包含该字段的工程报告格式错误，不自动迁移。幻灯片和图表标题保持独立。
+- Removed the project-level `title` field and the matching `ppt_create` / `ppt_import` parameters. The final directory name is the sole project name. Projects containing this field report a schema error without automatic migration; slide and chart titles remain independent.
+
 ### 修复
 
+- 质检按组合祖先关系过滤自身包含的重叠提示，沿绘制顺序查找文字背景；渐变使用保守对比度下界，复杂背景明确提示需视觉复核。
+- 工作台折线与面积图使用显式线色和线宽，面积填充独立保留。
+- 面板导出文件以构建快照的历史位置命名为“第 N 版”，导出落账同时记录展示版号与并发修订号。
+- 图片加载失败提示包含页码、元素标识和工程内素材路径，区分文件缺失、HTTP 访问、网络及解码错误。
 - 柱、线、面积组合图按每个系列写入原生图表类型，折线与面积系列保留显式线色和线宽。
 - 工作台顶栏与历史面板统一显示“第 n 版”，编号对应当前历史位置；撤销、重做和恢复同步更新展示编号，并发控制使用独立修订计数。
 - 未指定字体的文本写入西文与东亚字体，主题的标题、正文字体也有显式默认值。
@@ -22,6 +31,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Quality checks exclude ancestor–descendant overlap pairs and inspect text backgrounds in paint order. Gradients use a conservative contrast lower bound; complex backgrounds request visual review.
+- Workbench line and area charts honor explicit line colors and widths while preserving independent area fills.
+- Panel export filenames use the build snapshot's history position as “第 N 版”; export records include both the display version and concurrency revision.
+- Image failures identify the page, element, and project-relative media path, distinguishing missing files, HTTP access, network, and decoding errors.
 - Combination charts preserve each column, line, and area series type, including explicit line colors and widths for line and area series.
 - The workbench toolbar and history panel display the current history position as “第 n 版”. Undo, redo, and restore update both labels while concurrency checks use a separate revision counter.
 - Text runs and theme font schemes carry explicit Latin and East Asian typefaces.

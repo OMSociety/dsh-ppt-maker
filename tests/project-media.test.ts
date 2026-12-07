@@ -15,7 +15,7 @@ const image = (ref: string) => ({ elements: [{ ...base, elementType: 'image', sr
 beforeEach(async () => {
   cwd = await mkdtemp(path.join(tmpdir(), 'ppt-project-media-'))
   await createProject(cwd, { dir: 'deck' })
-  await writeFile(path.join(cwd, 'deck/deck.pptd'), JSON.stringify({ schema: 2, profile: 'generate', title: '素材测试', size: [960, 540], pages: ['pages/01.page'] }))
+  await writeFile(path.join(cwd, 'deck/deck.pptd'), JSON.stringify({ schema: 2, profile: 'generate', size: [960, 540], pages: ['pages/01.page'] }))
 })
 afterEach(async () => {
   vi.unstubAllGlobals()

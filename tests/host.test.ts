@@ -139,7 +139,7 @@ async function apiJson(pathname: string, init?: { method?: string; headers?: Rec
 
 /** 用冻结的项目 store 现造一个工程（返回 {key, dir} 并登记到 per-session store 里）。 */
 async function seedProject(dir = 'proj') {
-  const result = await createProject(cwd, { dir, title: 'host 测试工程', sessionId: SESSION })
+  const result = await createProject(cwd, { dir, sessionId: SESSION })
   const { key } = sessionStore.registerProject(SESSION, cwd, dir)
   return { key, dir, revision: result.manifest.revision }
 }
@@ -297,7 +297,8 @@ describe('host 路由', () => {
     expect(r.json!.projects).toEqual([{ key, dir: 'proj', preview: null }])
     // manifest 也能正常加载（工程目录还在 cwd 临时区里）
     const manifest = r.json!.manifest as Record<string, unknown>
-    expect(manifest.title).toBe('host 测试工程')
+    expect(manifest).not.toHaveProperty('title')
+    expect(manifest.revision).toBe(0)
   })
 
   it('写方法没 content-type: application/json → 415', async () => {
@@ -494,8 +495,9 @@ describe('host 路由', () => {
     const rel = String(saved.json!.relativePath || '')
     expect(rel).toContain('export/')
     expect(rel.endsWith('.pptx')).toBe(true)
-    expect(saved.json!.filename).toBe('proj-r1.pptx')
+    expect(saved.json!.filename).toBe('proj-第1版.pptx')
     expect(Number(saved.json!.revision)).toBe(1)
+    expect(saved.json!.historyCursor).toBe(1)
     expect(Number(saved.json!.bytes)).toBe(bin.body.length)
     const onDisk = await readFile(path.join(cwd, rel))
     expect(onDisk.subarray(0, 2).toString('latin1')).toBe('PK')
@@ -503,7 +505,58 @@ describe('host 路由', () => {
     // 落账到 manifest.exportReport（kind 区分面板导出与浏览器导出）
     const proj = await apiJson(`${API_PREFIX}/project?sessionId=${SESSION}&key=${key}`)
     const manifest = proj.json!.manifest as Record<string, unknown>
-    expect((manifest.exportReport as Record<string, unknown> | undefined)?.kind).toBe('panel-export')
+    expect(manifest.exportReport).toMatchObject({ revision: 1, historyCursor: 1, kind: 'panel-export' })
+  })
+
+  it('/export：初始锚点按 historyCursor 0 命名为第0版', async () => {
+    await startServer()
+    const { key, dir } = await seedProject()
+    const saved = await apiJson(`${API_PREFIX}/export`, { method: 'POST', body: { sessionId: SESSION, key, save: true } })
+    expect(saved.status).toBe(200)
+    expect(saved.json).toMatchObject({ filename: 'proj-第0版.pptx', revision: 0, historyCursor: 0 })
+    expect((await loadProject(cwd, dir)).manifest.exportReport).toMatchObject({ revision: 0, historyCursor: 0 })
+  })
+
+  it('/export：revision 13 的构建快照按 historyCursor 4 命名并落账', async () => {
+    const { key, dir } = await seedProject()
+    setHistoryPolicy({ limit: DEFAULT_HISTORY_LIMIT, mergeWindowMs: 60_000 })
+    for (let revision = 1; revision <= 13; revision += 1) {
+      await editProject(cwd, {
+        dir,
+        baseRevision: revision - 1,
+        sessionId: `export-group-${Math.ceil(revision / 4)}`,
+        ops: revision === 1
+          ? [{ op: 'add_page', page: 'pages/01.page', content: { elements: [] } }]
+          : [{ op: 'update_page', page: 'pages/01.page', patch: { notes: `edit ${revision}` } }],
+      })
+    }
+    expect((await loadProject(cwd, dir)).manifest).toMatchObject({ revision: 13, historyCursor: 4 })
+    await startServer({
+      core: {
+        ...core,
+        releaseProject: async (...args: Parameters<typeof releaseProject>) => {
+          const result = await releaseProject(...args)
+          expect(result).toMatchObject({ revision: 13, historyCursor: 4 })
+          await editProject(cwd, {
+            dir, baseRevision: 13, sessionId: 'concurrent-export-edit',
+            ops: [{ op: 'update_page', page: 'pages/01.page', patch: { notes: 'concurrent edit' } }],
+          })
+          return result
+        },
+      },
+    })
+
+    const saved = await apiJson(`${API_PREFIX}/export`, { method: 'POST', body: { sessionId: SESSION, key, save: true } })
+    expect(saved.status).toBe(200)
+    expect(saved.json).toMatchObject({
+      filename: 'proj-第4版.pptx', relativePath: 'proj/export/proj-第4版.pptx',
+      revision: 13, historyCursor: 4,
+    })
+    const onDisk = await readFile(String(saved.json!.absolutePath))
+    expect(onDisk.subarray(0, 2).toString('latin1')).toBe('PK')
+    const { manifest } = await loadProject(cwd, dir)
+    expect(manifest).toMatchObject({ revision: 14, historyCursor: 5 })
+    expect(manifest.exportReport).toMatchObject({ revision: 13, historyCursor: 4, kind: 'panel-export' })
   })
 
   it('/export：落账缺失或过期时就地跑全页规则质检；无阻断直接导出，有阻断 409 并列出问题', async () => {
@@ -713,6 +766,14 @@ describe('host 路由', () => {
     // 未知素材
     const missing = await api(`${API_PREFIX}/media?sessionId=${SESSION}&key=${key}&src=media/notthere.png`)
     expect(missing.status).toBe(404)
+    expect(missing.body.toString()).toContain('素材文件不存在')
+    expect(missing.body.toString()).not.toContain(cwd)
+    const absolute = await api(`${API_PREFIX}/media?sessionId=${SESSION}&key=${key}&src=${encodeURIComponent(path.join(cwd, 'private.png'))}`)
+    expect(absolute.status).toBe(400)
+    expect(absolute.body.toString()).not.toContain(cwd)
+    await mkdir(path.join(cwd, dir, 'media', 'folder.png'), { recursive: true })
+    const directory = await api(`${API_PREFIX}/media?sessionId=${SESSION}&key=${key}&src=media/folder.png`)
+    expect(directory.status).toBe(400)
 
     // SVG 素材：沙箱化 CSP + nosniff，直接导航到该 URL 时不以 DSH Web 源执行脚本
     await mkdir(path.join(cwd, dir, 'media'), { recursive: true })
@@ -722,6 +783,17 @@ describe('host 路由', () => {
     expect(svg.headers['content-type']).toContain('image/svg+xml')
     expect(svg.headers['x-content-type-options']).toBe('nosniff')
     expect(svg.headers['content-security-policy']).toContain('sandbox')
+
+    const fs = (await import('node:fs/promises')).default
+    for (const [code, status, message] of [['EACCES', 403, '素材文件访问被拒绝'], ['EIO', 500, '素材文件读取失败']] as const) {
+      const read = vi.spyOn(fs, 'readFile').mockRejectedValueOnce(Object.assign(new Error(`${cwd}/private.png`), { code }))
+      try {
+        const failed = await api(`${API_PREFIX}/media?sessionId=${SESSION}&key=${key}&src=media/logo.svg`)
+        expect(failed.status).toBe(status)
+        expect(failed.body.toString()).toContain(message)
+        expect(failed.body.toString()).not.toContain(cwd)
+      } finally { read.mockRestore() }
+    }
   })
 
   it('/state 读取活动工程失败时回带 manifestError，而不是伪装成空工程', async () => {

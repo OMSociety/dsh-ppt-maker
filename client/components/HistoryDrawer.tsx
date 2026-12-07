@@ -144,6 +144,7 @@ export function HistoryDrawer({ store, onClose }: { store: PptStore; onClose: ()
               <div className="ppt-history-preview-label">正在预览第 {preview.revision} 版</div>
               <PptdView
                 page={preview.pages[previewPage] ?? null}
+                pageNumber={previewPage + 1}
                 size={preview.size}
                 resolveMedia={(src) => store.actions.mediaUrl(src)}
                 className="ppt-history-pptd"

@@ -76,7 +76,7 @@ class CollectFontsTests(unittest.TestCase):
         pages = Path(root) / "pages"
         pages.mkdir()
         page = (
-            "title: t\nsize: [960, 540]\n"
+            "size: [960, 540]\n"
             "theme:\n"
             "  textStyles:\n"
             "    title:\n"
@@ -106,7 +106,7 @@ class CollectFontsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             # No theme.textStyles, no inline fontFamily -> empty set.
             deck = Path(name) / "empty.pptd"
-            deck.write_text("title: t\nsize: [1, 1]\npages: []\n", encoding="utf-8")
+            deck.write_text("size: [1, 1]\npages: []\n", encoding="utf-8")
             self.assertEqual(MODULE.collect_fonts(str(deck)), set())
 
 
@@ -123,7 +123,7 @@ class MainArgvTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             deck = Path(name) / "deck.pptd"
             deck.write_text(
-                "title: t\nsize: [1, 1]\n"
+                "size: [1, 1]\n"
                 "theme:\n  textStyles:\n    title:\n      fontFamily:\n        latin: MiSans\n"
                 "pages: []\n",
                 encoding="utf-8",

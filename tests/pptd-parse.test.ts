@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseProject, type Issue } from '../src/core/pptd/parse.js'
+import { parseProject, stringifyDeck, type Issue } from '../src/core/pptd/parse.js'
 
 const DECK_BASIC = `schema: 2
 size: [960, 540]
@@ -27,6 +27,19 @@ describe('parseProject（PPTD）', () => {
     expect(r.profile).toBe('generate')
     expect([...r.pages.keys()]).toEqual(['pages/01.page'])
     expect(r.issues.filter((i) => i.level === 'blocker')).toEqual([])
+  })
+
+  it.each(['generate', 'reverse'])('%s 工程名由目录确定，deck.title 为 SchemaError blocker', (profile) => {
+    for (const title of ['独立名称', '', null, 123]) {
+      const r = parseProject(JSON.stringify({ schema: 2, profile, title, size: [960, 540], pages: [] }), [])
+      expect(r.issues).toContainEqual(expect.objectContaining({
+        code: 'SchemaError', level: 'blocker', path: 'deck.pptd#title'
+      }))
+    }
+  })
+
+  it.each(['独立名称', '', null, undefined])('序列化拒绝 deck.title=%s', (title) => {
+    expect(() => stringifyDeck({ schema: 2, title, size: [960, 540], pages: [] })).toThrow(/deck\.title/)
   })
 
   it('未知 profile → UnknownProfileError', () => {

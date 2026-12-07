@@ -3,12 +3,13 @@
  *
  * 面板还没有合适的「导入」入口——导入是模型调 ppt_import 的活，
  * 这里做的是**清空态** + 选择已有工程（切换走 store.actions.openProject）。
- * 每行卡片只有两栏：工程目录（标题）与 `key <key>`（副标；卡片不读 preview），
+ * 每行卡片只有两栏：工程目录 basename（名称）与 `key <key>`（副标；卡片不读 preview），
  * 点击即切工程。
  */
 import * as React from 'react'
 import type { PptStore } from '../store'
 import { PptMark, ImportGlyph } from '../icons'
+import { projectName } from '../project-name'
 
 export function ProjectList({ store }: { store: PptStore }) {
   const state = React.useSyncExternalStore(store.subscribe, store.getSnapshot)
@@ -49,7 +50,7 @@ export function ProjectList({ store }: { store: PptStore }) {
               >
                 <span className="ppt-projrow-title">
                   <PptMark size={14} />
-                  {proj.dir}
+                  {projectName(proj.dir)}
                 </span>
                 <span className="ppt-projrow-meta">
                   key {proj.key}
