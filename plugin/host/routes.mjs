@@ -708,7 +708,11 @@ export function createApiHandler({ resolveCwd, requestRejection, log = () => {},
       if (error instanceof OversizeError) return fail(res, 413, message)
       if (error instanceof ProjectError && typeof error.status === 'number') {
         const expected = error.detail && typeof error.detail.expected === 'number' ? error.detail.expected : undefined
-        return fail(res, error.status, error.message, expected === undefined ? undefined : { conflict: { revision: expected } })
+        return fail(res, error.status, error.message, {
+          code: error.code,
+          ...(error.detail !== undefined ? { detail: error.detail } : {}),
+          ...(expected !== undefined ? { conflict: { revision: expected } } : {}),
+        })
       }
       if (typeof error === 'object' && error !== null && typeof error.status === 'number' && error.status >= 400 && error.status < 600) {
         return fail(res, error.status, message)

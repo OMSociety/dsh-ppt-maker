@@ -33,7 +33,9 @@ describe('parseProject（PPTD）', () => {
     for (const title of ['独立名称', '', null, 123]) {
       const r = parseProject(JSON.stringify({ schema: 2, profile, title, size: [960, 540], pages: [] }), [])
       expect(r.issues).toContainEqual(expect.objectContaining({
-        code: 'SchemaError', level: 'blocker', path: 'deck.pptd#title'
+        code: 'SchemaError', level: 'blocker', path: 'deck.pptd#title',
+        message: expect.stringContaining('仅移除 deck.pptd 顶层 title'),
+        detail: { field: 'title', suggestion: expect.stringContaining('保留页面正文和图表标题') }
       }))
     }
   })

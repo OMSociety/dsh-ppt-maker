@@ -302,6 +302,24 @@ describe('host 路由', () => {
     expect(manifest.revision).toBe(0)
   })
 
+  it('历史格式错误通过 HTTP 返回定位与处理建议，当前工程保持原样', async () => {
+    await startServer()
+    const { key, dir } = await seedProject()
+    await editProject(cwd, { dir, baseRevision: 0, ops: [{ op: 'add_page' }] })
+    const snapshot = path.join(cwd, dir, '.history/r0000/deck.pptd')
+    await writeFile(snapshot, `${await readFile(snapshot, 'utf8')}title: invalid\n`)
+    const manifest = await readFile(path.join(cwd, dir, 'manifest.json'), 'utf8')
+    const result = await apiJson(`${API_PREFIX}/undo`, { method: 'POST', body: { sessionId: SESSION, key, baseRevision: 1 } })
+    expect(result.status).toBe(409)
+    expect(result.json!.code).toBe('ValidationBlockers')
+    expect(result.json!.detail).toEqual(expect.arrayContaining([
+      expect.objectContaining({ path: '.history/r0000/deck.pptd#title' }),
+    ]))
+    expect(JSON.stringify(result.json)).toContain('仅移除')
+    expect(JSON.stringify(result.json)).toContain('保留页面正文和图表标题')
+    expect(await readFile(path.join(cwd, dir, 'manifest.json'), 'utf8')).toBe(manifest)
+  })
+
   it('写方法没 content-type: application/json → 415', async () => {
     await startServer()
     await seedProject()

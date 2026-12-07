@@ -63,8 +63,17 @@ export async function writeReverseProject(
   mapped: ReverseMapResult,
   options: WriteProjectOptions
 ): Promise<ReverseWriteResult> {
-  if (Object.hasOwn(options, 'title') || Object.hasOwn(mapped.deck, 'title')) {
-    throw new ProjectError('InvalidArgument', '工程名由工程目录 basename 唯一确定', { status: 400 })
+  if (Object.hasOwn(options, 'title')) {
+    throw new ProjectError('InvalidArgument', '无法写入导入工程：请移除 title 参数；工程名使用 dir 的末级目录名', {
+      status: 400,
+      detail: { field: 'title', suggestion: '移除 title 参数后重试；如需指定工程名，请设置 dir 的末级目录名。' }
+    })
+  }
+  if (Object.hasOwn(mapped.deck, 'title')) {
+    throw new ProjectError('InvalidArgument', '无法写入导入工程：请仅移除 mapped.deck.title（deck.pptd 顶层 title）；保留页面正文和图表标题', {
+      status: 400,
+      detail: { field: 'mapped.deck.title', suggestion: '仅移除 mapped.deck 的顶层 title 字段后重试；工程名使用 dir 的末级目录名，保留页面正文和图表标题。' }
+    })
   }
   const absDir = resolveProjectDir(options.cwd, options.dir)
 

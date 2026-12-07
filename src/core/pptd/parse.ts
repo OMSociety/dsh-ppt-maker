@@ -162,7 +162,7 @@ function stringifyDocument(value: unknown): string {
 
 export function stringifyDeck(deck: Presentation): string {
   if (Object.hasOwn(deck, 'title')) {
-    throw new TypeError('deck.title 字段无效：工程名由工程目录 basename 唯一确定')
+    throw new TypeError('无法序列化 deck.title：请仅移除 deck.pptd 顶层 title 字段；工程名使用工程目录的末级目录名，保留页面正文和图表标题')
   }
   return stringifyDocument(deck)
 }
@@ -209,7 +209,12 @@ export function validateDeckShape(deck: Record<string, unknown>, path: string): 
   }
 
   if (Object.hasOwn(deck, 'title')) {
-    issues.push(blocker(ERROR_CODES.SchemaError, '工程名由工程目录 basename 唯一确定', `${path}#title`))
+    issues.push(blocker(
+      ERROR_CODES.SchemaError,
+      '请仅移除 deck.pptd 顶层 title 字段；工程名使用工程目录的末级目录名，保留页面正文和图表标题',
+      `${path}#title`,
+      { field: 'title', suggestion: '仅移除该文件顶层 title 字段后重试；保留页面正文和图表标题，工程名使用工程目录的末级目录名。' }
+    ))
   }
 
   if (deck.customFonts !== undefined) {

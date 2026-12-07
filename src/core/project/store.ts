@@ -319,7 +319,10 @@ export const DEFAULT_SIZE: [number, number] = [960, 540]
 
 export async function createProject(cwd: string, options: CreateProjectOptions): Promise<{ manifest: Manifest; dir: string }> {
   if (Object.hasOwn(options, 'title')) {
-    throw new ProjectError('InvalidArgument', '工程名由工程目录 basename 唯一确定', { status: 400 })
+    throw new ProjectError('InvalidArgument', '无法创建工程：请移除 title 参数；工程名使用 dir 的末级目录名', {
+      status: 400,
+      detail: { field: 'title', suggestion: '移除 title 参数后重试；如需指定工程名，请设置 dir 的末级目录名。' }
+    })
   }
   const abs = resolveProjectDir(cwd, options.dir)
   return withProjectLock(abs, async () => {
@@ -767,7 +770,7 @@ function assertBaseRevision(base: number | undefined, current: number): void {
  * 游标移动的唯一实现：读 manifest、比对 baseRevision、计算目标与物化快照
  * 全部在同一把工程锁内完成，并发写入不会在「读到 revision」与「移动游标」之间落地。
  */
-async function moveCursor(cwd: string, dir: string, plan: CursorPlan, options: CursorMoveOptions): Promise<UndoRedoResult> {
+async function moveCursor(cwd: string, dir: string, plan: CursorPlan, options: CursorMoveOptions, operation?: 'restore'): Promise<UndoRedoResult> {
   const abs = resolveProjectDir(cwd, dir)
   return withProjectLock(abs, async () => {
     const loaded = await loadProject(cwd, dir)
@@ -796,12 +799,18 @@ async function moveCursor(cwd: string, dir: string, plan: CursorPlan, options: C
       })
     }
 
-    const snapshotDeck = parseDeckText(state.deck)
-    const nameIssues = snapshotDeck.issues.filter((issue) => issue.path === `${DECK_FILE}#title`)
+    const snapshotPath = `.history/${revisionLabel(target)}/${DECK_FILE}`
+    const snapshotDeck = parseDeckText(state.deck, snapshotPath)
+    const nameIssues = snapshotDeck.issues.filter((issue) => issue.path === `${snapshotPath}#title`)
     if (nameIssues.length > 0) {
-      throw new ProjectError('ValidationBlockers', '工程名由工程目录 basename 唯一确定；目标快照含无效 deck.title 字段', {
+      const action = operation ?? label
+      const suggestion = '仅移除目标快照中该顶层 title 字段后重试，或选择其他有效版本；保留页面正文和图表标题。'
+      throw new ProjectError('ValidationBlockers', `无法执行 ${action} 到 revision ${target}：${path.join(abs, snapshotPath)}#title 含无效顶层 title；${suggestion}当前工程未改变。`, {
         status: 409,
-        detail: nameIssues
+        detail: nameIssues.map((issue) => ({
+          ...issue,
+          detail: { ...issue.detail, targetRevision: target, operation: action, suggestion }
+        }))
       })
     }
 
@@ -931,6 +940,7 @@ export async function restoreProject(
       targetRevision === current
         ? { noop: '目标版本就是当前版本，无需恢复' }
         : { target: targetRevision, label: targetRevision < current ? 'undo' : 'redo' },
-    options
+    options,
+    'restore'
   )
 }

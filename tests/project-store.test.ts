@@ -10,6 +10,7 @@ import {
   ProjectError,
   redoProject,
   resolveProjectDir,
+  restoreProject,
   undoProject
 } from '../src/core/project/store.js'
 import { DEFAULT_HISTORY_LIMIT, DEFAULT_MERGE_WINDOW_MS, setHistoryPolicy } from '../src/core/project/history.js'
@@ -51,7 +52,11 @@ describe('project store（工程层）', () => {
 
   it.each(['独立名称', '', null, undefined])('创建参数含 title=%s：写盘前拒绝', async (title) => {
     const options = { dir: 'proj', title }
-    await expect(createProject(cwd, options)).rejects.toMatchObject({ code: 'InvalidArgument', status: 400 })
+    await expect(createProject(cwd, options)).rejects.toMatchObject({
+      code: 'InvalidArgument', status: 400,
+      message: expect.stringContaining('移除 title 参数'),
+      detail: { field: 'title', suggestion: expect.stringContaining('dir 的末级目录名') }
+    })
     expect(await exists('proj')).toBe(false)
   })
 
@@ -64,23 +69,51 @@ describe('project store（工程层）', () => {
     const loaded = await loadProject(cwd, 'proj')
     expect(loaded.issues).toContainEqual(expect.objectContaining({ code: 'SchemaError', path: 'deck.pptd#title', level: 'blocker' }))
     await expect(editProject(cwd, { dir: 'proj', baseRevision: 0, ops: [{ op: 'add_page' }] }))
-      .rejects.toMatchObject({ code: 'ValidationBlockers', status: 409 })
+      .rejects.toMatchObject({
+        code: 'ValidationBlockers', status: 409,
+        message: expect.stringContaining('deck.pptd#title'),
+        detail: expect.arrayContaining([expect.objectContaining({
+          path: 'deck.pptd#title',
+          message: expect.stringContaining('仅移除 deck.pptd 顶层 title'),
+          detail: { field: 'title', suggestion: expect.stringContaining('保留页面正文和图表标题') }
+        })])
+      })
     expect(await readFile(deckPath, 'utf8')).toBe(deckText)
     expect(await readFile(path.join(cwd, 'proj/manifest.json'), 'utf8')).toBe(manifestText)
   })
 
-  it('历史快照含 deck.title：拒绝物化并保持快照与现工程原字节', async () => {
+  it.each(['undo', 'redo', 'restore'] as const)('%s：目标快照的 title 错误可定位，快照与当前工程保持原字节', async (operation) => {
+    setHistoryPolicy({ mergeWindowMs: 0 })
     await createProject(cwd, { dir: 'proj' })
     await editProject(cwd, { dir: 'proj', baseRevision: 0, ops: [{ op: 'add_page' }] })
-    const snapshotPath = path.join(cwd, 'proj/.history/r0000/deck.pptd')
+    await editProject(cwd, { dir: 'proj', baseRevision: 1, ops: [{ op: 'add_page' }] })
+    if (operation === 'redo') await undoProject(cwd, 'proj')
+    const target = operation === 'redo' ? 2 : operation === 'undo' ? 0 : 1
+    const snapshotRef = `.history/r000${target}/deck.pptd`
+    const snapshotPath = path.join(cwd, 'proj', snapshotRef)
     const snapshotText = `${await readFile(snapshotPath, 'utf8')}title: 独立名称\n`
     await writeFile(snapshotPath, snapshotText)
     const deckPath = path.join(cwd, 'proj/deck.pptd')
     const deckText = await readFile(deckPath, 'utf8')
     const manifestText = await readFile(path.join(cwd, 'proj/manifest.json'), 'utf8')
-    await expect(undoProject(cwd, 'proj')).rejects.toMatchObject({ code: 'ValidationBlockers', status: 409 })
+    const pageText = await readFile(path.join(cwd, 'proj/pages/01.page'), 'utf8')
+    const attempt = operation === 'undo' ? undoProject(cwd, 'proj', 2)
+      : operation === 'redo' ? redoProject(cwd, 'proj') : restoreProject(cwd, 'proj', target)
+    await expect(attempt).rejects.toMatchObject({
+      code: 'ValidationBlockers', status: 409,
+      message: expect.stringContaining(`无法执行 ${operation} 到 revision ${target}：${snapshotPath}#title`),
+      detail: [expect.objectContaining({
+        path: `${snapshotRef}#title`,
+        detail: {
+          field: 'title', targetRevision: target, operation,
+          suggestion: expect.stringContaining('仅移除目标快照中该顶层 title 字段后重试，或选择其他有效版本')
+        }
+      })]
+    })
+    await expect(attempt).rejects.toThrow('当前工程未改变')
     expect(await readFile(snapshotPath, 'utf8')).toBe(snapshotText)
     expect(await readFile(deckPath, 'utf8')).toBe(deckText)
+    expect(await readFile(path.join(cwd, 'proj/pages/01.page'), 'utf8')).toBe(pageText)
     expect(await readFile(path.join(cwd, 'proj/manifest.json'), 'utf8')).toBe(manifestText)
   })
 

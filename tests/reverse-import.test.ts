@@ -51,7 +51,11 @@ afterEach(async () => {
 describe('reverse engine（PPTX → PPTD 逆向）', () => {
   it.each(['独立名称', '', null, undefined])('导入参数含 title=%s：读取源文件前拒绝', async (title) => {
     const options = { cwd, source: 'missing.pptx', targetDir: 'proj', title }
-    await expect(reverseImport(options)).rejects.toMatchObject({ code: 'InvalidArgument', status: 400 })
+    await expect(reverseImport(options)).rejects.toMatchObject({
+      code: 'InvalidArgument', status: 400,
+      message: expect.stringContaining('移除 title 参数'),
+      detail: { field: 'title', suggestion: expect.stringContaining('targetDir 的末级目录名') }
+    })
   })
 
   it('round-trip：fixture pptx 反向导入后字段完整', async () => {

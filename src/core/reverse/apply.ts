@@ -57,7 +57,10 @@ async function sourceBytes(cwd: string, source: Uint8Array | string): Promise<{ 
 
 export async function reverseImport(options: ImportOptions): Promise<ReverseWriteResult> {
   if (Object.hasOwn(options, 'title')) {
-    throw new ProjectError('InvalidArgument', '工程名由工程目录 basename 唯一确定', { status: 400 })
+    throw new ProjectError('InvalidArgument', '无法导入：请移除 title 参数；工程名使用 targetDir 的末级目录名', {
+      status: 400,
+      detail: { field: 'title', suggestion: '移除 title 参数后重试；如需指定工程名，请设置 targetDir 的末级目录名。' }
+    })
   }
   const { bytes, path: sourceAbs } = await sourceBytes(options.cwd, options.source)
   const sha1 = createHash('sha1').update(bytes).digest('hex')

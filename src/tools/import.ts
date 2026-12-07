@@ -79,7 +79,10 @@ export function registerImportTool(ctx: PluginToolCtx): (() => void) | undefined
     execute: async (args, exec) => {
       try {
         if (Object.hasOwn(args, 'title')) {
-          throw new ProjectError('InvalidArgument', '工程名由工程目录 basename 唯一确定', { status: 400 })
+          throw new ProjectError('InvalidArgument', '无法导入：请移除 title 参数；工程名使用 targetDir 的末级目录名', {
+            status: 400,
+            detail: { field: 'title', suggestion: '移除 title 参数后重试；如需指定工程名，请设置 targetDir 的末级目录名（省略 targetDir 时取源文件名去扩展名）。' }
+          })
         }
         const cwd = resolveSessionCwd(exec, ctx.sessions)
         const source = typeof args.source === 'string' ? args.source : ''
