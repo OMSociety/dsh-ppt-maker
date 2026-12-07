@@ -1,4 +1,4 @@
-/** 横向原生图表的 LibreOffice / PDF 真实渲染对照。 */
+/** 原生横向与柱线组合图表的 LibreOffice / PDF 真实渲染对照。 */
 import { copyFile, mkdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -67,10 +67,18 @@ const pages: Page[] = [
   { elements: [chart('single-horizontal', oneSeries, [['创作', 8, null, null], ['质量', 3, null, null], ['交付', 2, null, null]], { yAxis: { type: 'category' } })] },
   { elements: [chart('stacked-null-full', demoSeries, nullRows, demoOptions)] },
   { elements: [chart('stacked-zero-full', demoSeries, [['创作', 8, 0, 0], ['质量', 0, 3, 0], ['交付', 0, 0, 2]], demoOptions)] },
+  { elements: [chart('column-line', [
+    { type: 'bar', name: 'distance', encode: { x: '环节', y: '创作' }, fill: '#32645d' },
+    { type: 'line', name: 'total', encode: { x: '环节', y: '质量' }, lineColor: '#dc6844', width: 3 },
+  ], [['A', 4, 4, null], ['B', 6, 10, null], ['C', 5, 15, null]], {
+    legend: false,
+    xAxis: { type: 'category', label: false, axisLine: false, gridLine: false },
+    yAxis: { min: 0, max: 16, label: false, axisLine: false, gridLine: false },
+  })] },
 ]
 
-describe('office-kit 横向图表真实渲染', () => {
-  it('单系列、堆叠空值与零值经 LibreOffice / PDF 渲染：条数、方向、颜色与长度比正确', async () => {
+describe('office-kit 图表真实渲染', () => {
+  it('横向单系列、堆叠及柱线组合经 LibreOffice / PDF 渲染：方向、颜色、长度比与折线形态正确', async () => {
     const engine = createOfficeKitEngine()
     const deck: Presentation = {
       profile: 'generate',
@@ -88,7 +96,7 @@ describe('office-kit 横向图表真实渲染', () => {
     expect(built.warnings).toEqual([])
     const rendered = await renderPptxImages(await engine.saveDeck(built.native), { dpi: 96 })
     try {
-      expect(rendered.result.images).toHaveLength(3)
+      expect(rendered.result.images).toHaveLength(4)
       const output = process.env.PPT_CHART_RENDER_OUT
       if (output) await mkdir(output, { recursive: true })
       const decoded: RgbaImage[] = []
@@ -130,6 +138,14 @@ describe('office-kit 横向图表真实渲染', () => {
         expect(Math.abs(left[0] - left[1])).toBeLessThan(4)
         expect(Math.abs(left[1] - left[2])).toBeLessThan(4)
       }
+      const combo = decoded[3]
+      const bars = colorBox(combo, '#32645d')
+      const line = colorBox(combo, '#dc6844')
+      expect(bars.count, '组合图的绿色柱体').toBeGreaterThan(10_000)
+      expect(line.count, '组合图的橙色折线').toBeGreaterThan(500)
+      expect(line.maxX - line.minX).toBeGreaterThan(300)
+      expect(line.maxY - line.minY).toBeGreaterThan(150)
+      expect(line.count / ((line.maxX - line.minX + 1) * (line.maxY - line.minY + 1)), '线条不应是实心柱').toBeLessThan(0.08)
       if (output) console.info(`chart render cases: ${output}`)
     } finally {
       await rendered.cleanup()

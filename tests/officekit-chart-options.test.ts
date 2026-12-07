@@ -1,5 +1,6 @@
 /** 原生图表方向、堆叠、标签与坐标轴配置的真实 PPTX 往返回归。 */
 import { describe, expect, it } from 'vitest'
+import { strFromU8, unzipSync } from 'fflate'
 import { getSlideCharts, getSlides, loadPresentation } from '@office-kit/pptx'
 import { createOfficeKitEngine } from '../src/core/engine/officekit.js'
 import type { BuildContext } from '../src/core/engine/types.js'
@@ -23,12 +24,16 @@ function deck(): Presentation {
   }
 }
 
-async function readOnlyChart(element: ElementBase) {
+async function saveChart(element: ElementBase) {
   const engine = createOfficeKitEngine()
   const page: Page = { elements: [element] }
   const built = await engine.buildDeck({ deck: deck(), pages: [page] }, ctx())
   expect(built.warnings).toEqual([])
-  const back = await loadPresentation(await engine.saveDeck(built.native))
+  return engine.saveDeck(built.native)
+}
+
+async function readOnlyChart(element: ElementBase) {
+  const back = await loadPresentation(await saveChart(element))
   const charts = getSlideCharts(getSlides(back)[0])
   expect(charts).toHaveLength(1)
   const spec = charts[0].spec
@@ -37,6 +42,41 @@ async function readOnlyChart(element: ElementBase) {
 }
 
 describe('office-kit 图表契约选项', () => {
+  it.each([
+    ['bar', 'line'], ['line', 'bar'], ['area', 'line', 'bar'],
+    ['bar', 'bar'], ['line', 'line'], ['area', 'area'],
+  ].map((types) => ({ types, label: types.join('+') })))('逐系列类型与色线宽写入 OOXML：$label', async ({ types }) => {
+    const bytes = await saveChart({
+      elementId: 'category-series', elementType: 'chart', bounds: [80, 100, 720, 300],
+      data: { cols: ['stage', 'distance', 'total'], rows: [['A', 4, 4], ['B', 6, 10], ['C', 5, 15]] },
+      series: types.map((type, index) => ({
+        type, name: `series-${index}`, encode: { x: 'stage', y: type === 'bar' ? 'distance' : 'total' },
+        ...(type === 'bar' ? { fill: '#32645d' } : { lineColor: '$primary', width: 3 }),
+        ...(type === 'area' ? { areaColor: '#f2b705' } : {}),
+      })),
+    })
+    const zip = unzipSync(bytes)
+    const xml = strFromU8(zip['ppt/charts/chart1.xml'])
+    for (const type of ['bar', 'line', 'area']) {
+      const groups = [...xml.matchAll(new RegExp(`<c:${type}Chart\\b[^>]*>([\\s\\S]*?)</c:${type}Chart>`, 'g'))]
+      const expected = types.filter((item) => item === type).length
+      expect(groups, `${type} plot group`).toHaveLength(expected ? 1 : 0)
+      if (!expected) continue
+      const entries = [...groups[0][1].matchAll(/<c:ser>([\s\S]*?)<\/c:ser>/g)]
+      expect(entries).toHaveLength(expected)
+      const indices = types.flatMap((item, index) => item === type ? [index] : [])
+      entries.forEach(([_, entry], index) => {
+        expect(entry).toContain(`series-${indices[index]}`)
+        if (type === 'bar') expect(entry).toContain('<a:srgbClr val="32645D"')
+        else {
+          expect(entry).toMatch(/<a:ln w="28575">[\s\S]*?<a:srgbClr val="2456C4"/)
+          if (type === 'area') expect(entry).toContain('<a:srgbClr val="F2B705"')
+        }
+      })
+    }
+    if (types.includes('bar')) expect(xml).toContain('<c:barDir val="col"')
+  })
+
   it('横向堆叠 bar 保留空值并映射标签、图例、双轴与柱宽', async () => {
     const spec = await readOnlyChart({
       elementId: 'funnel-bars',

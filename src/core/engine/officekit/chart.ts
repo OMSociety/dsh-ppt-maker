@@ -305,7 +305,18 @@ function chartSpecOf(
       const fill = resolver.color(paintRaw)
       if (fill !== undefined) out.color = String(fill)
     }
-    if (firstType === 'line' || firstType === 'area') out.chartKind = firstType
+    if (s.type === 'bar') out.chartKind = horizontal ? 'bar' : 'column'
+    if (s.type === 'line' || s.type === 'area') {
+      out.chartKind = s.type
+      const line = chartColorOf(s.lineColor, resolver)
+      if (line) {
+        out.lineColor = line
+        if (s.type === 'line') out.color = line
+      }
+      if (typeof s.width === 'number' && Number.isFinite(s.width) && s.width > 0) {
+        out.lineWidthEmu = Math.round(s.width * 9525)
+      }
+    }
     if (s.dataLabels !== undefined) {
       const dataLabels = chartDataLabelsOf(element.dataLabels, s.dataLabels, resolver)
       if (dataLabels) out.dataLabels = dataLabels
