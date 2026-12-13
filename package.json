@@ -57,7 +57,8 @@
     "THIRD_PARTY_NOTICES.md"
   ],
   "peerDependencies": {
-    "@deepseek-ai/dsh-native-command": "*"
+    "@deepseek-ai/dsh-native-command": "*",
+    "@deepseek-ai/dsh-tools": "*"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-native-command": {
@@ -76,11 +77,13 @@
     "yaml": "^2.8.1"
   },
   "devDependencies": {
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.1",
     "@types/node": "^26.6.11",
-    "@types/react": "^18.3.31",
+    "@types/react": "~19.3",
+    "@types/react-dom": "~19.3",
     "happy-dom": "^21.0.4",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"

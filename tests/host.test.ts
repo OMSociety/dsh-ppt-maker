@@ -1,6 +1,6 @@
 /**
  * 宿主路由测试：
- *  - requestRejection 401/403 在会话解析与请求体读取前短路，通过后正常处理
+ *  - 缺少 owner Peer 时在会话解析与请求体读取前返回 403
  *  - sameOrigin 各分支（cross-site / 非环路 Host / Origin:null / Origin 不匹配 / 环路好）
  *  - 413 请求体超限（MAX_BODY 8MB 流式）
  *  - 415 写方法未带 application/json
@@ -94,7 +94,6 @@ async function startServer(deps: Partial<ApiDeps> = {}) {
   await stopServer()
   const handler = createApiHandler({
     resolveCwd: deps.resolveCwd ?? (() => cwd),
-    requestRejection: deps.requestRejection ?? (() => undefined),
     core,
     log: (m: string) => console.error('[route]', m),
     ...deps,
@@ -104,7 +103,7 @@ async function startServer(deps: Partial<ApiDeps> = {}) {
     if (!String(req.url || '').startsWith(API_PREFIX)) {
       res.writeHead(404); res.end('nope'); return
     }
-    void handler(req, res)
+    void handler(req, res, { principal: { kind: 'owner' } })
   })
   await new Promise<void>((resolve) => server!.listen(0, '127.0.0.1', () => resolve()))
   const addr = server!.address()
@@ -195,41 +194,26 @@ describe('sameOrigin', () => {
 // ── HTTP 层 ───────────────────────────────────────────────────────
 
 describe('host 路由', () => {
-  it.each([401, 403] as const)('统一访问检查返回 %i 时在解析与读请求体前结束', async (code) => {
+  it.each([undefined, {}, { principal: {} }, { principal: { kind: 'guest' } }])('非 owner 请求 %j 在解析与读请求体前结束', async (peer) => {
     const resolveCwd = vi.fn(() => {
       throw new Error('认证拒绝时不得解析会话工作目录')
     })
-    const handler = createApiHandler({
-      resolveCwd,
-      requestRejection: (req: { headers: Record<string, string> }) =>
-        req.headers['x-test-rejection'] === 'yes' ? code : undefined,
-      core,
-    })
+    const handler = createApiHandler({ resolveCwd, core })
     const req = {
       method: 'POST',
       url: `${API_PREFIX}/edit`,
-      headers: { host: '127.0.0.1:3080', 'x-test-rejection': 'yes' },
+      headers: { host: '127.0.0.1:3080', 'content-type': 'application/json' },
       on: vi.fn(() => {
         throw new Error('认证拒绝时不得订阅请求体')
       }),
     }
     const res = { statusCode: 200, end: vi.fn(), writeHead: vi.fn() }
-    await handler(req as never, res as never)
+    await handler(req as never, res as never, peer)
 
-    expect(res.statusCode).toBe(code)
+    expect(res.writeHead).toHaveBeenCalledWith(403, expect.objectContaining({ 'cache-control': 'no-store' }))
     expect(res.end).toHaveBeenCalledOnce()
-    expect(res.writeHead).not.toHaveBeenCalled()
     expect(resolveCwd).not.toHaveBeenCalled()
     expect(req.on).not.toHaveBeenCalled()
-  })
-
-  it('统一访问检查通过时正常处理 GET /state', async () => {
-    const requestRejection = vi.fn(() => undefined)
-    await startServer({ requestRejection })
-    const r = await apiJson(`${API_PREFIX}/state?sessionId=${SESSION}`)
-    expect(r.status).toBe(200)
-    expect(r.json!.ok).toBe(true)
-    expect(requestRejection).toHaveBeenCalledOnce()
   })
 
   it('跨站请求被 403 拦下', async () => {
@@ -914,14 +898,14 @@ describe('host 路由', () => {
 })
 
 describe('自动成品预览路由', () => {
-  it.each([401, 403] as const)('认证拒绝 %i 时不解析会话、不读请求体、不渲染', async (code) => {
+  it('无 Peer 时不解析会话、不读请求体、不渲染', async () => {
     const resolveCwd = vi.fn(() => { throw new Error('must not resolve') })
     const renderPreview = vi.fn()
-    const handler = createApiHandler({ resolveCwd, requestRejection: () => code, core: { ...core, renderPreview } })
+    const handler = createApiHandler({ resolveCwd, core: { ...core, renderPreview } })
     const req = { method: 'POST', url: `${API_PREFIX}/render`, headers: { host: '127.0.0.1' }, on: vi.fn() }
     const res = { statusCode: 200, end: vi.fn(), writeHead: vi.fn() }
     await handler(req as never, res as never)
-    expect(res.statusCode).toBe(code)
+    expect(res.writeHead).toHaveBeenCalledWith(403, expect.anything())
     expect(resolveCwd).not.toHaveBeenCalled()
     expect(req.on).not.toHaveBeenCalled()
     expect(renderPreview).not.toHaveBeenCalled()

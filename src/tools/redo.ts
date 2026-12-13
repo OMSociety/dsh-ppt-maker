@@ -38,7 +38,7 @@ export function registerRedoTool(ctx: PluginToolCtx): (() => void) | undefined {
         })
         return { ok: true, ...await presentProject(ctx, exec, cwd, args.dir as string, { focus: false }), revision: result.revision, redoneOps: result.undoneOps, warnings: result.warnings }
       } catch (err) {
-        return toolError(err)
+        throw toolError(err)
       }
     }
   })

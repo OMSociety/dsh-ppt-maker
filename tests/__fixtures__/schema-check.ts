@@ -3,10 +3,49 @@
  *
  * 覆盖宿主 output.schema 允许的关键词子集：type / properties / required / items /
  * enum / const / oneOf / additionalProperties。返回违规路径列表，空数组即通过。
- * 失败信封（ok:false）只校验 ok 与 error 两个字段：成功字段在失败时缺席是契约内行为。
  */
 
+import { NativeToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
+import { EventEmitter } from 'node:events'
+import type { ToolDef } from '../../src/tools/shared.js'
+
 type Json = Record<string, unknown>
+
+/** 用 RC.1 原生根校验插件定义，按调用 Agent 查询，而不是读取无作用域的目录。 */
+export function toolHost(cwd: string, id = 's-e2e') {
+  const tools = new NativeToolRegistry()
+  const agent = { session: { id, requestHeader: () => undefined } }
+  const events = new EventEmitter()
+  const skills: unknown[] = []
+  const cleanups: Array<() => void> = []
+  const ctx = {
+    tools,
+    agents: { get: (key: string) => key === id ? agent : undefined, list: () => [agent] },
+    sessions: { get: (key: string) => key === id ? { header: { cwd } } : undefined },
+    skills: { register: (def: unknown) => { skills.push(def); return () => skills.splice(skills.indexOf(def), 1) } },
+    on(event: string, handler: (...args: never[]) => void) {
+      const listener = handler as (...args: unknown[]) => void
+      events.on(event, listener)
+      return () => { events.off(event, listener) }
+    },
+    effect(fn: () => void | (() => void)) {
+      const off = fn()
+      if (off) cleanups.push(off)
+    }
+  }
+  const reveal = () => events.emit('tools/result', { agent, name: 'skill', arguments: { name: 'ppt-maker' } }, { isError: false })
+  const get = (name: string) => tools.get(name, agent) as ToolDef | undefined
+  async function call(name: string, args: Json): Promise<Json & { ok: boolean }> {
+    const tool = get(name)
+    if (!tool) throw new Error(`Agent 无法调用 ${name}`)
+    const value = await tool.execute(args, { agent })
+    const issues = schemaViolations(value, tool.output.schema)
+    if (issues.length) throw new Error(`${name}: ${issues.join('; ')}`)
+    return value as Json & { ok: boolean }
+  }
+  const dispose = () => { for (const off of cleanups.splice(0).reverse()) off() }
+  return { ctx, agent, events, skills, reveal, get, call, dispose }
+}
 
 function typeOf(value: unknown): string {
   if (value === null) return 'null'
@@ -54,22 +93,6 @@ export function schemaViolations(value: unknown, schema: unknown, at = '$'): str
     value.forEach((item, i) => out.push(...schemaViolations(item, s.items, `${at}[${i}]`)))
   }
   return out
-}
-
-/** 工具结果的校验入口：成功信封全量校验；失败信封只看 ok/error。 */
-export function resultViolations(result: unknown, schema: unknown): string[] {
-  if (typeof result === 'object' && result !== null && (result as Json).ok === false) {
-    const r = result as Json
-    const error = r.error as Json | undefined
-    const out: string[] = []
-    if (typeof error !== 'object' || error === null) out.push('$.error: 失败信封缺 error 对象')
-    else {
-      if (typeof error.code !== 'string') out.push('$.error.code: 必须是字符串')
-      if (typeof error.message !== 'string') out.push('$.error.message: 必须是字符串')
-    }
-    return out
-  }
-  return schemaViolations(result, schema)
 }
 
 /**

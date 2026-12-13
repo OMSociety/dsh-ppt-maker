@@ -97,7 +97,7 @@ export function registerExportTool(ctx: PluginToolCtx): (() => void) | undefined
           check: rel.check
         }
       } catch (err) {
-        return toolError(err)
+        throw toolError(err)
       }
     }
   })

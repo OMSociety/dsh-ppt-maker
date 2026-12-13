@@ -1,7 +1,7 @@
 # AGENTS.md — dsh-ppt-maker Agent 宪法
 
 适用范围：本仓库全部目录。这是接手开发的第一入口；对外说明见 [README.md](README.md)。
-最后更新：2026-12-07
+最后更新：2026-12-13
 
 ## 项目概览
 
@@ -15,7 +15,7 @@ DSH（DeepSeek Harness）插件 + 随包技能，做 PPT 的生成、编辑、�
 | 测试 | Vitest，`tests/**/*.test.ts`，全局超时 20s（[vitest.config.ts](vitest.config.ts)） |
 | 包管理 | npm，锁文件 `package-lock.json`；根目录的 `pnpm-lock.yaml` / `pnpm-workspace.yaml` 未入库，勿提交 |
 | 引擎 | `@office-kit/pptx`、`@deepseek-ai/libreoffice-kit` 的固定版本以 [package.json](package.json) 的 `dependencies` 为准 |
-| 宿主契约 | 面板与工具依赖的宿主包由 DSH 运行时提供：peer 只列运行期 import 的宿主包名（`@deepseek-ai/dsh-native-command`，区间 `*`，标 `optional`）；`engines.dsh` 写 `"*"`，即接受任意宿主版本，宿主能力差异由运行期探测与降级处理，不设版本闸 |
+| 宿主契约 | 实现和测试以 DSH `0.3.0-rc.1` 为准。`engines.dsh` 保持 `"*"`，不设安装版本闸，不代表兼容任意宿主。`@deepseek-ai/dsh-tools` 为必需 peer，`@deepseek-ai/dsh-native-command` 为可选 peer，区间均为 `*`；React 和 React DOM 仅作开发依赖，由宿主提供客户端运行时 |
 
 文档索引（按读序）：
 
@@ -60,9 +60,10 @@ Windows PowerShell 里先设环境变量，再跑第二句：`$env:NODE_OPTIONS=
 宿主路由    plugin/host/*.mjs （纯 JS，被 src/index.ts 动态 import；不 import lib/）
 ```
 
-- `src/index.ts` 的 `apply()` 做三件事：注册技能、懒展开注册 12 个工具、起 webServer 前缀路由。
+- `src/index.ts` 的 `apply()` 做三件事：注册技能、挂载按 Agent 控制可见性的 12 个工具、起 webServer 前缀路由。
 - 工具链：`src/tools/*.ts`（raw JSON-Schema 注册）→ `src/core/project/store.ts`（PPTD 工程读写）→ `src/core/engine/officekit.ts`（引擎实现）→ 产物。
-- 工作台链：浏览器每 3s 轮询 `/ppt-maker/api/*` → `plugin/host/routes.mjs` → 经 `deps.core` 注入的同一批 `src/core` 函数（路由侧不 import `lib/`）。每个请求先过宿主准入：`ctx.connection.requestRejection` 存在（宿主 <= 0.2.2-rc.5，WebServer 不传 Peer）时调用它，不存在（>= 0.2.3-alpha.1）时要求 handler 第三参 Peer 的 `principal.kind` 为 `owner`，否则 403；通过后再执行 `sameOrigin` 纵深校验与业务处理。
+- 宿主注入 `tools`、`agents`、`sessions`、`skills`、`webServer`。`ctx.tools.include()` 挂载 `AgentToolRegistry`；只对成功调用技能的 `exec.agent`（`tools/result` 的 `isError === false`）或收到正式 `skill-invocation` 消息的会话所属 Agent 展开。启动及 `agent/created` 时以该 Agent 的 `session.requestHeader()?.tools` 为准；只有 `run_code` 的 PTC 会话需重新加载技能。测试可见性要传 Agent 对象，无参 `getAll()` 仅用于查看完整注册目录。
+- 工作台链：客户端注入 `slots`，通过 `ctx.inject` 等待 `sidebarRightTabs` 与 `sidebarRight`。面板绑定槽位的 `sessionId`；每 3s 按 `sidebarRight.mounted.getSnapshot()` 轮询前台会话，无挂载时暂停，切换后丢弃先前请求的响应。`/ppt-maker/api/*` → `plugin/host/routes.mjs` → 经 `deps.core` 注入的 `src/core` 函数（路由侧不 import `lib/`）。
 - 引擎接口：`src/core/engine/types.ts` 声明 `DeckEngine`；`officekit.ts` 负责构建与保存调度，`officekit/` 内按 style、text、elements、table、chart、slide 分工。内部模块不得反向导入入口；新增引擎能力先扩接口，再实现适配。
 - 自动成品预览：工作台保存后防抖 600ms，经 `POST /render` 请求当前页；`src/core/auto-preview.ts` 复用裸 PPTX → PDF → PNG 管线。`preview-queue.ts` 随路由生命周期串行调度，同工程只保留最新待办；发布前核对 revision 与内容指纹，取消请求不得发布成品图。客户端请求代数用于拦截同修订内修改及切页产生的迟到响应。
 - 客户端 bundle 只允许 require 平台种子表里的 9 个模块（react 系 + cordis + dsh-client-*），种子表逐字写在 [tests/client-bundle.guard.test.ts](tests/client-bundle.guard.test.ts)。
@@ -96,7 +97,8 @@ Windows PowerShell 里先设环境变量，再跑第二句：`$env:NODE_OPTIONS=
 ## 修改契约
 
 - 改 `src/` 或 `client/` 任何源码：必须 `npm run build`，并把 `lib/index.js`、`lib/client.js` 一起提交。原因：`dsh plugin add` 只安装不构建，产物不跟上用户就拿到旧代码。
-- 改工具的参数或返回：必须给 `output` 补 raw JSON-Schema，且 schema 只能是对象根、`required` 含 `ok`、关键词落在宿主支持的子集内。原因：宿主对 `output.schema` 调 `assertSupportedJsonSchema`（`minLength` 之类越界关键词即注册失败），而逐工具 try/catch 把它吞成一条 warn；`parameters` 位置不设子集限制，两者门槛不同，别互相照抄。判据在 [tests/host-contract.test.ts](tests/host-contract.test.ts)。
+- 改工具的参数或返回：必须给 `output` 补 raw JSON-Schema，且 schema 只能是对象根、`required` 含 `ok`、关键词落在宿主支持的子集内。注册表在整组挂载前校验每个 `output.schema`，任一工具校验失败则整组拒绝挂载。判据在 [tests/host-contract.test.ts](tests/host-contract.test.ts)。
+- RC.1 把工具正常返回视为成功，`output` 只描述 `ok: true` 的结果。执行失败用 `throw toolError(err)`；宿主不渲染失败结果，错误消息必须包含错误码、可用的状态码和诊断。`ppt_check` 完成但发现阻断项仍成功返回 `pass: false`；`ppt_export` 被阻断则抛错。用 [冲突回归](tests/tools-e2e.test.ts) 和 [质检回归](tests/qa-ledger.test.ts) 验证。
 - 加 / 删工具：工具名集合与注册数被 [tests/tools-e2e.test.ts](tests/tools-e2e.test.ts) 和 [tests/host-contract.test.ts](tests/host-contract.test.ts) 硬断言，两处一起改。
 - 改 PPTD 字段或方言：先改 `docs/pptd-spec.md`（契约文档），再改实现；改完跑 `npx vitest run tests/corpus-roundtrip.test.ts tests/reverse-import.test.ts`。
 - 升引擎或 libreoffice-kit 版本：先跑 `npx vitest run tests/corpus-roundtrip.test.ts` 与 `npx vitest run tests/fonts-e2e.test.ts`。`@office-kit/pptx` 是 0.x 单维护者，破坏性变更只由语料对拍兜住。
@@ -106,7 +108,7 @@ Windows PowerShell 里先设环境变量，再跑第二句：`$env:NODE_OPTIONS=
 ## 禁止操作
 
 - 禁止把 `llm` / `attachments` 加进 `src/index.ts` 的 `inject`。原因：Cordis 对「声明注入但服务缺席」会让 `apply()` 无限期挂起且全程静默，实测症状是技能在目录里看得见、12 个工具与 webServer 路由全部消失。二者只能经 `ctx.get()` 调用时懒取，缺席时由 `src/core/review/ai.ts` 自行降级。
-- `connection` 必须保留在 `src/index.ts` 的 `inject`；`requestRejection` 存在时接入 `createApiHandler`，不存在时由 handler 按 Peer 判 owner。原因：所有 `/ppt-maker/api/*` 请求都先由宿主统一认证；拒绝时不得解析会话、读取请求体或进入业务读写。
+- `/ppt-maker/api/*` 注册时必须声明 `auth: 'required'`。宿主认证后，handler 第三参 Peer 的 `principal.kind` 必须是 `owner`，否则返回 403，不得解析会话、读取请求体或进入业务读写；通过后仍须执行 `sameOrigin` 校验。
 - 禁止在 `src/` 里回落 `process.cwd()`。原因：会话 cwd 只能取 `exec.agent.session.id` → `ctx.sessions.get(id).header.cwd`，回落会把工程写进宿主进程目录；取不到就报错。
 - 禁止手改 `lib/index.js`、`lib/client.js`。原因：二者是 tsup / esbuild 产物，且 EOL 由 `.gitattributes` 钉死为 `lf`，重新落盘别转成 CRLF；要改先改 `src/` 或 `client/` 再 `npm run build`。
 - 禁止在 `client/` 里 import `@deepseek-ai/*` 宿主包。原因：浏览器模块表只有 9 项平台种子，多一个依赖整块面板不加载（守卫测试会红）。
@@ -155,7 +157,7 @@ Python 测试须全部通过且无跳过；缺少 SVG→PNG 渲染器会使自�
 | `tests/corpus/*.pptx` | 20 份语料随仓库分发，文件名与用例名一律中性；能倒推到具体会议的字面量（地点、日期、届次）均使用占位 | 新增或替换语料：先补 `scripts/desensitize-corpus.mjs` 的 `RULES` 再跑，跑完用 `--check` 复查为 0 命中，最后跑 `npx vitest run tests/corpus-roundtrip.test.ts` |
 | `tests/host-contract.test.ts` | 硬断言工具名集合、注册数与 `output.schema` 的关键词子集 | 加删工具或改 schema 后必跑 |
 | `src/index.ts` | `core: {...}` 接线漏传函数 → 运行时 `is not a function` | 改后 `npm run build`；`tests/host-bundle.test.ts` 是哨兵 |
-| `src/tools/*.ts` | 缺 `output` schema → 宿主拒收、被吞成 warn，工具静默全灭 | 每个工具都要 output schema；跑 `tests/tools-e2e.test.ts` |
+| `src/tools/*.ts` | 缺 `output` schema → 宿主拒绝注册工具组 | 每个工具都要 output schema；跑 `tests/tools-e2e.test.ts` |
 | `src/lazy-tools.ts` | 工具懒展开只在技能被成功 invoke 后发生，改触发条件会让工具静默不出场 | 跑 `tests/lazy-tools.test.ts`，并在新会话里验证「invoke 技能后工具进场」 |
 | `src/core/fonts/` | TTC 表目录 offset 是文件绝对偏移（勿加 faceOffset）；fontkit 的 fsType 是位域对象（勿 `Number()` 直接比） | 跑 `tests/fonts-embed.test.ts` 与 `tests/fonts-e2e.test.ts` |
 | `src/core/reverse/map.ts` | 逆向保真覆盖富文本、graphicFrame 分类与背景继承，自动化只有合成 fixture | 跑 `tests/reverse-import.test.ts`；真实语料没有逆向回归落点，改动后人工 `ppt_import` 一份 `tests/corpus/` 文件复核 |
@@ -188,5 +190,3 @@ Python 测试须全部通过且无跳过；缺少 SVG→PNG 渲染器会使自�
 ## 待办（有触发条件）
 
 - **字体依赖临时内联**：跟踪 [DSH Discussion #15098](https://github.com/deepseek-ai/deepseek-harness/discussions/15098)。上游发布修复后，在拟支持的宿主版本上验证标准 CLI／市场安装、版本更新、连续重载，以及字体解析、子集化和渲染。全部通过后，移除临时内联与资源定位改写，恢复普通依赖加载，并同步构建规则、测试和第三方声明。仍支持的宿主版本若可复现该故障，则保留此措施。
-
-- **移除旧宿主兼容分支**：DSH 0.2.3 发布 rc 版后，删除 `src/index.ts` 的 `requestRejection` 传参与类型、`plugin/host/routes.mjs` 的 `requestRejection` 分支，以及 `tests/` 中依赖 `requestRejection` 的用例（改传 owner Peer）；CHANGELOG 在 Removed 章节记录。

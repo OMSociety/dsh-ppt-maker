@@ -16,16 +16,18 @@ async function verify() {
   const plugin = await import(entry)
   assert.equal(plugin.name, 'dsh-ppt-maker')
   assert.equal(typeof plugin.apply, 'function')
-  assert.ok(plugin.inject.includes('connection'))
-  const tools = new Map()
+  assert.ok(plugin.inject.includes('webServer'))
+  const { NativeToolRegistry } = await import('@deepseek-ai/dsh-tools/pipeline')
+  const tools = new NativeToolRegistry()
+  const agent = { session: { id: 'reload-test', requestHeader: () => undefined } }
   const events = new Map()
   const disposers = []
   const warnings = []
   plugin.apply({
-    tools: { register(def) { tools.set(def.name, def); return () => tools.delete(def.name) } },
+    tools,
+    agents: { list: () => [agent], get: () => agent },
     sessions: { get: () => ({ header: { cwd: root } }) },
     skills: { register() { return () => {} } },
-    connection: { requestRejection: () => undefined },
     webServer: { register() { return () => {} } },
     logger: { warn: message => warnings.push(message), info() {} },
     on(event, callback) {
@@ -38,10 +40,10 @@ async function verify() {
   })
   try {
     for (const fn of events.get('tools/result') ?? []) {
-      fn({ name: 'skill', arguments: { name: 'ppt-maker' } }, { isError: false })
+      fn({ agent, name: 'skill', arguments: { name: 'ppt-maker' } }, { isError: false })
     }
-    assert.equal(tools.size, 12)
-    const themes = await tools.get('ppt_themes').execute({}, { agent: { session: { id: 'reload-test' } } })
+    assert.equal(tools.getAll(agent).length, 12)
+    const themes = await tools.get('ppt_themes', agent).execute({}, { agent })
     assert.equal(themes.ok, true)
     assert.equal(themes.themes.length, 30)
     // 纯 CJS 的子集化依赖使用自己的 WASM 资源路径。
@@ -51,6 +53,7 @@ async function verify() {
     assert.deepEqual(warnings, [])
   } finally {
     for (const off of disposers.reverse()) off()
+    assert.equal(tools.getAll().length, 0)
   }
 }
 

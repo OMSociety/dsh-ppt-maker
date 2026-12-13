@@ -80,7 +80,7 @@ export function registerRenderTool(ctx: PluginToolCtx): (() => void) | undefined
           ...panel
         }
       } catch (err) {
-        return toolError(err)
+        throw toolError(err)
       }
     }
   })

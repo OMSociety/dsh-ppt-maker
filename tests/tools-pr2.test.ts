@@ -72,19 +72,12 @@ async function makeSeedProject(): Promise<string> {
 }
 
 describe('工程命名工具契约', () => {
-  it.each([registerCreateTool, registerImportTool])('schema 与直接执行均拒绝独立 title', async (register) => {
+  it.each([registerCreateTool, registerImportTool])('schema 拒绝独立 title', (register) => {
     const { tools, lastRef } = toolsStub()
     register({ tools, sessions: sessionsStub(cwd, SESSION_ID) })
     const tool = lastRef.current!
     expect(tool.parameters?.properties).not.toHaveProperty('title')
     expect(tool.parameters?.additionalProperties).toBe(false)
-    for (const title of ['独立名称', '', null, undefined]) {
-      const result = await tool.execute(
-        { dir: 'proj', source: 'missing.pptx', title, open: false },
-        { agent: { session: { id: SESSION_ID } } }
-      )
-      expect(result).toMatchObject({ ok: false, error: { code: 'InvalidArgument', status: 400 } })
-    }
   })
 })
 
@@ -110,15 +103,8 @@ describe('ppt_import', () => {
     const tool = lastRef.current
 
     for (const args of [{ mode }, { mode, source: '' }, { mode, source: '   ' }]) {
-      const result = (await tool!.execute(args, { agent: { session: { id: SESSION_ID } } })) as {
-        ok: false
-        error: { code: string; message: string; status?: number }
-      }
-      expect(result.ok).toBe(false)
-      expect(result.error.code).toBe('InvalidArgument')
-      expect(result.error.status).toBe(400)
-      expect(result.error.message).toContain('source')
-      expect(JSON.parse(JSON.stringify(result))).toEqual(result)
+      await expect(tool!.execute(args, { agent: { session: { id: SESSION_ID } } }))
+        .rejects.toMatchObject({ code: 'InvalidArgument', status: 400, message: expect.stringContaining('source') })
     }
   })
 
@@ -176,13 +162,10 @@ describe('ppt_import', () => {
     const { tools, lastRef } = toolsStub()
     registerImportTool({ tools: tools, sessions: sessionsStub(cwd, SESSION_ID) })
     const tool = lastRef.current
-    const result = (await tool!.execute(
+    await expect(tool!.execute(
       { source: 'nope.pptx', targetDir: 'proj' },
       { agent: { session: { id: SESSION_ID } } }
-    )) as { ok: false; error: { code: string; status?: number } }
-    expect(result.ok).toBe(false)
-    expect(result.error.code).toBe('SourceNotFound')
-    expect(result.error.status).toBe(404)
+    )).rejects.toMatchObject({ code: 'SourceNotFound', status: 404 })
   })
 })
 
@@ -219,13 +202,8 @@ describe('ppt_open', () => {
     const { tools, lastRef } = toolsStub()
     registerOpenTool({ tools: tools, sessions: sessionsStub(cwd, SESSION_ID) })
     const tool = lastRef.current
-    const result = (await tool!.execute({ dir: 'nope' }, { agent: { session: { id: SESSION_ID } } })) as {
-      ok: false
-      error: { code: string; status?: number }
-    }
-    expect(result.ok).toBe(false)
-    expect(result.error.code).toBe('ProjectNotFound')
-    expect(result.error.status).toBe(404)
+    await expect(tool!.execute({ dir: 'nope' }, { agent: { session: { id: SESSION_ID } } }))
+      .rejects.toMatchObject({ code: 'ProjectNotFound', status: 404 })
   })
 
   it('宿主没接桥时也能返回 unavailable + dir（headless 调用方）', async () => {
@@ -314,12 +292,8 @@ describe('ppt_patch', () => {
     const { tools, lastRef } = toolsStub()
     registerPatchTool({ tools: tools, sessions: sessionsStub(cwd, SESSION_ID) })
     const tool = lastRef.current
-    const empty = (await tool!.execute({ source: 'a.pptx', ops: [] }, { agent: { session: { id: SESSION_ID } } })) as {
-      ok: false
-      error: { code: string; status?: number }
-    }
-    expect(empty.error.code).toBe('OpsEmpty')
-    expect(empty.error.status).toBe(400)
+    await expect(tool!.execute({ source: 'a.pptx', ops: [] }, { agent: { session: { id: SESSION_ID } } }))
+      .rejects.toMatchObject({ code: 'OpsEmpty', status: 400 })
   })
 
   it('合法 op 与未知 op 混在一起 → OpUnknown 400，整批不落盘', async () => {
@@ -328,7 +302,7 @@ describe('ppt_patch', () => {
     const { tools, lastRef } = toolsStub()
     registerPatchTool({ tools: tools, sessions: sessionsStub(cwd, SESSION_ID) })
     const tool = lastRef.current
-    const result = (await tool!.execute(
+    await expect(tool!.execute(
       {
         source: 'mixed.pptx',
         out: 'mixed-out.pptx',
@@ -338,11 +312,7 @@ describe('ppt_patch', () => {
         ],
       },
       { agent: { session: { id: SESSION_ID } } }
-    )) as { ok: boolean; error?: { code: string; status?: number; message: string } }
-    expect(result.ok).toBe(false)
-    expect(result.error?.code).toBe('OpUnknown')
-    expect(result.error?.status).toBe(400)
-    expect(result.error?.message).toContain('explode')
+    )).rejects.toMatchObject({ code: 'OpUnknown', status: 400, message: expect.stringContaining('explode') })
     await expect(readFile(path.join(cwd, 'mixed-out.pptx'))).rejects.toThrow()
   })
 })

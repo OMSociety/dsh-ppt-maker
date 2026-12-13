@@ -73,7 +73,7 @@ export function registerCreateTool(ctx: PluginToolCtx): (() => void) | undefined
         })
         return { ok: true, manifest, ...panel }
       } catch (err) {
-        return toolError(err)
+        throw toolError(err)
       }
     }
   })

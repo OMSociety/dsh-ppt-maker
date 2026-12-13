@@ -13,7 +13,7 @@ export const hostInlinePackages = [
 
 export const hostExternalPackages = [
   '@office-kit/pptx', '@resvg/resvg-js', 'image-size', 'subset-font',
-  '@deepseek-ai/dsh-native-command',
+  '@deepseek-ai/dsh-native-command', '@deepseek-ai/dsh-tools/pipeline',
 ]
 
 const anchors = {

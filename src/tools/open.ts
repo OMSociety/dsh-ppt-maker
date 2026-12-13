@@ -66,7 +66,7 @@ export function registerOpenTool(ctx: PluginToolCtx): (() => void) | undefined {
         const panel = await presentProject(ctx, exec, cwd, rel, { focus: true, wait: true })
         return { ok: true, dir: rel, ...panel }
       } catch (err) {
-        return toolError(err)
+        throw toolError(err)
       }
     }
   })

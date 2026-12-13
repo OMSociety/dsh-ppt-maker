@@ -278,14 +278,14 @@ export function registerPatchTool(ctx: PluginToolCtx): (() => void) | undefined 
           appliedOps: appliedOps.length,
           appliedList: appliedOps,
           totalParts: beforeParts.size,
-        keptParts: beforeParts.size - lost.length,
+          keptParts: beforeParts.size - lost.length,
           lostParts: lost,
           beforeSha1,
           afterSha1: createHash('sha1').update(outBytes).digest('hex'),
           sessionId: sessionIdOf(exec)
         }
       } catch (err) {
-        return toolError(err)
+        throw toolError(err)
       }
     }
   })

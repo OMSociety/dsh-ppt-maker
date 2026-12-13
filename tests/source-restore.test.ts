@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import {
   addBlankSlide,
+  addSlideMedia,
   addSlideTextBox,
   createPresentation,
   emu,
@@ -23,6 +24,7 @@ import {
   getSlideLayoutPartName,
   getSlideShapes,
   getSlides,
+  hasShapeImage,
   isChartShape,
   loadPresentation,
   savePresentation
@@ -31,7 +33,7 @@ import { reverseImport } from '../src/core/reverse/index.js'
 import { editProject, loadProject } from '../src/core/project/store.js'
 import { buildProjectDeck, saveRawProjectPptx } from '../src/core/export-pipeline.js'
 import { planSourceRestore } from '../src/core/reverse/restore.js'
-import { buildChartPptx, buildFixturePptx } from './__fixtures__/pptx-fixtures.js'
+import { buildChartPptx, buildFixturePptx, PNG_1PX } from './__fixtures__/pptx-fixtures.js'
 
 let cwd: string
 
@@ -107,6 +109,37 @@ describe('源存档骨架与逐页沿用', () => {
     expect(slides).toHaveLength(pageCount)
     const layoutRef = (pages[0] as { layoutRef?: { partName?: string } }).layoutRef
     if (layoutRef?.partName) expect(getSlideLayoutPartName(getSlideLayout(slides[0])!)).toBe(layoutRef.partName)
+  })
+
+  it('媒体占位带海报帧预览；源存档缺失时导出按预览图落成图片', async () => {
+    const pres = createPresentation({ size: '16:9' })
+    const slide = addBlankSlide(pres)
+    addSlideMedia(slide, {
+      kind: 'audio',
+      data: new Uint8Array([0x49, 0x44, 0x33, 3, 0, 0, 0, 0, 0, 0]),
+      format: 'mp3',
+      poster: PNG_1PX,
+      x: emu(100 * 12700),
+      y: emu(80 * 12700),
+      w: emu(200 * 12700),
+      h: emu(120 * 12700)
+    })
+    const bytes = await savePresentation(pres)
+
+    const { projectDir } = await reverseImport({ cwd, source: bytes, targetDir: 'proj', sessionId: 's' })
+    const loaded = await loadProject(cwd, 'proj')
+    const ph = loaded.pages.get(String(loaded.deck.pages[0]))!.elements.find((e) => e.elementType === 'placeholder') as
+      | { preview?: string; previewPartName?: string }
+      | undefined
+    expect(ph?.preview).toMatch(/^media\/.+\.png$/)
+    expect(ph?.previewPartName).toBeUndefined()
+
+    await rm(path.join(projectDir, 'source', 'original.pptx'), { force: true })
+    const pipeline = await buildProjectDeck(cwd, 'proj')
+    const built = await loadPresentation(await saveRawProjectPptx(pipeline))
+    const shapes = getSlideShapes(getSlides(built)[0])
+    expect(shapes.some((s) => hasShapeImage(s))).toBe(true)
+    expect(new Uint8Array(await readFile(path.join(projectDir, ph!.preview!)))).toEqual(PNG_1PX)
   })
 
   it('占位直通：重建页上的 placeholder 从源存档拷回原件，并按占位 bounds 定位', async () => {

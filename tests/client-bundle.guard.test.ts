@@ -21,8 +21,8 @@ const BUNDLE = path.join(ROOT, 'lib', 'client.js')
 const BUILD_CLIENT_URL = new URL('../scripts/build-client.mjs', import.meta.url).href
 
 /**
- * factory 允许 require 的 specifier —— 逐字对齐 rc2 的**平台种子表**（`dsh-client-modules`
- * materialize 的那 9 项）。写成通配等于没守：宿主有 280 多个包名，放行全部之后，将来
+ * factory 允许 require 的 specifier —— 本项目从宿主平台模块中选取的白名单。
+ * 写成通配等于没守：放行全部之后，将来
  * import 一个没被 external 掉的包，测试照样绿、运行时才炸
  * （`client-modules: require("…") missed the module table … a build-time externals drift`）。
  */
@@ -103,11 +103,9 @@ function loadBundle(options: LoadOptions = {}) {
       return () => {}
     },
   }
-  const sidebarRight = { openTab: (kind: string) => opened.push(kind) }
-  const sessions = { list: { getSnapshot: () => ({ current: 's1' }) } }
+  const sidebarRight = { mounted: { getSnapshot: () => 's1' }, openTab: (kind: string) => opened.push(kind) }
   const serviceTable: Record<string, unknown> = {
     slots,
-    sessions,
     sidebarRightTabs,
     sidebarRight,
     ...(options.services || {}),
@@ -190,7 +188,6 @@ function loadBundle(options: LoadOptions = {}) {
       return handle
     },
     get: (key: string) => serviceTable[key],
-    sessions,
   }
 
   return {
@@ -240,7 +237,7 @@ describe('客户端 bundle 形态', () => {
   it('导出 name / inject / apply', () => {
     const { exports } = loadBundle()
     expect(exports.name).toBe('dsh-ppt-maker')
-    expect([...(exports.inject as string[])]).toEqual(['slots', 'sessions'])
+    expect([...(exports.inject as string[])]).toEqual(['slots'])
     expect(typeof exports.apply).toBe('function')
   })
 
@@ -316,8 +313,6 @@ describe('客户端 bundle 形态', () => {
     })
     harness.apply()
     await flush()
-    // effect 挂载时会立刻轮询一次；冗余 flush 避免依赖「微任务与 fetch 的先后」
-    await flush()
 
     expect(harness.registeredTabs.length).toBe(1)
     const tab = harness.registeredTabs[0]
@@ -342,32 +337,29 @@ describe('客户端 bundle 形态', () => {
     expect(harness.opened).toHaveLength(1)
   })
 
-  it('无挂载座位时：单会话退到唯一那个，多会话宁可空转也不猜', async () => {
-    const single = loadBundle({
+  it('只轮询右侧栏挂载的会话，切换后丢弃旧会话的打开请求', async () => {
+    let mounted: string | undefined
+    const opened: string[] = []
+    const harness = loadBundle({
       services: {
-        sessions: { list: { getSnapshot: () => ({ ids: ['only'], byId: {} }) } },
-        sidebarRight: { openTab: () => {} },
+        sidebarRight: { mounted: { getSnapshot: () => mounted }, openTab: (kind: string) => opened.push(kind) },
       },
-      fetchImpl: () => ({ ok: true, projects: [], activeKey: null, openRequests: [], canUndo: false, canRedo: false }),
+      fetchImpl: () => ({ ok: true, activeKey: 'k', openRequests: [{ key: 'k', requestId: 'open' }] }),
     })
-    single.apply()
+    harness.apply()
     await flush()
-    single.timers[0]()
+    harness.timers[0]()
     await flush()
-    expect(single.fetchCalls.some((c) => /sessionId=only/.test(String(c.url)))).toBe(true)
-
-    const multi = loadBundle({
-      services: {
-        sessions: { list: { getSnapshot: () => ({ ids: ['a', 'b'], byId: {} }) } },
-        sidebarRight: { openTab: () => {} },
-      },
-      fetchImpl: () => ({ ok: true }),
-    })
-    multi.apply()
+    expect(harness.fetchCalls).toHaveLength(0)
+    mounted = 's1'
+    harness.timers[0]()
+    mounted = 's2'
     await flush()
-    multi.timers[0]()
+    expect(harness.fetchCalls[0].url).toContain('sessionId=s1')
+    expect(opened).toEqual([])
+    harness.timers[0]()
     await flush()
-    const polled = multi.fetchCalls.filter((c) => String(c.url).startsWith('/ppt-maker/api/state'))
-    expect(polled.length, '猜错会话会把别的会话的打开请求算到当前头上：多会话时读不出当前会话就该空转').toBe(0)
+    expect(harness.fetchCalls[1].url).toContain('sessionId=s2')
+    expect(opened).toEqual(['ppt'])
   })
 })

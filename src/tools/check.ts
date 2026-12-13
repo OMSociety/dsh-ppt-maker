@@ -122,7 +122,7 @@ export function registerCheckTool(ctx: PluginToolCtx): (() => void) | undefined 
         const pages = args.pages as number[] | undefined
         return { ok: true, ...result, warnings, ...(report ? { report } : {}), ...await presentProject(ctx, exec, cwd, dir, { focus: true }), ...(pages === undefined ? {} : { pages }) }
       } catch (err) {
-        return toolError(err)
+        throw toolError(err)
       }
     }
   })

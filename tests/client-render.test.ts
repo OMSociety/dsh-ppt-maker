@@ -11,7 +11,8 @@
  *
  * 这些都是纯函数，不挂 React、不碰 DOM。
  */
-import { describe, expect, it } from 'vitest'
+import { canvasMediaUrl } from '../client/render/media'
+import { describe, expect, it, vi } from 'vitest'
 import {
   backgroundToCss,
   borderToCss,
@@ -74,6 +75,21 @@ describe('resolve.ts · $变量与样式解析', () => {
     const st = resolveTextStyle({ fontSize: 12, color: '$ink' }, theme)
     expect(st.fontSize).toBe(12)
     expect(st.color).toBe('#1A1A1A')
+  })
+
+  it('工程图片与 SVG 页通过当前工程的媒体解析器取用', () => {
+    const resolve = vi.fn((src: string) => `/media?src=${encodeURIComponent(src)}`)
+    expect(canvasMediaUrl('media\\封 面.png', resolve)).toBe(`/media?src=${encodeURIComponent('media/封 面.png')}`)
+    expect(canvasMediaUrl('media/svg/cover.svg', resolve)).toBe('/media?src=media%2Fsvg%2Fcover.svg')
+  })
+
+  it('在线图片引用不产生画布资源地址或背景样式', () => {
+    const src = 'https://example.invalid/cover.png'
+    const resolve = vi.fn(() => 'unexpected')
+    expect(canvasMediaUrl(src, resolve)).toBe('')
+    expect(canvasMediaUrl(src)).toBe('')
+    expect(fillToCss({ type: 'image', src }, undefined, resolve)).toBeUndefined()
+    expect(resolve).not.toHaveBeenCalled()
   })
 
   it('fillToCss：solid 解析颜色，$引用也解', () => {

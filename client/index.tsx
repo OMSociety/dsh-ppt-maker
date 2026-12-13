@@ -22,72 +22,22 @@ import { api } from './api'
 export const name = 'dsh-ppt-maker'
 
 /**
- * 客户端硬依赖：槽位系统（注册面板）与会话服务（拿当前会话）。
+ * 客户端硬依赖：槽位系统（注册面板并提供所属会话）。
  * 右侧栏本身走 `ctx.inject` 的延迟注入——它缺席时面板槽位只是不注册，**不拖垮插件**。
  */
-export const inject = ['slots', 'sessions']
+export const inject = ['slots']
 
 const TAB_ID = 'dsh-ppt-maker'
 const TAB_KIND = 'ppt'
 const POLL_MS = 3000
-
-function pick(injected: any, key: string): any {
-  if (!injected) return undefined
-  try {
-    if (typeof injected.get === 'function') {
-      const value = injected.get(key)
-      if (value !== undefined) return value
-    }
-  } catch {
-    /* 未声明该服务时 get 会抛，退回属性访问 */
-  }
-  return injected[key]
-}
-
-/** 服务只能通过 ctx.get 读（直接 ctx.xxx 访问未声明的服务会抛）。 */
-function service(ctx: any, key: string): any {
-  try {
-    return typeof ctx.get === 'function' ? ctx.get(key) : undefined
-  } catch {
-    return undefined
-  }
-}
-
-/**
- * 「界面上当前选中的会话」按宿主公开能力依次读取：
- *   - 会话列表快照的选中态（`list.getSnapshot().current`）；
- *   - 右侧栏座位的挂载态（`ISidebarRight.mounted`），由注入回调捕获读取函数；
- *   - 列表只有一个会话时，该会话就是当前会话。
- * 返回 null 就让轮询这一轮空转，下一轮再试——**绝不瞎猜会话**。
- */
-function currentSessionId(ctx: any, readMounted?: () => string | null): string | null {
-  try {
-    const sessions = service(ctx, 'sessions')
-    const snapshot = sessions?.list?.getSnapshot?.()
-    if (snapshot?.current) return snapshot.current
-    const mounted = readMounted?.() || null
-    if (mounted) return mounted
-    if (Array.isArray(snapshot?.ids) && snapshot.ids.length === 1) return snapshot.ids[0]
-    return null
-  } catch {
-    return null
-  }
-}
 
 export function apply(ctx: any): void {
   const stores = new Map<string, PptStore>()
   const disposeStyles = ensureStyles()
   ctx.effect(() => () => disposeStyles(), 'ppt-maker: 面板样式')
 
-  // 右侧栏座位的挂载会话读取函数，由通道一的注入回调捕获。
-  let getMountedSession: (() => string | null) | null = null
-  const readMounted = (): string | null => {
-    try {
-      return getMountedSession ? getMountedSession() : null
-    } catch {
-      return null
-    }
-  }
+  // mounted 是 openTab 实际作用的前台会话。没有挂载时暂停轮询。
+  let seat: { mounted: { getSnapshot(): string | undefined }; openTab(kind: string): void } | undefined
 
   const storeFor = (sessionId: string): PptStore => {
     let store = stores.get(sessionId)
@@ -98,14 +48,8 @@ export function apply(ctx: any): void {
     return store
   }
 
-  /**
-   * 面板组件：per-session 取同一个 store，保证开关面板不丢编辑状态。
-   * 槽位没给 sessionId 时退回「界面上当前选中的会话」：这不只是兜底——
-   * 右侧栏本身就是 per-session 的（rightbar.session 按当前会话挂载），
-   * 所以「当前会话」与「这个面板所属会话」在实际产品里是同一个。
-   */
-  function PanelHost(props: any) {
-    const sessionId = props?.sessionId || currentSessionId(ctx, readMounted)
+  /** 后台保留的面板仍属于槽位指定的会话，不随前台切换重绑。 */
+  function PanelHost({ sessionId }: { sessionId: string }) {
     const store = React.useMemo(() => (sessionId ? storeFor(sessionId) : null), [sessionId])
     if (!sessionId || !store) {
       return React.createElement('div', { className: 'ppt-root' }, 'PPT 创客：拿不到当前会话，请在一个会话里打开。')
@@ -113,34 +57,11 @@ export function apply(ctx: any): void {
     return React.createElement(SkeletonPanel, { store })
   }
 
-  // ── 打开面板（官方右侧栏）──────────────────────────────────
-  // 席位是异步到位的，所以这里只保存「官方打开方式」，由 openPanel() 现取。
-  let openOfficial: (() => void) | null = null
-  const openPanel = () => {
-    if (!openOfficial) throw new Error('官方右侧栏尚未就绪')
-    openOfficial()
-  }
-
-
   // ── 官方右侧栏席位 ─────────────────────────────────────────
-  // 注意 cordis 的 inject 回调是异步的：「注册完同步回头检查」必然落空，所以
-  // openOfficial / getMountedSession 都只是保存起来、用时再取。
   let seatHandle: any = null
   try {
     seatHandle = ctx.inject(['sidebarRightTabs', 'sidebarRight'], (injected: any) => {
-      const tabs = pick(injected, 'sidebarRightTabs')
-      const sidebarRight = pick(injected, 'sidebarRight')
-
-      // 右侧栏座位挂载的会话就是屏幕上那个；mounted 是可选能力，读不到时返回 null。
-      // 装在 tab 注册守卫之前：挂载读法与注册无关，裁剪构建（有 mounted、没有席位注册）也要能读。
-      getMountedSession = () => {
-        try {
-          return sidebarRight?.mounted?.getSnapshot?.() || null
-        } catch {
-          return null
-        }
-      }
-      if (!tabs || typeof tabs.register !== 'function') return
+      const { sidebarRightTabs: tabs, sidebarRight } = injected
 
       const disposers: Array<() => void> = []
       disposers.push(
@@ -177,9 +98,7 @@ export function apply(ctx: any): void {
         )
       }
 
-      if (sidebarRight && typeof sidebarRight.openTab === 'function') {
-        openOfficial = () => sidebarRight.openTab(TAB_KIND)
-      }
+      seat = sidebarRight
 
       const dispose = () => {
         for (const off of disposers.reverse()) {
@@ -189,8 +108,7 @@ export function apply(ctx: any): void {
             /* 卸载失败不影响其它席位 */
           }
         }
-        openOfficial = null
-        getMountedSession = null
+        if (seat === sidebarRight) seat = undefined
       }
       return dispose
     })
@@ -206,18 +124,20 @@ export function apply(ctx: any): void {
     let lastOpened: string | undefined
     const tick = async () => {
       if (polling || stopped || (typeof document !== 'undefined' && document.visibilityState === 'hidden')) return
-      const sessionId = currentSessionId(ctx, readMounted)
-      if (!sessionId) return
-      polling = true
-      const store = stores.get(sessionId)
-      const generation = store?.getSnapshot().contentGeneration
+      const current = seat
+      if (!current) return
       try {
+        const sessionId = current.mounted.getSnapshot()
+        if (!sessionId) return
+        polling = true
+        const store = stores.get(sessionId)
+        const generation = store?.getSnapshot().contentGeneration
         const st = await api.state(sessionId)
         warned = false
-        if (stopped || currentSessionId(ctx, readMounted) !== sessionId || document.visibilityState === 'hidden') return
+        if (stopped || seat !== current || current.mounted.getSnapshot() !== sessionId || document.visibilityState === 'hidden') return
         const req = st.openRequests?.find((r) => r.key === st.activeKey)
         if (req && req.requestId !== lastOpened) {
-          openPanel()
+          current.openTab(TAB_KIND)
           lastOpened = req.requestId
         }
         if (store === stores.get(sessionId)) await store?.actions.applyPoll(st, generation)

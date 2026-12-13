@@ -1,7 +1,6 @@
 /**
  * 面板样式：只用 DSH 主题变量 `--dsw-alias-*`（浅色/深色自动跟随），
- * 阴影例外走 `--dsw-shadow-lv1/2/3`（rc2 里没 `--dsw-alias-shadow*` 族，
- * 官方 `HoverCard.module.css` / `Toast.module.css` 用的就是它）。
+ * 阴影使用 `--dsw-shadow-lv1/2/3`。
  *
  * 别用旧名（ `--dsw-text-secondary` 之类）——当前 DSH 里那些 token 一个都不存在，
  * 写 var(--x, #666) 会在深色主题下退化成硬编码浅色，出现白块。

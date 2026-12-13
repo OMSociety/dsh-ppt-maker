@@ -91,6 +91,33 @@ describe('字体子系统 · usage 收集', () => {
     expect(usage.charset.split('1').length - 1).toBe(1)
   })
 
+  it('母版与版式里的文字参与字体与字符集统计', () => {
+    const deck = {
+      profile: 'generate',
+      size: [960, 540],
+      pages: [],
+      masters: [
+        {
+          name: 'Main',
+          shapes: [
+            { elementId: 'm-foot', elementType: 'text', bounds: [0, 500, 960, 40], content: { text: '页脚署名', fontFamily: 'Master Serif' } }
+          ],
+          layouts: [
+            {
+              name: 'Cover',
+              shapes: [
+                { elementId: 'l-tag', elementType: 'text', bounds: [0, 0, 200, 40], content: { text: '版式角标', fontFamily: 'Layout Sans' } }
+              ]
+            }
+          ]
+        }
+      ]
+    } as unknown as Presentation
+    const usage = collectFontUsage(deck, [])
+    expect([...usage.typefaces.keys()]).toEqual(expect.arrayContaining(['Master Serif', 'Layout Sans']))
+    for (const ch of '页脚署名版式角标') expect(usage.charset).toContain(ch)
+  })
+
   it('富文本 span 的 font-family 收进字体清单（按 regular 槽记）', () => {
     const richPage: Page = {
       elements: [

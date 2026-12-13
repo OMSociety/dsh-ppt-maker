@@ -4,21 +4,22 @@
  * ppt_edit → 路由撤销」，任何一条 CoreSurface 接线缺失或改空，都会在这里变红。
  * 逐字节新鲜度另由 CI 的 check:build 守着。
  */
+import { toolHost } from './__fixtures__/schema-check.js'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-type Handler = (req: unknown, res: unknown) => Promise<void>
-type Tool = { name: string; execute: (args: Record<string, unknown>, exec: unknown) => Promise<Record<string, unknown>> }
-
+type Handler = (req: unknown, res: unknown, peer: { principal: { kind: 'owner' } }) => Promise<void>
 let cwd: string
 
 beforeEach(async () => {
   cwd = await mkdtemp(path.join(tmpdir(), 'ppt-bundle-'))
+  vi.stubEnv('DSH_HOME', cwd)
 })
 
 afterEach(async () => {
+  vi.unstubAllEnvs()
   await rm(cwd, { recursive: true, force: true })
 })
 
@@ -61,7 +62,7 @@ async function request(handler: Handler, method: 'GET' | 'POST', url: string, bo
       if (chunk !== undefined) text += String(chunk)
     },
   }
-  await handler(req, res)
+  await handler(req, res, { principal: { kind: 'owner' } })
   await vi.waitFor(() => expect(text.length).toBeGreaterThan(0))
   return { status: res.statusCode, json: JSON.parse(text) as Record<string, unknown> }
 }
@@ -69,40 +70,26 @@ async function request(handler: Handler, method: 'GET' | 'POST', url: string, bo
 describe('lib/index.js 随包宿主 bundle 的接线行为', () => {
   it('技能展开后工具可用，路由能读工程、撤销编辑', async () => {
     const bundle = (await import('../lib/index.js')) as { apply: (ctx: unknown) => void; inject: string[] }
-    expect(bundle.inject).toContain('connection')
-
-    const tools = new Map<string, Tool>()
-    const handlers = new Map<string, Array<(...args: unknown[]) => void>>()
+    expect(bundle.inject).toEqual(['tools', 'agents', 'sessions', 'skills', 'webServer'])
+    const host = toolHost(cwd, 's-bundle')
     let routeHandler: Handler | undefined
     bundle.apply({
-      tools: { register: (def: Tool) => (tools.set(def.name, def), () => tools.delete(def.name)) },
-      sessions: { get: (id: string) => (id === 's-bundle' ? { header: { cwd } } : undefined) },
-      skills: { register: () => () => {} },
-      connection: { requestRejection: () => undefined },
+      ...host.ctx,
       webServer: {
         register: (spec: { handler: Handler }) => {
           routeHandler = spec.handler
           return () => {}
         },
       },
-      logger: { warn: () => {}, info: () => {} },
-      on: (event: string, fn: (...args: unknown[]) => void) => {
-        handlers.set(event, [...(handlers.get(event) ?? []), fn])
-        return () => {}
-      },
-      effect: (fn: () => void) => fn(),
     })
-    for (const fn of handlers.get('tools/result') ?? []) fn({ name: 'skill', arguments: { name: 'ppt-maker' } }, { isError: false })
-    expect(tools.size).toBe(12)
     await vi.waitFor(() => expect(routeHandler).toBeTypeOf('function'))
-
-    const exec = { agent: { session: { id: 's-bundle' } } }
-    const created = await tools.get('ppt_create')!.execute({ dir: 'deck', open: false }, exec)
+    host.reveal()
+    const created = await host.call('ppt_create', { dir: 'deck', open: false })
     expect(created.ok).toBe(true)
-    const edited = await tools.get('ppt_edit')!.execute({ dir: 'deck', baseRevision: 0, ops: [{ op: 'add_page' }] }, exec)
+    const edited = await host.call('ppt_edit', { dir: 'deck', baseRevision: 0, ops: [{ op: 'add_page' }] })
     expect(edited).toMatchObject({ ok: true, revision: 1 })
     // ppt_open 经宿主桥把工程登记进面板会话
-    const opened = await tools.get('ppt_open')!.execute({ dir: 'deck' }, exec)
+    const opened = await host.call('ppt_open', { dir: 'deck' })
     expect(opened.ok).toBe(true)
     expect(opened).toMatchObject({ panelOpened: false, panelState: 'pending' })
 
@@ -119,5 +106,6 @@ describe('lib/index.js 随包宿主 bundle 的接线行为', () => {
     const undone = await request(routeHandler!, 'POST', '/ppt-maker/api/undo', { sessionId: 's-bundle', key, baseRevision: 1 })
     expect(undone.status, JSON.stringify(undone.json)).toBe(200)
     expect(undone.json).toMatchObject({ ok: true, revision: 2 })
+    host.dispose()
   }, 60_000)
 })

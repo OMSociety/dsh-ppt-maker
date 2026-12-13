@@ -39,6 +39,10 @@ The plugin also ships the `ppt-maker` skill, with 30 design systems across five 
 
 ## Quick start
 
+The current source supports only DSH `0.3.0-rc.1`. Use the workbench as the host owner.
+
+Each agent gets the 12 `ppt_*` tools when it successfully loads the `ppt-maker` skill. When you resume a session, the plugin restores the tools for that agent if the host retained their declarations. Otherwise, ask the agent to load the skill again.
+
 Stop the running DSH, install with `dsh plugin --profile <profile> add "dsh-ppt-maker"`, then start DSH again.
 
 > **Tip**: After installing, refresh the browser page so the "PPT 工作台" tab appears in the right sidebar. The workbench interface is loaded with the page, so restarting the host alone is not enough.
@@ -57,6 +61,8 @@ Stop the running DSH, install with `dsh plugin --profile <profile> add "dsh-ppt-
 
 Choose a new or empty directory when creating a project or importing a full deck. A non-empty target returns `409 ProjectAlreadyExists` and its files stay intact.
 
+If your session offers `/office`, you can ask the model to extract an outline from Word, recalculate Excel formulas as needed before building editable charts, or rebuild slides using PDF pages as visual references. Creating, checking, and exporting PPTD projects does not require `/office`.
+
 Once the model picks a design system, `ppt_create` writes its colors, fonts, and text styles into the project's theme table. Pages reference them as `$primary`, `$title`, and so on, so recoloring the whole deck means editing only the theme table. Shared brand bars, footers, and corner marks go into masters and layouts that each page attaches to.
 
 Page elements include text, shapes (177 preset shapes with adjustment values, or custom paths), lines, images, tables, and native charts (bar, column, line, area, pie, doughnut, and more, with data still editable in PowerPoint after export). Text supports gradients, outlines, shadows, letter spacing, distributed alignment, and exact insets; shapes support gradient and pattern fills, gradient outlines, and drop shadows. Elements can be grouped and move as one group in PowerPoint after export.
@@ -68,6 +74,10 @@ Save images and other media inside the project first (for example, `media/logo.p
 After every round of edits the model can call `ppt_render` to render real images of the final .pptx, not mockups. `ppt_export` can also write a PDF alongside the .pptx.
 
 ## Editing an existing deck
+
+Edit an existing `.pptx` directly. For `.ppt` or `.odp`, use `/office` to convert the file to `.pptx` and save a copy in the session working directory before editing. Keep the original for comparison: conversion can substitute fonts or drop embedded objects.
+
+If you only need to view a few slides or convert an existing `.pptx` to PDF or ODP, `/office` is enough. After a small edit, you can also ask the model to use it to render the changed slides and check line breaks and overlaps.
 
 - **Changing a few words, swapping an image, or reordering pages**: `ppt_patch` writes an edited copy of the original file and keeps everything it does not touch, including parts the plugin does not model, such as SmartArt and embedded spreadsheets.
 - **Major edits or a redesign**: `ppt_import` turns the .pptx into a PPTD project. Common native charts become editable chart elements, SmartArt with a usable drawing cache expands into grouped editable shapes (reported as `degraded`), and groups, text effects, and gradient and pattern fills are preserved. The import report lists objects that could not be converted (such as SmartArt without a usable drawing cache, OLE objects, media, and less common charts, each marked `dropped` and represented by a placeholder) and properties that lost detail in conversion; the model reports these to you as they are.
@@ -101,6 +111,8 @@ The "PPT 工作台" tab in the right sidebar is a three-pane editor: page thumbn
 | `ppt_open` | Open a project in the right-sidebar workbench | `dir` |
 
 The rule-based check measures text with the real glyphs of the project's actual fonts and looks for text overflow, out-of-canvas elements, overlaps, contrast, structure, and missing fonts; overflow, out-of-canvas elements, and broken structure block export. Check results are tied to the project content, so any change after a check requires checking again before export. On export the plugin embeds fonts (subset, full, or off, decided per font by its license) and then re-parses and validates the result, refusing to write the file if validation fails.
+
+When `ppt_check` completes and finds blockers, the call succeeds and the report shows `pass: false`. Calling `ppt_export` at this point fails with `409 QaCheckFailed` and lists the blockers and report location. If you see `409 RevisionMismatch`, reload the project and review the latest changes before editing again.
 
 > **Tip**: With `ai: true`, if the current model does not accept image input, `ppt_check` returns the list of page image paths so the main model can review them itself.
 

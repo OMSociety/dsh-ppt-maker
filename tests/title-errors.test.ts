@@ -4,7 +4,7 @@ import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { registerCreateTool } from '../src/tools/create.js'
 import { registerImportTool } from '../src/tools/import.js'
-import type { ToolDef, ToolErrorResult } from '../src/tools/shared.js'
+import type { ToolDef } from '../src/tools/shared.js'
 import { writeReverseProject } from '../src/core/reverse/writeProject.js'
 import type { ReverseMapResult } from '../src/core/reverse/types.js'
 
@@ -20,18 +20,11 @@ describe('title 拒绝提示', () => {
     const defs: ToolDef[] = []
     register({ tools: { register: (def) => { defs.push(def) } } })
     for (const title of ['独立名称', '', null, undefined]) {
-      const result = await defs[0].execute({ ...args, title }, {}) as ToolErrorResult
-      expect(result).toMatchObject({
-        ok: false,
-        error: {
-          code: 'InvalidArgument', status: 400,
-          message: expect.stringContaining('移除 title 参数'),
-          detail: { field: 'title', suggestion: expect.stringContaining(`${directory} 的末级目录名`) }
-        }
+      await expect(defs[0].execute({ ...args, title }, {})).rejects.toMatchObject({
+        code: 'InvalidArgument', status: 400,
+        message: expect.stringMatching(/400 InvalidArgument.*移除 title 参数.*\n.*suggestion/),
+        detail: { field: 'title', suggestion: expect.stringContaining(`${directory} 的末级目录名`) }
       })
-      const rendered = defs[0].output.render({}, result as never)
-      expect(JSON.stringify(rendered)).toContain('suggestion')
-      expect(JSON.stringify(rendered)).toContain('移除 title 参数')
     }
     expect(await readdir(cwd)).toEqual([])
   })

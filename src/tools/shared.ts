@@ -5,28 +5,18 @@
  * description, parameters, output, execute})`) — no `defineTool` import, the
  * host adds nothing we rely on.
  */
-import { ProjectError } from '../core/project/store.js'
+import { OpError, ProjectError } from '../core/project/store.js'
 
-export interface ToolErrorResult {
-  ok: false
-  error: { code: string; message: string; status?: number; detail?: unknown }
-}
-
-/** Uniform failure payload: ProjectError keeps its code/status, anything else is InternalError. */
-export function toolError(err: unknown): ToolErrorResult {
-  if (err instanceof ProjectError) {
-    return {
-      ok: false,
-      error: {
-        code: err.code,
-        message: err.message,
-        ...(err.status !== undefined ? { status: err.status } : {}),
-        ...(err.detail !== undefined ? { detail: err.detail } : {})
-      }
-    }
-  }
+/** RC.1 skips output.render for exceptions and exposes only the message of ordinary errors. */
+export function toolError(err: unknown): Error {
+  if (err instanceof Error && err.name === 'AbortError') return err
+  const code = err instanceof ProjectError ? err.code : err instanceof OpError ? err.name : 'InternalError'
+  const status = err instanceof ProjectError || err instanceof OpError ? err.status : undefined
+  const detail = err instanceof ProjectError ? err.detail : undefined
   const message = err instanceof Error ? err.message : String(err)
-  return { ok: false, error: { code: 'InternalError', message } }
+  const label = status === undefined ? code : `${status} ${code}`
+  const diagnostics = detail === undefined ? '' : `\n${JSON.stringify(detail)}`
+  return Object.assign(new Error(`[${label}] ${message}${diagnostics}`, { cause: err }), { code, status, detail })
 }
 
 export interface SessionsLike {
@@ -52,21 +42,13 @@ export interface ToolDef {
   execute: (args: Record<string, unknown>, exec: unknown) => Promise<unknown>
 }
 
-/**
- * Result-envelope schema for the ppt_* tools.
- *
- * Only `ok` is required: every tool answers either `{ok:true, ...}` or the
- * uniform `{ok:false, error}` failure payload from `toolError`, so requiring
- * anything else would make a clean failure envelope fail output validation.
- * Extras stay admitted (`additionalProperties: true`) — each tool documents
- * further fields, but the schema is a floor, not a ceiling.
- */
+/** Only successful calls reach the host's output validator. */
 export function resultSchema(properties: Record<string, unknown> = {}): Record<string, unknown> {
   return {
     type: 'object',
     required: ['ok'],
     additionalProperties: true,
-    properties: { ok: { type: 'boolean' }, ...properties }
+    properties: { ok: { type: 'boolean', const: true }, ...properties }
   }
 }
 
@@ -131,11 +113,6 @@ export function resolveSessionCwd(exec: unknown, sessions: SessionsLike | undefi
  */
 export function renderSummary(line: (result: Record<string, unknown>) => string): (args: unknown, result: never) => unknown {
   return ((_args: unknown, result: Record<string, unknown>) => {
-    if (result && result.ok === false) {
-      const error = result.error as { code?: string; message?: string; detail?: unknown } | undefined
-      const detail = error?.detail === undefined ? '' : `\n${JSON.stringify(error.detail, null, 2)}`
-      return [{ type: 'text', text: `失败 [${error?.code ?? 'Error'}] ${error?.message ?? ''}${detail}`.trim() }]
-    }
     const panelState = typeof result.panelState === 'string' ? result.panelState : ''
     const panelReason = typeof result.panelReason === 'string' ? result.panelReason : ''
     const panel = panelState

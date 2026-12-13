@@ -10,6 +10,48 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### 更新说明
+
+- 本版本以 DSH `0.3.0-rc.1` 为基线，不再支持旧版 DSH。工作台读写工程时依赖宿主 WebServer 提供的所有者身份。
+- 直接调用 `ppt_*` 工具的脚本请用 `try` / `catch` 处理执行失败，不再从返回值读取 `error`。`ppt_check` 正常返回后仍需检查 `pass`：`pass: false` 表示检查已完成，但存在阻断项。
+
+### 变更
+
+- 工作台只轮询右侧栏当前挂载的会话，切换后忽略上一会话的迟到响应。
+- 12 个 `ppt_*` 工具只为成功加载 `ppt-maker` 技能的 Agent 展开，不再因一个 Agent 使用技能而出现在其他会话中。恢复或分叉会话时，仅依据该 Agent 自己的工具声明恢复。
+- 开发依赖与类型声明对齐宿主的 React 19。
+- `ppt-maker` 技能补充了按需使用 `/office` 的指引，涵盖演示文稿转换、轻改后看图、从 Word 和 Excel 取材以及按 PDF 原页重建幻灯片。
+
+### 修复
+
+- 12 个 `ppt_*` 工具执行失败时抛出异常，避免 DSH 将失败记为成功。错误消息保留错误码、可用的状态码及修订冲突或导出受阻的具体原因。`ppt_check` 完成检查但发现阻断项时仍正常返回 `pass: false`。
+
+### 移除
+
+- 移除工作台对旧版 `connection.requestRejection` 接口的调用。
+
+### Upgrade Notes
+
+- This release targets DSH `0.3.0-rc.1` and no longer supports earlier versions. The workbench requires the owner identity supplied by the host WebServer to read and write projects.
+- Scripts that call `ppt_*` tools directly should catch exceptions instead of reading `error` from the return value. After `ppt_check` returns normally, inspect `pass`: `pass: false` means the check completed and found blockers.
+
+### Changed
+
+- The workbench polls only the session mounted in the right sidebar and ignores late responses after a session switch.
+- Loading `ppt-maker` now exposes the 12 `ppt_*` tools only to the calling agent, not to unrelated sessions. Resumed and forked sessions restore tools only from the agent's own tool declarations.
+- Development dependencies and types match the host's React 19 runtime.
+- The `ppt-maker` skill explains when to use `/office` to convert presentations, review edited slides, draw on Word and Excel sources, and rebuild slides from PDF pages.
+
+### Fixed
+
+- All 12 `ppt_*` tools now throw on execution failure so DSH does not record failures as successes. Error messages retain the error code, status when available, and details of revision conflicts or blocked exports. A completed `ppt_check` still returns `pass: false` when it finds blockers.
+
+### Removed
+
+- Removed calls to the legacy `connection.requestRejection` API from the workbench.
+
 ## [2.2.1] - 2026-12-08
 
 ### 修复

@@ -1,10 +1,8 @@
 /**
  * 图标：本插件的品牌标（与包根 `icon.svg` 同源的两片叠放幻灯片）+ 工作台用的几支控件图。
  *
- * **绝不 require 宿主的 `@deepseek-ai/dsh-client-ui-primitives`**：rc2 官方在
- * `cordis-plugin-development/references/practices.md:35` 明文禁止客户端 bundle 把
- * Harness Client 包当模块加载（改名就静默少图标、无类型检查兜底），替代做法就是
- * **复制几何**进本包。右侧栏在标签页里读不到主题上下文，所以品牌标自带渐变——
+ * 图标几何随本包提供，不依赖宿主 UI 组件的导出名。
+ * 右侧栏在标签页里读不到主题上下文，所以品牌标自带渐变——
  * 这是「界面图标颜色只走 `currentColor` / `--dsw-alias-*`」那条纪律的例外。
  *
  * 渐变 id 带插件前缀与实例后缀，免得与别的插件、宿主图标或本图标的其它实例在同一页撞 `url(#…)`。

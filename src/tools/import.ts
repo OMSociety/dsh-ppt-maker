@@ -134,14 +134,14 @@ export function registerImportTool(ctx: PluginToolCtx): (() => void) | undefined
         }
       } catch (err) {
         if (err instanceof ReverseImportError) {
-          return toolError(
+          throw toolError(
             new ProjectError(err.code, err.message, {
               status: err.code === 'SourceNotFound' ? 404 : err.code === 'SourceOutsideCwd' ? 400 : 409,
               detail: err.detail
             })
           )
         }
-        return toolError(err)
+        throw toolError(err)
       }
     }
   })

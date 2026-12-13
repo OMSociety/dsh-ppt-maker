@@ -5,8 +5,7 @@
  *  - ops[] vocabulary: add_page / remove_page / move_page / update_page /
  *    page_duplicate / add_element / update_element / remove_element /
  *    update_svg_source, plus the aliases page_add / page_delete.
- *  - baseRevision mismatch → `{ ok: false, error: { code: 'RevisionMismatch',
- *    status: 409 } }`.
+ *  - baseRevision mismatch throws 409 RevisionMismatch with expected and actual revisions.
  *  - returns `{ ok, revision, appliedOps, warnings }`.
  */
 import { editProject, OP_NAMES, type OpRecord } from '../core/project/store.js'
@@ -20,7 +19,7 @@ export function registerEditTool(ctx: PluginToolCtx): (() => void) | undefined {
       '对 PPTD 工程应用一组编辑 op（原子批量：任一 op 失败整批不落盘）。' +
       'op 词表：add_page / remove_page / move_page / update_page / page_duplicate / add_element / update_element / remove_element / update_svg_source' +
       '（别名 page_add=add_page、page_delete=remove_page）。' +
-      '必须带 baseRevision 做乐观锁：与 manifest.revision 不一致返回 409 RevisionMismatch。' +
+      '必须带 baseRevision 做乐观锁：与 manifest.revision 不一致时报错 409 RevisionMismatch。' +
       '返回 { ok, revision, appliedOps, warnings }。',
     parameters: {
       type: 'object',
@@ -70,7 +69,7 @@ export function registerEditTool(ctx: PluginToolCtx): (() => void) | undefined {
         const panel = await presentProject(ctx, exec, cwd, args.dir as string, { focus: false, wait: false })
         return { ok: true, revision: result.revision, appliedOps: result.appliedOps, warnings: result.warnings, merged: result.merged, ...panel }
       } catch (err) {
-        return toolError(err)
+        throw toolError(err)
       }
     }
   })

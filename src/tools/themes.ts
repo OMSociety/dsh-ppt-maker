@@ -42,7 +42,7 @@ export function registerThemesTool(ctx: PluginToolCtx): (() => void) | undefined
         const themes = await listThemes(PACKAGE_ROOT, args.designSystem as string | undefined)
         return { ok: true, themes }
       } catch (err) {
-        return toolError(err)
+        throw toolError(err)
       }
     }
   })

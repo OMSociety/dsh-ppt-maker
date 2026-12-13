@@ -13,7 +13,7 @@ updates:
       dev-tooling:
         patterns: ['*']
         # React 家族移出分组：分组按 patterns 命中即整组标记 handled、不看 update-types，
-        # 留在组里会让下面的 semver-major ignore 失效（react/react-dom 被一起顶到 19）。
+        # 留在组里会让下面的 semver-major ignore 失效。
         # 踢出组后它们走单独更新路径，由 ignore 精确拦截 major。
         exclude-patterns:
           - 'react'
@@ -24,7 +24,7 @@ updates:
       - dependency-name: '@office-kit/*'
       - dependency-name: 'fontkit'
       - dependency-name: 'subset-font'
-      # 客户端 bundle 以宿主 React 18 为运行期种子模块，React 家族（react /
+      # 客户端 bundle 使用宿主提供的 React 运行时，React 家族（react /
       # react-dom / @types/react）版本跟随宿主、不独立升级；major 一律人工评估
       # （同 dsh-fishpai 的口径）。三者同进同退，漏一个就会连带拖动其余两个。
       - dependency-name: 'react'

@@ -6,9 +6,8 @@
  * 其中 `require` 由模块表提供，所以外部包一律 external，绝不能打进 bundle
  * （打进去会出现两份 React）。
  *
- * 本包实际只 require `react` 与 `react/jsx-runtime`：rc2 官方禁止客户端 bundle 加载
- * Harness Client 包（`dsh-agent-preset/skills/cordis-plugin-development/references/practices.md`），
- * 图标几何因此复制进了 `client/icons.tsx`。`@deepseek-ai/*` 仍留在 external 里是**守卫**：
+ * 本包实际只 require `react` 与 `react/jsx-runtime`；客户端通过注入的服务调用宿主。
+ * `@deepseek-ai/*` 仍留在 external 里是**守卫**：
  * 万一将来有人 import 了宿主包，它不会被打进来静默变成两份，而是变成一条 require，
  * 由 `tests/client-bundle.guard.test.ts` 的种子表核对当场变红。
  *

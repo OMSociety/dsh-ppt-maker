@@ -83,9 +83,9 @@ export function registerSvgTool(ctx: PluginToolCtx): (() => void) | undefined {
         const ref = `${SVG_MEDIA_DIR}/${name}`
         const page = args.page as string | undefined
         const result = await putSvgSource(cwd, dir, name, svg, page, requireBaseRevision(args, '写入 SVG'), sessionIdOf(exec))
-        return { ok: true, ref, page, revision: result.revision }
+        return { ok: true, ref, ...(page === undefined ? {} : { page }), revision: result.revision }
       } catch (err) {
-        return toolError(err)
+        throw toolError(err)
       }
     }
   })
