@@ -70,7 +70,7 @@
     "@office-kit/pptx": "0.30.0",
     "@office-kit/pptx-preview": "0.23.0",
     "@xmldom/xmldom": "^0.9.8",
-    "fflate": "^0.8.3",
+    "fflate": "^0.8.4",
     "fontkit": "2.0.4",
     "image-size": "^2.3.0",
     "subset-font": "2.9.0",
@@ -78,7 +78,7 @@
   },
   "devDependencies": {
     "@deepseek-ai/dsh-tools": "0.3.0-rc.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "~19.3",
     "@types/react-dom": "~19.3",
     "happy-dom": "^21.0.4",
