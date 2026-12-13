@@ -39,7 +39,7 @@ The plugin also ships the `ppt-maker` skill, with 30 design systems across five 
 
 ## Quick start
 
-The current source supports only DSH `0.3.0-rc.1`. Use the workbench as the host owner.
+DSH PPT Maker `2.3.0` supports only DSH `0.3.0-rc.1`. Use the workbench as the host owner.
 
 Each agent gets the 12 `ppt_*` tools when it successfully loads the `ppt-maker` skill. When you resume a session, the plugin restores the tools for that agent if the host retained their declarations. Otherwise, ask the agent to load the skill again.
 
