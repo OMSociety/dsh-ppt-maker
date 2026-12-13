@@ -10,7 +10,7 @@
 | 包 | 版本 | 许可 |
 |---|---|---|
 | yaml | 2.9.1 | ISC |
-| fflate | 0.8.3 | MIT |
+| fflate | 0.8.4 | MIT |
 | @xmldom/xmldom | 0.9.12 | MIT |
 | @deepseek-ai/libreoffice-kit | 0.1.2 | MPL-2.0，另保留上游 NOTICE |
 | @office-kit/pptx-preview | 0.23.0 | MIT |

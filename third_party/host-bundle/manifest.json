@@ -11,7 +11,7 @@
     },
     {
       "name": "fflate",
-      "version": "0.8.3",
+      "version": "0.8.4",
       "license": "MIT",
       "notices": [
         "licenses/fflate-LICENSE"
@@ -152,7 +152,7 @@
     {
       "path": "licenses/fflate-LICENSE",
       "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551",
-      "source": "fflate@0.8.3/LICENSE"
+      "source": "fflate@0.8.4/LICENSE"
     },
     {
       "path": "licenses/xmldom-xmldom-LICENSE",

@@ -10,6 +10,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### 修复
+
+- PPTX 读写使用 `fflate` 0.8.4，修复部分 ZIP 文件解压时可能卡住的问题。([#16](https://github.com/OMSociety/dsh-ppt-maker/pull/16))
+
+### Fixed
+
+- PPTX processing uses `fflate` 0.8.4 to fix a possible hang when extracting certain ZIP archives. ([#16](https://github.com/OMSociety/dsh-ppt-maker/pull/16))
+
 ## [2.3.0] - 2026-12-13
 
 ### 更新说明
