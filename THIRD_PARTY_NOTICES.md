@@ -27,7 +27,7 @@
 | unicode-properties | 1.4.1 | MIT |
 | unicode-trie | 2.0.0 | MIT |
 
-LibreOffice Kit 的 MPL-2.0 源码以[对应上游源归档](third_party/host-bundle/libreoffice-kit-0.1.2-source.tar.gz)随包提供；源码版本、构建方法、修改内容及在线获取方式见 [SOURCE.md](third_party/host-bundle/SOURCE.md)。资源定位修改的可编辑源码由随包的 [host-bundle-policy.mjs](scripts/host-bundle-policy.mjs) 提供。源码与修改保留 MPL-2.0 权利，项目自有代码采用 MIT；第三方代码适用各自许可。
+LibreOffice Kit 的 MPL-2.0 源码以[对应上游源归档](third_party/host-bundle/libreoffice-kit-0.1.2-source.tar.gz)随包提供；源码版本、构建方法、修改内容及在线获取方式见 [SOURCE.md](third_party/host-bundle/SOURCE.md)。资源定位修改的可编辑源码由随包的 [host-bundle-policy.mjs](scripts/host-bundle-policy.mjs) 提供。源码与修改保留 MPL-2.0 权利，项目自有代码采用 [MIT-NA](LICENSE)；第三方代码适用各自许可。
 
 `brotli` 的 Google 版权及 Apache 头见 [decoder 声明](third_party/host-bundle/licenses/brotli-Apache-NOTICE.txt)，Apache 完整条款见 [Apache-2.0 文本](third_party/host-bundle/licenses/swc-helpers-LICENSE)。LibreOffice adapter 的 [NOTICE](third_party/host-bundle/licenses/deepseek-ai-libreoffice-kit-NOTICE) 保留 DeepSeek MIT 内容及 LibreOffice/ASF 字体名称数据来源。
 

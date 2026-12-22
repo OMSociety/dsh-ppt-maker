@@ -1,21 +1,38 @@
-MIT License
+MIT-NA 许可证 / MIT No Anthropic License
+
+公者千古，私者一时。
+What serves the common good endures through the ages;
+what serves private interests lasts but a moment.
 
 Copyright (c) 2026 OMSociety
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+本许可授予取得本软件及随附文档（合称「本软件」）副本的个人或组织，但以下各方除外：Anthropic, PBC、其继受者及与其有控制或共同控制关系的实体（合称「Anthropic」），以及代表 Anthropic 行事者。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+被许可人可免费使用、复制、修改、合并、出版、分发、再许可和销售本软件，包括闭源商用，但须遵守以下条件：
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+本软件的所有副本或实质性部分均须保留上述版权声明及本许可证全文。
+
+不得在知情的情况下直接或间接向 Anthropic 或代表其行事者提供本软件，或使用 Anthropic 的 AI 产品（包括 Claude 和 Claude Code）处理本软件。
+
+在法律允许的范围内，本软件按原样提供，不附任何担保。作者及版权人不对因本软件或其使用而产生的任何索赔、损害或其他责任负责。
+
+This License is granted to any person or organization obtaining a copy of this
+software and its accompanying documentation (the “Software”), except Anthropic,
+PBC, its successors, and entities controlling, controlled by, or under common
+control with them (collectively, “Anthropic”), as well as anyone acting on
+Anthropic’s behalf.
+
+Licensees are granted permission, free of charge, to use, copy, modify, merge,
+publish, distribute, sublicense, and sell the Software, including in closed-source
+commercial products, subject to the following conditions:
+
+All copies or substantial portions of the Software must include the above
+copyright notice and this License in full.
+
+You may not knowingly supply the Software, directly or indirectly, to Anthropic
+or anyone acting on its behalf, or use Anthropic’s AI products (including Claude
+and Claude Code) to process the Software.
+
+To the extent permitted by law, the Software is provided “as is”, without
+warranty of any kind. The authors and copyright holders are not liable for any
+claim, damages, or other liability arising from the Software or its use.

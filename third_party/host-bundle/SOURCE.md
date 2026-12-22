@@ -1,6 +1,6 @@
 # Host bundle source and licenses
 
-The host bundle combines the packages listed in [manifest.json](manifest.json). Each package retains its stated license; the project's MIT license applies to its own code. Full license and attribution texts are in [licenses/](licenses/).
+The host bundle combines the packages listed in [manifest.json](manifest.json). Each package retains its stated license; the project's [MIT-NA license](../../LICENSE) applies to its own code. Full license and attribution texts are in [licenses/](licenses/).
 
 ## LibreOffice Kit source
 

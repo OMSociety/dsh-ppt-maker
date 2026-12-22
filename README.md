@@ -9,12 +9,12 @@
   <p>
     <a href="https://www.npmjs.com/package/dsh-ppt-maker"><img src="https://img.shields.io/npm/v/dsh-ppt-maker?color=4f6ef7&label=version" alt="Version"></a>
     <a href="https://github.com/deepseek-ai/dsh"><img src="https://img.shields.io/badge/DSH-DeepSeek%20Harness-4D6BFE" alt="DSH"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/github/license/OMSociety/dsh-ppt-maker?color=4f6ef7" alt="License"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT--NA-4f6ef7" alt="License: MIT-NA"></a>
     <a href="https://github.com/OMSociety/dsh-ppt-maker/stargazers"><img src="https://img.shields.io/github/stars/OMSociety/dsh-ppt-maker?color=4f6ef7" alt="Stars"></a>
     <a href="https://github.com/OMSociety/dsh-ppt-maker/issues"><img src="https://img.shields.io/github/issues/OMSociety/dsh-ppt-maker?color=4f6ef7" alt="Issues"></a>
   </p>
 
-<a href="#这是什么">这是什么</a> • <a href="#效果">效果</a> • <a href="#快速开始">快速开始</a> • <a href="#做一份新的-ppt">做一份新的 PPT</a> • <a href="#改已有的-ppt">改已有的 PPT</a> • <a href="#ppt-工作台">PPT 工作台</a> • <a href="#模型工具">模型工具</a> • <a href="#开发">开发</a> • <a href="#更新日志">更新日志</a> • <a href="#支持与致谢">支持与致谢</a> • <a href="#许可证与作者">许可证与作者</a>
+<a href="#这是什么">这是什么</a> • <a href="#效果">效果</a> • <a href="#快速开始">快速开始</a> • <a href="#做一份新的-ppt">做一份新的 PPT</a> • <a href="#改已有的-ppt">改已有的 PPT</a> • <a href="#ppt-工作台">PPT 工作台</a> • <a href="#模型工具">模型工具</a> • <a href="#开发">开发</a> • <a href="#更新日志">更新日志</a> • <a href="#支持">支持</a> • <a href="#许可证与致谢">许可证与致谢</a>
 </div>
 
 ## 这是什么
@@ -148,13 +148,10 @@ lib/               构建产物（入库，安装时不再构建）
 
 参见 [CHANGELOG.md](CHANGELOG.md)。
 
-## 支持与致谢
+## 支持
 
-- 如果这个插件对你有帮助，欢迎点亮 Star；问题和建议请提交 [Issue](https://github.com/OMSociety/dsh-ppt-maker/issues) 或 [Pull Request](https://github.com/OMSociety/dsh-ppt-maker/pulls)。
-- 基于 [DeepSeek Harness](https://github.com/deepseek-ai/dsh) 的插件与技能体系。
-- .pptx 构建用 [@office-kit/pptx](https://www.npmjs.com/package/@office-kit/pptx)，文字量宽用 [@office-kit/pptx-preview](https://www.npmjs.com/package/@office-kit/pptx-preview)，渲染用 [@deepseek-ai/libreoffice-kit](https://www.npmjs.com/package/@deepseek-ai/libreoffice-kit)（MPL-2.0，只调用其 API，不修改源码）。
-- SVG 转换器源自 [ppt-master](https://github.com/hugohe3/ppt-master)（MIT，© 2025-2026 Hugo He），由本仓库独立维护；第三方许可明细见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+如果这个插件对你有帮助，欢迎点亮 Star；问题和建议请提交 [Issue](https://github.com/OMSociety/dsh-ppt-maker/issues) 或 [Pull Request](https://github.com/OMSociety/dsh-ppt-maker/pulls)。
 
-## 许可证与作者
+## 许可证与致谢
 
-[MIT](LICENSE)。© 2026 [OMSociety](https://github.com/OMSociety)。
+本项目由 [OMSociety](https://github.com/OMSociety) 维护，原创及修改部分采用 [MIT-NA](LICENSE) 许可。第三方内容按各自许可使用。详见[来源与致谢](NOTICE.md)。

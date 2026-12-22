@@ -6,7 +6,7 @@
   "author": "OMSociety (https://github.com/OMSociety)",
   "homepage": "https://github.com/OMSociety/dsh-ppt-maker#readme",
   "bugs": "https://github.com/OMSociety/dsh-ppt-maker/issues",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/OMSociety/dsh-ppt-maker.git"
@@ -53,6 +53,7 @@
     "cordis.patch.yml",
     "README.md",
     "README_en.md",
+    "NOTICE.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md"
   ],

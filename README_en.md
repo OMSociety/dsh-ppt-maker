@@ -9,7 +9,7 @@
   <p>
     <a href="https://www.npmjs.com/package/dsh-ppt-maker"><img src="https://img.shields.io/npm/v/dsh-ppt-maker?color=4f6ef7&label=version" alt="Version"></a>
     <a href="https://github.com/deepseek-ai/dsh"><img src="https://img.shields.io/badge/DSH-DeepSeek%20Harness-4D6BFE" alt="DSH"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/github/license/OMSociety/dsh-ppt-maker?color=4f6ef7" alt="License"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT--NA-4f6ef7" alt="License: MIT-NA"></a>
     <a href="https://github.com/OMSociety/dsh-ppt-maker/stargazers"><img src="https://img.shields.io/github/stars/OMSociety/dsh-ppt-maker?color=4f6ef7" alt="Stars"></a>
     <a href="https://github.com/OMSociety/dsh-ppt-maker/issues"><img src="https://img.shields.io/github/issues/OMSociety/dsh-ppt-maker?color=4f6ef7" alt="Issues"></a>
   </p>
@@ -146,13 +146,10 @@ lib/               build output (committed; installs do not build)
 
 See [CHANGELOG.md](CHANGELOG.md).
 
-## Support and acknowledgements
+## Support
 
-- If this plugin helps you, a Star is welcome; please send questions and suggestions as an [Issue](https://github.com/OMSociety/dsh-ppt-maker/issues) or [Pull Request](https://github.com/OMSociety/dsh-ppt-maker/pulls).
-- Built on the [DeepSeek Harness](https://github.com/deepseek-ai/dsh) plugin and skill system.
-- .pptx building uses [@office-kit/pptx](https://www.npmjs.com/package/@office-kit/pptx), text measurement uses [@office-kit/pptx-preview](https://www.npmjs.com/package/@office-kit/pptx-preview), and rendering uses [@deepseek-ai/libreoffice-kit](https://www.npmjs.com/package/@deepseek-ai/libreoffice-kit) (MPL-2.0; only its API is called and its source is not modified).
-- The SVG converter derives from [ppt-master](https://github.com/hugohe3/ppt-master) (MIT, © 2025-2026 Hugo He) and is maintained independently in this repository; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party license details.
+If this plugin helps you, a Star is welcome; please send questions and suggestions as an [Issue](https://github.com/OMSociety/dsh-ppt-maker/issues) or [Pull Request](https://github.com/OMSociety/dsh-ppt-maker/pulls).
 
-## License and author
+## License and acknowledgments
 
-[MIT](LICENSE). © 2026 [OMSociety](https://github.com/OMSociety).
+[OMSociety](https://github.com/OMSociety) maintains this project. Its original work and modifications are licensed under [MIT-NA](LICENSE). Third-party materials remain under their respective licenses. See [Sources and acknowledgments](NOTICE.md).
