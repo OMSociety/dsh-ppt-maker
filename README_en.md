@@ -39,11 +39,11 @@ The plugin also ships the `ppt-maker` skill, with 30 design systems across five 
 
 ## Quick start
 
-DSH PPT Maker `2.3.0` supports only DSH `0.3.0-rc.1`. Use the workbench as the host owner.
+DSH PPT Maker `2.3.1` targets DSH `0.3.0-rc.1` as its development baseline. Use the workbench as the host owner.
 
 Each agent gets the 12 `ppt_*` tools when it successfully loads the `ppt-maker` skill. When you resume a session, the plugin restores the tools for that agent if the host retained their declarations. Otherwise, ask the agent to load the skill again.
 
-Stop the running DSH, install with `dsh plugin --profile <profile> add "dsh-ppt-maker"`, then start DSH again.
+Stop the running DSH, install with `dsh plugin --profile <profile> add "dsh-ppt-maker@2.3.1"`, then start DSH again.
 
 > **Tip**: After installing, refresh the browser page so the "PPT 工作台" tab appears in the right sidebar. The workbench interface is loaded with the page, so restarting the host alone is not enough.
 

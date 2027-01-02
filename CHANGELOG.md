@@ -10,11 +10,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.3.1] - 2027-01-02
 
 ### 变更
 
 - PPTX 读写引擎 `@office-kit/pptx` 升至 0.31.0，质检使用的 `@office-kit/pptx-preview` 升至 0.24.0。文字行高和段间距的计算方式有变，已有工程导出前需重新运行全页 `ppt_check`。
+- 图片尺寸读取库 `image-size` 升至 2.4.0。([#17](https://github.com/OMSociety/dsh-ppt-maker/pull/17))
 
 ### 修复
 
@@ -23,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Updated `@office-kit/pptx` to 0.31.0 for PPTX processing and `@office-kit/pptx-preview` to 0.24.0 for quality checks. Line height and paragraph spacing calculations have changed. Rerun `ppt_check` on the entire deck before exporting an existing project.
+- Updated `image-size` to 2.4.0 for reading image dimensions. ([#17](https://github.com/OMSociety/dsh-ppt-maker/pull/17))
 
 ### Fixed
 
