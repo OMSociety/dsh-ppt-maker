@@ -13,7 +13,7 @@
 | fflate | 0.8.4 | MIT |
 | @xmldom/xmldom | 0.9.12 | MIT |
 | @deepseek-ai/libreoffice-kit | 0.1.2 | MPL-2.0，另保留上游 NOTICE |
-| @office-kit/pptx-preview | 0.23.0 | MIT |
+| @office-kit/pptx-preview | 0.24.0 | MIT |
 | fontkit | 2.0.4 | MIT，含 base64-arraybuffer 署名 |
 | @swc/helpers | 0.5.23 | Apache-2.0 |
 | base64-js | 1.5.1 | MIT |

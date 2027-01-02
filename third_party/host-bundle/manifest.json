@@ -36,7 +36,7 @@
     },
     {
       "name": "@office-kit/pptx-preview",
-      "version": "0.23.0",
+      "version": "0.24.0",
       "license": "MIT",
       "notices": [
         "licenses/office-kit-pptx-preview-LICENSE"
@@ -172,7 +172,7 @@
     {
       "path": "licenses/office-kit-pptx-preview-LICENSE",
       "sha256": "04c19e133e48dab0970673da2ae83eed4ebbd7b511a5ff380fc184b8d8368ba0",
-      "source": "@office-kit/pptx-preview@0.23.0/LICENSE"
+      "source": "@office-kit/pptx-preview@0.24.0/LICENSE"
     },
     {
       "path": "licenses/swc-helpers-LICENSE",

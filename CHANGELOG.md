@@ -12,9 +12,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 变更
+
+- PPTX 读写引擎 `@office-kit/pptx` 升至 0.31.0，质检使用的 `@office-kit/pptx-preview` 升至 0.24.0。文字行高和段间距的计算方式有变，已有工程导出前需重新运行全页 `ppt_check`。
+
 ### 修复
 
 - PPTX 读写使用 `fflate` 0.8.4，修复部分 ZIP 文件解压时可能卡住的问题。([#16](https://github.com/OMSociety/dsh-ppt-maker/pull/16))
+
+### Changed
+
+- Updated `@office-kit/pptx` to 0.31.0 for PPTX processing and `@office-kit/pptx-preview` to 0.24.0 for quality checks. Line height and paragraph spacing calculations have changed. Rerun `ppt_check` on the entire deck before exporting an existing project.
 
 ### Fixed
 

@@ -19,7 +19,7 @@ The source archive extracts to `dsh-libreoffice-kit-1c7b83356495551c9ec65eb2e9cc
 
 The supplied [host bundle policy](../../scripts/host-bundle-policy.mjs) is the editable source of the build-time transformation. It maps five expressions in the adapter's built entry from `import.meta.url` to `import.meta.resolve("@deepseek-ai/libreoffice-kit")`. CLI, API, conversion-worker, font-worker, and package resolution use the installed upstream package as their resource anchor. The matching upstream TypeScript locations are `engine.ts`, `runtime.ts`, `font-snapshot-state.ts`, and `index.ts` under `packages/entry/src/`.
 
-The same policy maps the font-directory locator in `@office-kit/pptx-preview@0.23.0` to `import.meta.resolve("@office-kit/pptx-preview/node")`. The preview code retains its [MIT license](licenses/office-kit-pptx-preview-LICENSE). Fonts and engine payloads are obtained from their installed dependency packages, with those packages' own licenses and source materials.
+The same policy maps the font-directory locator in `@office-kit/pptx-preview@0.24.0` to `import.meta.resolve("@office-kit/pptx-preview/node")`. The preview code retains its [MIT license](licenses/office-kit-pptx-preview-LICENSE). Fonts and engine payloads are obtained from their installed dependency packages, with those packages' own licenses and source materials.
 
 ### Reproduce the adapter and transformation
 

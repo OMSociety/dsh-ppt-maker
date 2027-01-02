@@ -29,7 +29,7 @@ const anchors = {
     ],
   },
   '@office-kit/pptx-preview/node': {
-    version: '0.23.0',
+    version: '0.24.0',
     suffix: '/@office-kit/pptx-preview/dist/node.js',
     expressions: ['new URL("../fonts/", import.meta.url)'],
   },

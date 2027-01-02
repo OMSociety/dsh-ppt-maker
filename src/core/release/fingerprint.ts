@@ -13,8 +13,8 @@ import { isSafeRelativePath, parseDeckText } from '../pptd/parse.js'
 import { resolveProjectDir } from '../project/store.js'
 import { SVG_COMPILER_VERSION } from '../svg/compiler.js'
 
-/** review 规则层（review/index.ts）改动判定逻辑时递增——旧指纹立即全部过期。 */
-export const CHECKER_VERSION = '2.4.0'
+/** 质检规则或依赖的排版算法改变判定结果时递增，避免复用旧报告。 */
+export const CHECKER_VERSION = '2.5.0'
 
 async function hashMedia(absDir: string, hash: ReturnType<typeof createHash>): Promise<void> {
   const mediaDir = path.join(absDir, 'media')

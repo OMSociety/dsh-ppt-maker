@@ -110,7 +110,7 @@ The "PPT 工作台" tab in the right sidebar is a three-pane editor: page thumbn
 | `ppt_patch` | Light edits to a .pptx: change text, swap images, reorder pages | `source` · `ops` · `out` |
 | `ppt_open` | Open a project in the right-sidebar workbench | `dir` |
 
-The rule-based check measures text with the real glyphs of the project's actual fonts and looks for text overflow, out-of-canvas elements, overlaps, contrast, structure, and missing fonts; overflow, out-of-canvas elements, and broken structure block export. Check results are tied to the project content, so any change after a check requires checking again before export. On export the plugin embeds fonts (subset, full, or off, decided per font by its license) and then re-parses and validates the result, refusing to write the file if validation fails.
+The rule-based check measures text with the real glyphs of the project's actual fonts and looks for text overflow, out-of-canvas elements, overlaps, contrast, structure, and missing fonts; severe overflow, out-of-canvas elements, and broken structure block export. If the project content or the validation rules change, rerun `ppt_check` on the entire deck before exporting. On export the plugin embeds fonts (subset, full, or off, decided per font by its license) and then re-parses and validates the result, refusing to write the file if validation fails.
 
 When `ppt_check` completes and finds blockers, the call succeeds and the report shows `pass: false`. Calling `ppt_export` at this point fails with `409 QaCheckFailed` and lists the blockers and report location. If you see `409 RevisionMismatch`, reload the project and review the latest changes before editing again.
 

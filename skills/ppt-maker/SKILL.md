@@ -70,7 +70,7 @@ description: 设计、生成、重做与导出逐元素可编辑的 PPT 演示�
 - `ppt_check` 成功执行不代表通过质检。若 `pass: false`，先按 `issues` 修复阻断项，再全页复检。`ppt_export` 被阻断时工具调用失败；从错误消息查看原因和报告位置，不要宣称已交付。
 - **规则质检（`ppt_check`）**：默认检查全部页面，基于工程实际字体字形量测文字溢出，并检查元素出界、重叠、结构完整性、对比度与缺失字体，结果写入 `<dir>/manifest.json` 的 `qaReport`：
   - **首次未检（`QaReportMissing`）**：导出前尚未运行过 `ppt_check`，当前工程没有质检落账，须先跑一次全页 `ppt_check`；
-  - **报告过期（`StaleQaReport`）**：质检后只要修改过工程，QA 指纹即失效并被 `ppt_export` 拒绝，重新运行全页 `ppt_check` 即可；
+  - **报告过期（`StaleQaReport`）**：工程内容或质检规则变化后，`ppt_export` 会拒绝旧报告。重新运行全页 `ppt_check`，通过后再导出；
   - **覆盖不全（`QaCoverageIncomplete`）**：带 `pages` 参数的局部抽检结果不能用于放行整份导出，导出前必须运行不带 `pages` 的全页检查；
   - **已检未过（存在 `blocker`）**：根据返回的 `page`、`elementId` 与 `suggestion` 逐项修复后重检；
   - **警告（`warning`）**：逐条核对。未指定可继承字体的文本默认使用西文 `Calibri` 与中文 `Microsoft YaHei`，品牌用字应显式声明；有意的图文叠放（如白字压色块）会触发重叠提示，确认符合设计意图即可放行；

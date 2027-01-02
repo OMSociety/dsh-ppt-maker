@@ -68,8 +68,8 @@
   },
   "dependencies": {
     "@deepseek-ai/libreoffice-kit": "0.1.2",
-    "@office-kit/pptx": "0.30.0",
-    "@office-kit/pptx-preview": "0.23.0",
+    "@office-kit/pptx": "0.31.0",
+    "@office-kit/pptx-preview": "0.24.0",
     "@xmldom/xmldom": "^0.9.8",
     "fflate": "^0.8.4",
     "fontkit": "2.0.4",

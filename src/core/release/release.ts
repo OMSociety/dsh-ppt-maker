@@ -79,7 +79,7 @@ export async function releaseProject(cwd: string, dir: string, options: ReleaseO
       })
     }
     if (qa.fingerprint !== fingerprint) {
-      throw new ProjectError('StaleQaReport', '质检落账已过期：工程在上次 ppt_check 之后又有改动，请重新质检后再导出', {
+      throw new ProjectError('StaleQaReport', '质检报告已过期：工程内容或质检规则已变化，请重新运行全页 ppt_check 后再导出', {
         status: 409,
         detail: { qaFingerprint: qa.fingerprint ?? null, currentFingerprint: fingerprint }
       })
